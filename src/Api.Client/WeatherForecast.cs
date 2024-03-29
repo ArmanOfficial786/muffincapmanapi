@@ -1,7 +1,9 @@
 ﻿namespace Api.Client;
-public class WeatherForecast {
-    public void fn (int i) {
-        int y = i;
+public class WeatherForecast
+{
+    public void fn(int i)
+    {
+        var y = i;
         Console.WriteLine(y);
         return;
     }

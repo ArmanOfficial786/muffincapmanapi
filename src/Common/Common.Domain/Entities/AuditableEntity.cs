@@ -1,19 +1,19 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
-using ProductTracking.Core.Entities.AuthAggregate;
-using ProductTracking.Core.Enums;
+using Common.Domain.Enums;
 
-namespace ProductTracking.Core.Entities;
+namespace Common.Domain.Entities;
 
-public abstract class BaseEntity
+public class AuditableEntity
 {
     public Guid Id { get; set; }
     [ForeignKey("EntryBy")]
     public Guid EntryById { get; set; }
-    public User EntryBy { get; set; }
+    // public User EntryBy { get; set; }s
     public DateTime EntryDate { get; set; } = DateTime.Now;
-    [ForeignKey("UpdatedBy")]
+    //[ForeignKey("UpdatedBy")]
     public Guid? UpdatedById { get; set; }
-    public User? UpdatedBy { get; set; }
+    // public User? UpdatedBy { get; set; }f
     public DateTime? UpdatedDate { get; set; } = DateTime.Now;
-    public EnStatus Status { get; set; }
+    public DateTime? ToDate { get; set; }
+    public VerificationStatus VerificationStatus { get; set; }
 }
