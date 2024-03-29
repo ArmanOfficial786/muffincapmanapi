@@ -1,6 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
-using ProductTracking.Core.Entities.AuthAggregate;
-using ProductTracking.Core.Enums;
 
 namespace ProductTracking.Core.Entities;
 
