@@ -1,6 +1,4 @@
-﻿
-
-using Common.Domain.Entities.PersonEntities;
+﻿using Common.Domain.Entities.PersonEntities;
 
 namespace Onboarding.Domain.Entities.PersonEntities;
 

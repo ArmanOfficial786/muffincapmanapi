@@ -1,6 +1,4 @@
-﻿
-
-using Common.Domain.Entities.InstitutionEntities;
+﻿using Common.Domain.Entities.InstitutionEntities;
 
 namespace Onboarding.Domain.Entities.InstitutionEntities;
 

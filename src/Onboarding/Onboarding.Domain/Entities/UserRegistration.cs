@@ -1,9 +1,4 @@
-﻿
-using Common.Domain.Enums;
-using Onboarding.Domain.Entities.InstitutionEntities;
-using Onboarding.Domain.Entities.PersonEntities;
-
-namespace Onboarding.Domain.Entities;
+﻿namespace Onboarding.Domain.Entities;
 
 public class UserRegistration : AuditableEntity
 {

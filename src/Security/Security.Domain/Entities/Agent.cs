@@ -8,6 +8,7 @@ public class Agent {
     public string NepAddress { get; set; }
     public string Pan { get; set; }
     public string RegNo { get; set; }
+    public bool IsParent { get; set; }
 
     public Agent(string engName, string nepName, string engAddress, string nepAddress, string pan, string regNo)
     {
