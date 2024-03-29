@@ -3,9 +3,8 @@ using Common.Domain.Enums;
 
 namespace Common.Domain.Entities;
 
-public class AuditableEntity
+public abstract class AuditableEntity : BaseEntity
 {
-    public Guid Id { get; set; }
     [ForeignKey("EntryBy")]
     public Guid EntryById { get; set; }
     // public User EntryBy { get; set; }s

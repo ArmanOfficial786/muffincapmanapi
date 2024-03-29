@@ -5,7 +5,6 @@ public class WeatherForecast
     {
         var y = i;
         Console.WriteLine(y);
-        return;
     }
 
     public DateOnly Date { get; set; }

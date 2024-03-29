@@ -10,4 +10,14 @@
     <Folder Include="Controller\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Onboarding.Application\Onboarding.Application.csproj" />
+    <ProjectReference Include="..\Onboarding.Domain\Onboarding.Domain.csproj" />
+    <ProjectReference Include="..\Onboarding.Infrastructure\Onboarding.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>
