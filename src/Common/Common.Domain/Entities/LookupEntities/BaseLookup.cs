@@ -13,5 +13,5 @@ public abstract class BaseLookup
 
     public Status Status { get; set; } 
 
-    public virtual ICollection<InstitutionDocument> InstitutionDocument { get; set; } = new List<InstitutionDocument>();
+    public virtual ICollection<InstitutionDocument> InstitutionDocument { get; set; } = new List<InstitutionDocument>();      
 }

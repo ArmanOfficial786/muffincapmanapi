@@ -1,7 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-
-namespace Onboarding.Api.Controllers;
+﻿namespace Onboarding.Api.Controllers;
 
 [ApiController]
 [Route("[controller]")]

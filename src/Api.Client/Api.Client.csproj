@@ -13,6 +13,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Onboarding\Onboarding.Api\Onboarding.Api.csproj" />
+    <ProjectReference Include="..\Common\Common.Api\Common.Api.csproj" />
+    <ProjectReference Include="..\Security\Security.Api\Security.Api.csproj" />
   </ItemGroup>
 
-</Project>
+</Project> 

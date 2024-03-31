@@ -12,7 +12,16 @@ public class InstitutionDesignation
 
     public Status Status { get; set; }  
 
-    public virtual ICollection<InstitutionContactPersonInfo> InstitutionContactPersonInfos { get; set; } = new List<InstitutionContactPersonInfo>();
+    public virtual ICollection<InstitutionContactPersonInfo> InstitutionContactPersonInfos { get; set; }  
 
 
+
+    public InstitutionDesignation(int id, string? nameEng, string? nameAlt, Status status, ICollection<InstitutionContactPersonInfo> institutionContactPersonInfos)
+    {
+        Id = id;
+        NameEng = nameEng;
+        NameAlt = nameAlt;
+        Status = status;
+        InstitutionContactPersonInfos = institutionContactPersonInfos;
+    }
 }

@@ -17,4 +17,15 @@ public class InstitutionContactPersonInfo
     public virtual InstitutionDesignation? Designation { get; set; }
 
     public virtual Person? Person { get; set; }
+
+    public InstitutionContactPersonInfo(Guid institutionId, int seqNo, Guid? personId, DateOnly? fromDate, DateOnly? toDate, InstitutionDesignation? designation, Person? person)
+    {
+        InstitutionId = institutionId;
+        SeqNo = seqNo;
+        PersonId = personId;
+        FromDate = fromDate;
+        ToDate = toDate;
+        Designation = designation;
+        Person = person;
+    }
 }

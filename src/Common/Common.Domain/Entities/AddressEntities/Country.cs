@@ -10,7 +10,17 @@ public class Country
 
     public string? DialCode { get; set; }
 
-    public string CountryName { get; set; } = null!;
+    public string CountryName { get; set; } 
 
-    public virtual ICollection<Province> Provinces { get; set; } = new List<Province>();
+    public virtual ICollection<Province> Provinces { get; set; } 
+
+    public Country(int id, string? cd2, string? cd3, string? dialCode, string countryName, ICollection<Province> provinces)
+    {
+        Id = id;
+        Cd2 = cd2;
+        Cd3 = cd3;
+        DialCode = dialCode;
+        CountryName = countryName;
+        Provinces = provinces;
+    }
 }

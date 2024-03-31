@@ -18,5 +18,17 @@ public class PersonOccupation
 
     public virtual OccupationType? Occupation { get; set; }
 
-    public virtual Person Person { get; set; } = null!;
+    public virtual Person Person { get; set; } 
+
+    public PersonOccupation(Guid personId, int seqNo, int? occupationTypeId, decimal annualIncome, DateOnly? fromDate, DateOnly? toDate, OccupationType? occupation, Person person)
+    {
+        PersonId = personId;
+        SeqNo = seqNo;
+        OccupationTypeId = occupationTypeId;
+        AnnualIncome = annualIncome;
+        FromDate = fromDate;
+        ToDate = toDate;
+        Occupation = occupation;
+        Person = person;
+    }
 }

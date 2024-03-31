@@ -14,5 +14,15 @@ public class InstitutionContactInfo
 
     public int CountryId { get; set; }
 
-    public virtual Country Country { get; set; } = null!;
+    public virtual Country Country { get; set; } 
+
+    public InstitutionContactInfo(Guid institutionId, int seqNo, ContactType contactType, string? contactValue, int countryId, Country country)
+    {
+        InstitutionId = institutionId;
+        SeqNo = seqNo;
+        ContactType = contactType;
+        ContactValue = contactValue;
+        CountryId = countryId;
+        Country = country;
+    }
 }

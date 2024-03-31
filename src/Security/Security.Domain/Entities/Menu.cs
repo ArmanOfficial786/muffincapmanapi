@@ -34,6 +34,6 @@ public class Menu
     public Menu? Parent { get; set; }
     public string? Icon { get; set; }
     public string? Color { get; set; }
-    public bool Active { get; set; } = true;
+    public bool Active { get; set; }  
     public List<Menu>? Children { get; set; }
 }

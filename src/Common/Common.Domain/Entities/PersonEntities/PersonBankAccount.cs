@@ -8,7 +8,16 @@ public class PersonBankAccount
 
     public int BankId { get; set; }
 
-    public string AccountNumber { get; set; } = null!;
+    public string AccountNumber { get; set; }  
 
-    public virtual Person Person { get; set; } = null!;
+    public virtual Person Person { get; set; }  
+
+    public PersonBankAccount(int id, Guid personId, int bankId, string accountNumber, Person person) 
+    {
+        Id = id; 
+        PersonId = personId; 
+        BankId = bankId; 
+        AccountNumber = accountNumber; 
+        Person = person;
+    }
 }
