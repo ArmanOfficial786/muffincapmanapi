@@ -19,17 +19,15 @@ public class Person
 
     public string? Boid { get; set; }
 
-    public virtual ICollection<PersonContactInfo> ContactInfos { get; set; }  
+    public virtual ICollection<PersonContactInfo> ContactInfos { get; set; } = new List<PersonContactInfo>();
 
-    public virtual ICollection<PersonBankAccount> BankAccounts { get; set; } 
+    public virtual ICollection<PersonBankAccount> BankAccounts { get; set; } = new List<PersonBankAccount>();
 
-    public virtual ICollection<PersonOccupation> Occupations { get; set; }  
-    public virtual ICollection<PersonAddress> Addresses { get; set; } 
-
-    public virtual Relative? Relative { get; set; }
-    public Person(Guid id, string? photo, string firstName, string middleName, string lastName, GenderType gender, DateOnly? dob, string? boid, ICollection<PersonContactInfo> contactInfos, ICollection<PersonBankAccount> bankAccounts,
-                    ICollection<PersonOccupation> occupations, ICollection<PersonAddress> addresses,
-                    Relative? relative)
+    public virtual ICollection<PersonOccupation> Occupations { get; set; } = new List<PersonOccupation>();
+    public ICollection<PersonAddress> Addresses { get; set; } = new List<PersonAddress>();
+    
+    public virtual ICollection<Relative> Relatives { get; set; } = new List<Relative>();
+    public Person(Guid id, string? photo, string firstName, string middleName, string lastName, GenderType gender, DateOnly? dob, string? boid)
     {
         Id = id;
         Photo = photo;
@@ -39,10 +37,10 @@ public class Person
         Gender = gender;
         Dob = dob;
         Boid = boid;
-        ContactInfos = contactInfos;
-        BankAccounts = bankAccounts;
-        Occupations = occupations;
-        Addresses = addresses;
-        Relative = relative;
+    }
+
+    public void AddAddress(PersonAddress address)
+    {
+        Addresses.Add(address);
     }
 }

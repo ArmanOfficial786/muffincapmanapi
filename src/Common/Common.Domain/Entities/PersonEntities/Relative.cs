@@ -6,9 +6,6 @@ public class Relative
 {
     public Guid PersonId { get; set; }
 
-
-    public int RelationTypeId { get; set; }
-
     public bool? Nominee { get; set; }
 
     public virtual Person Person { get; set; }  
@@ -16,10 +13,9 @@ public class Relative
 
     public virtual RelationType RelationType { get; set; }  
 
-    public Relative(Guid personId, int relationTypeId, bool? nominee, Person person, Person relativePerson, RelationType relationType)
+    public Relative(Guid personId, bool? nominee, Person person, Person relativePerson, RelationType relationType)
     {
         PersonId = personId;
-        RelationTypeId = relationTypeId;
         Nominee = nominee;
         Person = person;
         RelativePerson = relativePerson;

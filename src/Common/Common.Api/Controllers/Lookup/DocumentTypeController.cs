@@ -4,7 +4,7 @@ namespace Common.Api.Controllers.Lookup;
 
 
 [ApiController]
-[Route("[controller]")]
+[Route("lookup/[controller]")]
 [Authorize]
 public class DocumentTypeController : ControllerBase
 {
@@ -20,6 +20,12 @@ public class DocumentTypeController : ControllerBase
 
     [HttpGet(Name = "GetDocumentType")]
     public IEnumerable<string> Get()
+    {
+        return s;
+    }
+
+    [HttpGet("{id}")]
+    public IEnumerable<string> Get( int id)
     {
         return s;
     }

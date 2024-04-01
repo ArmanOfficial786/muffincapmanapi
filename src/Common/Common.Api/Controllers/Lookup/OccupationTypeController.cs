@@ -2,7 +2,7 @@
 
 
 [ApiController]
-[Route("[controller]")]
+[Route("lookup/[controller]")]
 [Authorize]
 public class OccupationTypeController : ControllerBase
 {

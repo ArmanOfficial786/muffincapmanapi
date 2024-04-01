@@ -3,7 +3,7 @@ namespace Common.Api.Controllers.Lookup;
 
 
 [ApiController]
-[Route("[controller]")]
+[Route("lookup/[controller]")]
 [Authorize]
 public class RelationTypeController : ControllerBase
 {
