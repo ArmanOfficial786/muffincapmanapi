@@ -1,7 +1,7 @@
 ﻿ 
 namespace Security.Api.Controllers; 
 [ApiController]
-[Route("[controller]")]
+[Route("security/[controller]")]
 [Authorize]
 public class BranchUserController : ControllerBase
 {

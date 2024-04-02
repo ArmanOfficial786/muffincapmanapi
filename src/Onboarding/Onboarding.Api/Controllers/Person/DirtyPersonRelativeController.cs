@@ -1,6 +1,6 @@
 ﻿namespace Common.Api.Controllers.Person;
 [ApiController]
-[Route("[controller]")]
+[Route("onboarding/[controller]")]
 [Authorize]
 public class DirtyPersonRelativeController:ControllerBase
 {
@@ -34,7 +34,7 @@ public class DirtyPersonRelativeController:ControllerBase
         return s;
     }
 
-    [HttpPost]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

@@ -1,7 +1,7 @@
 ﻿ 
 namespace Common.Api.Controllers.Person;
 [ApiController]
-[Route("[controller]")]
+[Route("onboarding/[controller]")]
 [Authorize]
 public class DirtyPersonBankController : ControllerBase
 {

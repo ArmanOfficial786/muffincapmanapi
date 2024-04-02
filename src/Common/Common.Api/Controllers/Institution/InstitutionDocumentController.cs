@@ -3,7 +3,7 @@
 namespace Common.Api.Controllers.Institution;
 
 [ApiController]
-[Route("[controller]")]
+[Route("common/[controller]")]
 [Authorize]
 public class InstitutionDocumentController:ControllerBase
 {

@@ -1,7 +1,7 @@
 ﻿ 
 namespace Common.Api.Controllers.Person;
 [ApiController]
-[Route("[controller]")]
+[Route("common/[controller]")]
 [Authorize]
 public  class PersonAddressController:ControllerBase
 {

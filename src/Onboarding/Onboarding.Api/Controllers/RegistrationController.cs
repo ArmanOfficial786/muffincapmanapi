@@ -1,7 +1,7 @@
 ﻿namespace Onboarding.Api.Controllers;
 
 [ApiController]
-[Route("[controller]")]
+[Route("onboarding/[controller]")]
 [Authorize]
 public class RegistrationController : ControllerBase
 {

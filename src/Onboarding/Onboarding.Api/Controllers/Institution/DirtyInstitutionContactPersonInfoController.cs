@@ -1,7 +1,7 @@
 ﻿namespace Common.Api.Controllers.Institution;
 
 [ApiController]
-[Route("[controller]")]
+[Route("onboarding/[controller]")]
 [Authorize]
 public class DirtyInstitutionContactPersonInfoController:ControllerBase
 {

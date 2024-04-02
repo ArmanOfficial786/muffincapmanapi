@@ -2,7 +2,7 @@
 
 namespace Common.Api.Controllers.Person;
 [ApiController]
-[Route("[controller]")]
+[Route("common/[controller]")]
 [Authorize]
 public class PersonRelativeController:ControllerBase
 {
@@ -36,7 +36,7 @@ public class PersonRelativeController:ControllerBase
         return s;
     }
 
-    [HttpPost]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;
