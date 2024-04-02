@@ -2,7 +2,7 @@
 
 namespace Common.Domain.Entities.InstitutionEntities;
 
-public class InstitutionContactPersonInfo
+public class InstitutionContactPersonInfo:AuditableEntity
 {
     public Guid InstitutionId { get; set; }
 
@@ -10,21 +10,18 @@ public class InstitutionContactPersonInfo
 
     public Guid? PersonId { get; set; } 
 
-    public DateOnly? FromDate { get; set; }
-
-    public DateOnly? ToDate { get; set; }
+    public DateOnly? FromDate { get; set; } 
 
     public virtual InstitutionDesignation? Designation { get; set; }
 
     public virtual Person? Person { get; set; }
 
-    public InstitutionContactPersonInfo(Guid institutionId, int seqNo, Guid? personId, DateOnly? fromDate, DateOnly? toDate, InstitutionDesignation? designation, Person? person)
+    public InstitutionContactPersonInfo(Guid institutionId, int seqNo, Guid? personId, DateOnly? fromDate , InstitutionDesignation? designation, Person? person)
     {
         InstitutionId = institutionId;
         SeqNo = seqNo;
         PersonId = personId;
-        FromDate = fromDate;
-        ToDate = toDate;
+        FromDate = fromDate; 
         Designation = designation;
         Person = person;
     }

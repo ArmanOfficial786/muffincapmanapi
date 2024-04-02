@@ -1,8 +1,8 @@
 ﻿namespace Common.Domain.Entities.PersonEntities;
 
-public class PersonBankAccount
+public class PersonBankAccount:AuditableEntity
 {
-    public int Id { get; set; }
+    public int BankAccoutId { get; set; }
 
     public Guid PersonId { get; set; }
 
@@ -14,7 +14,7 @@ public class PersonBankAccount
 
     public PersonBankAccount(int id, Guid personId, int bankId, string accountNumber, Person person) 
     {
-        Id = id; 
+        BankAccoutId = id; 
         PersonId = personId; 
         BankId = bankId; 
         AccountNumber = accountNumber; 

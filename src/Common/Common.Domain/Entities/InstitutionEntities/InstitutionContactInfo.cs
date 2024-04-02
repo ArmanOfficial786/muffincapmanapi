@@ -1,4 +1,4 @@
-﻿using Common.Domain.Entities.AddressEntities;
+﻿ using Common.Domain.Entities.AddressEntities;
 using Common.Domain.Enums;
 
 namespace Common.Domain.Entities.InstitutionEntities;

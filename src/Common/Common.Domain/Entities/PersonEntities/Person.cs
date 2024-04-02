@@ -14,26 +14,39 @@ public class Person
 
     public string MiddleName { get; set; }  
 
-    public string LastName { get; set; } 
+    public string LastName { get; set; }
 
     public GenderType Gender { get; set; }
     public DateOnly? Dob { get; set; }
 
     public string? Boid { get; set; }
-
-    public virtual ICollection<PersonContactInfo> ContactInfos { get; set; } = new List<PersonContactInfo>();
-
-    public virtual ICollection<PersonBankAccount> BankAccounts { get; set; } = new List<PersonBankAccount>();
-     
-    public ICollection<PersonAddress> Addresses { get; set; } = new List<PersonAddress>();
-    
-    public virtual ICollection<Relative> Relatives { get; set; } = new List<Relative>();
+      
 
     //readonly
-    private readonly List<PersonOccupation> _occupation = new();
+
+    private readonly List<PersonContactInfo> _contactInfos = new();
+    [NotMapped]
+    public IReadOnlyCollection<PersonContactInfo> contactInfo => _contactInfos.AsReadOnly();
+
+    private readonly List<PersonBankAccount> _bankAccounts = new();
+    [NotMapped]
+    public IReadOnlyCollection<PersonBankAccount> bankAccount => _bankAccounts.AsReadOnly();
+
+
+    private readonly List<PersonAddress> _addresses = new();
+    [NotMapped]
+    public IReadOnlyCollection<PersonAddress> address => _addresses.AsReadOnly();
+
+
+    private readonly List<PersonOccupation> _occupations = new();
 
     [NotMapped]
-    public IReadOnlyCollection<PersonOccupation> Occupations => _occupation.AsReadOnly();
+    public IReadOnlyCollection<PersonOccupation> occupation => _occupations.AsReadOnly();
+
+    private readonly List<Relative> _relatives = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<Relative> relative => _relatives.AsReadOnly();
 
     public Person(Guid id, string? photo, string firstName, string middleName, string lastName, GenderType gender, DateOnly? dob, string? boid)
     {
@@ -49,17 +62,48 @@ public class Person
 
     public void AddAddress(PersonAddress address)
     {
-        Addresses.Add(address);
+        _addresses.Add(address);
+    }
+    public void RemoveAddress(PersonAddress address)
+    {
+        address.ToDate = DateTime.UtcNow; 
     }
 
     public void AddOccupation(PersonOccupation Occupations)
     {
-        _occupation.Add(Occupations);
+        _occupations.Add(Occupations);
     }
 
-    public void RemoveOccupation(PersonOccupation Occupations)
+    public void RemoveOccupation(PersonOccupation occupation)
     {
-        _occupation.Remove(Occupations);
+        occupation.ToDate = DateTime.UtcNow; 
+    }
+    public void AddContactInfos(PersonContactInfo ContactInfo)
+    {
+        _contactInfos.Add(ContactInfo);
+    }
+
+    public void RemoveContactInfos(PersonContactInfo contactInfo)
+    {
+        contactInfo.ToDate = DateTime.UtcNow;
+    } 
+    public void AddBankAccounts(PersonBankAccount bankAccounts)
+    {
+        _bankAccounts.Add(bankAccounts);
+    }
+
+    public void RemoveBankAccounts(PersonBankAccount bankAccounts)
+    {
+        bankAccounts.ToDate = DateTime.UtcNow; 
+    }
+    public void AddRelatives(Relative Relatives)
+    {
+        _relatives.Add(Relatives);
+    }
+
+    public void RemoveRelatives(Relative relative)
+    {
+        relative.ToDate = DateTime.UtcNow; 
     }
 
 

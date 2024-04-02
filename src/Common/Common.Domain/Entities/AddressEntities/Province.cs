@@ -1,21 +1,33 @@
-﻿namespace Common.Domain.Entities.AddressEntities;
+﻿using System.Net.NetworkInformation;
 
-public class Province
+namespace Common.Domain.Entities.AddressEntities;
+
+public class Province:AuditableEntity
 {
-    public int Id { get; set; }
+    public int ProvinceId { get; set; }
 
     public string Name { get; set; }  
 
     public int CountryId { get; set; }
 
-    public virtual Country Country { get; set; } 
-    public virtual ICollection<Municipality> Municipalities { get; set; } 
-    public Province(int id, string name, int countryId, Country country, ICollection<Municipality> municipalities)
+    public virtual Country Country { get; set; }  
+
+    private readonly List<Municipality> _Municipalities= new();
+    public IReadOnlyCollection<Municipality> Municipality=> _Municipalities.AsReadOnly();
+    public Province(int id, string name, int countryId, Country country )
     {
-        Id = id;
+        ProvinceId = id;
         Name = name;
         CountryId = countryId;
-        Country = country;
-        Municipalities = municipalities;
+        Country = country; 
+    }
+
+    public void AddMunicipality(Municipality municipality)
+    {
+        _Municipalities.Add(municipality);
+    }
+    public void RemoveMunicipality(Municipality municipality)
+    {
+        municipality.ToDate = DateTime.UtcNow; 
     }
 }

@@ -32,5 +32,15 @@ public class Country
         Cd3 = cd3;
         DialCode = dialCode;
         CountryName = countryName; 
-    }    
+    } 
+    
+    public void AddProvince(Province province)
+    {
+        _province.Add(province);
+    }
+
+    public void RemoveProvince(Province province)
+    {
+        province.ToDate = DateTime.UtcNow; 
+    }
 }

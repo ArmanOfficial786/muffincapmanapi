@@ -2,7 +2,7 @@
 
 namespace Common.Domain.Entities.PersonEntities;
 
-public class PersonContactInfo
+public class PersonContactInfo :AuditableEntity
 {
     public int PersonContactId { get; set; }
 
