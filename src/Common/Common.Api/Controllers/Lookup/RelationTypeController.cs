@@ -17,24 +17,24 @@ public class RelationTypeController : ControllerBase
 
     }
 
-    [HttpGet(Name = "GetRelationType")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveRelationType")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateRelationType")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "DeleteRelationType")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

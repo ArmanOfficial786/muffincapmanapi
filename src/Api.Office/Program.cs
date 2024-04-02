@@ -1,4 +1,4 @@
-namespace Api.Office;
+﻿namespace Api.Office;
 
 public class Program
 {

@@ -17,24 +17,24 @@ public class InstitutionAddressController : ControllerBase
 
     } 
 
-    [HttpGet(Name = "GetInstitutionAddress")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveInstitutionAddress")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateInstitutionAddress")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "DeleteInstitutionAddress")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

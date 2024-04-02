@@ -15,7 +15,7 @@ public class CompanyController : ControllerBase
     {
 
     }
-    [HttpGet(Name = "GetCompany")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;

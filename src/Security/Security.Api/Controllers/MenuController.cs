@@ -14,24 +14,24 @@ public class MenuController : ControllerBase
 
     }
 
-    [HttpGet(Name = "GetMenu")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveMenu")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateMenu")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "UpdateMenu")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

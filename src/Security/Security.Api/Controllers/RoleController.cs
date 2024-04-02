@@ -14,24 +14,24 @@ public class RoleController : ControllerBase
 
     }
 
-    [HttpGet(Name = "GetRole")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveRole")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateRole")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "UpdateRole")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

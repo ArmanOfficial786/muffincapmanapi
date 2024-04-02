@@ -19,24 +19,24 @@ public class DirtyPersonOccupationController : ControllerBase
 
 
 
-    [HttpGet(Name = "GetPersonOccupation")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SavePersonOccupation")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdatePersonOccupation")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "DeletePersonOccupation")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

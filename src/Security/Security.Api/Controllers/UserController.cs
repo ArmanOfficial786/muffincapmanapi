@@ -14,24 +14,24 @@ public class UserController : ControllerBase
 
     }
 
-    [HttpGet(Name = "GetUser")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveUser")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateUser")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "UpdateUser")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

@@ -19,24 +19,24 @@ public class DirtyInstitutionController:ControllerBase
 
 
 
-    [HttpGet("{id}", Name = "GetInstitution")]
+    [HttpGet("{id}")]
     public IEnumerable<string> Get(int id)
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveInstitution")]
+    [HttpPost]
     public IEnumerable<string> save( )
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateInstitution")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "DeleteInstitution")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

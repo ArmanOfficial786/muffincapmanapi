@@ -18,22 +18,22 @@ public class PersonContactController:ControllerBase
 
     }
 
-    [HttpPost(Name = "SavePersonContact")]
+    [HttpPost]
     public IEnumerable<string> SavePersonContact()
     {
         return s;
     }
-    [HttpPut(Name = "UpdatePersonContact")]
+    [HttpPut]
     public IEnumerable<string> UpdatePersonContact()
     {
         return s;
     }
-    [HttpGet(Name = "GetPersonContact")]
+    [HttpGet]
     public IEnumerable<string> GetPersonContact()
     {
         return s;
     }
-    [HttpDelete(Name = "DeletePersonContact")]
+    [HttpDelete]
     public IEnumerable<string> DeletePersonContact()
     {
         return s;

@@ -14,24 +14,24 @@ public class ModulesController : ControllerBase
 
     }
 
-    [HttpGet(Name = "GetModules")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveModules")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateModules")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "UpdateModules")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

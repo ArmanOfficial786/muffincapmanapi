@@ -15,24 +15,24 @@ public class InstitutionContactPersonInfoController:ControllerBase
 
     }
 
-    [HttpGet(Name = "GetInstitutionContactPersonInfo")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveInstitutionContactPersonInfo")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateInstitutionContactPersonInfo")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "DeleteInstitutionContactPersonInfo")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

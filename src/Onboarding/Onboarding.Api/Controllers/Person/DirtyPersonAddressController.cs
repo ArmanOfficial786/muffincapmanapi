@@ -14,22 +14,22 @@ public  class DirtyPersonAddressController:ControllerBase
     {
 
     }
-    [HttpPost(Name ="SavePersonAddress")]
+    [HttpPost]
     public IEnumerable<string> SavePersonAddress()
     {
         return s;
     } 
-    [HttpPut(Name ="UpdatePersonAddress")]
+    [HttpPut]
     public IEnumerable<string> UpdatePersonAddress()
     {
         return s;
     } 
-    [HttpGet(Name ="GetPersonAddress")]
+    [HttpGet]
     public IEnumerable<string> GetPersonAddress()
     {
         return s;
     }
-    [HttpDelete(Name = "DeletePersonAddress")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

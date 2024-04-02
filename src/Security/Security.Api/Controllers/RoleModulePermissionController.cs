@@ -14,24 +14,24 @@ public class RoleModulePermissionController : ControllerBase
 
     }
 
-    [HttpGet(Name = "GetRoleModulePermission")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveRoleModulePermission")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateRoleModulePermission")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "UpdateRoleModulePermission")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

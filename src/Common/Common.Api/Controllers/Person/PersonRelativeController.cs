@@ -17,26 +17,26 @@ public class PersonRelativeController:ControllerBase
     {
 
     }
-    [HttpGet(Name = "updateRelative")]
+    [HttpGet]
     public IEnumerable<string> get()
     {
         return s;
     }
 
-    [HttpPut(Name = "updateRelative")]
+    [HttpPut]
     public IEnumerable<string> update()
     {
         return s;
     }
 
 
-    [HttpPost(Name = "updateRelative")]
+    [HttpPost]
     public IEnumerable<string> Save()
     {
         return s;
     }
 
-    [HttpPost(Name = "DeleteRelative")]
+    [HttpPost]
     public IEnumerable<string> Delete()
     {
         return s;

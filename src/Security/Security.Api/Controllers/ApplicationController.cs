@@ -15,7 +15,7 @@ public class ApplicationController : ControllerBase
     {
 
     } 
-    [HttpGet(Name = "GetApplication")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;

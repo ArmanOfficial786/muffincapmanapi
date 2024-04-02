@@ -18,7 +18,7 @@ public class DocumentTypeController : ControllerBase
 
     }
 
-    [HttpGet(Name = "GetDocumentType")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
@@ -30,18 +30,18 @@ public class DocumentTypeController : ControllerBase
         return s;
     }
 
-    [HttpPost(Name = "SaveDocumentType")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateDocumentType")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "DeleteDocumentType")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

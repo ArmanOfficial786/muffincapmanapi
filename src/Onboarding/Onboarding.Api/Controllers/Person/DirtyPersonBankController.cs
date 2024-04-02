@@ -14,25 +14,25 @@ public class DirtyPersonBankController : ControllerBase
 
     }
 
-    [HttpGet(Name = "GetPersonBankDetail")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
 
-    [HttpPost(Name = "SavePersonBankDetail")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdatePersonBankDetail")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "DeletePersonBankDetail")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

@@ -15,13 +15,13 @@ public class LoginLogController : ControllerBase
 
     }
 
-    [HttpGet(Name = "GetLoginLog")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveLoginLog")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;

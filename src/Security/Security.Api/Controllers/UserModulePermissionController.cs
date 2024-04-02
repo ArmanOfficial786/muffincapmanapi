@@ -15,24 +15,24 @@ public class UserModulePermissionController : ControllerBase
 
     }
 
-    [HttpGet(Name = "GetUserModulePermission")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveUserModulePermission")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateUserModulePermission")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "UpdateUserModulePermission")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

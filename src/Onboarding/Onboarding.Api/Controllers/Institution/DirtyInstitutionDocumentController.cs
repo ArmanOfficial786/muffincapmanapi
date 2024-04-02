@@ -18,24 +18,24 @@ public class DirtyInstitutionDocumentController:ControllerBase
 
     }
 
-    [HttpGet(Name = "GetInstitutionDocument")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveInstitutionDocument")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateInstitutionDocument")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "DeleteInstitutionDocument")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

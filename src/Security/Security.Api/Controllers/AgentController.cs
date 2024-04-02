@@ -15,22 +15,22 @@ public class AgentController : ControllerBase
     {
 
     }
-    [HttpPost(Name = "SaveAgent")]
+    [HttpPost]
     public IEnumerable<string> SaveAgent()
     {
         return s;
     }
-    [HttpPut(Name = "UpdateAgent")]
+    [HttpPut]
     public IEnumerable<string> UpdateAgent()
     {
         return s;
     }
-    [HttpGet(Name = "GetAgent")]
+    [HttpGet]
     public IEnumerable<string> GetAgent()
     {
         return s;
     }
-    [HttpDelete(Name = "DeleteAgent")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

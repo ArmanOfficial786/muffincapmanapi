@@ -15,24 +15,24 @@ public class BranchUserController : ControllerBase
 
     }
 
-    [HttpGet(Name = "GetBranchUser")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveBranchUser")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateBranchUser")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "UpdateBranchUser")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

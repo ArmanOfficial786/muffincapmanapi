@@ -14,25 +14,25 @@ public class PersonDocumentController:ControllerBase
 
     }
 
-    [HttpGet(Name = "GetPersonDocument")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
 
-    [HttpPost(Name = "SavePersonDocument")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdatePersonDocument")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     } 
-    [HttpDelete(Name = "DeletePersonDocument")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;

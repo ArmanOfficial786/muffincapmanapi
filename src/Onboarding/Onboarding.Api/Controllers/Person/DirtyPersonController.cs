@@ -13,24 +13,24 @@ public  class DirtyPersonController:ControllerBase
     {
 
     }
-    [HttpGet(Name ="GetPerson")]
+    [HttpGet]
     public IEnumerable<string> GetPerson()
     {
         return Summaries;
     }
 
-    [HttpPost(Name = "SavePerson")]
+    [HttpPost]
     public IEnumerable<string> SavePerson()
     {
         return Summaries;
     }
 
-    [HttpDelete(Name = "DeletePerson")]
+    [HttpDelete]
     public IEnumerable<string> DeletePerson()
     {
         return Summaries;
     }
-    [HttpPut(Name = "UpdatePerson")]
+    [HttpPut]
     public IEnumerable<string> UpdatePerson()
     {
         return Summaries;

@@ -14,19 +14,19 @@ public class BankController : ControllerBase
     {
     }
 
-    [HttpGet(Name = "GetBank")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return Summaries;
     }
 
 
-    [HttpPost(Name = "saveBank")]
+    [HttpPost]
     public IEnumerable<string> Post()
     {
         return Summaries;
     }
-    [HttpPut(Name = "UpdateBank")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return Summaries;

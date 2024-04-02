@@ -16,24 +16,24 @@ public class OccupationTypeController : ControllerBase
 
     }
 
-    [HttpGet(Name = "GetOccupationType")]
+    [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
     }
 
-    [HttpPost(Name = "SaveOccupationType")]
+    [HttpPost]
     public IEnumerable<string> save()
     {
         return s;
     }
 
-    [HttpPut(Name = "UpdateOccupationType")]
+    [HttpPut]
     public IEnumerable<string> Update()
     {
         return s;
     }
-    [HttpDelete(Name = "DeleteOccupationType")]
+    [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;
