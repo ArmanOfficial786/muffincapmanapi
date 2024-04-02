@@ -6,7 +6,7 @@ public class Application
     public string Name { get; set; }
     public string Desc { get; set; }
 
-    public List<Module>? Modules { get; set; }
+    public List<AppModule>? Modules { get; set; }
     public Application(string id, string name, string desc)
     {
         Id = Guid.Parse(id);

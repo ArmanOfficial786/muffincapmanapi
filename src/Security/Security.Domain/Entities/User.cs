@@ -16,14 +16,14 @@ public class User : IdentityUser<Guid>
     public string? PasswordResetToken { get; set; }
     public string? PasswordResetTokenExpiry { get; set; }
     public User EntryBy { get; set; }
-    public DateTime EntryDate { get; set; } = DateTime.UtcNow;
+    public DateTime EntryDate { get; set; }
     public Guid? CheckpointId { get; set; }
     public string? sessionId { get; set; }
-    public List<UserModulePermission> UserModulePermissions { get; set; } = new List<UserModulePermission>();
-    public List<Role>? Role { get; set; } = new List<Role>();
+    public List<UserAppModulePermission> UserModulePermissions { get; set; } = [];
+    public List<Role>? Role { get; set; } = [];
     public Company Company { get; set; }
 
-    public User(Company company, string id, string userName, string email, string officeId, User entryBy)
+    public User(Company company, string id, string userName, string email, User entryBy)
     {
         Id = Guid.Parse(id);
         UserName = userName;
