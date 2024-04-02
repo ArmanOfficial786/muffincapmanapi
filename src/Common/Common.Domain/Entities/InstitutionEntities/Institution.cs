@@ -34,8 +34,7 @@ public class Institution
 
     public string ContactPersonNumber { get; set; }  
 
-    public virtual Country Country { get; set; }  
-
+    public virtual Country Country { get; set; } 
     public virtual Municipality? Muncipality { get; set; }
 
     public virtual Province? Province { get; set; }

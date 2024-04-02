@@ -14,9 +14,19 @@ public class RegistrationController : ControllerBase
     public RegistrationController()
     {
     }
-
+    //get by id to check if it already exists!
     [HttpGet(Name = "GetData")]
     public IEnumerable<string> Get()
+    {
+        return Summaries;
+    }
+    [HttpPost(Name = "SaveData")]
+    public IEnumerable<string> Save()
+    {
+        return Summaries;
+    }
+    [HttpPut(Name = "UpdateData")]
+    public IEnumerable<string> Update()
     {
         return Summaries;
     }

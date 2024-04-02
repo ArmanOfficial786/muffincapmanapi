@@ -1,4 +1,6 @@
-﻿using Common.Domain.Enums;
+﻿using Common.Domain.Entities.AddressEntities;
+using System.ComponentModel.DataAnnotations.Schema;
+using Common.Domain.Enums;
 
 namespace Common.Domain.Entities.PersonEntities;
 
@@ -22,11 +24,17 @@ public class Person
     public virtual ICollection<PersonContactInfo> ContactInfos { get; set; } = new List<PersonContactInfo>();
 
     public virtual ICollection<PersonBankAccount> BankAccounts { get; set; } = new List<PersonBankAccount>();
-
-    public virtual ICollection<PersonOccupation> Occupations { get; set; } = new List<PersonOccupation>();
+     
     public ICollection<PersonAddress> Addresses { get; set; } = new List<PersonAddress>();
     
     public virtual ICollection<Relative> Relatives { get; set; } = new List<Relative>();
+
+    //readonly
+    private readonly List<PersonOccupation> _occupation = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<PersonOccupation> Occupations => _occupation.AsReadOnly();
+
     public Person(Guid id, string? photo, string firstName, string middleName, string lastName, GenderType gender, DateOnly? dob, string? boid)
     {
         Id = id;
@@ -43,4 +51,16 @@ public class Person
     {
         Addresses.Add(address);
     }
+
+    public void AddOccupation(PersonOccupation Occupations)
+    {
+        _occupation.Add(Occupations);
+    }
+
+    public void RemoveOccupation(PersonOccupation Occupations)
+    {
+        _occupation.Remove(Occupations);
+    }
+
+
 }
