@@ -1,16 +1,16 @@
 ﻿namespace Security.Domain.Entities;
 
-public class Module
+public class AppModule(Application application, string applicationId, string name, string description, DateTime fromDate, string menuId)
 {
     public Guid Id { get; set; }
-    public string Name { get; set; }
-    public string Description { get; set; }
-    public DateTime FromDate { get; set; }
+    public string Name { get; set; } = name;
+    public string Description { get; set; } = description;
+    public DateTime FromDate { get; set; } = fromDate;
     public DateTime? ToDate { get; set; }
-    public Guid ApplicationId { get; set; } 
-    public Application Application { get; set; }
-    public List<ModulePermission>? Functions { get; set; }
-    public Guid? MenuId { get; set; }
+    public Guid ApplicationId { get; set; } = Guid.Parse(applicationId);
+    public Application Application { get; set; } = application;
+    public List<AppModulePermission>? AppModulePermissions { get; set; }
+    public Guid? MenuId { get; set; } = Guid.Parse(menuId);
     public Menu? Menu { get; set; }
     public List<Role>? Roles { get; set; }
 

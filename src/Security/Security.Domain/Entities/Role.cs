@@ -10,9 +10,9 @@ public class Role : IdentityRole<Guid>
     public DateTime EntryDate { get; set; } = DateTime.UtcNow;
     public DateTime FromDate { get; set; } = DateTime.UtcNow;
     public DateTime? ToDate { get; set; }
-    public List<User>? Users { get; set; } = new List<User>();
-    public List<RoleModulePermission> RoleModulePermissions { get; set; } = new List<RoleModulePermission>();
-    public List<Module>? Modules { get; set; }
+    public List<User>? Users { get; set; } = [];
+    public List<RoleAppModulePermission> RoleModulePermissions { get; set; } = [];
+    public List<AppModule>? Modules { get; set; }
 
     public Role(Branch branch, string name, string desc)
     {

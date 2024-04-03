@@ -1,8 +1,6 @@
 ﻿namespace Security.Domain.Entities;
-public class Menu
-{
-    public Menu(
-        Module module,
+public class Menu(
+        AppModule module,
         string menuText,
         string toolTip,
         int orderNo,
@@ -12,28 +10,16 @@ public class Menu
         string? color,
         bool active = true
         )
-    {
-        Id = Guid.NewGuid();
-        Module = module;
-        MenuText = menuText;
-        ToolTip = toolTip;
-        OrderNo = orderNo;
-        Url = url;
-        Parent = parent;
-        Icon = icon;
-        Color = color;
-        Active = active;
-    }
-
-    public Module Module { get; set; }
-    public Guid Id { get; set; }
-    public string MenuText { get; set; }
-    public string ToolTip { get; set; }
-    public int OrderNo { get; set; }
-    public string? Url { get; set; }
-    public Menu? Parent { get; set; }
-    public string? Icon { get; set; }
-    public string? Color { get; set; }
-    public bool Active { get; set; }  
+{
+    public AppModule Module { get; set; } = module;
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public string MenuText { get; set; } = menuText;
+    public string ToolTip { get; set; } = toolTip;
+    public int OrderNo { get; set; } = orderNo;
+    public string? Url { get; set; } = url;
+    public Menu? Parent { get; set; } = parent;
+    public string? Icon { get; set; } = icon;
+    public string? Color { get; set; } = color;
+    public bool Active { get; set; } = active;
     public List<Menu>? Children { get; set; }
 }
