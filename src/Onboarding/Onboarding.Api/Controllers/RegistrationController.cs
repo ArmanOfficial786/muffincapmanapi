@@ -1,10 +1,7 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-
-namespace Onboarding.Api.Controllers;
+﻿namespace Onboarding.Api.Controllers;
 
 [ApiController]
-[Route("[controller]")]
+[Route("onboarding/[controller]")]
 [Authorize]
 public class RegistrationController : ControllerBase
 {
@@ -17,9 +14,19 @@ public class RegistrationController : ControllerBase
     public RegistrationController()
     {
     }
-
-    [HttpGet(Name = "GetData")]
+    //get by id to check if it already exists!
+    [HttpGet]
     public IEnumerable<string> Get()
+    {
+        return Summaries;
+    }
+    [HttpPost]
+    public IEnumerable<string> Save()
+    {
+        return Summaries;
+    }
+    [HttpPut]
+    public IEnumerable<string> Update()
     {
         return Summaries;
     }

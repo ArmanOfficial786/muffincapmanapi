@@ -9,6 +9,9 @@ public class User : IdentityUser<Guid>
     public string? FirstName { get; set; }
     public string? MiddleName { get; set; }
     public string? LastName { get; set; }
+    public string? FullName => FirstName + " "
+        + (!String.IsNullOrEmpty(MiddleName) ? MiddleName + " " : "")
+        + LastName;
     public string? Contact { get; set; }
 
     [NotMapped]

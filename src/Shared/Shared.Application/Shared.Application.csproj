@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\Security\Security.Domain\Security.Domain.csproj" />
+    <ProjectReference Include="..\..\Setup\Setup.Domain\Setup.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

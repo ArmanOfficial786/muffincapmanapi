@@ -1,15 +1,15 @@
 ﻿namespace Security.Domain.Entities;
 public class Menu(
-        AppModule module,
-        string menuText,
-        string toolTip,
-        int orderNo,
-        string? url,
-        Menu? parent,
-        string? icon,
-        string? color,
-        bool active = true
-        )
+    AppModule module,
+    string menuText,
+    string toolTip,
+    int orderNo,
+    string? url,
+    Menu? parent,
+    string? icon,
+    string? color,
+    bool active = true
+)
 {
     public AppModule Module { get; set; } = module;
     public Guid Id { get; set; } = Guid.NewGuid();

@@ -5,95 +5,114 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{57AACC5E-8314-46F6-AEB7-D2FAEA442A24}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Api.Client", "src\Api.Client\Api.Client.csproj", "{6C9E90F6-C64E-434D-8583-5A1101EBA534}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Api.Client", "src\Api.Client\Api.Client.csproj", "{6C9E90F6-C64E-434D-8583-5A1101EBA534}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Api.Office", "src\Api.Office\Api.Office.csproj", "{AF2B6624-7B15-4DCA-9C64-FAA7D8B19633}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Api.Office", "src\Api.Office\Api.Office.csproj", "{AF2B6624-7B15-4DCA-9C64-FAA7D8B19633}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Grievance", "Grievance", "{B5534EDE-42B4-4A67-A549-0A6AE872473C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Grievance.Api", "src\Grievance\Grievance.Api\Grievance.Api.csproj", "{ECB9919D-1DCC-46E1-8003-E98213114A55}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Grievance.Api", "src\Grievance\Grievance.Api\Grievance.Api.csproj", "{ECB9919D-1DCC-46E1-8003-E98213114A55}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Grievance.Domain", "src\Grievance\Grievance.Domain\Grievance.Domain.csproj", "{D11B7111-2555-4384-A992-EA514F245BC5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Grievance.Domain", "src\Grievance\Grievance.Domain\Grievance.Domain.csproj", "{D11B7111-2555-4384-A992-EA514F245BC5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Grievance.Application", "src\Grievance\Grievance.Application\Grievance.Application.csproj", "{0C87B8C6-FC36-4343-A53C-72A2739DDB9D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Grievance.Application", "src\Grievance\Grievance.Application\Grievance.Application.csproj", "{0C87B8C6-FC36-4343-A53C-72A2739DDB9D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Grievance.Infrastructure", "src\Grievance\Grievance.Infrastructure\Grievance.Infrastructure.csproj", "{ABE96FE0-246A-4F2A-BCE5-D5CAE9E0DDBA}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Grievance.Infrastructure", "src\Grievance\Grievance.Infrastructure\Grievance.Infrastructure.csproj", "{ABE96FE0-246A-4F2A-BCE5-D5CAE9E0DDBA}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Payment", "Payment", "{5B80E848-E51A-4399-846E-7657D6220147}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Payment.Domain", "src\Payment\Payment.Domain\Payment.Domain.csproj", "{B2DFBA55-A97A-4CF2-826A-EECD2A5AD569}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Payment.Domain", "src\Payment\Payment.Domain\Payment.Domain.csproj", "{B2DFBA55-A97A-4CF2-826A-EECD2A5AD569}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Payment.Application", "src\Payment\Payment.Application\Payment.Application.csproj", "{F396D4D0-A1D4-4AD6-BCB4-EE284E8E7636}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Payment.Application", "src\Payment\Payment.Application\Payment.Application.csproj", "{F396D4D0-A1D4-4AD6-BCB4-EE284E8E7636}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Payment.Api", "src\Payment\Payment.Api\Payment.Api.csproj", "{BDF56C20-2B0D-4DC7-9489-A8FB05A278A8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Payment.Api", "src\Payment\Payment.Api\Payment.Api.csproj", "{BDF56C20-2B0D-4DC7-9489-A8FB05A278A8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Payment.Infrastructure", "src\Payment\Payment.Infrastructure\Payment.Infrastructure.csproj", "{0F0D6824-7AC5-4A0D-98F1-3D00777FD4B6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Payment.Infrastructure", "src\Payment\Payment.Infrastructure\Payment.Infrastructure.csproj", "{0F0D6824-7AC5-4A0D-98F1-3D00777FD4B6}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Report", "Report", "{4EA5E089-3D59-46FB-8437-B673E92B9B12}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Report.Domain", "src\Report\Report.Domain\Report.Domain.csproj", "{95251176-C816-4566-80C3-8484C65AC288}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Report.Domain", "src\Report\Report.Domain\Report.Domain.csproj", "{95251176-C816-4566-80C3-8484C65AC288}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Report.Application", "src\Report\Report.Application\Report.Application.csproj", "{C864B919-8412-40E2-B370-D668A3EC3641}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Report.Application", "src\Report\Report.Application\Report.Application.csproj", "{C864B919-8412-40E2-B370-D668A3EC3641}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Report.Api", "src\Report\Report.Api\Report.Api.csproj", "{70240D6E-B3E6-4575-83E5-8844489FC95B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Report.Api", "src\Report\Report.Api\Report.Api.csproj", "{70240D6E-B3E6-4575-83E5-8844489FC95B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Report.Infrastructure", "src\Report\Report.Infrastructure\Report.Infrastructure.csproj", "{F232BF73-197E-4515-91F2-9C3EF7903528}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Report.Infrastructure", "src\Report\Report.Infrastructure\Report.Infrastructure.csproj", "{F232BF73-197E-4515-91F2-9C3EF7903528}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Security", "Security", "{8E470746-AC1A-44C9-8AEB-2BE0F8A2139E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Security.Domain", "src\Security\Security.Domain\Security.Domain.csproj", "{D32987BA-A14C-4D0E-A387-D7DE3F49BBAE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Security.Domain", "src\Security\Security.Domain\Security.Domain.csproj", "{D32987BA-A14C-4D0E-A387-D7DE3F49BBAE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Security.Application", "src\Security\Security.Application\Security.Application.csproj", "{51071F5D-B5FB-4953-8DE0-341F68608316}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Security.Application", "src\Security\Security.Application\Security.Application.csproj", "{51071F5D-B5FB-4953-8DE0-341F68608316}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Security.Api", "src\Security\Security.Api\Security.Api.csproj", "{268F005D-53BE-4275-AB0E-DB853809C0A0}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Security.Api", "src\Security\Security.Api\Security.Api.csproj", "{268F005D-53BE-4275-AB0E-DB853809C0A0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Security.Infrastructure", "src\Security\Security.Infrastructure\Security.Infrastructure.csproj", "{CD9339F9-C386-4ED7-8BB1-A32C3E74D412}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Security.Infrastructure", "src\Security\Security.Infrastructure\Security.Infrastructure.csproj", "{CD9339F9-C386-4ED7-8BB1-A32C3E74D412}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Setup", "Setup", "{09B54867-B0BD-4878-983A-7F9BD7578581}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Setup.Domain", "src\Setup\Setup.Domain\Setup.Domain.csproj", "{FA9F6761-BCC9-4C61-9FA9-F98263D8AA17}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Setup.Domain", "src\Setup\Setup.Domain\Setup.Domain.csproj", "{FA9F6761-BCC9-4C61-9FA9-F98263D8AA17}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Setup.Application", "src\Setup\Setup.Application\Setup.Application.csproj", "{BEEB26BB-A4BA-4D24-8A9E-0C9D3EC19B77}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Setup.Application", "src\Setup\Setup.Application\Setup.Application.csproj", "{BEEB26BB-A4BA-4D24-8A9E-0C9D3EC19B77}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Setup.Api", "src\Setup\Setup.Api\Setup.Api.csproj", "{0498775F-5BBC-40B1-908E-0068F3625003}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Setup.Api", "src\Setup\Setup.Api\Setup.Api.csproj", "{0498775F-5BBC-40B1-908E-0068F3625003}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Setup.Infrastructure", "src\Setup\Setup.Infrastructure\Setup.Infrastructure.csproj", "{195B4665-9F4B-41A5-8DDF-E7D29FE74866}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Setup.Infrastructure", "src\Setup\Setup.Infrastructure\Setup.Infrastructure.csproj", "{195B4665-9F4B-41A5-8DDF-E7D29FE74866}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Workflow", "Workflow", "{C96BC07E-9318-4AF4-90CA-D9BCCBF35D33}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Workflow.Domain", "src\Workflow\Workflow.Domain\Workflow.Domain.csproj", "{AE8FCC5B-ABCC-416D-B08A-321950BFC085}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Workflow.Domain", "src\Workflow\Workflow.Domain\Workflow.Domain.csproj", "{AE8FCC5B-ABCC-416D-B08A-321950BFC085}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Workflow.Application", "src\Workflow\Workflow.Application\Workflow.Application.csproj", "{578BA8F3-1EB2-4ABB-9F93-1BA97CA97931}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Workflow.Application", "src\Workflow\Workflow.Application\Workflow.Application.csproj", "{578BA8F3-1EB2-4ABB-9F93-1BA97CA97931}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Workflow.Api", "src\Workflow\Workflow.Api\Workflow.Api.csproj", "{8FC0EFD2-B145-45C6-BCF7-9CF902F8A260}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Workflow.Api", "src\Workflow\Workflow.Api\Workflow.Api.csproj", "{8FC0EFD2-B145-45C6-BCF7-9CF902F8A260}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Workflow.Infrastructure", "src\Workflow\Workflow.Infrastructure\Workflow.Infrastructure.csproj", "{53F37A0E-A294-4178-A776-2E2FF0FA0C6C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Workflow.Infrastructure", "src\Workflow\Workflow.Infrastructure\Workflow.Infrastructure.csproj", "{53F37A0E-A294-4178-A776-2E2FF0FA0C6C}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Onboarding", "Onboarding", "{A67B2F00-80C2-4D1C-98E9-0CF69DD64F72}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Onboarding.Api", "src\Onboarding\Onboarding.Api\Onboarding.Api.csproj", "{B9562480-3ED0-4354-9593-3296CE92E2EE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Onboarding.Api", "src\Onboarding\Onboarding.Api\Onboarding.Api.csproj", "{B9562480-3ED0-4354-9593-3296CE92E2EE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Onboarding.Domain", "src\Onboarding\Onboarding.Domain\Onboarding.Domain.csproj", "{E174EF0A-179B-4CE0-94A8-0DCE9A288AA1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Onboarding.Domain", "src\Onboarding\Onboarding.Domain\Onboarding.Domain.csproj", "{E174EF0A-179B-4CE0-94A8-0DCE9A288AA1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Onboarding.Application", "src\Onboarding\Onboarding.Application\Onboarding.Application.csproj", "{4E0BC41B-938D-41A0-BA2D-1706E5CF9268}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Onboarding.Application", "src\Onboarding\Onboarding.Application\Onboarding.Application.csproj", "{4E0BC41B-938D-41A0-BA2D-1706E5CF9268}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Onboarding.Infrastructure", "src\Onboarding\Onboarding.Infrastructure\Onboarding.Infrastructure.csproj", "{2B58E3FB-F272-4810-BC2A-DA0FC9A6505C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Onboarding.Infrastructure", "src\Onboarding\Onboarding.Infrastructure\Onboarding.Infrastructure.csproj", "{2B58E3FB-F272-4810-BC2A-DA0FC9A6505C}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Common", "Common", "{A64F7A0C-A006-4EB3-B63A-20AC79C43852}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common.Api", "src\Common\Common.Api\Common.Api.csproj", "{83904BE1-F656-43A0-BA8C-14A1AEB4E261}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Common.Api", "src\Common\Common.Api\Common.Api.csproj", "{83904BE1-F656-43A0-BA8C-14A1AEB4E261}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common.Domain", "src\Common\Common.Domain\Common.Domain.csproj", "{AD06E916-5B3C-4BAA-9731-7857A31705A8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Common.Domain", "src\Common\Common.Domain\Common.Domain.csproj", "{AD06E916-5B3C-4BAA-9731-7857A31705A8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common.Application", "src\Common\Common.Application\Common.Application.csproj", "{840F1516-55D8-4064-9C8E-871D0D592849}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Common.Application", "src\Common\Common.Application\Common.Application.csproj", "{840F1516-55D8-4064-9C8E-871D0D592849}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common.Infrastructure", "src\Common\Common.Infrastructure\Common.Infrastructure.csproj", "{31E8345B-4685-4B5A-A326-258E8810F963}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Common.Infrastructure", "src\Common\Common.Infrastructure\Common.Infrastructure.csproj", "{31E8345B-4685-4B5A-A326-258E8810F963}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{E5C99A12-577F-4703-AE33-4FC2D2CFEC92}"
+	ProjectSection(SolutionItems) = preProject
+		.dockerignore = .dockerignore
+		.editorconfig = .editorconfig
+		Directory.Build.props = Directory.Build.props
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{39DE7F5F-672D-4D19-B6C8-674A0E51E898}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared.Application", "src\Shared\Shared.Application\Shared.Application.csproj", "{985F6501-A12D-46EF-8B95-837E92C16CB5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shared.Application", "src\Shared\Shared.Application\Shared.Application.csproj", "{985F6501-A12D-46EF-8B95-837E92C16CB5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared.Infrastructure", "src\Shared\Shared.Infrastructure\Shared.Infrastructure.csproj", "{272D03C9-F1F0-4708-AAB6-6DD06A245B13}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shared.Infrastructure", "src\Shared\Shared.Infrastructure\Shared.Infrastructure.csproj", "{272D03C9-F1F0-4708-AAB6-6DD06A245B13}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shared.Domain", "src\Shared\Shared.Domain\Shared.Domain.csproj", "{3F983E1A-BB2B-4602-9383-90BF6636127C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Scheme", "Scheme", "{E1325BBF-1214-4621-88C1-E812163F320D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Scheme.Api", "src\Scheme\Scheme.Api\Scheme.Api.csproj", "{328A1902-5E59-4534-B773-FFD32D13E308}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Scheme.Application", "src\Scheme\Scheme.Application\Scheme.Application.csproj", "{C5CE68E4-BDE7-4C0A-8237-7A7C99C5FFB7}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Scheme.Domain", "src\Scheme\Scheme.Domain\Scheme.Domain.csproj", "{E12082D6-D59D-48E7-8552-A3770907F901}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Scheme.Infrastructure", "src\Scheme\Scheme.Infrastructure\Scheme.Infrastructure.csproj", "{2277613A-8457-47C0-B642-A82F0E9CA805}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -245,6 +264,26 @@ Global
 		{272D03C9-F1F0-4708-AAB6-6DD06A245B13}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{272D03C9-F1F0-4708-AAB6-6DD06A245B13}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{272D03C9-F1F0-4708-AAB6-6DD06A245B13}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F983E1A-BB2B-4602-9383-90BF6636127C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F983E1A-BB2B-4602-9383-90BF6636127C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F983E1A-BB2B-4602-9383-90BF6636127C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F983E1A-BB2B-4602-9383-90BF6636127C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{328A1902-5E59-4534-B773-FFD32D13E308}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{328A1902-5E59-4534-B773-FFD32D13E308}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{328A1902-5E59-4534-B773-FFD32D13E308}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{328A1902-5E59-4534-B773-FFD32D13E308}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C5CE68E4-BDE7-4C0A-8237-7A7C99C5FFB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C5CE68E4-BDE7-4C0A-8237-7A7C99C5FFB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C5CE68E4-BDE7-4C0A-8237-7A7C99C5FFB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C5CE68E4-BDE7-4C0A-8237-7A7C99C5FFB7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E12082D6-D59D-48E7-8552-A3770907F901}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E12082D6-D59D-48E7-8552-A3770907F901}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E12082D6-D59D-48E7-8552-A3770907F901}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E12082D6-D59D-48E7-8552-A3770907F901}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2277613A-8457-47C0-B642-A82F0E9CA805}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2277613A-8457-47C0-B642-A82F0E9CA805}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2277613A-8457-47C0-B642-A82F0E9CA805}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2277613A-8457-47C0-B642-A82F0E9CA805}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -252,34 +291,42 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{6C9E90F6-C64E-434D-8583-5A1101EBA534} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
 		{AF2B6624-7B15-4DCA-9C64-FAA7D8B19633} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
+		{B5534EDE-42B4-4A67-A549-0A6AE872473C} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
 		{ECB9919D-1DCC-46E1-8003-E98213114A55} = {B5534EDE-42B4-4A67-A549-0A6AE872473C}
 		{D11B7111-2555-4384-A992-EA514F245BC5} = {B5534EDE-42B4-4A67-A549-0A6AE872473C}
 		{0C87B8C6-FC36-4343-A53C-72A2739DDB9D} = {B5534EDE-42B4-4A67-A549-0A6AE872473C}
 		{ABE96FE0-246A-4F2A-BCE5-D5CAE9E0DDBA} = {B5534EDE-42B4-4A67-A549-0A6AE872473C}
+		{5B80E848-E51A-4399-846E-7657D6220147} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
 		{B2DFBA55-A97A-4CF2-826A-EECD2A5AD569} = {5B80E848-E51A-4399-846E-7657D6220147}
 		{F396D4D0-A1D4-4AD6-BCB4-EE284E8E7636} = {5B80E848-E51A-4399-846E-7657D6220147}
 		{BDF56C20-2B0D-4DC7-9489-A8FB05A278A8} = {5B80E848-E51A-4399-846E-7657D6220147}
 		{0F0D6824-7AC5-4A0D-98F1-3D00777FD4B6} = {5B80E848-E51A-4399-846E-7657D6220147}
+		{4EA5E089-3D59-46FB-8437-B673E92B9B12} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
 		{95251176-C816-4566-80C3-8484C65AC288} = {4EA5E089-3D59-46FB-8437-B673E92B9B12}
 		{C864B919-8412-40E2-B370-D668A3EC3641} = {4EA5E089-3D59-46FB-8437-B673E92B9B12}
 		{70240D6E-B3E6-4575-83E5-8844489FC95B} = {4EA5E089-3D59-46FB-8437-B673E92B9B12}
 		{F232BF73-197E-4515-91F2-9C3EF7903528} = {4EA5E089-3D59-46FB-8437-B673E92B9B12}
+		{8E470746-AC1A-44C9-8AEB-2BE0F8A2139E} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
 		{D32987BA-A14C-4D0E-A387-D7DE3F49BBAE} = {8E470746-AC1A-44C9-8AEB-2BE0F8A2139E}
 		{51071F5D-B5FB-4953-8DE0-341F68608316} = {8E470746-AC1A-44C9-8AEB-2BE0F8A2139E}
 		{268F005D-53BE-4275-AB0E-DB853809C0A0} = {8E470746-AC1A-44C9-8AEB-2BE0F8A2139E}
 		{CD9339F9-C386-4ED7-8BB1-A32C3E74D412} = {8E470746-AC1A-44C9-8AEB-2BE0F8A2139E}
+		{09B54867-B0BD-4878-983A-7F9BD7578581} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
 		{FA9F6761-BCC9-4C61-9FA9-F98263D8AA17} = {09B54867-B0BD-4878-983A-7F9BD7578581}
 		{BEEB26BB-A4BA-4D24-8A9E-0C9D3EC19B77} = {09B54867-B0BD-4878-983A-7F9BD7578581}
 		{0498775F-5BBC-40B1-908E-0068F3625003} = {09B54867-B0BD-4878-983A-7F9BD7578581}
 		{195B4665-9F4B-41A5-8DDF-E7D29FE74866} = {09B54867-B0BD-4878-983A-7F9BD7578581}
+		{C96BC07E-9318-4AF4-90CA-D9BCCBF35D33} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
 		{AE8FCC5B-ABCC-416D-B08A-321950BFC085} = {C96BC07E-9318-4AF4-90CA-D9BCCBF35D33}
 		{578BA8F3-1EB2-4ABB-9F93-1BA97CA97931} = {C96BC07E-9318-4AF4-90CA-D9BCCBF35D33}
 		{8FC0EFD2-B145-45C6-BCF7-9CF902F8A260} = {C96BC07E-9318-4AF4-90CA-D9BCCBF35D33}
 		{53F37A0E-A294-4178-A776-2E2FF0FA0C6C} = {C96BC07E-9318-4AF4-90CA-D9BCCBF35D33}
+		{A67B2F00-80C2-4D1C-98E9-0CF69DD64F72} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
 		{B9562480-3ED0-4354-9593-3296CE92E2EE} = {A67B2F00-80C2-4D1C-98E9-0CF69DD64F72}
 		{E174EF0A-179B-4CE0-94A8-0DCE9A288AA1} = {A67B2F00-80C2-4D1C-98E9-0CF69DD64F72}
 		{4E0BC41B-938D-41A0-BA2D-1706E5CF9268} = {A67B2F00-80C2-4D1C-98E9-0CF69DD64F72}
 		{2B58E3FB-F272-4810-BC2A-DA0FC9A6505C} = {A67B2F00-80C2-4D1C-98E9-0CF69DD64F72}
+		{A64F7A0C-A006-4EB3-B63A-20AC79C43852} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
 		{83904BE1-F656-43A0-BA8C-14A1AEB4E261} = {A64F7A0C-A006-4EB3-B63A-20AC79C43852}
 		{AD06E916-5B3C-4BAA-9731-7857A31705A8} = {A64F7A0C-A006-4EB3-B63A-20AC79C43852}
 		{840F1516-55D8-4064-9C8E-871D0D592849} = {A64F7A0C-A006-4EB3-B63A-20AC79C43852}
@@ -287,6 +334,12 @@ Global
 		{39DE7F5F-672D-4D19-B6C8-674A0E51E898} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
 		{985F6501-A12D-46EF-8B95-837E92C16CB5} = {39DE7F5F-672D-4D19-B6C8-674A0E51E898}
 		{272D03C9-F1F0-4708-AAB6-6DD06A245B13} = {39DE7F5F-672D-4D19-B6C8-674A0E51E898}
+		{3F983E1A-BB2B-4602-9383-90BF6636127C} = {39DE7F5F-672D-4D19-B6C8-674A0E51E898}
+		{E1325BBF-1214-4621-88C1-E812163F320D} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
+		{328A1902-5E59-4534-B773-FFD32D13E308} = {E1325BBF-1214-4621-88C1-E812163F320D}
+		{C5CE68E4-BDE7-4C0A-8237-7A7C99C5FFB7} = {E1325BBF-1214-4621-88C1-E812163F320D}
+		{E12082D6-D59D-48E7-8552-A3770907F901} = {E1325BBF-1214-4621-88C1-E812163F320D}
+		{2277613A-8457-47C0-B642-A82F0E9CA805} = {E1325BBF-1214-4621-88C1-E812163F320D}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A4BFFB3E-5DB7-481F-AA65-D2D28B130C44}

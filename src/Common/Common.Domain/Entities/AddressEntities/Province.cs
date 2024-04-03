@@ -4,10 +4,18 @@ public class Province
 {
     public int Id { get; set; }
 
-    public string Name { get; set; } = null!;
+    public string Name { get; set; }  
 
     public int CountryId { get; set; }
 
-    public virtual Country Country { get; set; } = null!;
-    public virtual ICollection<Municipality> Municipalities { get; set; } = new List<Municipality>();
+    public virtual Country Country { get; set; } 
+    public virtual ICollection<Municipality> Municipalities { get; set; } 
+    public Province(int id, string name, int countryId, Country country, ICollection<Municipality> municipalities)
+    {
+        Id = id;
+        Name = name;
+        CountryId = countryId;
+        Country = country;
+        Municipalities = municipalities;
+    }
 }

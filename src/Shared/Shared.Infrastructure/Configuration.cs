@@ -1,14 +1,24 @@
-﻿namespace Shared.Infrastructure;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Security.Domain.Entities;
+using Shared.Application.Interfaces;
+using Shared.Infrastructure.Data;
+using Shared.Infrastructure.Repositories;
+using Shared.Infrastructure.Services;
+
+namespace Shared.Infrastructure;
 
 public static class Configuration
 {
     public static void ConfigureServices(IConfiguration configuration, IServiceCollection services)
     {
-        services.AddDbContext<ProductTrackingDbContext>(c =>
+        services.AddDbContext<MuffinsCapmanDbContext>(c =>
             c.UseSqlServer(configuration.GetConnectionString("DBConnection")));
 
         services.AddIdentity<User, Role>()
-                   .AddEntityFrameworkStores<ProductTrackingDbContext>()
+                   .AddEntityFrameworkStores<MuffinsCapmanDbContext>()
                                    .AddDefaultTokenProviders();
 
         //AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
@@ -16,8 +26,11 @@ public static class Configuration
 
         services.AddScoped(typeof(IUnitOfWork), u =>
         {
-            var context = u.GetService<ProductTrackingDbContext>();
-            return new UnitOfWork(context);
+            var context = u.GetService<MuffinsCapmanDbContext>();
+            if (context != null)
+                return new UnitOfWork(context);
+            else
+                throw new Exception("DbContext not injected");
         });
     }
 }

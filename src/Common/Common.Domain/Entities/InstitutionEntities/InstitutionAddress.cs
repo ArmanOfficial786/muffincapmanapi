@@ -29,9 +29,44 @@ public class InstitutionAddress
 
     public DateOnly? ToDate { get; set; }
 
-    public virtual Country Country { get; set; } = null!;
+    public virtual Country? Country { get; set; }
 
-    public virtual Municipality? Muncipality { get; set; }
+    public virtual Municipality? Municipality { get; set; }
 
     public virtual Province? Province { get; set; }
+
+
+    /*
+    public InstitutionAddress(
+        Guid institutionId,
+        AddressType addressTypeId,
+        int countryId,
+        int? provinceId,
+        string? stateName,
+        string? city,
+        int? muncipalityId,
+        int? wardNo,
+        string? addressLine1,
+        string? addressLine2,
+        DateOnly? fromDate,
+         Country country,
+        Municipality? municipality,
+        Province? province)
+    {
+        InstitutionId = institutionId;
+        AddressTypeId = addressTypeId;
+        CountryId = countryId;
+        ProvinceId = provinceId;
+        StateName = stateName;
+        City = city;
+        MuncipalityId = muncipalityId;
+        WardNo = wardNo;
+        AddressLine1 = addressLine1;
+        AddressLine2 = addressLine2;
+        FromDate = fromDate;
+        Country = country;
+        Municipality = municipality;
+        Province = province;
+    }
+    */
 }
