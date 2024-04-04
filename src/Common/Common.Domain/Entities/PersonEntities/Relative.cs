@@ -2,7 +2,7 @@
 
 namespace Common.Domain.Entities.PersonEntities;
 
-public class Relative
+public class Relative:AuditableEntity
 {
     public Guid PersonId { get; set; }
 

@@ -6,9 +6,13 @@ public class Institution
 {
     public int Id { get; set; }
 
+    public string First { get; set; }
+
+    public string Boid { get; set; } 
     public string First { get; set; }  
 
     public string Boid { get; set; } 
+>>>>>>>>> Temporary merge branch 2
 
     public string? Telno { get; set; }
 
@@ -28,10 +32,10 @@ public class Institution
 
     public string? AddressLine1 { get; set; }
 
-    public string? AddressLine2 { get; set; }
-
+    public string ContactPersonNumber { get; set; }
     public string? ContactPerson { get; set; }
 
+<<<<<<<<< Temporary merge branch 1
     public string ContactPersonNumber { get; set; }
 
     public virtual Country Country { get; set; }

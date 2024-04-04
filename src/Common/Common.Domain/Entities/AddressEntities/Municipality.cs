@@ -1,8 +1,8 @@
 ﻿namespace Common.Domain.Entities.AddressEntities;
 
-public class Municipality
+public class Municipality:AuditableEntity
 {
-    public int Id { get; set; }
+    public int MunicipalityId { get; set; }
 
     public string Name { get; set; } 
 
@@ -12,7 +12,7 @@ public class Municipality
 
     public Municipality(int id, string name, int provinceId, Province province)
     {
-        Id = id;
+        MunicipalityId = id;
         Name = name;
         ProvinceId = provinceId;
         Province = province;

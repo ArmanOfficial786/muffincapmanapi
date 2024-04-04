@@ -2,7 +2,7 @@
 
 namespace Common.Domain.Entities.PersonEntities;
 
-public class PersonOccupation
+public class PersonOccupation :AuditableEntity
 {
     public Guid PersonId { get; set; }
 
@@ -12,22 +12,19 @@ public class PersonOccupation
 
     public decimal AnnualIncome { get; set; }
 
-    public DateOnly? FromDate { get; set; }
-
-    public DateOnly? ToDate { get; set; }
+    public DateOnly? FromDate { get; set; } 
 
     public virtual OccupationType? Occupation { get; set; }
 
     public virtual Person Person { get; set; } 
 
-    public PersonOccupation(Guid personId, int seqNo, int? occupationTypeId, decimal annualIncome, DateOnly? fromDate, DateOnly? toDate, OccupationType? occupation, Person person)
+    public PersonOccupation(Guid personId, int seqNo, int? occupationTypeId, decimal annualIncome, DateOnly? fromDate,  OccupationType? occupation, Person person)
     {
         PersonId = personId;
         SeqNo = seqNo;
         OccupationTypeId = occupationTypeId;
         AnnualIncome = annualIncome;
-        FromDate = fromDate;
-        ToDate = toDate;
+        FromDate = fromDate; 
         Occupation = occupation;
         Person = person;
     }

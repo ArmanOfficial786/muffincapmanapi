@@ -3,7 +3,7 @@ using Common.Domain.Enums;
 
 namespace Common.Domain.Entities.PersonEntities;
 
-public class PersonAddress
+public class PersonAddress:AuditableEntity
 {
     public Guid PersonId { get; set; }
 
