@@ -24,87 +24,76 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
         _currentUserService = currentUserService;
     }
 
-    public DbSet<SecApplication> Applications { get; set; }
-    public DbSet<AppModulePermission> Functions { get; set; }
-    public DbSet<AppModule> Modules { get; set; }
-    public DbSet<RoleAppModulePermission> RoleModuleFunctions { get; set; }
-    public DbSet<UserAppModulePermission> UserModuleFunctions { get; set; }
+    public DbSet<SecApplication> Applications => Set<SecApplication>();
+    public DbSet<AppModulePermission> Functions => Set<AppModulePermission>();
+    public DbSet<AppModule> Modules => Set<AppModule>();
+    public DbSet<RoleAppModulePermission> RoleModuleFunctions => Set<RoleAppModulePermission>();
+    public DbSet<UserAppModulePermission> UserModuleFunctions => Set<UserAppModulePermission>();
 
-    public override DbSet<Role> Roles { get; set; }
-    public override DbSet<User> Users { get; set; }
-    public DbSet<UserStatus> UserStatuses { get; set; }
-    public DbSet<LoginLog> LoginLogs { get; set; }
+    public override DbSet<Role> Roles => Set<Role>();
+    public override DbSet<User> Users => Set<User>();
+    public DbSet<UserStatus> UserStatuses => Set<UserStatus>();
+    public DbSet<LoginLog> LoginLogs => Set<LoginLog>();
 
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
 
-        _ = builder.Entity<User>().ToTable("users").HasKey(m => m.Id);
-        _ = builder.Entity<Role>().ToTable("roles").HasKey(m => m.Id);
-        _ = builder.Entity<IdentityUserRole<Guid> >().ToTable("user_roles")
+        builder.Entity<Role>().ToTable("roles").HasKey(m => m.Id);
+        builder.Entity<IdentityUserRole<Guid> >().ToTable("user_roles")
                 .HasKey(m => new
         {
             m.UserId,
             m.RoleId
         });
-        _ =
-            builder.Entity<IdentityUserLogin<Guid> >().ToTable("user_logins").
-                HasKey(
+        builder.Entity<IdentityUserLogin<Guid>>().ToTable("user_logins").
+            HasKey(
                 m => new { m.LoginProvider, m.ProviderKey });
-        _ =
-            builder.Entity<IdentityUserClaim<Guid> >().ToTable("user_claims").
-                HasKey(
+        builder.Entity<IdentityUserClaim<Guid> >().ToTable("user_claims").
+            HasKey(
                 m => m.Id);
-        _ =
-            builder.Entity<IdentityRoleClaim<Guid> >().ToTable("role_claims").
-                HasKey(
+        builder.Entity<IdentityRoleClaim<Guid> >().ToTable("role_claims").
+            HasKey(
                 m => m.Id);
-        _ =
-            builder.Entity<IdentityUserToken<Guid> >().ToTable("user_tokens").
-                HasKey(
+        builder.Entity<IdentityUserToken<Guid> >().ToTable("user_tokens").
+            HasKey(
                 m => new { m.UserId, m.LoginProvider, m.Name });
+        builder.Entity<SecApplication>()
+            .HasIndex(x => x.Name)
+            .IsUnique();
 
-        _ = builder.Entity<SecApplication>()
-                .HasIndex(x => x.Name)
-                .IsUnique();
-
-        _ = builder.Entity<AppModule>()
-                .HasOne(x => x.Application)
-                .WithMany(x => x.Modules)
-                .HasForeignKey(x => x.ApplicationId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-        _ = builder.Entity<User>()
-                .HasOne(x => x.Company)
-                .WithMany()
-                .OnDelete(DeleteBehavior.Restrict);
-
-        _ = builder.Entity<UserStatus>()
-                .HasOne(x => x.User)
-                .WithMany()
-                .OnDelete(DeleteBehavior.Restrict);
-
-        _ = builder.Entity<AppModule>()
-                .HasIndex(x => new { x.ApplicationId, x.Name })
-                .IsUnique();
-
-        _ = builder.Entity<AppModule>().HasMany(x => x.Roles).WithMany(
+        builder.Entity<AppModule>()
+            .HasOne(x => x.Application)
+            .WithMany(x => x.Modules)
+            .HasForeignKey(x => x.ApplicationId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<User>()
+            .HasOne(x => x.Company)
+            .WithMany()
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<UserStatus>()
+            .HasOne(x => x.User)
+            .WithMany()
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<AppModule>()
+            .HasIndex(x => new { x.ApplicationId, x.Name })
+            .IsUnique();
+        builder.Entity<AppModule>().HasMany(x => x.Roles).WithMany(
             y => y.Modules).UsingEntity(join => join.ToTable("RoleModule"));
+        builder.Entity<RoleAppModulePermission>()
+            .HasKey(sc => new
+            {
+                sc.RoleId,
+                sc.ModuleFunctionId
+            });
 
-        _ = builder.Entity<RoleAppModulePermission>()
-                .HasKey(sc => new
-        {
-            sc.RoleId,
-            sc.ModuleFunctionId
-        });
-
-        _ = builder.Entity<UserAppModulePermission>()
-                .HasKey(sc => new
-        {
-            sc.User,
-            sc.ModulePermission
-        });
+        builder.Entity<UserAppModulePermission>()
+            .HasKey(sc => new
+                {
+                    sc.User,
+                    sc.ModulePermission
+                });
 
     }
 

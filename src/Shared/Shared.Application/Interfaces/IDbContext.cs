@@ -1,6 +1,6 @@
 ﻿namespace Shared.Application.Interfaces;
 
-public interface IDbContext
+public interface IDbContext : IDisposable
 {
     IList<TEntity> ExecuteStoredProcedureList<TEntity>(string commandText, params object[] parameters)
         where TEntity : new();
