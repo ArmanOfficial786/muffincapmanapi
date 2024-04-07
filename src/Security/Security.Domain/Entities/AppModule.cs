@@ -2,15 +2,21 @@
 
 public class AppModule
 {
-    public Guid Id { get; set; }
-    public string Name { get; set; }
-    public string Description { get; set; }
-    public DateTime FromDate { get; set; }
-    public DateTime? ToDate { get; set; }
-    public Application Application { get; set; }
-    public List<AppModulePermission>? AppModulePermissions { get; set; }
-    public Menu? Menu { get; set; }
-    public List<Role>? Roles { get; set; }
+    public Guid Id { get; private set; }
+    public Application Application { get; private set; }
+    public string Name { get; private set; }
+    public string Description { get; private set; }
+    public DateTime FromDate { get; private set; }
+    public DateTime? ToDate { get; private set; }
+    public Menu? Menu { get; private set; }
+
+    private readonly List<Role> _roles = new();
+    [NotMapped]
+    public IReadOnlyCollection<Role> Roles => _roles.AsReadOnly();
+
+    private readonly List<AppModulePermission> _appModulePermissions = new();
+    [NotMapped]
+    public IReadOnlyCollection<AppModulePermission> AppModulePermissions => _appModulePermissions.AsReadOnly();
 
     private AppModule(Application application, string name, string description, DateTime fromDate)
     {
@@ -19,4 +25,7 @@ public class AppModule
         Description = description;
         FromDate = fromDate;
     }
+
+#pragma warning disable CS8618
+    private AppModule() { }
 }

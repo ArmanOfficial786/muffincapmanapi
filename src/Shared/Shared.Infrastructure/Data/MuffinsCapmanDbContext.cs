@@ -25,14 +25,14 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
         _currentUserService = currentUserService;
     }
 
+    public override DbSet<User> Users => Set<User>();
+    public override DbSet<Role> Roles => Set<Role>();
     public DbSet<SecApplication> Applications => Set<SecApplication>();
     public DbSet<AppModulePermission> Functions => Set<AppModulePermission>();
     public DbSet<AppModule> Modules => Set<AppModule>();
     public DbSet<RoleAppModulePermission> RoleModuleFunctions => Set<RoleAppModulePermission>();
     public DbSet<UserAppModulePermission> UserModuleFunctions => Set<UserAppModulePermission>();
 
-    public override DbSet<Role> Roles => Set<Role>();
-    public override DbSet<User> Users => Set<User>();
     public DbSet<UserStatus> UserStatuses => Set<UserStatus>();
     public DbSet<LoginLog> LoginLogs => Set<LoginLog>();
 
@@ -73,22 +73,6 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
             .HasOne(x => x.User)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
-        builder.Entity<AppModule>().HasMany(x => x.Roles).WithMany(
-            y => y.Modules).UsingEntity(join => join.ToTable("RoleModule"));
-        builder.Entity<RoleAppModulePermission>()
-            .HasKey(sc => new
-            {
-                sc.RoleId,
-                sc.ModuleFunctionId
-            });
-
-        builder.Entity<UserAppModulePermission>()
-            .HasKey(sc => new
-                {
-                    sc.User,
-                    sc.ModulePermission
-                });
-
     }
 
     public void BeginTransaction()

@@ -10,5 +10,6 @@ public class Agent(string engName, string nepName, string engAddress, string nep
     public string Pan { get; set; } = pan;
     public string RegNo { get; set; } = regNo;
     public bool IsParent { get; set; }
-    public List<Branch> Branches { get; set; } = [];
+    private readonly List<Branch> _branches = new();
+    public IReadOnlyCollection<Branch> Branches => _branches.AsReadOnly();
 }

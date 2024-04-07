@@ -1,11 +1,16 @@
 ﻿namespace Security.Domain.Entities;
 #pragma warning disable CA1711
-public class RoleAppModulePermission(Role role, AppModulePermission modulePermission)
+public class RoleAppModulePermission
 {
-    public Guid? RoleId { get; set; }
-    public Role Role { get; set; } = role;
+    public Role Role { get; private set; }
+    public AppModulePermission ModulePermission { get; private set; }
 
-    public Guid? ModuleFunctionId { get; set; }
+    public RoleAppModulePermission(Role role, AppModulePermission modulePermission)
+    {
+        Role = role;
+        ModulePermission = modulePermission;
+    }
 
-    public AppModulePermission ModulePermission { get; set; } = modulePermission;
+#pragma warning disable CS8618
+    private RoleAppModulePermission() { }
 }

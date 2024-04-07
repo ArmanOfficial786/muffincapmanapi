@@ -1,11 +1,22 @@
 ﻿namespace Security.Domain.Entities;
-public class LoginLog(User user, string ipAddress, string macAddress, string clientAgent)
+public class LoginLog
 {
-    public int Id { get; set; }
-    public User? User { get; set; } = user;
-    public string IpAddress { get; set; } = ipAddress;
-    public string MacAddress { get; set; } = macAddress;
-    public string ClientAgent { get; set; } = clientAgent;
-    public string? OS { get; set; }
-    public DateTime LoginDate { get; set; } = DateTime.Now;
+    public int Id { get; private set; }
+    public User User { get; private set; }
+    public string IpAddress { get; private set; }
+    public string? MacAddress { get; private set; }
+    public string ClientAgent { get; private set; }
+    public string? OS { get; private set; }
+    public DateTime LoginDate { get; private set; } = DateTime.Now;
+
+    public LoginLog(User user, string ipAddress, string macAddress, string clientAgent)
+    {
+        User = user;
+        IpAddress = ipAddress;
+        MacAddress = macAddress;
+        ClientAgent = clientAgent;
+    }
+
+#pragma warning disable CS8618
+    public LoginLog() { }
 }

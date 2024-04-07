@@ -35,4 +35,7 @@ public class User : IdentityUser<Guid>
         Email = email;
         EntryDate = DateTime.UtcNow;
     }
+
+#pragma warning disable CS8618
+    private User() { }
 }

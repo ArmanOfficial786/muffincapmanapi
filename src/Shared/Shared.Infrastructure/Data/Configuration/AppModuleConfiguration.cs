@@ -13,6 +13,7 @@ public class AppModuleConfiguration
 
         builder
             .HasOne<App>()
-            .WithMany();
+            .WithMany()
+            .HasForeignKey("ApplicationId");
     }
 }
