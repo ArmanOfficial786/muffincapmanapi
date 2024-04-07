@@ -4,7 +4,8 @@ namespace Security.Domain.Entities;
 
 public class Role : IdentityRole<Guid>
 {
-    public Branch Branch { get; set; }
+    public List<Branch> Branches { get; set; } = new();
+    public List<Agent> Agents { get; set; } = new();
     public string Desc { get; set; }
     public string EntryBy { get; set; } = "";
     public DateTime EntryDate { get; set; } = DateTime.UtcNow;
@@ -14,10 +15,9 @@ public class Role : IdentityRole<Guid>
     public List<RoleAppModulePermission> RoleModulePermissions { get; set; } = [];
     public List<AppModule>? Modules { get; set; }
 
-    public Role(Branch branch, string name, string desc)
+    public Role(string name, string desc)
     {
         Name = name;
-        Branch = branch;
         Desc = desc;
     }
 

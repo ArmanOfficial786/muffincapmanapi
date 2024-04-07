@@ -10,18 +10,17 @@ using Shared.Infrastructure.Services;
 
 namespace Shared.Infrastructure;
 
-public static class Configuration
+public static class DependencyInjection
 {
-    public static void ConfigureServices(IConfiguration configuration, IServiceCollection services)
+    public static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContext<MuffinsCapmanDbContext>(c =>
             c.UseSqlServer(configuration.GetConnectionString("DBConnection")));
 
         services.AddIdentity<User, Role>()
-                   .AddEntityFrameworkStores<MuffinsCapmanDbContext>()
-                                   .AddDefaultTokenProviders();
+            .AddEntityFrameworkStores<MuffinsCapmanDbContext>()
+            .AddDefaultTokenProviders();
 
-        //AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
         services.AddScoped<ITokenClaimsService, IdentityTokenClaimService>();
 
         services.AddScoped(typeof(IUnitOfWork), u =>

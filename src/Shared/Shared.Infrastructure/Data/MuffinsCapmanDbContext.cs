@@ -1,5 +1,6 @@
 ﻿using System.Data;
 using System.Data.Common;
+using System.Reflection;
 using Common.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -39,6 +40,7 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+        builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
         builder.Entity<Role>().ToTable("roles").HasKey(m => m.Id);
         builder.Entity<IdentityUserRole<Guid> >().ToTable("user_roles")
@@ -63,11 +65,6 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
             .HasIndex(x => x.Name)
             .IsUnique();
 
-        builder.Entity<AppModule>()
-            .HasOne(x => x.Application)
-            .WithMany(x => x.Modules)
-            .HasForeignKey(x => x.ApplicationId)
-            .OnDelete(DeleteBehavior.Restrict);
         builder.Entity<User>()
             .HasOne(x => x.Company)
             .WithMany()
@@ -76,9 +73,6 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
             .HasOne(x => x.User)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
-        builder.Entity<AppModule>()
-            .HasIndex(x => new { x.ApplicationId, x.Name })
-            .IsUnique();
         builder.Entity<AppModule>().HasMany(x => x.Roles).WithMany(
             y => y.Modules).UsingEntity(join => join.ToTable("RoleModule"));
         builder.Entity<RoleAppModulePermission>()

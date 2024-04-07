@@ -5,6 +5,6 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Shared.Infrastructure.Data.Configuration;
-internal class SecurityEntityConfigurations
+public class SecurityEntityConfigurations
 {
 }
