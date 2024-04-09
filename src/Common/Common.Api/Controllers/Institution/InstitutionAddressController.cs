@@ -1,5 +1,5 @@
 ﻿
-namespace Common.Api.Controllers.Institution; 
+namespace Common.Api.Controllers.Institution;
 
 [ApiController]
 [Route("common/[controller]")]
@@ -15,7 +15,7 @@ public class InstitutionAddressController : ControllerBase
     public InstitutionAddressController()
     {
 
-    } 
+    }
 
     [HttpGet]
     public IEnumerable<string> Get()

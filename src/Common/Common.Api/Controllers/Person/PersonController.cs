@@ -2,7 +2,7 @@
 [ApiController]
 [Route("common/[controller]")]
 [Authorize]
-public  class PersonController:ControllerBase
+public class PersonController : ControllerBase
 {
 
     private static readonly string[] Summaries = new[]

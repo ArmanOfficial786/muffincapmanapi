@@ -1,11 +1,11 @@
-﻿ 
+﻿
 
 namespace Common.Api.Controllers.Institution;
 
 [ApiController]
 [Route("onboarding/[controller]")]
 [Authorize]
-public class DirtyInstitutionDocumentController:ControllerBase
+public class DirtyInstitutionDocumentController : ControllerBase
 {
 
     private static readonly string[] s = new[]{

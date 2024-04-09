@@ -2,7 +2,7 @@
 [ApiController]
 [Route("onboarding/[controller]")]
 [Authorize]
-public class DirtyPersonRelativeController:ControllerBase
+public class DirtyPersonRelativeController : ControllerBase
 {
 
     private static readonly string[] s = new[]

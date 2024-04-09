@@ -10,9 +10,9 @@ public class InstitutionDesignation
 
     public string? NameAlt { get; set; }
 
-    public Status Status { get; set; }  
+    public Status Status { get; set; }
 
-    public virtual ICollection<InstitutionContactPersonInfo> InstitutionContactPersonInfos { get; set; }  
+    public virtual ICollection<InstitutionContactPersonInfo> InstitutionContactPersonInfos { get; set; }
 
 
 

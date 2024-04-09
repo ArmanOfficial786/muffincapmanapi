@@ -3,7 +3,7 @@
 [ApiController]
 [Route("onboarding/[controller]")]
 [Authorize]
-public class DirtyInstitutionContactPersonInfoController:ControllerBase
+public class DirtyInstitutionContactPersonInfoController : ControllerBase
 {
     private static readonly string[] s = new[]{
     "3","j","h","g",

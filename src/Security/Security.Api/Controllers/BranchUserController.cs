@@ -1,5 +1,5 @@
-﻿ 
-namespace Security.Api.Controllers; 
+﻿
+namespace Security.Api.Controllers;
 [ApiController]
 [Route("security/[controller]")]
 [Authorize]

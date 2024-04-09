@@ -1,7 +1,7 @@
 ﻿namespace Security.Domain.Entities;
 public class Menu
 {
-    public AppModule Module { get; private set; }
+    public Module Module { get; private set; }
     public Guid Id { get; private set; } = Guid.NewGuid();
     public string MenuText { get; private set; }
     public string ToolTip { get; private set; }
@@ -14,7 +14,7 @@ public class Menu
     public List<Menu>? Children { get; private set; }
 
     public Menu(
-        AppModule module,
+        Module module,
         string menuText,
         string toolTip,
         int orderNo,

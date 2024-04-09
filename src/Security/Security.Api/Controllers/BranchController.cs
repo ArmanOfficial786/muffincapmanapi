@@ -1,4 +1,4 @@
-﻿ namespace Security.Api.Controllers; 
+﻿namespace Security.Api.Controllers;
 [ApiController]
 [Route("security/[controller]")]
 [Authorize]
@@ -30,11 +30,11 @@ public class BranchController : ControllerBase
     public IEnumerable<string> Update()
     {
         return s;
-    } 
-    
+    }
+
     [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;
-    } 
+    }
 }

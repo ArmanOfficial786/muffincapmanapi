@@ -23,10 +23,10 @@ public class InstitutionDocument
 
     public DateOnly? ToDate { get; set; }
 
-    public virtual DocumentType DocumentType { get; set; } 
+    public virtual DocumentType DocumentType { get; set; }
 
 
-    public InstitutionDocument(Guid institutionId, int seqNo, int documentTypeId,   string? documentNo, string? issuedBy, DateOnly? issueDate, string? file, DateOnly? fromDate, DateOnly? toDate, DocumentType documentType)
+    public InstitutionDocument(Guid institutionId, int seqNo, int documentTypeId, string? documentNo, string? issuedBy, DateOnly? issueDate, string? file, DateOnly? fromDate, DateOnly? toDate, DocumentType documentType)
     {
         InstitutionId = institutionId;
         SeqNo = seqNo;
@@ -39,5 +39,5 @@ public class InstitutionDocument
         ToDate = toDate;
         DocumentType = documentType;
     }
-     
+
 }

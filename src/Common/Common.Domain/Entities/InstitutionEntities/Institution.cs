@@ -6,9 +6,9 @@ public class Institution
 {
     public int Id { get; set; }
 
-    public string First { get; set; }  
+    public string First { get; set; }
 
-    public string Boid { get; set; } 
+    public string Boid { get; set; }
 
     public string? Telno { get; set; }
 

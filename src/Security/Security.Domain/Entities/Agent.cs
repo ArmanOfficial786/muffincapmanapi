@@ -2,7 +2,7 @@
 
 public class Agent(string engName, string nepName, string engAddress, string nepAddress, string pan, string regNo)
 {
-    public int Id {get; set;}
+    public int Id { get; set; }
     public string EngName { get; set; } = engName;
     public string NepName { get; set; } = nepName;
     public string EngAddress { get; set; } = engAddress;

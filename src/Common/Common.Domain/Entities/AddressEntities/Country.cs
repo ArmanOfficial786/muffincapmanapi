@@ -31,6 +31,6 @@ public class Country
         Cd2 = cd2;
         Cd3 = cd3;
         DialCode = dialCode;
-        CountryName = countryName; 
-    }    
+        CountryName = countryName;
+    }
 }

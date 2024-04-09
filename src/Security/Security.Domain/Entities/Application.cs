@@ -6,9 +6,9 @@ public class Application
     public string Name { get; private set; }
     public string Desc { get; private set; }
 
-    private readonly List<AppModule> _modules = new();
+    private readonly List<Module> _modules = new();
     [NotMapped]
-    public IReadOnlyCollection<AppModule> Occupations => _modules.AsReadOnly();
+    public IReadOnlyCollection<Module> Modules => _modules.AsReadOnly();
 
     public Application(string name, string desc)
     {

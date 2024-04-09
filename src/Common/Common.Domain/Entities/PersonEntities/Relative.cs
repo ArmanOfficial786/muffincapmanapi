@@ -8,10 +8,10 @@ public class Relative
 
     public bool? Nominee { get; set; }
 
-    public virtual Person Person { get; set; }  
-    public virtual Person RelativePerson { get; set; }  
+    public virtual Person Person { get; set; }
+    public virtual Person RelativePerson { get; set; }
 
-    public virtual RelationType RelationType { get; set; }  
+    public virtual RelationType RelationType { get; set; }
 
     public Relative(Guid personId, bool? nominee, Person person, Person relativePerson, RelationType relationType)
     {

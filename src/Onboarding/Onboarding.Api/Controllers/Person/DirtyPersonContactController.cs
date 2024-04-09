@@ -1,11 +1,11 @@
-﻿ 
+﻿
 
 namespace Common.Api.Controllers.Person;
 
 [ApiController]
 [Route("onboarding/[controller]")]
 [Authorize]
-public class PersonContactController:ControllerBase
+public class PersonContactController : ControllerBase
 {
 
     private static readonly string[] s = new[]

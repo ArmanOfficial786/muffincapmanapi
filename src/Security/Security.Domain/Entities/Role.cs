@@ -22,9 +22,9 @@ public class Role : IdentityRole<Guid>
     [NotMapped]
     public IReadOnlyCollection<User> users => _users.AsReadOnly();
 
-    private readonly List<RoleAppModulePermission> _roleModulePermissions = new();
+    private readonly List<RoleModulePermission> _roleModulePermissions = new();
     [NotMapped]
-    public IReadOnlyCollection<RoleAppModulePermission> RoleModulePermissions => _roleModulePermissions.AsReadOnly();
+    public IReadOnlyCollection<RoleModulePermission> RoleModulePermissions => _roleModulePermissions.AsReadOnly();
 
     public Role(string name, string desc)
     {

@@ -25,11 +25,11 @@ public class PersonAddress
 
     public string? AddressLine2 { get; set; }
 
-    public virtual Country Country { get; set; }  
+    public virtual Country Country { get; set; }
 
     public virtual Municipality? Muncipality { get; set; }
 
-    public virtual Person Person { get; set; } 
+    public virtual Person Person { get; set; }
 
     public virtual Province? Province { get; set; }
     public PersonAddress(Guid personId, AddressType addressTypeId, int countryId, int? provinceId, string? stateName, string? city, int? muncipalityId, int? wardNo, string? addressLine1, string? addressLine2, Country country, Person person, Province? province, Municipality? muncipality)

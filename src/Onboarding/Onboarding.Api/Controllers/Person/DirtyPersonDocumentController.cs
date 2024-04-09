@@ -1,9 +1,9 @@
-﻿ 
+﻿
 namespace Common.Api.Controllers.Person;
 [ApiController]
 [Route("onboarding/[controller]")]
 [Authorize]
-public class DirtyPersonDocumentController:ControllerBase
+public class DirtyPersonDocumentController : ControllerBase
 {
     private static readonly string[] s = new[]{
         "3","j","h","g",
@@ -31,7 +31,7 @@ public class DirtyPersonDocumentController:ControllerBase
     public IEnumerable<string> Update()
     {
         return s;
-    } 
+    }
     [HttpDelete]
     public IEnumerable<string> Delete()
     {

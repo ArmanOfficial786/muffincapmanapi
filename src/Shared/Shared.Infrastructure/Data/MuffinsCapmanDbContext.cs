@@ -28,14 +28,18 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
     public override DbSet<User> Users => Set<User>();
     public override DbSet<Role> Roles => Set<Role>();
     public DbSet<SecApplication> Applications => Set<SecApplication>();
-    public DbSet<AppModulePermission> Functions => Set<AppModulePermission>();
-    public DbSet<AppModule> Modules => Set<AppModule>();
-    public DbSet<RoleAppModulePermission> RoleModuleFunctions => Set<RoleAppModulePermission>();
-    public DbSet<UserAppModulePermission> UserModuleFunctions => Set<UserAppModulePermission>();
+    public DbSet<ModulePermission> ModulePermissions => Set<ModulePermission>();
+    public DbSet<Security.Domain.Entities.Module> Modules => Set<Security.Domain.Entities.Module>();
+    public DbSet<RoleModulePermission> RoleModulePermissions => Set<RoleModulePermission>();
+    public DbSet<UserModulePermission> UserModulePermissions => Set<UserModulePermission>();
 
     public DbSet<UserStatus> UserStatuses => Set<UserStatus>();
     public DbSet<LoginLog> LoginLogs => Set<LoginLog>();
 
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        optionsBuilder.UseSnakeCaseNamingConvention();
+    }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -43,22 +47,22 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
         builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
         builder.Entity<Role>().ToTable("roles").HasKey(m => m.Id);
-        builder.Entity<IdentityUserRole<Guid> >().ToTable("user_roles")
+        builder.Entity<IdentityUserRole<Guid>>().ToTable("user_roles")
                 .HasKey(m => new
-        {
-            m.UserId,
-            m.RoleId
-        });
+                {
+                    m.UserId,
+                    m.RoleId
+                });
         builder.Entity<IdentityUserLogin<Guid>>().ToTable("user_logins").
             HasKey(
                 m => new { m.LoginProvider, m.ProviderKey });
-        builder.Entity<IdentityUserClaim<Guid> >().ToTable("user_claims").
+        builder.Entity<IdentityUserClaim<Guid>>().ToTable("user_claims").
             HasKey(
                 m => m.Id);
-        builder.Entity<IdentityRoleClaim<Guid> >().ToTable("role_claims").
+        builder.Entity<IdentityRoleClaim<Guid>>().ToTable("role_claims").
             HasKey(
                 m => m.Id);
-        builder.Entity<IdentityUserToken<Guid> >().ToTable("user_tokens").
+        builder.Entity<IdentityUserToken<Guid>>().ToTable("user_tokens").
             HasKey(
                 m => new { m.UserId, m.LoginProvider, m.Name });
         builder.Entity<SecApplication>()

@@ -1,24 +1,26 @@
 ﻿namespace Security.Domain.Entities;
 
-public class AppModule
+public class Module
 {
     public Guid Id { get; private set; }
+    public Guid ApplicationId { get; private set; }
     public Application Application { get; private set; }
     public string Name { get; private set; }
     public string Description { get; private set; }
     public DateTime FromDate { get; private set; }
     public DateTime? ToDate { get; private set; }
+    public Guid? MenuId { get; private set; }
     public Menu? Menu { get; private set; }
 
     private readonly List<Role> _roles = new();
     [NotMapped]
     public IReadOnlyCollection<Role> Roles => _roles.AsReadOnly();
 
-    private readonly List<AppModulePermission> _appModulePermissions = new();
+    private readonly List<ModulePermission> _ModulePermissions = new();
     [NotMapped]
-    public IReadOnlyCollection<AppModulePermission> AppModulePermissions => _appModulePermissions.AsReadOnly();
+    public IReadOnlyCollection<ModulePermission> ModulePermissions => _ModulePermissions.AsReadOnly();
 
-    private AppModule(Application application, string name, string description, DateTime fromDate)
+    private Module(Application application, string name, string description, DateTime fromDate)
     {
         Application = application;
         Name = name;
@@ -27,5 +29,5 @@ public class AppModule
     }
 
 #pragma warning disable CS8618
-    private AppModule() { }
+    private Module() { }
 }

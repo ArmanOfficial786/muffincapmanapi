@@ -16,9 +16,9 @@ public class PersonDocument
 
     public string? File { get; set; }
 
-    public virtual DocumentType DocumentType { get; set; } 
+    public virtual DocumentType DocumentType { get; set; }
 
-    public virtual Person Person { get; set; }  
+    public virtual Person Person { get; set; }
 
     public PersonDocument(Guid personId, int documentTypeId, string? documentNo, string? issuedBy, DateOnly? issueDate, string? file, DocumentType documentType, Person person)
     {

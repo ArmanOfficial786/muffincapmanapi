@@ -8,7 +8,7 @@ public class PersonOccupation
 
     public int SeqNo { get; set; }
 
-    public int? OccupationTypeId { get; set; } 
+    public int? OccupationTypeId { get; set; }
 
     public decimal AnnualIncome { get; set; }
 
@@ -18,7 +18,7 @@ public class PersonOccupation
 
     public virtual OccupationType? Occupation { get; set; }
 
-    public virtual Person Person { get; set; } 
+    public virtual Person Person { get; set; }
 
     public PersonOccupation(Guid personId, int seqNo, int? occupationTypeId, decimal annualIncome, DateOnly? fromDate, DateOnly? toDate, OccupationType? occupation, Person person)
     {

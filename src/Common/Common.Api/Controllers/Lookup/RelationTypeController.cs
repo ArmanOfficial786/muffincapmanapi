@@ -1,4 +1,4 @@
-﻿ 
+﻿
 namespace Common.Api.Controllers.Lookup;
 
 

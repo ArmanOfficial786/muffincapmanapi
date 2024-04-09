@@ -22,7 +22,7 @@ public class User : IdentityUser<Guid>
     public DateTime EntryDate { get; set; }
     public Guid? CheckpointId { get; set; }
     public string? sessionId { get; set; }
-    public List<UserAppModulePermission> UserModulePermissions { get; set; } = [];
+    public List<UserModulePermission> UserModulePermissions { get; set; } = [];
     public List<Role>? Role { get; set; } = [];
     public Company Company { get; set; }
 

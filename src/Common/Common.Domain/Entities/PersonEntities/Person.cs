@@ -1,5 +1,5 @@
-﻿using Common.Domain.Entities.AddressEntities;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using Common.Domain.Entities.AddressEntities;
 using Common.Domain.Enums;
 
 namespace Common.Domain.Entities.PersonEntities;
@@ -10,11 +10,11 @@ public class Person
 
     public string? Photo { get; set; }
 
-    public string FirstName { get; set; }  
+    public string FirstName { get; set; }
 
-    public string MiddleName { get; set; }  
+    public string MiddleName { get; set; }
 
-    public string LastName { get; set; } 
+    public string LastName { get; set; }
 
     public GenderType Gender { get; set; }
     public DateOnly? Dob { get; set; }
@@ -24,9 +24,9 @@ public class Person
     public virtual ICollection<PersonContactInfo> ContactInfos { get; set; } = new List<PersonContactInfo>();
 
     public virtual ICollection<PersonBankAccount> BankAccounts { get; set; } = new List<PersonBankAccount>();
-     
+
     public ICollection<PersonAddress> Addresses { get; set; } = new List<PersonAddress>();
-    
+
     public virtual ICollection<Relative> Relatives { get; set; } = new List<Relative>();
 
     //readonly

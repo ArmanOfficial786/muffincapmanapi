@@ -8,7 +8,7 @@ public class InstitutionContactPersonInfo
 
     public int SeqNo { get; set; }
 
-    public Guid? PersonId { get; set; } 
+    public Guid? PersonId { get; set; }
 
     public DateOnly? FromDate { get; set; }
 

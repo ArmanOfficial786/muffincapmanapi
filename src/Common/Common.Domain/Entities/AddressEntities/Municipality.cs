@@ -4,11 +4,11 @@ public class Municipality
 {
     public int Id { get; set; }
 
-    public string Name { get; set; } 
+    public string Name { get; set; }
 
     public int ProvinceId { get; set; }
 
-    public virtual Province Province { get; set; } 
+    public virtual Province Province { get; set; }
 
     public Municipality(int id, string name, int provinceId, Province province)
     {
