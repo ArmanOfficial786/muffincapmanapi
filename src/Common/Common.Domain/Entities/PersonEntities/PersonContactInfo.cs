@@ -1,25 +1,15 @@
-﻿using Common.Domain.Enums;
+﻿namespace Common.Domain.Entities.PersonEntities;
 
-namespace Common.Domain.Entities.PersonEntities;
-
-public class PersonContactInfo
+public class PersonContactInfo: BasePersonContactInfo
 {
-    public int PersonContactId { get; set; }
+   
 
-    public Guid PersonId { get; set; }
+    public Country Country { get; set; }
 
-    public ContactType ContactType { get; set; }
-
-    public string? ContactValue { get; set; }
-
-    public int CountryId { get; set; }
-
-    public PersonContactInfo(int personContactId, Guid personId, ContactType contactType, string? contactValue, int countryId)
+    public PersonContactInfo(int personContactId, Guid personId, ContactType contactType, string? contactValue, Country country)
+    :base(personContactId,personId, contactType, contactValue)
     {
-        PersonContactId = personContactId;
-        PersonId = personId;
-        ContactType = contactType;
-        ContactValue = contactValue;
-        CountryId = countryId;
+      
+        Country = country;
     }
 }

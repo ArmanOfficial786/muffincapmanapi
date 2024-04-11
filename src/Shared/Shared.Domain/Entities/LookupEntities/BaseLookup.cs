@@ -1,7 +1,4 @@
-﻿using Common.Domain.Entities.InstitutionEntities;
-using Common.Domain.Enums;
-
-namespace Common.Domain.Entities.LookupEntities;
+﻿namespace Shared.Domain.Entities.LookupEntities;
 
 public abstract class BaseLookup
 {
@@ -14,3 +11,4 @@ public abstract class BaseLookup
     public Status Status { get; set; }
 
 }
+

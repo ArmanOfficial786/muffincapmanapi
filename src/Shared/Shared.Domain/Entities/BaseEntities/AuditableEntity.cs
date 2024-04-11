@@ -1,8 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-using Shared.Domain.Entities;
-using Shared.Domain.Enums;
+﻿using Shared.Domain.Enums;
 
-namespace Common.Domain.Entities;
+namespace Shared.Domain.Entities.BaseEntities;
 
 public abstract class AuditableEntity : BaseEntity
 {

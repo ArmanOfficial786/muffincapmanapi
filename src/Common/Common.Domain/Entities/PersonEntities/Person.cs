@@ -1,8 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-using Common.Domain.Entities.AddressEntities;
-using Common.Domain.Enums;
-
-namespace Common.Domain.Entities.PersonEntities;
+﻿namespace Common.Domain.Entities.PersonEntities;
 
 public class Person
 {

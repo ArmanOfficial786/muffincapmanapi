@@ -1,11 +1,13 @@
 ﻿using System.Data;
 using System.Data.Common;
 using System.Reflection;
-using Common.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Onboarding.Domain.Entities.PersonEntities;
 using Shared.Application.Interfaces;
+using Shared.Domain.Entities.AddressEntities;
+using Shared.Domain.Entities.BaseEntities;
+using Shared.Domain.Entities.LookupEntities;
 using SecApplication = Security.Domain.Entities.Application;
 
 namespace Shared.Infrastructure.Data;

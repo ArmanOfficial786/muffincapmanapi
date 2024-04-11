@@ -1,4 +1,4 @@
-﻿namespace Common.Domain.Enums;
+﻿namespace Shared.Domain.Entities.Enums;
 
 
 public enum AddressType

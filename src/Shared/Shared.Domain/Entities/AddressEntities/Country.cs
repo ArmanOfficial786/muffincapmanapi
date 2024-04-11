@@ -1,6 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-
-namespace Common.Domain.Entities.AddressEntities;
+﻿
+namespace Shared.Domain.Entities.AddressEntities;
 
 public class Country
 {
