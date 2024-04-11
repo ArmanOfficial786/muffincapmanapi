@@ -4,6 +4,7 @@ using System.Reflection;
 using Common.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Onboarding.Domain.Entities.PersonEntities;
 using Shared.Application.Interfaces;
 using SecApplication = Security.Domain.Entities.Application;
 
@@ -35,12 +36,26 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
     public DbSet<LoginLog> LoginLogs => Set<LoginLog>();
     #endregion
 
+    #region Address
+    public DbSet<Country> Countries => Set<Country>();
+    public DbSet<Municipality> Municipalities => Set<Municipality>();
+    public DbSet<Province> Provinces => Set<Province>();
+    #endregion
+
     #region Lookup
     public DbSet<InstitutionDesignation> InstitutionDesignations => Set<InstitutionDesignation>();
+    public DbSet<OccupationType> OccupationTypes => Set<OccupationType>();
+    public DbSet<DocumentType> DocumentTypes => Set<DocumentType>();
+    public DbSet<RelationType> RelationTypes => Set<RelationType>();
     #endregion
 
     #region Onboarding
     public DbSet<UserRegistration> UserRegistrations => Set<UserRegistration>();
+    public DbSet<DirtyPerson> DirtyPersons => Set<DirtyPerson>();
+    public DbSet<DirtyPersonContact> DirtyPersonContacts => Set<DirtyPersonContact>();
+    public DbSet<DirtyPersonRelative> DirtyPersonRelatives => Set<DirtyPersonRelative>();
+    public DbSet<DirtyPersonDocument> DirtyPersonDocuments => Set<DirtyPersonDocument>();
+    public DbSet<DirtyPersonOccupation> DirtyPersonOccupations => Set<DirtyPersonOccupation>();
     public DbSet<DirtyInstitution> DirtyInstitutions => Set<DirtyInstitution>();
     public DbSet<DirtyInstitutionContact> DirtyInstitutionContacts => Set<DirtyInstitutionContact>();
     public DbSet<DirtyInstitutionContactPerson> DirtyInstitutionContactPersons => Set<DirtyInstitutionContactPerson>();

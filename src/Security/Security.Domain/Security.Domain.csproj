@@ -12,4 +12,9 @@
     <PackageReference Include="Microsoft.Extensions.Identity.Stores" Version="8.0.3" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Entities\InstitutionEntities\" />
+    <Folder Include="Entities\PersonEntities\" />
+  </ItemGroup>
+
 </Project>

@@ -17,4 +17,6 @@ public class Municipality
         ProvinceId = provinceId;
         Province = province;
     }
+#pragma warning disable CS8618
+    private Municipality() { }
 }

@@ -18,4 +18,6 @@ public class Province
         Country = country;
         Municipalities = municipalities;
     }
+#pragma warning disable CS8618
+    private Province() { }
 }
