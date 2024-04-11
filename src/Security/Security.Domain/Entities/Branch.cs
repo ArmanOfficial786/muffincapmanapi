@@ -8,7 +8,11 @@ public class Branch
     public string EngAddress { get; private set; }
     public string NepAddress { get; private set; }
     public Agent Agent { get; private set; }
+    public bool IsParent { get; private set; }
 
+    private readonly List<BranchRole> _branchRoles = new();
+    [NotMapped]
+    public IReadOnlyCollection<BranchRole> BranchRoles => _branchRoles.AsReadOnly();
     public Branch(string engName, string nepName, string engAddress, string nepAddress, Agent agent)
     {
         EngName = engName;

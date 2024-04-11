@@ -1,12 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Security.Domain.Entities;
-
-namespace Shared.Infrastructure.Data.Configuration.SecurityConfiguration;
+﻿namespace Shared.Infrastructure.Data.Configuration.SecurityConfiguration;
 public class UserModulePermissionConfiguration : IEntityTypeConfiguration<UserModulePermission>
 {
     public void Configure(EntityTypeBuilder<UserModulePermission> builder)
     {
+        builder.ToTable("user_module_permissions", Schemas.Security);
         builder
             .HasKey(m => new
             {

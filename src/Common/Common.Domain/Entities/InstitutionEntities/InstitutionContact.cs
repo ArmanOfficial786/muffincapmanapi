@@ -3,7 +3,7 @@ using Common.Domain.Enums;
 
 namespace Common.Domain.Entities.InstitutionEntities;
 
-public class InstitutionContactInfo
+public class InstitutionContact
 {
     public Guid InstitutionId { get; set; }
 
@@ -16,7 +16,7 @@ public class InstitutionContactInfo
 
     public virtual Country Country { get; set; }
 
-    public InstitutionContactInfo(Guid institutionId, int seqNo, ContactType contactType, string? contactValue, int countryId, Country country)
+    public InstitutionContact(Guid institutionId, int seqNo, ContactType contactType, string? contactValue, int countryId, Country country)
     {
         InstitutionId = institutionId;
         SeqNo = seqNo;

@@ -49,7 +49,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("RoleId")
                         .HasDatabaseName("ix_role_claims_role_id");
 
-                    b.ToTable("role_claims", (string)null);
+                    b.ToTable("role_claims", "security");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
@@ -79,7 +79,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("UserId")
                         .HasDatabaseName("ix_user_claims_user_id");
 
-                    b.ToTable("user_claims", (string)null);
+                    b.ToTable("user_claims", "security");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
@@ -106,7 +106,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("UserId")
                         .HasDatabaseName("ix_user_logins_user_id");
 
-                    b.ToTable("user_logins", (string)null);
+                    b.ToTable("user_logins", "security");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<System.Guid>", b =>
@@ -125,7 +125,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("RoleId")
                         .HasDatabaseName("ix_user_roles_role_id");
 
-                    b.ToTable("user_roles", (string)null);
+                    b.ToTable("user_roles", "security");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
@@ -149,14 +149,21 @@ namespace Shared.Infrastructure.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name")
                         .HasName("pk_user_tokens");
 
-                    b.ToTable("user_tokens", (string)null);
+                    b.ToTable("user_tokens", "security");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Agent", b =>
                 {
                     b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
 
                     b.Property<string>("EngAddress")
                         .IsRequired()
@@ -195,7 +202,47 @@ namespace Shared.Infrastructure.Migrations
                     b.HasKey("Id")
                         .HasName("pk_agents");
 
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_agents_company_id");
+
                     b.ToTable("agents", "security");
+                });
+
+            modelBuilder.Entity("Security.Domain.Entities.AgentRole", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AgentId")
+                        .HasColumnType("int")
+                        .HasColumnName("agent_id");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("role_id");
+
+                    b.Property<DateTime?>("ToDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("to_date");
+
+                    b.HasKey("Id")
+                        .HasName("pk_agent_roles");
+
+                    b.HasIndex("AgentId")
+                        .HasDatabaseName("ix_agent_roles_agent_id");
+
+                    b.HasIndex("RoleId")
+                        .HasDatabaseName("ix_agent_roles_role_id");
+
+                    b.ToTable("agent_roles", "security");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Application", b =>
@@ -248,6 +295,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("eng_name");
 
+                    b.Property<bool>("IsParent")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_parent");
+
                     b.Property<string>("NepAddress")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
@@ -265,6 +316,43 @@ namespace Shared.Infrastructure.Migrations
                         .HasDatabaseName("ix_branches_agent_id");
 
                     b.ToTable("branches", "security");
+                });
+
+            modelBuilder.Entity("Security.Domain.Entities.BranchRole", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BranchId")
+                        .HasColumnType("int")
+                        .HasColumnName("branch_id");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("role_id");
+
+                    b.Property<DateTime?>("ToDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("to_date");
+
+                    b.HasKey("Id")
+                        .HasName("pk_branch_roles");
+
+                    b.HasIndex("BranchId")
+                        .HasDatabaseName("ix_branch_roles_branch_id");
+
+                    b.HasIndex("RoleId")
+                        .HasDatabaseName("ix_branch_roles_role_id");
+
+                    b.ToTable("branch_roles", "security");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.BranchUser", b =>
@@ -301,7 +389,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("UserId")
                         .HasDatabaseName("ix_branch_users_user_id");
 
-                    b.ToTable("branchUsers", "security");
+                    b.ToTable("branch_users", "security");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Company", b =>
@@ -364,9 +452,9 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("url");
 
                     b.HasKey("Id")
-                        .HasName("pk_company");
+                        .HasName("pk_companies");
 
-                    b.ToTable("company", "security");
+                    b.ToTable("companies", "security");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.LoginLog", b =>
@@ -405,12 +493,12 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("user_id");
 
                     b.HasKey("Id")
-                        .HasName("pk_login_log");
+                        .HasName("pk_login_logs");
 
                     b.HasIndex("UserId")
-                        .HasDatabaseName("ix_login_log_user_id");
+                        .HasDatabaseName("ix_login_logs_user_id");
 
-                    b.ToTable("LoginLog", "security");
+                    b.ToTable("login_logs", "security");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Menu", b =>
@@ -459,17 +547,17 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("url");
 
                     b.HasKey("Id")
-                        .HasName("pk_menu");
+                        .HasName("pk_menus");
 
                     b.HasIndex("MenuId")
                         .IsUnique()
-                        .HasDatabaseName("ix_menu_menu_id")
+                        .HasDatabaseName("ix_menus_menu_id")
                         .HasFilter("[menu_id] IS NOT NULL");
 
                     b.HasIndex("ParentId")
-                        .HasDatabaseName("ix_menu_parent_id");
+                        .HasDatabaseName("ix_menus_parent_id");
 
-                    b.ToTable("menu", (string)null);
+                    b.ToTable("menus", "security");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Module", b =>
@@ -548,7 +636,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("ModuleId")
                         .HasDatabaseName("ix_module_permissions_module_id");
 
-                    b.ToTable("module_permissions", (string)null);
+                    b.ToTable("module_permissions", "security");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Role", b =>
@@ -610,7 +698,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("UserId")
                         .HasDatabaseName("ix_roles_user_id");
 
-                    b.ToTable("roles", (string)null);
+                    b.ToTable("roles", "security");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.RoleModulePermission", b =>
@@ -633,7 +721,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("ModulePermissionId", "ModulePermissionPermission")
                         .HasDatabaseName("ix_role_module_permissions_module_permission_id_module_permission_permission");
 
-                    b.ToTable("role_module_permissions", (string)null);
+                    b.ToTable("role_module_permissions", "security");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.User", b =>
@@ -792,7 +880,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("ModulePermissionId", "ModulePermissionPermission")
                         .HasDatabaseName("ix_user_module_permissions_module_permission_id_module_permission_permission");
 
-                    b.ToTable("user_module_permissions", (string)null);
+                    b.ToTable("user_module_permissions", "security");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.UserStatus", b =>
@@ -825,7 +913,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("UserId")
                         .HasDatabaseName("ix_user_statuses_user_id");
 
-                    b.ToTable("user_statuses", (string)null);
+                    b.ToTable("user_statuses", "security");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
@@ -889,10 +977,30 @@ namespace Shared.Infrastructure.Migrations
                 {
                     b.HasOne("Security.Domain.Entities.Company", null)
                         .WithMany("Agents")
-                        .HasForeignKey("Id")
+                        .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_agents_companies_company_id");
+                });
+
+            modelBuilder.Entity("Security.Domain.Entities.AgentRole", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Agent", "Agent")
+                        .WithMany()
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_agents_company_id");
+                        .HasConstraintName("fk_agent_roles_agents_agent_id");
+
+                    b.HasOne("Security.Domain.Entities.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_agent_roles_asp_net_roles_role_id");
+
+                    b.Navigation("Agent");
+
+                    b.Navigation("Role");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Branch", b =>
@@ -905,6 +1013,27 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_branches_agents_agent_id");
 
                     b.Navigation("Agent");
+                });
+
+            modelBuilder.Entity("Security.Domain.Entities.BranchRole", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Branch", "Branch")
+                        .WithMany()
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_branch_roles_branches_branch_id");
+
+                    b.HasOne("Security.Domain.Entities.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_branch_roles_asp_net_roles_role_id");
+
+                    b.Navigation("Branch");
+
+                    b.Navigation("Role");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.BranchUser", b =>
@@ -935,7 +1064,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_login_log_asp_net_users_user_id");
+                        .HasConstraintName("fk_login_logs_users_user_id");
 
                     b.Navigation("User");
                 });
@@ -946,12 +1075,12 @@ namespace Shared.Infrastructure.Migrations
                         .WithOne()
                         .HasForeignKey("Security.Domain.Entities.Menu", "MenuId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .HasConstraintName("fk_menu_modules_menu_id");
+                        .HasConstraintName("fk_menus_modules_menu_id");
 
                     b.HasOne("Security.Domain.Entities.Menu", "Parent")
                         .WithMany("Children")
                         .HasForeignKey("ParentId")
-                        .HasConstraintName("fk_menu_menu_parent_id");
+                        .HasConstraintName("fk_menus_menus_parent_id");
 
                     b.Navigation("Parent");
                 });
@@ -974,7 +1103,7 @@ namespace Shared.Infrastructure.Migrations
                         .WithOne()
                         .HasForeignKey("Security.Domain.Entities.Module", "ModuleId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .HasConstraintName("fk_modules_menu_module_id");
+                        .HasConstraintName("fk_modules_menus_module_id");
 
                     b.Navigation("Application");
 
@@ -998,7 +1127,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Security.Domain.Entities.User", null)
                         .WithMany("Role")
                         .HasForeignKey("UserId")
-                        .HasConstraintName("fk_roles_users_user_id");
+                        .HasConstraintName("fk_roles_asp_net_users_user_id");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.RoleModulePermission", b =>
@@ -1029,7 +1158,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_users_company_company_id");
+                        .HasConstraintName("fk_users_companies_company_id");
 
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()

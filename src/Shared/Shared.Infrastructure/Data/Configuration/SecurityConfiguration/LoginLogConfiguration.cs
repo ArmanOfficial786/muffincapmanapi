@@ -1,8 +1,8 @@
 ﻿namespace Shared.Infrastructure.Data.Configuration.SecurityConfiguration;
-public class LoginLogConfiguration:IEntityTypeConfiguration<LoginLog>
+public class LoginLogConfiguration : IEntityTypeConfiguration<LoginLog>
 {
-  public void Configure(EntityTypeBuilder<LoginLog> builder)
+    public void Configure(EntityTypeBuilder<LoginLog> builder)
     {
-        builder.ToTable("LoginLog", Schemas.Security); 
+        builder.ToTable("login_logs", Schemas.Security);
     }
 }

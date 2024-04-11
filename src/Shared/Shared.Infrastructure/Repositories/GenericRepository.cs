@@ -1,5 +1,4 @@
 ﻿using System.Linq.Expressions;
-using Microsoft.EntityFrameworkCore;
 using Shared.Application.Interfaces;
 
 namespace Shared.Infrastructure.Repositories;

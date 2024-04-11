@@ -4,7 +4,6 @@ using System.Text;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using Security.Domain.Entities;
 using Shared.Application.Configuration;
 using Shared.Application.Interfaces;
 

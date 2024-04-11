@@ -1,5 +1,4 @@
 ﻿using Common.Domain.Entities.LookupEntities;
-using Common.Domain.Enums;
 
 namespace Common.Domain.Entities.InstitutionEntities;
 

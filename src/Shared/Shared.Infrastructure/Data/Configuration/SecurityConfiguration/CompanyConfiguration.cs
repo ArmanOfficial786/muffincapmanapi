@@ -1,13 +1,11 @@
 ﻿namespace Shared.Infrastructure.Data.Configuration.SecurityConfiguration;
-public class CompanyConfiguration:IEntityTypeConfiguration<Company>
+public class CompanyConfiguration : IEntityTypeConfiguration<Company>
 {
-  public void Configure(EntityTypeBuilder<Company> builder)
+    public void Configure(EntityTypeBuilder<Company> builder)
     {
-        builder.ToTable("company", Schemas.Security);
+        builder.ToTable("companies", Schemas.Security);
         builder.HasMany<Agent>(x => x.Agents)
-            .WithOne().
-            HasForeignKey(x=>x.Id).
-            OnDelete(DeleteBehavior.Restrict);
-            
+            .WithOne()
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

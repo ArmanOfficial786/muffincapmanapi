@@ -2,10 +2,9 @@
 using System.Data.Common;
 using System.Reflection;
 using Common.Domain.Entities;
+using Common.Domain.Entities.LookupEntities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore;
-using Security.Domain.Entities;
 using Shared.Application.Interfaces;
 using SecApplication = Security.Domain.Entities.Application;
 
@@ -25,6 +24,7 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
         _currentUserService = currentUserService;
     }
 
+    #region Security
     public override DbSet<User> Users => Set<User>();
     public override DbSet<Role> Roles => Set<Role>();
     public DbSet<SecApplication> Applications => Set<SecApplication>();
@@ -32,9 +32,22 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
     public DbSet<Security.Domain.Entities.Module> Modules => Set<Security.Domain.Entities.Module>();
     public DbSet<RoleModulePermission> RoleModulePermissions => Set<RoleModulePermission>();
     public DbSet<UserModulePermission> UserModulePermissions => Set<UserModulePermission>();
-
     public DbSet<UserStatus> UserStatuses => Set<UserStatus>();
     public DbSet<LoginLog> LoginLogs => Set<LoginLog>();
+    #endregion
+
+    #region Lookup
+    public DbSet<InstitutionDesignation> InstitutionDesignations => Set<InstitutionDesignation>();
+    #endregion
+
+    #region Onboarding
+    public DbSet<UserRegistration> UserRegistrations => Set<UserRegistration>();
+    public DbSet<DirtyInstitution> DirtyInstitutions => Set<DirtyInstitution>();
+    public DbSet<DirtyInstitutionContact> DirtyInstitutionContacts => Set<DirtyInstitutionContact>();
+    public DbSet<DirtyInstitutionContactPerson> DirtyInstitutionContactPersons => Set<DirtyInstitutionContactPerson>();
+    public DbSet<DirtyInstitutionDocument> DirtyInstitutionDocuments => Set<DirtyInstitutionDocument>();
+    #endregion
+
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -46,24 +59,21 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
         base.OnModelCreating(builder);
         builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
-        builder.Entity<Role>().ToTable("roles").HasKey(m => m.Id);
-        builder.Entity<IdentityUserRole<Guid>>().ToTable("user_roles")
+        builder.Entity<IdentityUserRole<Guid>>().ToTable("user_roles", Schemas.Security)
                 .HasKey(m => new
                 {
                     m.UserId,
                     m.RoleId
                 });
-        builder.Entity<IdentityUserLogin<Guid>>().ToTable("user_logins").
-            HasKey(
+        builder.Entity<IdentityUserLogin<Guid>>().ToTable("user_logins", Schemas.Security)
+            .HasKey(
                 m => new { m.LoginProvider, m.ProviderKey });
-        builder.Entity<IdentityUserClaim<Guid>>().ToTable("user_claims").
-            HasKey(
-                m => m.Id);
-        builder.Entity<IdentityRoleClaim<Guid>>().ToTable("role_claims").
-            HasKey(
-                m => m.Id);
-        builder.Entity<IdentityUserToken<Guid>>().ToTable("user_tokens").
-            HasKey(
+        builder.Entity<IdentityUserClaim<Guid>>().ToTable("user_claims", Schemas.Security)
+            .HasKey(m => m.Id);
+        builder.Entity<IdentityRoleClaim<Guid>>().ToTable("role_claims", Schemas.Security)
+            .HasKey(m => m.Id);
+        builder.Entity<IdentityUserToken<Guid>>().ToTable("user_tokens", Schemas.Security)
+            .HasKey(
                 m => new { m.UserId, m.LoginProvider, m.Name });
         builder.Entity<SecApplication>()
             .HasIndex(x => x.Name)

@@ -1,8 +1,9 @@
-﻿using Common.Domain.Entities.PersonEntities;
+﻿using Common.Domain.Entities.LookupEntities;
+using Common.Domain.Entities.PersonEntities;
 
 namespace Common.Domain.Entities.InstitutionEntities;
 
-public class InstitutionContactPersonInfo
+public class InstitutionContactPerson
 {
     public Guid InstitutionId { get; set; }
 
@@ -18,7 +19,7 @@ public class InstitutionContactPersonInfo
 
     public virtual Person? Person { get; set; }
 
-    public InstitutionContactPersonInfo(Guid institutionId, int seqNo, Guid? personId, DateOnly? fromDate, DateOnly? toDate, InstitutionDesignation? designation, Person? person)
+    public InstitutionContactPerson(Guid institutionId, int seqNo, Guid? personId, DateOnly? fromDate, DateOnly? toDate, InstitutionDesignation? designation, Person? person)
     {
         InstitutionId = institutionId;
         SeqNo = seqNo;
