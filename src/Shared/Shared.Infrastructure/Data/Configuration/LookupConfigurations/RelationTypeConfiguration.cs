@@ -1,0 +1,8 @@
+﻿namespace Shared.Infrastructure.Data.Configuration.LookupConfiguration;
+public class RelationTypeConfiguration : IEntityTypeConfiguration<RelationType>
+{
+    public void Configure(EntityTypeBuilder<RelationType> builder)
+    {
+        builder.ToTable("relation_types", Schemas.Lookup);
+    }
+}

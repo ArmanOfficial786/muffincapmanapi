@@ -1,5 +1,5 @@
 ﻿namespace Shared.Infrastructure.Data.Configuration.LookupConfiguration;
-internal class DocumentTypeConfiguration: IEntityTypeConfiguration<DocumentType>
+public class DocumentTypeConfiguration : IEntityTypeConfiguration<DocumentType>
 {
     public void Configure(EntityTypeBuilder<DocumentType> builder)
     {
