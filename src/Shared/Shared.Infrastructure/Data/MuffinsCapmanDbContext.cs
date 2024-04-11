@@ -2,7 +2,6 @@
 using System.Data.Common;
 using System.Reflection;
 using Common.Domain.Entities;
-using Common.Domain.Entities.LookupEntities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Shared.Application.Interfaces;
