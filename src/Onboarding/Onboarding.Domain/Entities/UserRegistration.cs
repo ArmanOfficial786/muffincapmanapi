@@ -1,4 +1,4 @@
-﻿using Onboarding.Domain.Entities.PersonEntities;
+﻿
 
 namespace Onboarding.Domain.Entities;
 

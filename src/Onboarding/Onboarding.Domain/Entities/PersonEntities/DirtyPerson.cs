@@ -1,10 +1,11 @@
-﻿namespace Onboarding.Domain.Entities.PersonEntities;
+﻿
+namespace Onboarding.Domain.Entities.PersonEntities;
 
 public class DirtyPerson : BasePerson
 {
 
 
-    public virtual ICollection<DirtyPersonContactInfo> ContactInfos { get; set; } = new List<DirtyPersonContactInfo>();
+    public virtual ICollection<DirtyPersonContact> ContactInfos { get; set; } = new List<DirtyPersonContact>();
 
     public virtual ICollection<DirtyPersonBankAccount> BankAccounts { get; set; } = new List<DirtyPersonBankAccount>();
 

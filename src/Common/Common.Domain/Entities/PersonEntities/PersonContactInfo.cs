@@ -1,6 +1,6 @@
 ﻿namespace Common.Domain.Entities.PersonEntities;
 
-public class PersonContactInfo : BasePersonContactInfo
+public class PersonContactInfo : BasePersonContact
 {
 
 
