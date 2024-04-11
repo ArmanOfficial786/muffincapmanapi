@@ -1,8 +1,8 @@
 ﻿namespace Common.Domain.Entities.PersonEntities;
 
-public class Person: BasePerson
+public class Person : BasePerson
 {
-   
+
 
     public virtual ICollection<PersonContactInfo> ContactInfos { get; set; } = new List<PersonContactInfo>();
 
@@ -10,7 +10,7 @@ public class Person: BasePerson
 
     public ICollection<PersonAddress> Addresses { get; set; } = new List<PersonAddress>();
 
-    public virtual ICollection<Relative> Relatives { get; set; } = new List<Relative>();
+    public virtual ICollection<PersonRelative> Relatives { get; set; } = new List<PersonRelative>();
 
     //readonly
     private readonly List<PersonOccupation> _occupation = new();
@@ -19,9 +19,9 @@ public class Person: BasePerson
     public IReadOnlyCollection<PersonOccupation> Occupations => _occupation.AsReadOnly();
 
     public Person(Guid id, string? photo, string firstName, string middleName, string lastName, GenderType gender, DateOnly? dob, string? boid)
-        :base(id, photo, firstName, middleName, lastName, gender, dob, boid)
+        : base(id, photo, firstName, middleName, lastName, gender, dob, boid)
     {
-        
+
     }
 
     public void AddAddress(PersonAddress address)

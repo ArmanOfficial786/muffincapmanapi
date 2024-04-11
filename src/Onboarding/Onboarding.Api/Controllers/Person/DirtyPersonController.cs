@@ -1,4 +1,4 @@
-﻿namespace Common.Api.Controllers;
+﻿namespace Onboarding.Api.Controllers.Person;
 [ApiController]
 [Route("onboarding/[controller]")]
 [Authorize]

@@ -1,9 +1,14 @@
 ﻿namespace Onboarding.Domain.Entities.PersonEntities;
 
-#pragma warning disable S2094
 public class DirtyPersonDocument : BasePersonDocument
 {
-    public DirtyPersonDocument(Guid personId, int documentTypeId, string? documentNo, string? issuedBy, DateOnly? issueDate, string? file, DocumentType documentType, Person person) : base(personId, documentTypeId, documentNo, issuedBy, issueDate, file, documentType)
+
+
+    public virtual DirtyPerson Person { get; set; }
+
+    public DirtyPersonDocument(Guid personId, int documentTypeId, string? documentNo, string? issuedBy, DateOnly? issueDate, string? file, DocumentType documentType, DirtyPerson person)
+    : base(personId, documentTypeId, documentNo, issuedBy, issueDate, file, documentType)
     {
+        Person = person;
     }
 }

@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace Security.Domain.Entities;
+﻿namespace Security.Domain.Entities;
 #pragma warning disable CA1711
 public class UserModulePermission
 {

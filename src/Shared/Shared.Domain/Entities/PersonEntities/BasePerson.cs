@@ -17,7 +17,7 @@ public class BasePerson
 
     public string? Boid { get; set; }
 
-   
+
 
     public BasePerson(Guid id, string? photo, string firstName, string middleName, string lastName, GenderType gender, DateOnly? dob, string? boid)
     {
@@ -31,6 +31,6 @@ public class BasePerson
         Boid = boid;
     }
 
-    
+
 
 }

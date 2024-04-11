@@ -1,4 +1,4 @@
-﻿namespace Common.Api.Controllers.Institution;
+﻿namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
 [Route("onboarding/[controller]")]

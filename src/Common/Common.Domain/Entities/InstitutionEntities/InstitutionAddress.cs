@@ -1,10 +1,8 @@
-﻿using Shared.Domain.Entities.InstitutionEntities;
+﻿namespace Common.Domain.Entities.InstitutionEntities;
 
-namespace Common.Domain.Entities.InstitutionEntities;
-
-public class InstitutionAddress:BaseInstitutionAddress
+public class InstitutionAddress : BaseInstitutionAddress
 {
-   
+
 
     public virtual Country? Country { get; set; }
 
@@ -27,11 +25,11 @@ public class InstitutionAddress:BaseInstitutionAddress
         DateOnly? toDate,
         Country country,
         Municipality municipality
-        ,Province province)
-        :base(institutionId, addressTypeId, countryId, provinceId, stateName, city,muncipalityId, wardNo, addressLine1, addressLine2,fromDate,toDate)
+        , Province province)
+        : base(institutionId, addressTypeId, countryId, provinceId, stateName, city, muncipalityId, wardNo, addressLine1, addressLine2, fromDate, toDate)
     {
-        Country= country;
-        Municipality= municipality;
-        Province= province;
+        Country = country;
+        Municipality = municipality;
+        Province = province;
     }
 }

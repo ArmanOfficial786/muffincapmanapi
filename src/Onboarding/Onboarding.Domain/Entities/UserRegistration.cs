@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Domain.Entities;
+﻿using Onboarding.Domain.Entities.PersonEntities;
+
+namespace Onboarding.Domain.Entities;
 
 public class UserRegistration : AuditableEntity
 {
