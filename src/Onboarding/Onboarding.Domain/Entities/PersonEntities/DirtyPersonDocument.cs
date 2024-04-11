@@ -1,13 +1,9 @@
-﻿
-using Common.Domain.Entities.LookupEntities;
-using Common.Domain.Entities.PersonEntities;
-
-namespace Onboarding.Domain.Entities.PersonEntities;
+﻿namespace Onboarding.Domain.Entities.PersonEntities;
 
 #pragma warning disable S2094
-public class DirtyPersonDocument : PersonDocument
+public class DirtyPersonDocument : BasePersonDocument
 {
-    public DirtyPersonDocument(Guid personId, int documentTypeId, string? documentNo, string? issuedBy, DateOnly? issueDate, string? file, DocumentType documentType, Person person) : base(personId, documentTypeId, documentNo, issuedBy, issueDate, file, documentType, person)
+    public DirtyPersonDocument(Guid personId, int documentTypeId, string? documentNo, string? issuedBy, DateOnly? issueDate, string? file, DocumentType documentType, Person person) : base(personId, documentTypeId, documentNo, issuedBy, issueDate, file, documentType)
     {
     }
 }

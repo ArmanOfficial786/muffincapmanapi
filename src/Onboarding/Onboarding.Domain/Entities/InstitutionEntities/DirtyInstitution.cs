@@ -1,5 +1,7 @@
 ﻿using Common.Domain.Entities.AddressEntities;
 using Common.Domain.Entities.InstitutionEntities;
+using Shared.Domain.Entities.AddressEntities;
+using Shared.Domain.Entities.InstitutionEntities;
 
 namespace Onboarding.Domain.Entities.InstitutionEntities;
 

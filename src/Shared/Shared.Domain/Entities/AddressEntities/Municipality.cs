@@ -1,4 +1,4 @@
-﻿namespace Common.Domain.Entities.AddressEntities;
+﻿namespace Shared.Domain.Entities.AddressEntities;
 
 public class Municipality
 {

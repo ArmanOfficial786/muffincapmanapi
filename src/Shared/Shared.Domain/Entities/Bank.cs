@@ -1,4 +1,4 @@
-﻿namespace Common.Domain.Entities;
+﻿namespace Shared.Domain.Entities;
 
 public class Bank
 {
