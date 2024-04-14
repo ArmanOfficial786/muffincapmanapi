@@ -9,13 +9,15 @@ public class BasePersonContact
     public ContactType ContactType { get; set; }
 
     public string? ContactValue { get; set; }
+    public int CountryId { get; set; }
 
 
-    public BasePersonContact(int personContactId, Guid personId, ContactType contactType, string? contactValue)
+    public BasePersonContact(int personContactId, Guid personId, ContactType contactType, string? contactValue, int countryId)
     {
         PersonContactId = personContactId;
         PersonId = personId;
         ContactType = contactType;
         ContactValue = contactValue;
+        CountryId = countryId;
     }
 }
