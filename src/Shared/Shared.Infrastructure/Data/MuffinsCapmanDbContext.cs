@@ -62,7 +62,6 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
     public DbSet<DirtyInstitutionDocument> DirtyInstitutionDocuments => Set<DirtyInstitutionDocument>();
     #endregion
 
-
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseSnakeCaseNamingConvention();
