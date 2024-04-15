@@ -7,5 +7,7 @@ public class DirtyInstitutionDocument : BaseInstitutionDocument
     {
 
     }
+    private DirtyInstitutionDocument() { }
+
 
 }

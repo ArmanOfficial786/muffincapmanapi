@@ -36,5 +36,7 @@ public abstract class BaseInstitutionDocument
         ToDate = toDate;
         DocumentType = documentType;
     }
+#pragma warning disable CS8618
+    protected BaseInstitutionDocument() { }
 
 }

@@ -2,6 +2,7 @@
 
 public abstract class BasePersonOccupation
 {
+    public Guid Id { get; set; }
 
     public int SeqNo { get; set; }
 
@@ -27,5 +28,5 @@ public abstract class BasePersonOccupation
         Occupation = occupation;
     }
 
-    public BasePersonOccupation() { }
+    protected BasePersonOccupation() { }
 }

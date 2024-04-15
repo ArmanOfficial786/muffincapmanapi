@@ -24,4 +24,6 @@ public abstract class BaseInstitutionContactPerson
         InstitutionDesignation = institutionDesignation;
 
     }
+#pragma warning disable CS8618
+    protected BaseInstitutionContactPerson() { }
 }

@@ -1,6 +1,7 @@
 ﻿namespace Shared.Domain.Entities.AddressEntities;
 public abstract class BaseAddress
 {
+    public Guid Id { get; set; }
     public AddressType AddressType { get; set; }
     public int CountryId { get; set; }
     public Country Country { get; set; }

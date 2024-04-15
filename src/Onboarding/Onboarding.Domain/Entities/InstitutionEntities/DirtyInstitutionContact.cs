@@ -8,4 +8,5 @@ public class DirtyInstitutionContact : BaseContact
     : base(seqNo, contactType, contactValue, country)
     {
     }
+    private DirtyInstitutionContact() { }
 }

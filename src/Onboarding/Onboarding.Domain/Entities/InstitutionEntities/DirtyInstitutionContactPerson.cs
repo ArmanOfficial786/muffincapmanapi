@@ -10,4 +10,6 @@ public class DirtyInstitutionContactPerson : BaseInstitutionContactPerson
 
         Person = person;
     }
+#pragma warning disable CS8618
+    private DirtyInstitutionContactPerson() { }
 }

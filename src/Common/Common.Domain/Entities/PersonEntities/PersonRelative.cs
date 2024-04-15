@@ -10,4 +10,6 @@ public class PersonRelative : BaseRelative
     {
         Relative = relative;
     }
+#pragma warning disable CS8618
+    private PersonRelative() { }
 }

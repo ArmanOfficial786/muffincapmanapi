@@ -2,7 +2,7 @@
 
 public abstract class BasePersonBankAccount
 {
-    public int Id { get; set; } 
+    public Guid Id { get; set; } 
 
     public Guid PersonId { get; set; }
 
@@ -17,5 +17,5 @@ public abstract class BasePersonBankAccount
         AccountNumber = accountNumber;
     }
 #pragma warning disable CS8618 
-    public BasePersonBankAccount() { }
+    protected BasePersonBankAccount() { }
 }

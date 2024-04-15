@@ -13,4 +13,6 @@ public class DirtyPersonRelative : BaseRelative
         Person = person;
         RelativePerson = relativePerson;
     }
+#pragma warning disable CS8618
+    private DirtyPersonRelative() { }
 }

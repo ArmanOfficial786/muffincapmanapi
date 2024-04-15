@@ -2,6 +2,7 @@
 
 public abstract class BaseRelative
 {
+    public Guid Id { get; set; }
     public bool? Nominee { get; set; }
 
 
@@ -12,5 +13,7 @@ public abstract class BaseRelative
         Nominee = nominee;
 
         RelationType = relationType;
-    } 
+    }
+#pragma warning disable CS8618
+    protected BaseRelative() { }
 }

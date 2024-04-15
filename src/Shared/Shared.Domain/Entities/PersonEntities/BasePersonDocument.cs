@@ -3,7 +3,7 @@ namespace Shared.Domain.Entities.PersonEntities;
 
 public abstract class BasePersonDocument
 {
-
+    public Guid Id { get; set; }
     public string? DocumentNo { get; set; }
 
     public string? IssuedBy { get; set; }
@@ -29,5 +29,5 @@ public abstract class BasePersonDocument
         DocumentType = documentType;
     }
 #pragma warning disable CS8618
-    public BasePersonDocument() { }
+    protected BasePersonDocument() { }
 }
