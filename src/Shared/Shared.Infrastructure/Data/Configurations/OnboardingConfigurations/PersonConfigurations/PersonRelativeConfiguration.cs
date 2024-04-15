@@ -6,6 +6,6 @@ internal class PersonRelativeConfiguration : IEntityTypeConfiguration<DirtyPerso
     public void Configure(EntityTypeBuilder<DirtyPersonRelative> builder)
     {
         builder.ToTable("person_relatives", Schemas.Onboarding);
-        builder.HasKey(x => x.PersonId);
+        builder.HasKey("PersonId");
     }
 }

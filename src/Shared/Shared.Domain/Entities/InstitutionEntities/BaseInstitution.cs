@@ -32,7 +32,7 @@ public abstract class BaseInstitution
 
     public string ContactPersonNumber { get; set; }
 
-    public BaseInstitution( id, string first, string boid, string? telno, string? pan, int countryId, int? provinceId, string? stateName, string? city, int? muncipalityId, int? wardNo, string? addressLine1, string? addressLine2, string? contactPerson, string contactPersonNumber)
+    public BaseInstitution( Guid id, string first, string boid, string? telno, string? pan, int countryId, int? provinceId, string? stateName, string? city, int? muncipalityId, int? wardNo, string? addressLine1, string? addressLine2, string? contactPerson, string contactPersonNumber)
     {
         Id = id;
         First = first;

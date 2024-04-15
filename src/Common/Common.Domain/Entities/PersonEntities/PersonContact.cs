@@ -1,9 +1,12 @@
-﻿namespace Common.Domain.Entities.PersonEntities;
+﻿using Shared.Domain.Entities.CommonEntities;
 
-public class PersonContact : BasePersonContact
-{
-    public PersonContact(int personContactId, Guid personId, ContactType contactType, string? contactValue, Country country)
-    : base(personContactId, personId, contactType, contactValue, country)
+namespace Common.Domain.Entities.PersonEntities;
+
+public class PersonContact : BaseContact
+{ 
+
+    public PersonContact(int seqNo, ContactType contactType, string? contactValue, Country country)
+   : base(seqNo, contactType, contactValue, country)
     {
     }
 

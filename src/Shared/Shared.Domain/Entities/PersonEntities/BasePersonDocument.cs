@@ -3,9 +3,6 @@ namespace Shared.Domain.Entities.PersonEntities;
 
 public abstract class BasePersonDocument
 {
-    public Guid PersonId { get; set; }
-
-    public int DocumentTypeId { get; set; }
 
     public string? DocumentNo { get; set; }
 
@@ -18,10 +15,13 @@ public abstract class BasePersonDocument
     public virtual DocumentType DocumentType { get; set; }
 
 
-    public BasePersonDocument(Guid personId, int documentTypeId, string? documentNo, string? issuedBy, DateOnly? issueDate, string? file, DocumentType documentType)
+    public BasePersonDocument(
+        string? documentNo, 
+        string? issuedBy,
+        DateOnly? issueDate,
+        string? file, 
+        DocumentType documentType)
     {
-        PersonId = personId;
-        DocumentTypeId = documentTypeId;
         DocumentNo = documentNo;
         IssuedBy = issuedBy;
         IssueDate = issueDate;

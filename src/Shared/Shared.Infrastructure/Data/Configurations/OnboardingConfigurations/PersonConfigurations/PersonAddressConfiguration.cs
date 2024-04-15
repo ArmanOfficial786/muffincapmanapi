@@ -5,18 +5,16 @@ internal class PersonAddressConfiguration : IEntityTypeConfiguration<DirtyPerson
 {
     public void Configure(EntityTypeBuilder<DirtyPersonAddress> builder)
     {
-        builder.ToTable("person_addresses", Schemas.Onboarding);
-
-        builder.HasKey(x=>x.PersonId);
+        builder.ToTable("person_addresses", Schemas.Onboarding); 
 
         builder.HasOne(x => x.Country)
            .WithMany()
            .HasForeignKey(x => x.CountryId)
            .IsRequired();
 
-        builder.HasOne(x => x.Muncipality)
+        builder.HasOne(x => x.Municipality)
             .WithMany()
-            .HasForeignKey(x => x.MuncipalityId); 
+            .HasForeignKey(x => x.MunicipalityId); 
         
         builder.HasOne(x => x.Province)
             .WithMany()

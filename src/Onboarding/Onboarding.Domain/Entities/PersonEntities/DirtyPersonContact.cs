@@ -1,13 +1,16 @@
-﻿namespace Onboarding.Domain.Entities.PersonEntities;
+﻿using Shared.Domain.Entities.CommonEntities;
 
-public class DirtyPersonContact : BasePersonContact
+namespace Onboarding.Domain.Entities.PersonEntities;
+
+public class DirtyPersonContact : BaseContact
 {
 
     public DirtyPerson Person { get; set; }
-    public DirtyPersonContact(int personContactId, Guid personId, ContactType contactType, string? contactValue, Country country, DirtyPerson person)
-    : base(personContactId, personId, contactType, contactValue, country)
-    {
-        Country = country;
+
+    
+    public DirtyPersonContact(int seqNo, ContactType contactType, string? contactValue, Country country, DirtyPerson person)
+    : base(seqNo, contactType, contactValue, country)
+    { 
         Person = person;
     }
 }

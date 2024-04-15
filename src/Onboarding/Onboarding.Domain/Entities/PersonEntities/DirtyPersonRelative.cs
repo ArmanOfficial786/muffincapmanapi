@@ -7,8 +7,8 @@ public class DirtyPersonRelative : BaseRelative
     public virtual DirtyPerson RelativePerson { get; set; }
 
 
-    public DirtyPersonRelative(Guid personId, bool? nominee, DirtyPerson person, DirtyPerson relativePerson, RelationType relationType)
-        : base(personId, nominee, relationType)
+    public DirtyPersonRelative( bool? nominee, DirtyPerson person, DirtyPerson relativePerson, RelationType relationType)
+        : base( nominee, relationType)
     {
         Person = person;
         RelativePerson = relativePerson;

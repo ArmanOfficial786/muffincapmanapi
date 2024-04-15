@@ -11,7 +11,7 @@ internal class PersonConfiguration : IEntityTypeConfiguration<DirtyPerson>
         //    .IsUnique();
         builder.HasMany(e => e.ContactInfos)
             .WithOne(e => e.Person)
-            .HasForeignKey(x=>x.PersonId)
+            .HasForeignKey("PersonId")
             .IsRequired();
         builder.HasMany(x => x.BankAccounts)
             .WithOne(y => y.Person)
@@ -19,15 +19,15 @@ internal class PersonConfiguration : IEntityTypeConfiguration<DirtyPerson>
             .IsRequired();
         builder.HasMany(x => x.Relatives)
             .WithOne(x => x.Person)
-            .HasForeignKey(x => x.PersonId)
+            .HasForeignKey("PersonId")
             .IsRequired();
         builder.HasMany(x => x.Addresses)
-            .WithOne(x => x.Person)
-            .HasForeignKey(x => x.PersonId)
+            .WithOne()
+            .HasForeignKey("PersonId")
             .IsRequired();
         builder.HasMany(x => x.Occupations)
             .WithOne(x => x.Person)
-            .HasForeignKey(x => x.PersonId)
+            .HasForeignKey("PersonId")
             .IsRequired();
     }
 }

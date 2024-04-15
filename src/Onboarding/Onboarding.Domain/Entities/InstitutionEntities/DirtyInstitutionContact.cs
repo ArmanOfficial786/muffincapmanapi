@@ -1,6 +1,8 @@
-﻿namespace Onboarding.Domain.Entities.InstitutionEntities;
+﻿using Shared.Domain.Entities.CommonEntities;
 
-public class DirtyInstitutionContact : BaseInstitutionContact
+namespace Onboarding.Domain.Entities.InstitutionEntities;
+
+public class DirtyInstitutionContact : BaseContact
 {
     public DirtyInstitutionContact(int seqNo, ContactType contactType, string? contactValue, Country country)
     : base(seqNo, contactType, contactValue, country)

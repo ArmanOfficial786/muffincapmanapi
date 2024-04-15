@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Domain.Entities.PersonEntities;
+﻿using Shared.Domain.Entities;
+
+namespace Onboarding.Domain.Entities.PersonEntities;
 
 public class DirtyPersonBankAccount : BasePersonBankAccount
 {
@@ -6,7 +8,7 @@ public class DirtyPersonBankAccount : BasePersonBankAccount
 
     public virtual DirtyPerson Person { get; set; }
 
-    public DirtyPersonBankAccount(int id, Guid personId, int bankId, string accountNumber, DirtyPerson person) : base(id, personId, bankId, accountNumber)
+    public DirtyPersonBankAccount( Bank bank, string accountNumber, DirtyPerson person) : base(bank, accountNumber)
     {
 
         Person = person;

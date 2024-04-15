@@ -2,20 +2,18 @@
 
 public abstract class BasePersonBankAccount
 {
-    public int Id { get; set; }
+    public int Id { get; set; } 
 
     public Guid PersonId { get; set; }
 
-    public int BankId { get; set; }
+    public Bank Bank { get; set; }
 
     public string AccountNumber { get; set; }
 
 
-    public BasePersonBankAccount(int id, Guid personId, int bankId, string accountNumber)
-    {
-        Id = id;
-        PersonId = personId;
-        BankId = bankId;
+    public BasePersonBankAccount(Bank bank, string accountNumber)
+    { 
+        Bank = bank;
         AccountNumber = accountNumber;
     }
 #pragma warning disable CS8618 

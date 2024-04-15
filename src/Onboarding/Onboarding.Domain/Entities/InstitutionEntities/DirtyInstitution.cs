@@ -9,7 +9,7 @@ public class DirtyInstitution : BaseInstitution
 
     public virtual Province? Province { get; set; }
 
-    public DirtyInstitution(int id, string first, string boid, string? telno, string? pan, int countryId, int? provinceId, string? stateName, string? city, int? muncipalityId, int? wardNo, string? addressLine1, string? addressLine2, string? contactPerson, string contactPersonNumber, Country country, Municipality? muncipality, Province? province)
+    public DirtyInstitution(Guid id, string first, string boid, string? telno, string? pan, int countryId, int? provinceId, string? stateName, string? city, int? muncipalityId, int? wardNo, string? addressLine1, string? addressLine2, string? contactPerson, string contactPersonNumber, Country country, Municipality? muncipality, Province? province)
         : base(id, first, boid, telno, pan, countryId, provinceId, stateName, city, muncipalityId, wardNo, addressLine1, addressLine2, contactPerson, contactPersonNumber)
     {
 
