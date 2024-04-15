@@ -47,7 +47,7 @@ public class DirtyPerson : BasePerson
         string? addressLine2
     )
     {
-        var address = new DirtyPersonAddress(this, addressType, country, province, stateName, city, municipality, wardNo, addressLine1, addressLine2);
+        var address = new DirtyPersonAddress(addressType, country, province, stateName, city, municipality, wardNo, addressLine1, addressLine2);
         _addresses.Add(address);
     }
 

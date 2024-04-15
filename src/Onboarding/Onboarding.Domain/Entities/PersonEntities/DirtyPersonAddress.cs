@@ -3,7 +3,6 @@
 public class DirtyPersonAddress : BasePersonAddress
 {
     public DirtyPersonAddress(
-        DirtyPerson person,
         AddressType addressType,
         Country country,
         Province? province,

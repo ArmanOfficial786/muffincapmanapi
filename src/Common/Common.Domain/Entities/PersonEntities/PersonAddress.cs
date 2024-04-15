@@ -3,7 +3,6 @@
 public class PersonAddress : BasePersonAddress
 {
     public PersonAddress(
-        Person person,
         AddressType addressType,
         Country country,
         Province? province,
