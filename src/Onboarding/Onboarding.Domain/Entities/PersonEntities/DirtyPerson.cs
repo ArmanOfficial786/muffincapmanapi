@@ -12,11 +12,13 @@ public class DirtyPerson : BasePerson
 
     public virtual ICollection<DirtyPersonBankAccount> BankAccounts { get; set; } = new List<DirtyPersonBankAccount>();
 
-    public ICollection<DirtyPersonAddress> Addresses { get; set; } = new List<DirtyPersonAddress>();
+    private readonly List<DirtyPersonAddress> _addresses = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<DirtyPersonAddress> Addresses => _addresses.AsReadOnly();
 
     public virtual ICollection<DirtyPersonRelative> Relatives { get; set; } = new List<DirtyPersonRelative>();
 
-    //readonly
     private readonly List<DirtyPersonOccupation> _occupation = new();
 
     [NotMapped]
@@ -33,9 +35,20 @@ public class DirtyPerson : BasePerson
         _contacts.Add(contact);
     }
 
-    public void AddAddress(DirtyPersonAddress address)
+    public void AddAddress(
+        AddressType addressType,
+        Country country,
+        Province? province,
+        string? stateName,
+        string? city,
+        Municipality? municipality,
+        int? wardNo,
+        string addressLine1,
+        string? addressLine2
+    )
     {
-        Addresses.Add(address);
+        var address = new DirtyPersonAddress(this, addressType, country, province, stateName, city, municipality, wardNo, addressLine1, addressLine2);
+        _addresses.Add(address);
     }
 
     public void AddOccupation(DirtyPersonOccupation Occupations)
