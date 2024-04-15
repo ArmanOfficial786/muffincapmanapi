@@ -2,12 +2,11 @@
 
 public class DirtyInstitutionContactPerson : BaseInstitutionContactPerson
 {
-    public virtual Person? Person { get; set; }
+    public Person Person { get; set; }
 
-    public DirtyInstitutionContactPerson(Guid institutionId, int seqNo, Guid? personId, DateOnly? fromDate, DateOnly? toDate, InstitutionDesignation designation, Person? person)
-    : base(institutionId, seqNo, personId, fromDate, toDate, designation)
+    public DirtyInstitutionContactPerson(int seqNo, Person person, InstitutionDesignation designation)
+    : base(seqNo, designation)
     {
-
         Person = person;
     }
 #pragma warning disable CS8618

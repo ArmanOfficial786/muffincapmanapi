@@ -16,10 +16,10 @@ public abstract class BasePersonDocument
 
 
     public BasePersonDocument(
-        string? documentNo, 
+        string? documentNo,
         string? issuedBy,
         DateOnly? issueDate,
-        string? file, 
+        string? file,
         DocumentType documentType)
     {
         DocumentNo = documentNo;

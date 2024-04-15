@@ -1,4 +1,6 @@
-﻿namespace Common.Domain.Entities.InstitutionEntities;
+﻿using Shared.Domain.Entities.CommonEntities;
+
+namespace Common.Domain.Entities.InstitutionEntities;
 
 public class Institution : BaseInstitution
 {

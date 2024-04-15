@@ -12,7 +12,7 @@ public abstract class BasePersonBankAccount
 
 
     public BasePersonBankAccount(Bank bank, string accountNumber)
-    { 
+    {
         Bank = bank;
         AccountNumber = accountNumber;
     }

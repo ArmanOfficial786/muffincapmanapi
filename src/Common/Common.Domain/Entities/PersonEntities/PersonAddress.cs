@@ -1,4 +1,6 @@
-﻿namespace Common.Domain.Entities.PersonEntities;
+﻿using Shared.Domain.Entities.CommonEntities;
+
+namespace Common.Domain.Entities.PersonEntities;
 
 public class PersonAddress : BaseAddress
 {
