@@ -8,6 +8,8 @@ public class InstitutionContactPersonConfiguration : IEntityTypeConfiguration<Di
            .WithMany()
            .HasForeignKey(x => x.PersonId)
            .IsRequired();
+        builder.HasKey(x => new { x.InstitutionId, x.PersonId }); 
+        
 
     }
 }

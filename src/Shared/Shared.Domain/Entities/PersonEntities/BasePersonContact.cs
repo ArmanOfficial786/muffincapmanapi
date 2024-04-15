@@ -2,7 +2,7 @@
 
 namespace Shared.Domain.Entities.PersonEntities;
 
-public class BasePersonContact
+public abstract class BasePersonContact
 {
     public int PersonContactId { get; set; }
 
@@ -22,4 +22,5 @@ public class BasePersonContact
         ContactValue = contactValue;
         Country = country;
     }
+    public BasePersonContact() { }
 }

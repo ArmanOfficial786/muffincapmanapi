@@ -4,5 +4,6 @@ public class OccupationTypeConfiguration : IEntityTypeConfiguration<OccupationTy
     public void Configure(EntityTypeBuilder<OccupationType> builder)
     {
         builder.ToTable("occupation_types", Schemas.Lookup);
+        builder.HasKey(x => x.Id);
     }
 }

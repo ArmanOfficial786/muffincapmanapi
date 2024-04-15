@@ -20,4 +20,6 @@ public class PersonAddress : BasePersonAddress
         Province = province;
         Muncipality = muncipality;
     }
+#pragma warning disable CS8618
+    private PersonAddress(){ }
 }

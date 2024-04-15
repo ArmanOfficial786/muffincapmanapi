@@ -7,25 +7,27 @@ internal class PersonConfiguration : IEntityTypeConfiguration<DirtyPerson>
     {
         builder.ToTable("persons", Schemas.Onboarding); 
         builder.HasKey(x => x.Id);
+        //builder.HasIndex(x=>x.Boid)
+        //    .IsUnique();
         builder.HasMany(e => e.ContactInfos)
             .WithOne(e => e.Person)
-            .HasForeignKey(e => e.Person.Id)
+            .HasForeignKey(x=>x.PersonId)
             .IsRequired();
         builder.HasMany(x => x.BankAccounts)
             .WithOne(y => y.Person)
-            .HasForeignKey(x => x.Person.Id)
+            .HasForeignKey(x => x.PersonId)
             .IsRequired();
         builder.HasMany(x => x.Relatives)
             .WithOne(x => x.Person)
-            .HasForeignKey(x => x.Person.Id)
+            .HasForeignKey(x => x.PersonId)
             .IsRequired();
         builder.HasMany(x => x.Addresses)
             .WithOne(x => x.Person)
-            .HasForeignKey(x => x.Person.Id)
+            .HasForeignKey(x => x.PersonId)
             .IsRequired();
         builder.HasMany(x => x.Occupations)
             .WithOne(x => x.Person)
-            .HasForeignKey(x => x.Person.Id)
+            .HasForeignKey(x => x.PersonId)
             .IsRequired();
     }
 }

@@ -1,6 +1,6 @@
 ﻿namespace Shared.Domain.Entities.PersonEntities;
 
-public class BaseRelative
+public abstract class BaseRelative
 {
     public Guid PersonId { get; set; }
 

@@ -4,5 +4,6 @@ public class InstitutionAddressConfiguration : IEntityTypeConfiguration<DirtyIns
     public void Configure(EntityTypeBuilder<DirtyInstitutionAddress> builder)
     {
         builder.ToTable("institution_addresses", Schemas.Onboarding);
+        builder.HasKey(x => x.InstitutionId);
     }
 }

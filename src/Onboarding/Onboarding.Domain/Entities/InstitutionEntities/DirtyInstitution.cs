@@ -17,4 +17,7 @@ public class DirtyInstitution : BaseInstitution
         Muncipality = muncipality;
         Province = province;
     }
+
+#pragma warning disable CS8618
+    private DirtyInstitution() { }
 }

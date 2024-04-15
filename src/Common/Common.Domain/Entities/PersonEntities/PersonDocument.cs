@@ -11,4 +11,6 @@ public class PersonDocument : BasePersonDocument
     {
         Person = person;
     }
+#pragma warning disable CS8618
+    private PersonDocument() { }
 }

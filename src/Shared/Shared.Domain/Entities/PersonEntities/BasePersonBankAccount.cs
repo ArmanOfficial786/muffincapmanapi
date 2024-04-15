@@ -1,6 +1,6 @@
 ﻿namespace Shared.Domain.Entities.PersonEntities;
 
-public class BasePersonBankAccount
+public abstract class BasePersonBankAccount
 {
     public int Id { get; set; }
 
@@ -18,4 +18,6 @@ public class BasePersonBankAccount
         BankId = bankId;
         AccountNumber = accountNumber;
     }
+#pragma warning disable CS8618 
+    public BasePersonBankAccount() { }
 }

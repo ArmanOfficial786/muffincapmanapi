@@ -1,6 +1,6 @@
 ﻿namespace Shared.Domain.Entities.InstitutionEntities;
 
-public class BaseInstitutionDocument
+public abstract class BaseInstitutionDocument
 {
     public Guid InstitutionId { get; set; }
 

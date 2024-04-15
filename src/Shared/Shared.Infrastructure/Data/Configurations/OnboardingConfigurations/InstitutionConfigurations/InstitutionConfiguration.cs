@@ -5,7 +5,7 @@ public class InstitutionConfiguration : IEntityTypeConfiguration<DirtyInstitutio
     public void Configure(EntityTypeBuilder<DirtyInstitution> builder)
     {
         builder.ToTable("institutions", Schemas.Onboarding);
-
+        builder.HasKey(x => x.Id);
         builder.HasOne(x => x.Country)
             .WithMany()
             .HasForeignKey(x => x.CountryId)

@@ -12,4 +12,6 @@ public class PersonOccupation : BasePersonOccupation
 
         Person = person;
     }
+#pragma warning disable CS8618
+    private PersonOccupation() { }
 }

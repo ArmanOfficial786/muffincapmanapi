@@ -1,6 +1,6 @@
 ﻿namespace Shared.Domain.Entities.PersonEntities;
 
-public class BasePersonOccupation
+public abstract class BasePersonOccupation
 {
     public Guid PersonId { get; set; }
 
@@ -27,4 +27,6 @@ public class BasePersonOccupation
         ToDate = toDate;
         Occupation = occupation;
     }
+
+    public BasePersonOccupation() { }
 }

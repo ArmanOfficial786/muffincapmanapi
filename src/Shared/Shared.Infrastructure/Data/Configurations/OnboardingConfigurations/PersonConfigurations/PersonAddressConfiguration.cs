@@ -7,6 +7,8 @@ internal class PersonAddressConfiguration : IEntityTypeConfiguration<DirtyPerson
     {
         builder.ToTable("person_addresses", Schemas.Onboarding);
 
+        builder.HasKey(x=>x.PersonId);
+
         builder.HasOne(x => x.Country)
            .WithMany()
            .HasForeignKey(x => x.CountryId)

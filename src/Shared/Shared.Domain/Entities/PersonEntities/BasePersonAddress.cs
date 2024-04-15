@@ -1,6 +1,6 @@
 ﻿namespace Shared.Domain.Entities.PersonEntities;
 
-public class BasePersonAddress
+public abstract class BasePersonAddress
 {
     public Guid PersonId { get; set; }
 
@@ -36,4 +36,5 @@ public class BasePersonAddress
         AddressLine1 = addressLine1;
         AddressLine2 = addressLine2;
     }
+    public BasePersonAddress() { }
 }

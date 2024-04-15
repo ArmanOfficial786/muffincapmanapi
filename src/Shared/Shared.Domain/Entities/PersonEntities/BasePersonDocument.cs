@@ -1,7 +1,7 @@
 ﻿
 namespace Shared.Domain.Entities.PersonEntities;
 
-public class BasePersonDocument
+public abstract class BasePersonDocument
 {
     public Guid PersonId { get; set; }
 
@@ -28,4 +28,6 @@ public class BasePersonDocument
         File = file;
         DocumentType = documentType;
     }
+#pragma warning disable CS8618
+    public BasePersonDocument() { }
 }

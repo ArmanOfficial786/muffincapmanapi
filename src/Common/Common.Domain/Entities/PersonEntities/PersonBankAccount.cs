@@ -11,4 +11,6 @@ public class PersonBankAccount : BasePersonBankAccount
 
         Person = person;
     }
+#pragma warning disable CS8618
+    private PersonBankAccount() { }
 }

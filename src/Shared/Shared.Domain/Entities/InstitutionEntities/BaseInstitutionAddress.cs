@@ -1,6 +1,6 @@
 ﻿namespace Shared.Domain.Entities.InstitutionEntities;
 
-public class BaseInstitutionAddress(Guid institutionId,
+public abstract class BaseInstitutionAddress(Guid institutionId,
         AddressType addressTypeId,
         int countryId,
         int? provinceId,

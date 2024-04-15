@@ -1,7 +1,7 @@
 ﻿
 namespace Shared.Domain.Entities.InstitutionEntities;
 
-public class BaseInstitution
+public abstract class BaseInstitution
 {
     public int Id { get; set; }
 
@@ -52,4 +52,6 @@ public class BaseInstitution
         ContactPersonNumber = contactPersonNumber;
 
     }
+#pragma warning disable CS8618
+    public BaseInstitution() { }
 }
