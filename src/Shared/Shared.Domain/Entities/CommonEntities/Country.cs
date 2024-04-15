@@ -1,5 +1,4 @@
-﻿
-namespace Shared.Domain.Entities.AddressEntities;
+﻿namespace Shared.Domain.Entities.CommonEntities;
 
 public class Country
 {

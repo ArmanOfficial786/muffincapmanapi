@@ -8,7 +8,7 @@ public abstract class BaseRelative
 
     public virtual RelationType RelationType { get; set; }
 
-    public BaseRelative( bool? nominee, RelationType relationType)
+    public BaseRelative(bool? nominee, RelationType relationType)
     {
         Nominee = nominee;
 
