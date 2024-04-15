@@ -17,10 +17,10 @@ public abstract class BasePersonOccupation
     public BasePersonOccupation(int seqNo,
         decimal annualIncome,
         DateOnly? fromDate,
-        DateOnly? toDate, 
+        DateOnly? toDate,
         OccupationType? occupation)
     {
-        SeqNo = seqNo; 
+        SeqNo = seqNo;
         AnnualIncome = annualIncome;
         FromDate = fromDate;
         ToDate = toDate;

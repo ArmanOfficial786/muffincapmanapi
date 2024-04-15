@@ -2,7 +2,7 @@
 
 public abstract class BasePersonBankAccount
 {
-    public int Id { get; set; } 
+    public int Id { get; set; }
 
     public Guid PersonId { get; set; }
 
@@ -12,7 +12,7 @@ public abstract class BasePersonBankAccount
 
 
     public BasePersonBankAccount(Bank bank, string accountNumber)
-    { 
+    {
         Bank = bank;
         AccountNumber = accountNumber;
     }

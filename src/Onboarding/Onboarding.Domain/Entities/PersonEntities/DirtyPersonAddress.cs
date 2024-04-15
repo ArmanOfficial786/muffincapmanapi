@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Domain.Entities.PersonEntities;
+﻿using Shared.Domain.Entities.CommonEntities;
+
+namespace Onboarding.Domain.Entities.PersonEntities;
 
 public class DirtyPersonAddress : BaseAddress
 {
