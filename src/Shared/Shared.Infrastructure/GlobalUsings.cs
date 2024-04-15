@@ -6,5 +6,3 @@ global using Security.Domain.Entities;
 global using Shared.Domain.Entities.AddressEntities;
 global using Shared.Domain.Entities.LookupEntities;
 global using Onboarding.Domain.Entities.PersonEntities;
-
-

@@ -1,6 +1,6 @@
 ﻿namespace Common.Domain.Entities.PersonEntities;
 
-public class PersonAddress : BasePersonAddress
+public class PersonAddress : BaseAddress
 {
     public PersonAddress(
         AddressType addressType,

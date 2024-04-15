@@ -3,22 +3,15 @@ namespace Shared.Domain.Entities.InstitutionEntities;
 
 public abstract class BaseInstitutionContact
 {
-    public Guid InstitutionId { get; set; }
-
-    public int SeqNo { get; set; }
-
-    public ContactType ContactType { get; set; }
-    public string? ContactValue { get; set; }
-
-    public int CountryId { get; set; }
-
-
-    public BaseInstitutionContact(Guid institutionId, int seqNo, ContactType contactType, string? contactValue, int countryId)
+    public int SeqNo { get; private set; }
+    public ContactType ContactType { get; private set; }
+    public string? ContactValue { get; private set; }
+    public Country Country { get; private set; }
+    public BaseInstitutionContact(int seqNo, ContactType contactType, string? contactValue, Country country)
     {
-        InstitutionId = institutionId;
         SeqNo = seqNo;
         ContactType = contactType;
         ContactValue = contactValue;
-        CountryId = countryId;
+        Country = country;
     }
 }

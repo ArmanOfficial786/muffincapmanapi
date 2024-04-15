@@ -2,14 +2,8 @@
 
 public class DirtyInstitutionContact : BaseInstitutionContact
 {
-
-
-    public virtual Country Country { get; set; }
-
-    public DirtyInstitutionContact(Guid institutionId, int seqNo, ContactType contactType, string? contactValue, int countryId, Country country)
-    : base(institutionId, seqNo, contactType, contactValue, countryId)
+    public DirtyInstitutionContact(int seqNo, ContactType contactType, string? contactValue, Country country)
+    : base(seqNo, contactType, contactValue, country)
     {
-
-        Country = country;
     }
 }

@@ -1,6 +1,6 @@
 ﻿namespace Onboarding.Domain.Entities.PersonEntities;
 
-public class DirtyPersonAddress : BasePersonAddress
+public class DirtyPersonAddress : BaseAddress
 {
     public DirtyPersonAddress(
         AddressType addressType,

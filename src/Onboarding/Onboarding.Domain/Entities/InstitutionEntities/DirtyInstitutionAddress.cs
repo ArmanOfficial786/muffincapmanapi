@@ -1,35 +1,22 @@
 ﻿namespace Onboarding.Domain.Entities.InstitutionEntities;
 
-public class DirtyInstitutionAddress : BaseInstitutionAddress
+public class DirtyInstitutionAddress : BaseAddress
 {
-
-
-    public virtual Country? Country { get; set; }
-
-    public virtual Municipality? Municipality { get; set; }
-
-    public virtual Province? Province { get; set; }
-
-
-    public DirtyInstitutionAddress(Guid institutionId,
-        AddressType addressTypeId,
-        int countryId,
-        int? provinceId,
+    public DirtyInstitutionAddress(
+        AddressType addressType,
+        Country country,
+        Province? province,
         string? stateName,
         string? city,
-        int? muncipalityId,
+        Municipality? municipality,
         int? wardNo,
-        string? addressLine1,
-        string? addressLine2,
-        DateOnly? fromDate,
-        DateOnly? toDate,
-        Country country,
-        Municipality municipality
-        , Province province)
-        : base(institutionId, addressTypeId, countryId, provinceId, stateName, city, muncipalityId, wardNo, addressLine1, addressLine2, fromDate, toDate)
+        string addressLine1,
+        string? addressLine2
+    )
+    : base(addressType, country, province, stateName, city, municipality, wardNo, addressLine1, addressLine2)
     {
-        Country = country;
-        Municipality = municipality;
-        Province = province;
     }
+
+#pragma warning disable CS8618
+    private DirtyInstitutionAddress() { }
 }

@@ -4,7 +4,7 @@ public class Person : BasePerson
 {
 
 
-    public virtual ICollection<PersonContactInfo> ContactInfos { get; set; } = new List<PersonContactInfo>();
+    public virtual ICollection<PersonContact> ContactInfos { get; set; } = new List<PersonContact>();
 
     public virtual ICollection<PersonBankAccount> BankAccounts { get; set; } = new List<PersonBankAccount>();
 

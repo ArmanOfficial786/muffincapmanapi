@@ -3,5 +3,6 @@
 public enum ContactType
 {
     Phone,
+    Mobile,
     Email
 }

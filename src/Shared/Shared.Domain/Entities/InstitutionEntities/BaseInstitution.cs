@@ -1,9 +1,8 @@
-﻿
-namespace Shared.Domain.Entities.InstitutionEntities;
+﻿namespace Shared.Domain.Entities.InstitutionEntities;
 
 public abstract class BaseInstitution
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     public string First { get; set; }
 
@@ -33,7 +32,7 @@ public abstract class BaseInstitution
 
     public string ContactPersonNumber { get; set; }
 
-    public BaseInstitution(int id, string first, string boid, string? telno, string? pan, int countryId, int? provinceId, string? stateName, string? city, int? muncipalityId, int? wardNo, string? addressLine1, string? addressLine2, string? contactPerson, string contactPersonNumber)
+    public BaseInstitution( id, string first, string boid, string? telno, string? pan, int countryId, int? provinceId, string? stateName, string? city, int? muncipalityId, int? wardNo, string? addressLine1, string? addressLine2, string? contactPerson, string contactPersonNumber)
     {
         Id = id;
         First = first;

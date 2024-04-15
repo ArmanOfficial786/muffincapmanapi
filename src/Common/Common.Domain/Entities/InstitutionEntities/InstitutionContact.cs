@@ -3,14 +3,8 @@ namespace Common.Domain.Entities.InstitutionEntities;
 
 public class InstitutionContact : BaseInstitutionContact
 {
-
-
-    public virtual Country Country { get; set; }
-
-    public InstitutionContact(Guid institutionId, int seqNo, ContactType contactType, string? contactValue, int countryId, Country country)
-    : base(institutionId, seqNo, contactType, contactValue, countryId)
+    public InstitutionContact(int seqNo, ContactType contactType, string? contactValue, Country country)
+    : base(seqNo, contactType, contactValue, country)
     {
-
-        Country = country;
     }
 }
