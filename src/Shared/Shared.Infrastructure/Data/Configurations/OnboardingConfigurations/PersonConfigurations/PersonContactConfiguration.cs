@@ -6,10 +6,10 @@ internal class PersonContactConfiguration : IEntityTypeConfiguration<DirtyPerson
     {
         builder.ToTable("person_contacts", Schemas.Onboarding);
         builder.HasKey(x => x.PersonContactId);
-        builder.HasOne(x => x.Country)
-         .WithMany()
-         .HasForeignKey(x => x.CountryId)
-         .IsRequired();
+        builder
+            .HasOne(x => x.Country)
+            .WithMany()
+            .IsRequired();
 
     }
 }

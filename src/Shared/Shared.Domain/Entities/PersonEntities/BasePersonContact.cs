@@ -1,4 +1,6 @@
-﻿namespace Shared.Domain.Entities.PersonEntities;
+﻿using Shared.Domain.Entities.AddressEntities;
+
+namespace Shared.Domain.Entities.PersonEntities;
 
 public class BasePersonContact
 {
@@ -9,15 +11,15 @@ public class BasePersonContact
     public ContactType ContactType { get; set; }
 
     public string? ContactValue { get; set; }
-    public int CountryId { get; set; }
+    public Country Country { get; set; }
 
 
-    public BasePersonContact(int personContactId, Guid personId, ContactType contactType, string? contactValue, int countryId)
+    public BasePersonContact(int personContactId, Guid personId, ContactType contactType, string? contactValue, Country country)
     {
         PersonContactId = personContactId;
         PersonId = personId;
         ContactType = contactType;
         ContactValue = contactValue;
-        CountryId = countryId;
+        Country = country;
     }
 }

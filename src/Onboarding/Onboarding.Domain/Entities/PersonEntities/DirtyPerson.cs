@@ -3,9 +3,12 @@ namespace Onboarding.Domain.Entities.PersonEntities;
 
 public class DirtyPerson : BasePerson
 {
-
-
     public virtual ICollection<DirtyPersonContact> ContactInfos { get; set; } = new List<DirtyPersonContact>();
+
+    private readonly List<DirtyPersonContact> _contacts = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<DirtyPersonContact> Contacts => _contacts.AsReadOnly();
 
     public virtual ICollection<DirtyPersonBankAccount> BankAccounts { get; set; } = new List<DirtyPersonBankAccount>();
 
@@ -23,6 +26,11 @@ public class DirtyPerson : BasePerson
         : base(id, photo, firstName, middleName, lastName, gender, dob, boid)
     {
 
+    }
+
+    public void AddContact(DirtyPersonContact contact)
+    {
+        _contacts.Add(contact);
     }
 
     public void AddAddress(DirtyPersonAddress address)
