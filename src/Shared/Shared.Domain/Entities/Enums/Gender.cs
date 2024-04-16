@@ -1,6 +1,6 @@
 ﻿namespace Shared.Domain.Entities.Enums;
 
-public enum GenderType
+public enum Gender
 {
     Male,
     Female,

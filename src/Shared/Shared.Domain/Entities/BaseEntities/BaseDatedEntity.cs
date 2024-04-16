@@ -1,4 +1,4 @@
-﻿namespace Shared.Domain.Entities.CommonEntities;
+﻿namespace Shared.Domain.Entities.BaseEntities;
 
 public abstract class BaseDatedEntity : BaseEntity
 {

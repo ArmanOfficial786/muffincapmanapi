@@ -2,33 +2,24 @@
 
 public abstract class BaseInstitutionDocument : BaseDatedEntity
 {
-    public Guid InstitutionId { get; set; }
-
     public int SeqNo { get; set; }
-
-    public int DocumentTypeId { get; set; }
-
+    [MaxLength(100)]
     public string? DocumentNo { get; set; }
-
+    [MaxLength(100)]
     public string? IssuedBy { get; set; }
-
     public DateOnly? IssueDate { get; set; }
+    [MaxLength(256)]
+    public string? File { get; set; }
+    public DocumentType DocumentType { get; set; }
 
-    public string? File { get; set; } 
-
-    public virtual DocumentType DocumentType { get; set; }
-
-
-    public BaseInstitutionDocument(Guid institutionId, int seqNo, int documentTypeId, string? documentNo, string? issuedBy, DateOnly? issueDate, string? file,  DocumentType documentType)
+    public BaseInstitutionDocument(int seqNo, DocumentType documentType, string? documentNo, string? issuedBy, DateOnly? issueDate, string? file)
     {
-        InstitutionId = institutionId;
         SeqNo = seqNo;
-        DocumentTypeId = documentTypeId;
+        DocumentType = documentType;
         DocumentNo = documentNo;
         IssuedBy = issuedBy;
         IssueDate = issueDate;
-        File = file; 
-        DocumentType = documentType;
+        File = file;
     }
 #pragma warning disable CS8618
     protected BaseInstitutionDocument() { }

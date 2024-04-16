@@ -4,7 +4,6 @@ namespace Common.Domain.Entities.InstitutionEntities;
 
 public class Institution : BaseInstitution
 {
-
     public virtual Country Country { get; set; }
 
     public virtual Municipality? Muncipality { get; set; }

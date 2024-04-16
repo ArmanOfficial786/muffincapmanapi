@@ -3,30 +3,35 @@
 namespace Shared.Domain.Entities.PersonEntities;
 
 public abstract class BasePerson : BaseEntity
-{ 
-    public string? Photo { get; set; }
-
+{
+    [MaxLength(30)]
     public string FirstName { get; set; }
-
-    public string MiddleName { get; set; }
-
+    [MaxLength(30)]
+    public string? MiddleName { get; set; }
+    [MaxLength(30)]
     public string LastName { get; set; }
-
-    public GenderType Gender { get; set; }
+    public Gender Gender { get; set; }
     public DateOnly? Dob { get; set; }
+    public string? Photo { get; set; }
     [MaxLength(16)]
     public string? Boid { get; set; }
 
-
-
-    public BasePerson(  string? photo, string firstName, string middleName, string lastName, GenderType gender, DateOnly? dob, string? boid)
-    { 
-        Photo = photo;
+    public BasePerson(
+        string firstName,
+        string middleName,
+        string lastName,
+        Gender gender,
+        DateOnly? dob,
+        string? photo,
+        string? boid
+    )
+    {
         FirstName = firstName;
         MiddleName = middleName;
         LastName = lastName;
         Gender = gender;
         Dob = dob;
+        Photo = photo;
         Boid = boid;
     }
 

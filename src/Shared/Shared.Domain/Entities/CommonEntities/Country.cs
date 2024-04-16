@@ -11,17 +11,9 @@ public class Country
     public string? DialCode { get; set; }
 
     public string CountryName { get; set; }
-
-    //public virtual ICollection<Province> Provinces { get; set; }j
-    ////private readonly ICollection<Province> _province= new(); 
-    //public virtual ICollection<Province> Provinces 
-
-
-    private readonly List<Province> _province = new();
-
+    private readonly List<Province> _provinces = new();
     [NotMapped]
-    public IReadOnlyCollection<Province> Provinces => _province.AsReadOnly();
-
+    public IReadOnlyCollection<Province> Provinces => _provinces.AsReadOnly();
 
     public Country(int id, string? cd2, string? cd3, string? dialCode, string countryName)
     {

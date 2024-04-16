@@ -1,6 +1,4 @@
-﻿using Shared.Domain.Entities.CommonEntities;
-
-namespace Shared.Domain.Entities.InstitutionEntities;
+﻿namespace Shared.Domain.Entities.InstitutionEntities;
 
 public abstract class BaseInstitutionContactPerson : BaseDatedEntity
 {

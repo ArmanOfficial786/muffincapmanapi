@@ -8,7 +8,7 @@ public class UserRegistration : AuditableEntity
     [MaxLength(16)]
     public string Boid { get; set; } = null!;
 
-    public string OtpType { get; set; } = null!; // TODO: enum
+    public string OtpType { get; set; } = null!;
 
     [MaxLength(320)]
     public string? OtpContact { get; set; }

@@ -2,12 +2,9 @@
 
 public class DirtyInstitutionDocument : BaseInstitutionDocument
 {
-    public DirtyInstitutionDocument(Guid institutionId, int seqNo, int documentTypeId, string? documentNo, string? issuedBy, DateOnly? issueDate, string? file,DocumentType documentType)
-    : base(institutionId, seqNo, documentTypeId, documentNo, issuedBy, issueDate, file, documentType)
+    public DirtyInstitutionDocument(int seqNo, DocumentType documentType, string documentNo, string? issuedBy, DateOnly? issueDate, string? file)
+    : base(seqNo, documentType, documentNo, issuedBy, issueDate, file)
     {
-
     }
     private DirtyInstitutionDocument() { }
-
-
 }
