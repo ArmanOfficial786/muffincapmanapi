@@ -1,6 +1,6 @@
 ﻿namespace Shared.Domain.Entities.InstitutionEntities;
 
-public abstract class BaseInstitutionDocument
+public abstract class BaseInstitutionDocument : BaseDatedEntity
 {
     public Guid InstitutionId { get; set; }
 
@@ -14,16 +14,12 @@ public abstract class BaseInstitutionDocument
 
     public DateOnly? IssueDate { get; set; }
 
-    public string? File { get; set; }
-
-    public DateOnly? FromDate { get; set; }
-
-    public DateOnly? ToDate { get; set; }
+    public string? File { get; set; } 
 
     public virtual DocumentType DocumentType { get; set; }
 
 
-    public BaseInstitutionDocument(Guid institutionId, int seqNo, int documentTypeId, string? documentNo, string? issuedBy, DateOnly? issueDate, string? file, DateOnly? fromDate, DateOnly? toDate, DocumentType documentType)
+    public BaseInstitutionDocument(Guid institutionId, int seqNo, int documentTypeId, string? documentNo, string? issuedBy, DateOnly? issueDate, string? file,  DocumentType documentType)
     {
         InstitutionId = institutionId;
         SeqNo = seqNo;
@@ -31,9 +27,7 @@ public abstract class BaseInstitutionDocument
         DocumentNo = documentNo;
         IssuedBy = issuedBy;
         IssueDate = issueDate;
-        File = file;
-        FromDate = fromDate;
-        ToDate = toDate;
+        File = file; 
         DocumentType = documentType;
     }
 #pragma warning disable CS8618

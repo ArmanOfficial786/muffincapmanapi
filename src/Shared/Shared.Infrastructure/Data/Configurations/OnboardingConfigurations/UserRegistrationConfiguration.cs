@@ -4,7 +4,6 @@ public class UserRegistrationConfiguration : IEntityTypeConfiguration<UserRegist
     public void Configure(EntityTypeBuilder<UserRegistration> builder)
     {
         builder.ToTable("user_registrations", Schemas.Onboarding);
-        builder.HasKey(x => new { x.PersonId, x.InstitutionId });
         builder.HasIndex(x => x.Boid)
             .IsUnique();
     }

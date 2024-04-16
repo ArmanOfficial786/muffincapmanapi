@@ -1,4 +1,4 @@
-﻿using Shared.Domain.Entities;
+﻿using Shared.Domain.Entities.CommonEntities;
 
 namespace Common.Domain.Entities.PersonEntities;
 

@@ -1,17 +1,10 @@
 ﻿namespace Shared.Domain.Entities.PersonEntities;
 
-public abstract class BasePersonOccupation
+public abstract class BasePersonOccupation : BaseDatedEntity
 {
-    public Guid Id { get; set; }
-
     public int SeqNo { get; set; }
 
     public decimal AnnualIncome { get; set; }
-
-    public DateOnly? FromDate { get; set; }
-
-    public DateOnly? ToDate { get; set; }
-
     public virtual OccupationType? Occupation { get; set; }
 
 
@@ -23,8 +16,6 @@ public abstract class BasePersonOccupation
     {
         SeqNo = seqNo;
         AnnualIncome = annualIncome;
-        FromDate = fromDate;
-        ToDate = toDate;
         Occupation = occupation;
     }
 

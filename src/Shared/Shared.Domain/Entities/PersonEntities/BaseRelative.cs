@@ -1,10 +1,8 @@
 ﻿namespace Shared.Domain.Entities.PersonEntities;
 
-public abstract class BaseRelative
+public abstract class BaseRelative : BaseEntity
 {
-    public Guid Id { get; set; }
     public bool? Nominee { get; set; }
-
 
     public virtual RelationType RelationType { get; set; }
 

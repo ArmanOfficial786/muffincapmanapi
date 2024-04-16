@@ -1,11 +1,11 @@
-﻿namespace Shared.Domain.Entities.InstitutionEntities;
+﻿using System.ComponentModel.DataAnnotations;
 
-public abstract class BaseInstitution
+namespace Shared.Domain.Entities.InstitutionEntities;
+
+public abstract class BaseInstitution : BaseEntity
 {
-    public Guid Id { get; set; }
-
     public string First { get; set; }
-
+    [MaxLength(16)]
     public string Boid { get; set; }
 
     public string? Telno { get; set; }

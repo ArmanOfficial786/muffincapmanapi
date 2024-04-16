@@ -1,9 +1,9 @@
-﻿namespace Shared.Domain.Entities.PersonEntities;
+﻿using System.ComponentModel.DataAnnotations;
 
-public abstract class BasePerson
-{
-    public Guid Id { get; set; }
+namespace Shared.Domain.Entities.PersonEntities;
 
+public abstract class BasePerson : BaseEntity
+{ 
     public string? Photo { get; set; }
 
     public string FirstName { get; set; }
@@ -14,14 +14,13 @@ public abstract class BasePerson
 
     public GenderType Gender { get; set; }
     public DateOnly? Dob { get; set; }
-
+    [MaxLength(16)]
     public string? Boid { get; set; }
 
 
 
-    public BasePerson(Guid id, string? photo, string firstName, string middleName, string lastName, GenderType gender, DateOnly? dob, string? boid)
-    {
-        Id = id;
+    public BasePerson(  string? photo, string firstName, string middleName, string lastName, GenderType gender, DateOnly? dob, string? boid)
+    { 
         Photo = photo;
         FirstName = firstName;
         MiddleName = middleName;

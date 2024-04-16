@@ -1,9 +1,7 @@
 ﻿namespace Shared.Domain.Entities.LookupEntities;
 
-public abstract class BaseLookup
+public abstract class BaseLookup : BaseEntity
 {
-    public int Id { get; set; }
-
     public string? NameEng { get; set; }
 
     public string? NameAlt { get; set; }
