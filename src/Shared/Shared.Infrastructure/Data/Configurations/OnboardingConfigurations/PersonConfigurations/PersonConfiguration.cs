@@ -15,7 +15,7 @@ internal class PersonConfiguration : IEntityTypeConfiguration<DirtyPerson>
             .IsRequired();
         builder.HasMany(x => x.BankAccounts)
             .WithOne(y => y.Person)
-            .HasForeignKey(x => x.PersonId)
+            .HasForeignKey("PersonId")
             .IsRequired();
         builder.HasMany(x => x.Relatives)
             .WithOne(x => x.Person)

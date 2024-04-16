@@ -3,12 +3,13 @@
 public class Country
 {
     public int Id { get; set; }
-
+    [MaxLength(10)]
     public string? Cd2 { get; set; }
-
+    [MaxLength(10)]
     public string? Cd3 { get; set; }
 
     public string? DialCode { get; set; }
+    [MaxLength(100)]
 
     public string CountryName { get; set; }
     private readonly List<Province> _provinces = new();

@@ -4,18 +4,9 @@ namespace Common.Domain.Entities.InstitutionEntities;
 
 public class Institution : BaseInstitution
 {
-    public virtual Country Country { get; set; }
 
-    public virtual Municipality? Muncipality { get; set; }
-
-    public virtual Province? Province { get; set; }
-
-    public Institution(Guid id, string first, string boid, string? telno, string? pan, int countryId, int? provinceId, string? stateName, string? city, int? muncipalityId, int? wardNo, string? addressLine1, string? addressLine2, string? contactPerson, string contactPersonNumber, Country country, Municipality? muncipality, Province? province)
-        : base(id, first, boid, telno, pan, countryId, provinceId, stateName, city, muncipalityId, wardNo, addressLine1, addressLine2, contactPerson, contactPersonNumber)
+    public Institution(string name, string boid, string? telno, string? pan)
+        : base(name, boid, telno, pan)
     {
-
-        Country = country;
-        Muncipality = muncipality;
-        Province = province;
     }
 }

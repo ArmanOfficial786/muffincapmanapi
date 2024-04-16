@@ -5,19 +5,21 @@ public class InstitutionConfiguration : IEntityTypeConfiguration<DirtyInstitutio
     public void Configure(EntityTypeBuilder<DirtyInstitution> builder)
     {
         builder.ToTable("institutions", Schemas.Onboarding);
-        builder.HasKey(x => x.Id);
-        builder.HasOne(x => x.Country)
-            .WithMany()
-            .HasForeignKey(x => x.CountryId)
-            .IsRequired(); 
-
-        builder.HasOne(x => x.Muncipality)
-            .WithMany()
-            .HasForeignKey(x => x.MuncipalityId);
-
-        builder.HasOne(x => x.Province)
-            .WithMany()
-            .HasForeignKey(x => x.ProvinceId);
-
+        builder.HasMany(e => e.InstitutionAddresses)
+           .WithOne()
+           .HasForeignKey("InstitutionId")
+           .IsRequired();
+        builder.HasMany(x => x.InstitutionContacts)
+            .WithOne()
+            .HasForeignKey("InstitutionId")
+            .IsRequired();
+        builder.HasMany(x => x.InstitutionContactPersons)
+            .WithOne()
+            .HasForeignKey("InstitutionId")
+            .IsRequired();
+        builder.HasMany(x => x.InstitutioDocuments)
+            .WithOne()
+            .HasForeignKey("InstitutionId")
+            .IsRequired();  
     }
 }

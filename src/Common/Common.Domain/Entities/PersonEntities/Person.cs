@@ -18,8 +18,8 @@ public class Person : BasePerson
     [NotMapped]
     public IReadOnlyCollection<PersonOccupation> Occupations => _occupation.AsReadOnly();
 
-    public Person( string? photo, string firstName, string middleName, string lastName, Gender gender, DateOnly? dob, string? boid)
-        : base( photo, firstName, middleName, lastName, gender, dob, boid)
+    public Person(  string firstName, string middleName, string lastName, Gender gender, DateOnly? dob, string? photo, string? boid)
+        : base( firstName, middleName, lastName, gender, dob, photo, boid)
     {
 
     }

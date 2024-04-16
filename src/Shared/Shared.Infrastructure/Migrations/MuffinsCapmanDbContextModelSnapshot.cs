@@ -30,7 +30,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("id");
 
                     b.Property<string>("Boid")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)")
                         .HasColumnName("boid");
 
                     b.Property<DateOnly?>("Dob")
@@ -39,7 +40,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("FirstName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
                         .HasColumnName("first_name");
 
                     b.Property<int>("Gender")
@@ -48,12 +50,13 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("LastName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
                         .HasColumnName("last_name");
 
                     b.Property<string>("MiddleName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
                         .HasColumnName("middle_name");
 
                     b.Property<string>("Photo")
@@ -75,11 +78,13 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("AddressLine1")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("address_line1");
 
                     b.Property<string>("AddressLine2")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("address_line2");
 
                     b.Property<int>("AddressType")
@@ -87,7 +92,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("address_type");
 
                     b.Property<string>("City")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("city");
 
                     b.Property<int>("CountryId")
@@ -107,8 +113,13 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("province_id");
 
                     b.Property<string>("StateName")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("state_name");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
 
                     b.Property<int?>("WardNo")
                         .HasColumnType("int")
@@ -141,16 +152,21 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("AccountNumber")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("account_number");
 
-                    b.Property<int>("BankId")
-                        .HasColumnType("int")
+                    b.Property<Guid>("BankId")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("bank_id");
 
                     b.Property<Guid>("PersonId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("person_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
 
                     b.HasKey("Id")
                         .HasName("pk_person_bank_account");
@@ -176,7 +192,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("contact_type");
 
                     b.Property<string>("ContactValue")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("contact_value");
 
                     b.Property<int>("CountryId")
@@ -190,6 +207,10 @@ namespace Shared.Infrastructure.Migrations
                     b.Property<int>("SeqNo")
                         .HasColumnType("int")
                         .HasColumnName("seq_no");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
 
                     b.HasKey("Id")
                         .HasName("pk_person_contact");
@@ -214,8 +235,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("bit")
                         .HasColumnName("nominee");
 
-                    b.Property<int>("RelationTypeId")
-                        .HasColumnType("int")
+                    b.Property<Guid>("RelationTypeId")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("relation_type_id");
 
                     b.Property<Guid>("RelativeId")
@@ -371,76 +392,30 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<string>("AddressLine1")
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("address_line1");
-
-                    b.Property<string>("AddressLine2")
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("address_line2");
-
                     b.Property<string>("Boid")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)")
                         .HasColumnName("boid");
 
-                    b.Property<string>("City")
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("city");
-
-                    b.Property<string>("ContactPerson")
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("contact_person");
-
-                    b.Property<string>("ContactPersonNumber")
+                    b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("contact_person_number");
-
-                    b.Property<int>("CountryId")
-                        .HasColumnType("int")
-                        .HasColumnName("country_id");
-
-                    b.Property<string>("First")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("first");
-
-                    b.Property<int?>("MuncipalityId")
-                        .HasColumnType("int")
-                        .HasColumnName("muncipality_id");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("name");
 
                     b.Property<string>("Pan")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(9)
+                        .HasColumnType("nvarchar(9)")
                         .HasColumnName("pan");
 
-                    b.Property<int?>("ProvinceId")
-                        .HasColumnType("int")
-                        .HasColumnName("province_id");
-
-                    b.Property<string>("StateName")
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("state_name");
-
-                    b.Property<string>("Telno")
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("telno");
-
-                    b.Property<int?>("WardNo")
-                        .HasColumnType("int")
-                        .HasColumnName("ward_no");
+                    b.Property<string>("TelNo")
+                        .HasMaxLength(25)
+                        .HasColumnType("nvarchar(25)")
+                        .HasColumnName("tel_no");
 
                     b.HasKey("Id")
                         .HasName("pk_institutions");
-
-                    b.HasIndex("CountryId")
-                        .HasDatabaseName("ix_institutions_country_id");
-
-                    b.HasIndex("MuncipalityId")
-                        .HasDatabaseName("ix_institutions_muncipality_id");
-
-                    b.HasIndex("ProvinceId")
-                        .HasDatabaseName("ix_institutions_province_id");
 
                     b.ToTable("institutions", "onboarding");
                 });
@@ -454,11 +429,13 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("AddressLine1")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("address_line1");
 
                     b.Property<string>("AddressLine2")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("address_line2");
 
                     b.Property<int>("AddressType")
@@ -466,12 +443,17 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("address_type");
 
                     b.Property<string>("City")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("city");
 
                     b.Property<int>("CountryId")
                         .HasColumnType("int")
                         .HasColumnName("country_id");
+
+                    b.Property<Guid>("InstitutionId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("institution_id");
 
                     b.Property<int?>("MunicipalityId")
                         .HasColumnType("int")
@@ -482,8 +464,13 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("province_id");
 
                     b.Property<string>("StateName")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("state_name");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
 
                     b.Property<int?>("WardNo")
                         .HasColumnType("int")
@@ -494,6 +481,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("CountryId")
                         .HasDatabaseName("ix_institution_addresses_country_id");
+
+                    b.HasIndex("InstitutionId")
+                        .HasDatabaseName("ix_institution_addresses_institution_id");
 
                     b.HasIndex("MunicipalityId")
                         .HasDatabaseName("ix_institution_addresses_municipality_id");
@@ -516,43 +506,17 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("contact_type");
 
                     b.Property<string>("ContactValue")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("contact_value");
 
                     b.Property<int>("CountryId")
                         .HasColumnType("int")
                         .HasColumnName("country_id");
 
-                    b.Property<int>("SeqNo")
-                        .HasColumnType("int")
-                        .HasColumnName("seq_no");
-
-                    b.HasKey("Id")
-                        .HasName("pk_institution_contacts");
-
-                    b.HasIndex("CountryId")
-                        .HasDatabaseName("ix_institution_contacts_country_id");
-
-                    b.ToTable("institution_contacts", "onboarding");
-                });
-
-            modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitutionContactPerson", b =>
-                {
                     b.Property<Guid>("InstitutionId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("institution_id");
-
-                    b.Property<Guid?>("PersonId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("person_id");
-
-                    b.Property<DateOnly?>("FromDate")
-                        .HasColumnType("date")
-                        .HasColumnName("from_date");
-
-                    b.Property<int>("InstitutionDesignationId")
-                        .HasColumnType("int")
-                        .HasColumnName("institution_designation_id");
 
                     b.Property<int>("SeqNo")
                         .HasColumnType("int")
@@ -562,47 +526,92 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("date")
                         .HasColumnName("to_date");
 
-                    b.HasKey("InstitutionId", "PersonId")
-                        .HasName("pk_institution_contact_person");
+                    b.HasKey("Id")
+                        .HasName("pk_institution_contacts");
+
+                    b.HasIndex("CountryId")
+                        .HasDatabaseName("ix_institution_contacts_country_id");
+
+                    b.HasIndex("InstitutionId")
+                        .HasDatabaseName("ix_institution_contacts_institution_id");
+
+                    b.ToTable("institution_contacts", "onboarding");
+                });
+
+            modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitutionContactPerson", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("InstitutionDesignationId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("institution_designation_id");
+
+                    b.Property<Guid>("InstitutionId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("institution_id");
+
+                    b.Property<Guid>("PersonId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("person_id");
+
+                    b.Property<int>("SeqNo")
+                        .HasColumnType("int")
+                        .HasColumnName("seq_no");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.HasKey("Id")
+                        .HasName("pk_institution_contact_persons");
 
                     b.HasIndex("InstitutionDesignationId")
-                        .HasDatabaseName("ix_institution_contact_person_institution_designation_id");
+                        .HasDatabaseName("ix_institution_contact_persons_institution_designation_id");
+
+                    b.HasIndex("InstitutionId")
+                        .HasDatabaseName("ix_institution_contact_persons_institution_id");
 
                     b.HasIndex("PersonId")
-                        .HasDatabaseName("ix_institution_contact_person_person_id");
+                        .HasDatabaseName("ix_institution_contact_persons_person_id");
 
-                    b.ToTable("institution_contact_person", "onboarding");
+                    b.ToTable("institution_contact_persons", "onboarding");
                 });
 
             modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitutionDocument", b =>
                 {
-                    b.Property<Guid>("InstitutionId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("institution_id");
+                        .HasColumnName("id");
 
                     b.Property<string>("DocumentNo")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("document_no");
 
-                    b.Property<int>("DocumentTypeId")
-                        .HasColumnType("int")
+                    b.Property<Guid>("DocumentTypeId")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("document_type_id");
 
                     b.Property<string>("File")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("file");
 
-                    b.Property<DateOnly?>("FromDate")
-                        .HasColumnType("date")
-                        .HasColumnName("from_date");
+                    b.Property<Guid>("InstitutionId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("institution_id");
 
                     b.Property<DateOnly?>("IssueDate")
                         .HasColumnType("date")
                         .HasColumnName("issue_date");
 
                     b.Property<string>("IssuedBy")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("issued_by");
 
                     b.Property<int>("SeqNo")
@@ -613,11 +622,14 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("date")
                         .HasColumnName("to_date");
 
-                    b.HasKey("InstitutionId")
+                    b.HasKey("Id")
                         .HasName("pk_institution_documents");
 
                     b.HasIndex("DocumentTypeId")
                         .HasDatabaseName("ix_institution_documents_document_type_id");
+
+                    b.HasIndex("InstitutionId")
+                        .HasDatabaseName("ix_institution_documents_institution_id");
 
                     b.ToTable("institution_documents", "onboarding");
                 });
@@ -630,7 +642,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("id");
 
                     b.Property<string>("Boid")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)")
                         .HasColumnName("boid");
 
                     b.Property<DateOnly?>("Dob")
@@ -639,7 +652,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("FirstName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
                         .HasColumnName("first_name");
 
                     b.Property<int>("Gender")
@@ -648,12 +662,13 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("LastName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
                         .HasColumnName("last_name");
 
                     b.Property<string>("MiddleName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
                         .HasColumnName("middle_name");
 
                     b.Property<string>("Photo")
@@ -675,11 +690,13 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("AddressLine1")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("address_line1");
 
                     b.Property<string>("AddressLine2")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("address_line2");
 
                     b.Property<int>("AddressType")
@@ -687,7 +704,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("address_type");
 
                     b.Property<string>("City")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("city");
 
                     b.Property<int>("CountryId")
@@ -707,8 +725,13 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("province_id");
 
                     b.Property<string>("StateName")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("state_name");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
 
                     b.Property<int?>("WardNo")
                         .HasColumnType("int")
@@ -741,16 +764,21 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("AccountNumber")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("account_number");
 
-                    b.Property<int>("BankId")
-                        .HasColumnType("int")
+                    b.Property<Guid>("BankId")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("bank_id");
 
                     b.Property<Guid>("PersonId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("person_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
 
                     b.HasKey("Id")
                         .HasName("pk_dirty_person_bank_account");
@@ -776,7 +804,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("contact_type");
 
                     b.Property<string>("ContactValue")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("contact_value");
 
                     b.Property<int>("CountryId")
@@ -790,6 +819,10 @@ namespace Shared.Infrastructure.Migrations
                     b.Property<int>("SeqNo")
                         .HasColumnType("int")
                         .HasColumnName("seq_no");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
 
                     b.HasKey("Id")
                         .HasName("pk_person_contacts");
@@ -805,72 +838,67 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Onboarding.Domain.Entities.PersonEntities.DirtyPersonDocument", b =>
                 {
-                    b.Property<Guid>("PersonId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("person_id");
+                        .HasColumnName("id");
 
                     b.Property<string>("DocumentNo")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("document_no");
 
-                    b.Property<int>("DocumentTypeId")
-                        .HasColumnType("int")
+                    b.Property<Guid>("DocumentTypeId")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("document_type_id");
 
                     b.Property<string>("File")
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("file");
 
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("id");
-
                     b.Property<DateOnly?>("IssueDate")
                         .HasColumnType("date")
                         .HasColumnName("issue_date");
 
                     b.Property<string>("IssuedBy")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
                         .HasColumnName("issued_by");
 
-                    b.Property<Guid>("PersonId1")
+                    b.Property<Guid>("PersonId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("person_id1");
+                        .HasColumnName("person_id");
 
-                    b.HasKey("PersonId")
+                    b.HasKey("Id")
                         .HasName("pk_person_documents");
 
                     b.HasIndex("DocumentTypeId")
                         .HasDatabaseName("ix_person_documents_document_type_id");
 
-                    b.HasIndex("PersonId1")
-                        .HasDatabaseName("ix_person_documents_person_id1");
+                    b.HasIndex("PersonId")
+                        .HasDatabaseName("ix_person_documents_person_id");
 
                     b.ToTable("person_documents", "onboarding");
                 });
 
             modelBuilder.Entity("Onboarding.Domain.Entities.PersonEntities.DirtyPersonOccupation", b =>
                 {
-                    b.Property<Guid>("PersonId")
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("person_id");
+                        .HasColumnName("id");
 
                     b.Property<decimal>("AnnualIncome")
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("annual_income");
 
-                    b.Property<DateOnly?>("FromDate")
-                        .HasColumnType("date")
-                        .HasColumnName("from_date");
-
-                    b.Property<Guid>("Id")
+                    b.Property<Guid?>("OccupationId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("id");
-
-                    b.Property<int?>("OccupationId")
-                        .HasColumnType("int")
                         .HasColumnName("occupation_id");
+
+                    b.Property<Guid>("PersonId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("person_id");
 
                     b.Property<int>("SeqNo")
                         .HasColumnType("int")
@@ -880,22 +908,22 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("date")
                         .HasColumnName("to_date");
 
-                    b.HasKey("PersonId")
+                    b.HasKey("Id")
                         .HasName("pk_person_occupations");
 
                     b.HasIndex("OccupationId")
                         .HasDatabaseName("ix_person_occupations_occupation_id");
+
+                    b.HasIndex("PersonId")
+                        .HasDatabaseName("ix_person_occupations_person_id");
 
                     b.ToTable("person_occupations", "onboarding");
                 });
 
             modelBuilder.Entity("Onboarding.Domain.Entities.PersonEntities.DirtyPersonRelative", b =>
                 {
-                    b.Property<Guid>("PersonId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("person_id");
-
                     b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
@@ -903,16 +931,23 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("bit")
                         .HasColumnName("nominee");
 
-                    b.Property<int>("RelationTypeId")
-                        .HasColumnType("int")
+                    b.Property<Guid>("PersonId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("person_id");
+
+                    b.Property<Guid>("RelationTypeId")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("relation_type_id");
 
                     b.Property<Guid>("RelativePersonId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("relative_person_id");
 
-                    b.HasKey("PersonId")
+                    b.HasKey("Id")
                         .HasName("pk_person_relatives");
+
+                    b.HasIndex("PersonId")
+                        .HasDatabaseName("ix_person_relatives_person_id");
 
                     b.HasIndex("RelationTypeId")
                         .HasDatabaseName("ix_person_relatives_relation_type_id");
@@ -925,17 +960,15 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Onboarding.Domain.Entities.UserRegistration", b =>
                 {
-                    b.Property<Guid?>("PersonId")
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("person_id");
-
-                    b.Property<Guid?>("InstitutionId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("institution_id");
+                        .HasColumnName("id");
 
                     b.Property<string>("Boid")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)")
                         .HasColumnName("boid");
 
                     b.Property<Guid>("EntryById")
@@ -946,18 +979,22 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("entry_date");
 
-                    b.Property<Guid>("Id")
+                    b.Property<Guid?>("InstitutionId")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("id");
+                        .HasColumnName("institution_id");
 
                     b.Property<string>("OtpContact")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(320)
+                        .HasColumnType("nvarchar(320)")
                         .HasColumnName("otp_contact");
 
-                    b.Property<string>("OtpType")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                    b.Property<int>("OtpType")
+                        .HasColumnType("int")
                         .HasColumnName("otp_type");
+
+                    b.Property<Guid?>("PersonId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("person_id");
 
                     b.Property<int?>("ReferrerTypeId")
                         .HasColumnType("int")
@@ -987,7 +1024,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("verification_status");
 
-                    b.HasKey("PersonId", "InstitutionId")
+                    b.HasKey("Id")
                         .HasName("pk_user_registrations");
 
                     b.HasIndex("Boid")
@@ -996,6 +1033,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("InstitutionId")
                         .HasDatabaseName("ix_user_registrations_institution_id");
+
+                    b.HasIndex("PersonId")
+                        .HasDatabaseName("ix_user_registrations_person_id");
 
                     b.ToTable("user_registrations", "onboarding");
                 });
@@ -1764,7 +1804,42 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("user_statuses", "security");
                 });
 
-            modelBuilder.Entity("Shared.Domain.Entities.AddressEntities.Country", b =>
+            modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Bank", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<string>("BankName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("bank_name");
+
+                    b.Property<string>("NchlCode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("nchl_code");
+
+                    b.Property<string>("Swiftcode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("swiftcode");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.HasKey("Id")
+                        .HasName("pk_banks");
+
+                    b.ToTable("banks", "common");
+                });
+
+            modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Country", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1774,16 +1849,19 @@ namespace Shared.Infrastructure.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Cd2")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)")
                         .HasColumnName("cd2");
 
                     b.Property<string>("Cd3")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)")
                         .HasColumnName("cd3");
 
                     b.Property<string>("CountryName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("country_name");
 
                     b.Property<string>("DialCode")
@@ -1791,12 +1869,12 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("dial_code");
 
                     b.HasKey("Id")
-                        .HasName("PK_Country");
+                        .HasName("pk_countries");
 
                     b.ToTable("countries", "common");
                 });
 
-            modelBuilder.Entity("Shared.Domain.Entities.AddressEntities.Municipality", b =>
+            modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Municipality", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1823,7 +1901,7 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("municipalities", "common");
                 });
 
-            modelBuilder.Entity("Shared.Domain.Entities.AddressEntities.Province", b =>
+            modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Province", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1850,51 +1928,21 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("provinces", "common");
                 });
 
-            modelBuilder.Entity("Shared.Domain.Entities.Bank", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("id");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("BankName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("bank_name");
-
-                    b.Property<string>("NchlCode")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("nchl_code");
-
-                    b.Property<string>("Swiftcode")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("swiftcode");
-
-                    b.HasKey("Id")
-                        .HasName("pk_bank");
-
-                    b.ToTable("bank", (string)null);
-                });
-
             modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.DocumentType", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
                     b.Property<string>("NameAlt")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("name_alt");
 
                     b.Property<string>("NameEng")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("name_eng");
 
                     b.Property<int>("Status")
@@ -1909,19 +1957,24 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.InstitutionDesignation", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
+                        .HasColumnName("description");
 
                     b.Property<string>("NameAlt")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("name_alt");
 
                     b.Property<string>("NameEng")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("name_eng");
 
                     b.Property<int>("Status")
@@ -1936,19 +1989,19 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.OccupationType", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
                     b.Property<string>("NameAlt")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("name_alt");
 
                     b.Property<string>("NameEng")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("name_eng");
 
                     b.Property<int>("Status")
@@ -1963,19 +2016,19 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.RelationType", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
                     b.Property<string>("NameAlt")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("name_alt");
 
                     b.Property<string>("NameEng")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("name_eng");
 
                     b.Property<int>("Status")
@@ -1990,14 +2043,14 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Common.Domain.Entities.PersonEntities.PersonAddress", b =>
                 {
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Country", "Country")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_person_address_countries_country_id");
 
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Municipality", "Municipality")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Municipality", "Municipality")
                         .WithMany()
                         .HasForeignKey("MunicipalityId")
                         .HasConstraintName("fk_person_address_municipalities_municipality_id");
@@ -2007,7 +2060,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("PersonId")
                         .HasConstraintName("fk_person_address_person_person_id");
 
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Province", "Province")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Province", "Province")
                         .WithMany()
                         .HasForeignKey("ProvinceId")
                         .HasConstraintName("fk_person_address_provinces_province_id");
@@ -2021,7 +2074,7 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Common.Domain.Entities.PersonEntities.PersonBankAccount", b =>
                 {
-                    b.HasOne("Shared.Domain.Entities.Bank", "Bank")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Bank", "Bank")
                         .WithMany()
                         .HasForeignKey("BankId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -2040,7 +2093,7 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Common.Domain.Entities.PersonEntities.PersonContact", b =>
                 {
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Country", "Country")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -2133,47 +2186,28 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_user_tokens_users_user_id");
                 });
 
-            modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitution", b =>
-                {
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Country", "Country")
-                        .WithMany()
-                        .HasForeignKey("CountryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_institutions_countries_country_id");
-
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Municipality", "Muncipality")
-                        .WithMany()
-                        .HasForeignKey("MuncipalityId")
-                        .HasConstraintName("fk_institutions_municipalities_muncipality_id");
-
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Province", "Province")
-                        .WithMany()
-                        .HasForeignKey("ProvinceId")
-                        .HasConstraintName("fk_institutions_provinces_province_id");
-
-                    b.Navigation("Country");
-
-                    b.Navigation("Muncipality");
-
-                    b.Navigation("Province");
-                });
-
             modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitutionAddress", b =>
                 {
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Country", "Country")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_institution_addresses_countries_country_id");
 
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Municipality", "Municipality")
+                    b.HasOne("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitution", null)
+                        .WithMany("InstitutionAddresses")
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_institution_addresses_institutions_institution_id");
+
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Municipality", "Municipality")
                         .WithMany()
                         .HasForeignKey("MunicipalityId")
                         .HasConstraintName("fk_institution_addresses_municipalities_municipality_id");
 
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Province", "Province")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Province", "Province")
                         .WithMany()
                         .HasForeignKey("ProvinceId")
                         .HasConstraintName("fk_institution_addresses_provinces_province_id");
@@ -2187,12 +2221,19 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitutionContact", b =>
                 {
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Country", "Country")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_institution_contacts_countries_country_id");
+
+                    b.HasOne("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitution", null)
+                        .WithMany("InstitutionContacts")
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_institution_contacts_institutions_institution_id");
 
                     b.Navigation("Country");
                 });
@@ -2204,14 +2245,21 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("InstitutionDesignationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_institution_contact_person_institution_designations_institution_designation_id");
+                        .HasConstraintName("fk_institution_contact_persons_institution_designations_institution_designation_id");
+
+                    b.HasOne("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitution", null)
+                        .WithMany("InstitutionContactPersons")
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_institution_contact_persons_institutions_institution_id");
 
                     b.HasOne("Common.Domain.Entities.PersonEntities.Person", "Person")
                         .WithMany()
                         .HasForeignKey("PersonId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_institution_contact_person_person_person_id");
+                        .HasConstraintName("fk_institution_contact_persons_person_person_id");
 
                     b.Navigation("InstitutionDesignation");
 
@@ -2223,23 +2271,30 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Shared.Domain.Entities.LookupEntities.DocumentType", "DocumentType")
                         .WithMany()
                         .HasForeignKey("DocumentTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_institution_documents_document_types_document_type_id");
+
+                    b.HasOne("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitution", null)
+                        .WithMany("InstitutioDocuments")
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_institution_documents_institutions_institution_id");
 
                     b.Navigation("DocumentType");
                 });
 
             modelBuilder.Entity("Onboarding.Domain.Entities.PersonEntities.DirtyPersonAddress", b =>
                 {
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Country", "Country")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_person_addresses_countries_country_id");
 
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Municipality", "Municipality")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Municipality", "Municipality")
                         .WithMany()
                         .HasForeignKey("MunicipalityId")
                         .HasConstraintName("fk_person_addresses_municipalities_municipality_id");
@@ -2251,7 +2306,7 @@ namespace Shared.Infrastructure.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_person_addresses_persons_person_id");
 
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Province", "Province")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Province", "Province")
                         .WithMany()
                         .HasForeignKey("ProvinceId")
                         .HasConstraintName("fk_person_addresses_provinces_province_id");
@@ -2265,7 +2320,7 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Onboarding.Domain.Entities.PersonEntities.DirtyPersonBankAccount", b =>
                 {
-                    b.HasOne("Shared.Domain.Entities.Bank", "Bank")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Bank", "Bank")
                         .WithMany()
                         .HasForeignKey("BankId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -2286,7 +2341,7 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Onboarding.Domain.Entities.PersonEntities.DirtyPersonContact", b =>
                 {
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Country", "Country")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -2310,16 +2365,16 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Shared.Domain.Entities.LookupEntities.DocumentType", "DocumentType")
                         .WithMany()
                         .HasForeignKey("DocumentTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_person_documents_document_types_document_type_id");
 
                     b.HasOne("Onboarding.Domain.Entities.PersonEntities.DirtyPerson", "Person")
                         .WithMany()
-                        .HasForeignKey("PersonId1")
+                        .HasForeignKey("PersonId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_person_documents_persons_person_id1");
+                        .HasConstraintName("fk_person_documents_persons_person_id");
 
                     b.Navigation("DocumentType");
 
@@ -2357,14 +2412,14 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Shared.Domain.Entities.LookupEntities.RelationType", "RelationType")
                         .WithMany()
                         .HasForeignKey("RelationTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_person_relatives_relation_types_relation_type_id");
 
                     b.HasOne("Onboarding.Domain.Entities.PersonEntities.DirtyPerson", "RelativePerson")
                         .WithMany()
                         .HasForeignKey("RelativePersonId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_person_relatives_persons_relative_person_id");
 
@@ -2380,15 +2435,11 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitution", "Institution")
                         .WithMany()
                         .HasForeignKey("InstitutionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
                         .HasConstraintName("fk_user_registrations_dirty_institutions_institution_id");
 
                     b.HasOne("Onboarding.Domain.Entities.PersonEntities.DirtyPerson", "Person")
                         .WithMany()
                         .HasForeignKey("PersonId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
                         .HasConstraintName("fk_user_registrations_dirty_persons_person_id");
 
                     b.Navigation("Institution");
@@ -2628,9 +2679,9 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Shared.Domain.Entities.AddressEntities.Municipality", b =>
+            modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Municipality", b =>
                 {
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Province", "Province")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Province", "Province")
                         .WithMany("Municipalities")
                         .HasForeignKey("ProvinceId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -2640,9 +2691,9 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Province");
                 });
 
-            modelBuilder.Entity("Shared.Domain.Entities.AddressEntities.Province", b =>
+            modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Province", b =>
                 {
-                    b.HasOne("Shared.Domain.Entities.AddressEntities.Country", "Country")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -2661,6 +2712,17 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("ContactInfos");
 
                     b.Navigation("Relatives");
+                });
+
+            modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitution", b =>
+                {
+                    b.Navigation("InstitutioDocuments");
+
+                    b.Navigation("InstitutionAddresses");
+
+                    b.Navigation("InstitutionContactPersons");
+
+                    b.Navigation("InstitutionContacts");
                 });
 
             modelBuilder.Entity("Onboarding.Domain.Entities.PersonEntities.DirtyPerson", b =>
@@ -2701,7 +2763,7 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("UserModulePermissions");
                 });
 
-            modelBuilder.Entity("Shared.Domain.Entities.AddressEntities.Province", b =>
+            modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Province", b =>
                 {
                     b.Navigation("Municipalities");
                 });

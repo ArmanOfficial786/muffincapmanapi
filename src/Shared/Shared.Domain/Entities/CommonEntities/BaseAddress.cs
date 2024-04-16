@@ -6,12 +6,16 @@ public abstract class BaseAddress : BaseDatedEntity
     public Country Country { get; set; }
     public int? ProvinceId { get; set; }
     public Province? Province { get; set; }
+    [MaxLength(50)]
     public string? StateName { get; set; }
+    [MaxLength(50)]
     public string? City { get; set; }
     public int? MunicipalityId { get; set; }
     public Municipality? Municipality { get; set; }
     public int? WardNo { get; set; }
+    [MaxLength(100)]
     public string AddressLine1 { get; set; }
+    [MaxLength(100)]
     public string? AddressLine2 { get; set; }
 
 #pragma warning disable CS8618

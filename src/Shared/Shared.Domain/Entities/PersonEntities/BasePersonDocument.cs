@@ -4,8 +4,9 @@ namespace Shared.Domain.Entities.PersonEntities;
 public abstract class BasePersonDocument
 {
     public Guid Id { get; set; }
+    [MaxLength(50)]
     public string? DocumentNo { get; set; }
-
+    [MaxLength(30)]
     public string? IssuedBy { get; set; }
 
     public DateOnly? IssueDate { get; set; }

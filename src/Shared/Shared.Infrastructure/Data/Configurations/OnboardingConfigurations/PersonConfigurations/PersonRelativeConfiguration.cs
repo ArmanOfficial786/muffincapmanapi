@@ -5,7 +5,13 @@ internal class PersonRelativeConfiguration : IEntityTypeConfiguration<DirtyPerso
 {
     public void Configure(EntityTypeBuilder<DirtyPersonRelative> builder)
     {
-        builder.ToTable("person_relatives", Schemas.Onboarding);
-        builder.HasKey("PersonId");
+        builder.ToTable("person_relatives", Schemas.Onboarding); 
+        builder.HasOne(x=>x.RelationType)
+            .WithMany()
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x=>x.RelativePerson)
+            .WithMany()
+            .OnDelete(DeleteBehavior.Restrict);
+
     }
 }

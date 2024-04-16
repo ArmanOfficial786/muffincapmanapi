@@ -6,6 +6,7 @@ public abstract class BasePersonBankAccount:BaseDatedEntity
     public Guid PersonId { get; set; }
 
     public Bank Bank { get; set; }
+    [MaxLength(50)]
 
     public string AccountNumber { get; set; }
 
