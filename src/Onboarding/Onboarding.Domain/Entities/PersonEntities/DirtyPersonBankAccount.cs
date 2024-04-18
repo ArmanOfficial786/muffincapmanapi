@@ -4,12 +4,8 @@ namespace Onboarding.Domain.Entities.PersonEntities;
 
 public class DirtyPersonBankAccount : BasePersonBankAccount
 {
-    public DirtyPerson Person { get; set; }
-
-    public DirtyPersonBankAccount( Bank bank, string accountNumber, DirtyPerson person) : base(bank, accountNumber)
+    public DirtyPersonBankAccount( Bank bank, string accountNumber) : base(bank, accountNumber)
     {
-
-        Person = person;
     }
 #pragma warning disable CS8618
     private DirtyPersonBankAccount() { }

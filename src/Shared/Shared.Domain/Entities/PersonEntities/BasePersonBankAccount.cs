@@ -7,9 +7,7 @@ public abstract class BasePersonBankAccount:BaseDatedEntity
 
     public Bank Bank { get; set; }
     [MaxLength(50)]
-
     public string AccountNumber { get; set; }
-
 
     public BasePersonBankAccount(Bank bank, string accountNumber)
     {

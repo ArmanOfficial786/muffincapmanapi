@@ -18,10 +18,6 @@ public class Role : IdentityRole<Guid>
     [NotMapped]
     public IReadOnlyCollection<Branch> branches => _branches.AsReadOnly();
 
-    private readonly List<User> _users = new();
-    [NotMapped]
-    public IReadOnlyCollection<User> users => _users.AsReadOnly();
-
     private readonly List<RoleModulePermission> _roleModulePermissions = new();
     [NotMapped]
     public IReadOnlyCollection<RoleModulePermission> RoleModulePermissions => _roleModulePermissions.AsReadOnly();

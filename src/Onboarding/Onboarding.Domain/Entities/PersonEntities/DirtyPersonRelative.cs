@@ -2,16 +2,11 @@
 
 public class DirtyPersonRelative : BaseRelative
 {
-
-    public virtual DirtyPerson Person { get; set; }
-    public virtual DirtyPerson RelativePerson { get; set; }
-
-
-    public DirtyPersonRelative( bool? nominee, DirtyPerson person, DirtyPerson relativePerson, RelationType relationType)
+    public virtual DirtyPerson Relative { get; set; }
+    public DirtyPersonRelative( bool? nominee, DirtyPerson relativePerson, RelationType relationType)
         : base( nominee, relationType)
     {
-        Person = person;
-        RelativePerson = relativePerson;
+        Relative = relativePerson;
     }
 #pragma warning disable CS8618
     private DirtyPersonRelative() { }

@@ -17,7 +17,7 @@ public class InstitutionConfiguration : IEntityTypeConfiguration<DirtyInstitutio
             .WithOne()
             .HasForeignKey("InstitutionId")
             .IsRequired();
-        builder.HasMany(x => x.InstitutioDocuments)
+        builder.HasMany(x => x.InstitutionDocuments)
             .WithOne()
             .HasForeignKey("InstitutionId")
             .IsRequired();  

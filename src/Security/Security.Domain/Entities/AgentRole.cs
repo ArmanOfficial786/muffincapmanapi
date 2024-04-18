@@ -11,6 +11,7 @@ public class AgentRole
     {
         Agent = agent;
         Role = role;
+        FromDate = DateTime.UtcNow;
     }
 
 #pragma warning disable CS8618

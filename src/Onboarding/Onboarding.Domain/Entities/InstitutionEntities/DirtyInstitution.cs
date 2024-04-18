@@ -23,7 +23,7 @@ public class DirtyInstitution : BaseInstitution
     private readonly List<DirtyInstitutionDocument> _institutionDocuments= new();
 
     [NotMapped]
-    public IReadOnlyCollection<DirtyInstitutionDocument> InstitutioDocuments => _institutionDocuments.AsReadOnly();
+    public IReadOnlyCollection<DirtyInstitutionDocument> InstitutionDocuments => _institutionDocuments.AsReadOnly();
 
     public DirtyInstitution(string name, string boid, string? telno, string? pan)
         : base(name, boid, telno, pan)

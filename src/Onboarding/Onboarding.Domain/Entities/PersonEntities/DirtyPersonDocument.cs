@@ -2,12 +2,9 @@
 
 public class DirtyPersonDocument : BasePersonDocument
 {
-    public DirtyPerson Person { get; set; }
-
-    public DirtyPersonDocument( string? documentNo, string? issuedBy, DateOnly? issueDate, string? file, DocumentType documentType, DirtyPerson person)
+    public DirtyPersonDocument( string? documentNo, string? issuedBy, DateOnly? issueDate, string? file, DocumentType documentType)
     : base(documentNo, issuedBy, issueDate, file, documentType)
     {
-        Person = person;
     }
 #pragma warning disable CS8618
     private DirtyPersonDocument() { }

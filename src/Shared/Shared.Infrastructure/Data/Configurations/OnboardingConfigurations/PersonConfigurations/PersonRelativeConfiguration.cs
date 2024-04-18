@@ -9,7 +9,7 @@ internal class PersonRelativeConfiguration : IEntityTypeConfiguration<DirtyPerso
         builder.HasOne(x=>x.RelationType)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
-        builder.HasOne(x=>x.RelativePerson)
+        builder.HasOne(x=>x.Relative)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
 

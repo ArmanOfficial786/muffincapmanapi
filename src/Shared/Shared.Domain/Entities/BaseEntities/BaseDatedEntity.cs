@@ -1,8 +1,8 @@
 ﻿namespace Shared.Domain.Entities.BaseEntities;
 
-public abstract class BaseDatedEntity : BaseEntity
+public abstract class BaseDatedEntity() : BaseEntity
 {
-    public DateOnly FromDate = DateOnly.FromDateTime(DateTime.UtcNow);
+    public DateTime FromDate { get; set; } = DateTime.Now;
 
     public DateOnly? ToDate { get; private set; }
 

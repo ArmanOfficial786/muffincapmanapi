@@ -3,11 +3,17 @@
 public class Agent
 {
     public int Id { get; set; }
+    [MaxLength(250)]
     public string EngName { get; set; }
+    [MaxLength(250)]
     public string NepName { get; set; }
+    [MaxLength(500)]
     public string EngAddress { get; set; }
+    [MaxLength(500)]
     public string NepAddress { get; set; }
+    [Length(9, 9)]
     public string Pan { get; set; }
+    [MaxLength(20)]
     public string RegNo { get; set; }
     public bool IsParent { get; set; }
     private readonly List<Branch> _branches = new();

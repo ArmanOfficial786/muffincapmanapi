@@ -10,24 +10,29 @@ internal class PersonConfiguration : IEntityTypeConfiguration<DirtyPerson>
         //builder.HasIndex(x=>x.Boid)
         //    .IsUnique();
         builder.HasMany(e => e.ContactInfos)
-            .WithOne(e => e.Person)
+            .WithOne()
             .HasForeignKey("PersonId")
+            .OnDelete(DeleteBehavior.Cascade)
             .IsRequired();
         builder.HasMany(x => x.BankAccounts)
-            .WithOne(y => y.Person)
+            .WithOne()
             .HasForeignKey("PersonId")
+            .OnDelete(DeleteBehavior.Cascade)
             .IsRequired();
         builder.HasMany(x => x.Relatives)
-            .WithOne(x => x.Person)
+            .WithOne()
             .HasForeignKey("PersonId")
+            .OnDelete(DeleteBehavior.Cascade)
             .IsRequired();
         builder.HasMany(x => x.Addresses)
             .WithOne()
             .HasForeignKey("PersonId")
+            .OnDelete(DeleteBehavior.Cascade)
             .IsRequired();
         builder.HasMany(x => x.Occupations)
-            .WithOne(x => x.Person)
+            .WithOne()
             .HasForeignKey("PersonId")
+            .OnDelete(DeleteBehavior.Cascade)
             .IsRequired();
     }
 }

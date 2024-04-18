@@ -13,9 +13,9 @@ public abstract class BaseAddress : BaseDatedEntity
     public int? MunicipalityId { get; set; }
     public Municipality? Municipality { get; set; }
     public int? WardNo { get; set; }
-    [MaxLength(100)]
+    [MaxLength(250)]
     public string AddressLine1 { get; set; }
-    [MaxLength(100)]
+    [MaxLength(250)]
     public string? AddressLine2 { get; set; }
 
 #pragma warning disable CS8618
