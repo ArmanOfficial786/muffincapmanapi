@@ -3,6 +3,6 @@ public class InstitutionDesignationConfiguration : IEntityTypeConfiguration<Inst
 {
     public void Configure(EntityTypeBuilder<InstitutionDesignation> builder)
     {
-        builder.ToTable("institution_designations", Schemas.Common);
+        builder.ToTable("institution_designations", Schemas.Lookup);
     }
 }

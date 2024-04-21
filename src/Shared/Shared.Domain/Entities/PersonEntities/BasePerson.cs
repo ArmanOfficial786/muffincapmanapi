@@ -34,6 +34,8 @@ public abstract class BasePerson : BaseEntity
         Photo = photo;
         Boid = boid;
     }
+#pragma warning disable CS8618
+    protected BasePerson() { }
 
 
 

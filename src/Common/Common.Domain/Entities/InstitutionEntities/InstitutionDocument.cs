@@ -7,5 +7,6 @@ public class InstitutionDocument : BaseInstitutionDocument
     {
 
     }
+    private InstitutionDocument() { }
 
 }

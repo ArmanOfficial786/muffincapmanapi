@@ -12,9 +12,7 @@ public class DirtyPerson : BasePerson
     [NotMapped]
     public IReadOnlyCollection<DirtyPersonContact> Contacts => _contacts.AsReadOnly();
 
-    public virtual ICollection<DirtyPersonBankAccount> BankAccounts { get; set; } = new List<DirtyPersonBankAccount>();
-
-    private readonly List<DirtyPersonAddress> _addresses = new();
+       private readonly List<DirtyPersonAddress> _addresses = new();
 
     [NotMapped]
     public IReadOnlyCollection<DirtyPersonAddress> Addresses => _addresses.AsReadOnly();
@@ -25,6 +23,11 @@ public class DirtyPerson : BasePerson
 
     [NotMapped]
     public IReadOnlyCollection<DirtyPersonOccupation> Occupations => _occupation.AsReadOnly();
+
+    private readonly List<DirtyPersonDocument> _document = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<DirtyPersonDocument> Documents => _document.AsReadOnly();
 
     public DirtyPerson(
         string firstName,

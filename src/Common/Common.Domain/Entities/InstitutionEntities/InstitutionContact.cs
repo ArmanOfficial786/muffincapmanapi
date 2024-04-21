@@ -9,4 +9,5 @@ public class InstitutionContact : BaseContact
     : base(seqNo, contactType, contactValue, country)
     {
     }
+    private InstitutionContact() { }
 }
