@@ -1,7 +1,7 @@
 ﻿
 namespace Shared.Domain.Entities.PersonEntities;
 
-public abstract class BasePersonDocument
+public abstract class BasePersonDocument : BaseDatedEntity
 {
     public Guid Id { get; set; }
     [MaxLength(50)]
