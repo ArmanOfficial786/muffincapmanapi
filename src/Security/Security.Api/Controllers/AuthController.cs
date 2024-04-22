@@ -15,7 +15,7 @@ public class AuthController : ControllerBase
         _authService = authService;
     }
 
-    [HttpPost]
+    [HttpPost("login")]
     public async Task<ActionResult<AuthResponse>> Login(string username, string password)
     {
         var result = await _authService.Login(username, password);
