@@ -8,12 +8,13 @@ public record AuthResponse
     public bool Success { get; init; }
     public string? Message { get; init; }
 
-    public static AuthResponse SuccessResponse(User user)
+    public static AuthResponse SuccessResponse(User user, string token)
     {
         return new()
         {
             User = user,
             Success = true,
+            Token = token
         };
     }
 
@@ -29,10 +30,10 @@ public record AuthResponse
 
 public record User
 {
-    public string Name { get; init; }
-    public string Email { get; init; }
-    public string UserName { get; init; }
-    public User(string name, string email, string userName)
+    public string? Name { get; init; }
+    public string? Email { get; init; }
+    public string? UserName { get; init; }
+    public User(string? name, string? email, string? userName)
     {
         Name = name;
         Email = email;

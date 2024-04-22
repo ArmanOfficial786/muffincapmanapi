@@ -4,5 +4,5 @@ namespace Security.Application.Interfaces;
 
 public interface IAuthService
 {
-    AuthResponse Login(string username, string password);
+    Task<AuthResponse> Login(string username, string password);
 }
