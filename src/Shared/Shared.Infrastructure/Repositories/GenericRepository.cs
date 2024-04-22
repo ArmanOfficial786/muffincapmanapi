@@ -124,7 +124,7 @@ public class GenericRepository<T> : IRepository<T> where T : class
     public IQueryable<T> GetAll()
     {
 #pragma warning disable CS8603, CS8625
-        return GetAll(x => true, x => null, null);
+        return GetAll(x => true, null, null);
     }
     public IQueryable<T> GetAll(Expression<Func<T, bool>> filter, Func<IQueryable<T>, IOrderedQueryable<T>> orderBy, params Expression<Func<T, object>>[] includes)
     {
@@ -136,8 +136,9 @@ public class GenericRepository<T> : IRepository<T> where T : class
         if (orderBy != null)
             query = orderBy(query);
 
-        foreach (var include in includes)
-            query = query.Include(include);
+        if (includes != null)
+            foreach (var include in includes)
+                query = query.Include(include);
 
         return query;
     }

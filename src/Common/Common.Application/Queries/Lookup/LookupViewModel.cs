@@ -23,7 +23,7 @@ public record LookupViewModel
     {
         public Mapping()
         {
-            CreateMap<BaseLookup, LookupViewModel>();
+            CreateMap<DocumentType, LookupViewModel>();
         }
     }
 }
