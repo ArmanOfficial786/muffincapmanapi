@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
-
-namespace Security.Domain.Entities;
+﻿namespace Security.Domain.Entities;
 
 public class User : IdentityUser<Guid>
 {

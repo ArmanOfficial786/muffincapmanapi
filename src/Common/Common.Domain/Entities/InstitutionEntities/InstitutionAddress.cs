@@ -1,7 +1,4 @@
-﻿using Shared.Domain.Entities.CommonEntities;
-using Shared.Domain.Enums;
-
-namespace Common.Domain.Entities.InstitutionEntities;
+﻿namespace Common.Domain.Entities.InstitutionEntities;
 
 public class InstitutionAddress : BaseAddress
 {

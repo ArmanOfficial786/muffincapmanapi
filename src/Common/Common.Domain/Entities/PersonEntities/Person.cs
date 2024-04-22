@@ -19,7 +19,12 @@ public class Person : BasePerson
 
     [NotMapped]
     public IReadOnlyCollection<PersonOccupation> Occupations => _occupation.AsReadOnly();
+    private readonly List<PersonDocument> _document = new();
 
+    [NotMapped]
+    public IReadOnlyCollection<PersonDocument> Documents => _document.AsReadOnly();
+#pragma warning disable CS8618
+    private Person() { }
     public Person(  string firstName, string middleName, string lastName, Gender gender, DateOnly? dob, string? photo, string? boid)
         : base( firstName, middleName, lastName, gender, dob, photo, boid)
     {
@@ -40,6 +45,7 @@ public class Person : BasePerson
     {
         _occupation.Remove(Occupations);
     }
+
 
 
 }

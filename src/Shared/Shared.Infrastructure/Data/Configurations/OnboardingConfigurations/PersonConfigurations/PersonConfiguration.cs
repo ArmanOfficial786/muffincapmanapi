@@ -1,6 +1,4 @@
-﻿using Onboarding.Domain.Entities.PersonEntities;
-
-namespace Shared.Infrastructure.Data.Configurations.OnboardingConfigurations.PersonConfigurations;
+﻿namespace Shared.Infrastructure.Data.Configurations.OnboardingConfigurations.PersonConfigurations;
 internal class PersonConfiguration : IEntityTypeConfiguration<DirtyPerson>
 {
     public void Configure(EntityTypeBuilder<DirtyPerson> builder)
@@ -13,12 +11,7 @@ internal class PersonConfiguration : IEntityTypeConfiguration<DirtyPerson>
             .WithOne()
             .HasForeignKey("PersonId")
             .OnDelete(DeleteBehavior.Cascade)
-            .IsRequired();
-        builder.HasMany(x => x.BankAccounts)
-            .WithOne()
-            .HasForeignKey("PersonId")
-            .OnDelete(DeleteBehavior.Cascade)
-            .IsRequired();
+            .IsRequired();       
         builder.HasMany(x => x.Relatives)
             .WithOne()
             .HasForeignKey("PersonId")
@@ -30,6 +23,11 @@ internal class PersonConfiguration : IEntityTypeConfiguration<DirtyPerson>
             .OnDelete(DeleteBehavior.Cascade)
             .IsRequired();
         builder.HasMany(x => x.Occupations)
+            .WithOne()
+            .HasForeignKey("PersonId")
+            .OnDelete(DeleteBehavior.Cascade)
+            .IsRequired();
+        builder.HasMany(x => x.Documents)
             .WithOne()
             .HasForeignKey("PersonId")
             .OnDelete(DeleteBehavior.Cascade)

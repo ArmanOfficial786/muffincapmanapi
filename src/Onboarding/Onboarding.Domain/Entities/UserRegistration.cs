@@ -1,7 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using Shared.Domain.Enums;
-
-namespace Onboarding.Domain.Entities;
+﻿namespace Onboarding.Domain.Entities;
 
 public class UserRegistration : AuditableEntity
 {
