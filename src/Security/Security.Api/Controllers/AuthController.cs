@@ -6,7 +6,6 @@ namespace Security.Api.Controllers;
 
 [ApiController]
 [Route("security/[controller]")]
-[Authorize]
 public class AuthController : ControllerBase
 {
     private readonly IAuthService _authService;
