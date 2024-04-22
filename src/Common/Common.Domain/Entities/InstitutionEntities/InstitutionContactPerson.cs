@@ -9,4 +9,6 @@ public class InstitutionContactPerson : BaseInstitutionContactPerson
     {
         Person = person;
     }
+#pragma warning disable CS8618
+    private InstitutionContactPerson() { }
 }

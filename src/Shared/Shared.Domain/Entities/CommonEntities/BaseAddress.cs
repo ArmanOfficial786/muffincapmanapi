@@ -1,4 +1,6 @@
-﻿namespace Shared.Domain.Entities.CommonEntities;
+﻿using Shared.Domain.Enums;
+
+namespace Shared.Domain.Entities.CommonEntities;
 public abstract class BaseAddress : BaseDatedEntity
 {
     public AddressType AddressType { get; set; }

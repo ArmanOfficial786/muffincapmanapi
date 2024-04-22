@@ -1,5 +1,4 @@
-﻿
-namespace Shared.Infrastructure.Data.Configurations.OnboardingConfigurations.PersonConfigurations;
+﻿namespace Shared.Infrastructure.Data.Configurations.OnboardingConfigurations.PersonConfigurations;
 internal class PersonContactConfiguration : IEntityTypeConfiguration<DirtyPersonContact>
 {
     public void Configure(EntityTypeBuilder<DirtyPersonContact> builder)

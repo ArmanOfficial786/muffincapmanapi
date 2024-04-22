@@ -1,10 +1,11 @@
 ﻿global using Common.Domain.Entities.PersonEntities;
 global using Shared.Domain.Entities.BaseEntities;
-global using Shared.Domain.Entities.Enums;
 global using Shared.Domain.Entities.InstitutionEntities;
 global using Shared.Domain.Entities.LookupEntities;
 global using Shared.Domain.Entities.PersonEntities;
 global using Onboarding.Domain.Entities.InstitutionEntities;
 global using Onboarding.Domain.Entities.PersonEntities;
 global using System.ComponentModel.DataAnnotations.Schema;
-global using Shared.Domain.Entities.CommonEntities; 
+global using Shared.Domain.Entities.CommonEntities;
+global using System.ComponentModel.DataAnnotations;
+global using Shared.Domain.Enums;

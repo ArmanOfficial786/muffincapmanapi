@@ -1,6 +1,4 @@
-﻿using Shared.Domain.Entities.CommonEntities;
-
-namespace Common.Domain.Entities.PersonEntities;
+﻿namespace Common.Domain.Entities.PersonEntities;
 
 public class PersonBankAccount : BasePersonBankAccount
 {  

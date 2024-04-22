@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Shared.Domain.Enums;
 
 namespace Shared.Domain.Entities.PersonEntities;
 
@@ -34,6 +35,8 @@ public abstract class BasePerson : BaseEntity
         Photo = photo;
         Boid = boid;
     }
+#pragma warning disable CS8618
+    protected BasePerson() { }
 
 
 

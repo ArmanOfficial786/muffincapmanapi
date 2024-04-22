@@ -1,6 +1,7 @@
 ﻿using Api.Office.Configuration;
 using Security.Application;
 using Shared.Infrastructure;
+using Common.Application;
 namespace Api.Office;
 
 public static class Program
@@ -18,6 +19,8 @@ public static class Program
         builder.Services.AddSecurity();
         builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddInfrastructure(builder.Configuration);
+
+        builder.Services.AddCommonApplicationService();
 
         var app = builder.Build();
 

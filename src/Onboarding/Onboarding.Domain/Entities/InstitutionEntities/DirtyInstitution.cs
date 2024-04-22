@@ -1,6 +1,4 @@
-﻿using Shared.Domain.Entities.CommonEntities;
-
-namespace Onboarding.Domain.Entities.InstitutionEntities;
+﻿namespace Onboarding.Domain.Entities.InstitutionEntities;
 
 public class DirtyInstitution : BaseInstitution
 {
