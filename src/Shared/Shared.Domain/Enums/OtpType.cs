@@ -1,4 +1,4 @@
-﻿namespace Shared.Domain.Entities.Enums;
+﻿namespace Shared.Domain.Enums;
 public enum OtpType
 {
     Phone,

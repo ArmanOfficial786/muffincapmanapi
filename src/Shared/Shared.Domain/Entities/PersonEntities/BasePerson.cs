@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Shared.Domain.Enums;
 
 namespace Shared.Domain.Entities.PersonEntities;
 

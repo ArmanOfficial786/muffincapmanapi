@@ -1,4 +1,6 @@
-﻿namespace Common.Domain.Entities.PersonEntities;
+﻿using Shared.Domain.Enums;
+
+namespace Common.Domain.Entities.PersonEntities;
 
 public class Person : BasePerson
 {

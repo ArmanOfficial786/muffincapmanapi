@@ -1,4 +1,6 @@
-﻿namespace Shared.Domain.Entities.LookupEntities;
+﻿using Shared.Domain.Enums;
+
+namespace Shared.Domain.Entities.LookupEntities;
 
 public abstract class BaseLookup : BaseEntity
 {

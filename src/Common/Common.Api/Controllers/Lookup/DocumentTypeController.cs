@@ -1,7 +1,7 @@
-﻿
+﻿using Common.Application.Queries.Lookup;
+using MediatR;
 
 namespace Common.Api.Controllers.Lookup;
-
 
 [ApiController]
 [Route("lookup/[controller]")]
@@ -12,16 +12,17 @@ public class DocumentTypeController : ControllerBase
     "3","j","h","g",
     };
 
+    private readonly ISender _sender;
 
-    public DocumentTypeController()
+    public DocumentTypeController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpGet]
-    public IEnumerable<string> Get()
+    public async Task<List<LookupViewModel>> Get()
     {
-        return s;
+        return await _sender.Send(new GetDocuementTypesQuery());
     }
 
     [HttpGet("{id}")]

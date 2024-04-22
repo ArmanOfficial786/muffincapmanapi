@@ -1,4 +1,6 @@
-﻿namespace Shared.Domain.Entities.CommonEntities;
+﻿using Shared.Domain.Enums;
+
+namespace Shared.Domain.Entities.CommonEntities;
 public class BaseContact : BaseDatedEntity
 {
     public int SeqNo { get; private set; }

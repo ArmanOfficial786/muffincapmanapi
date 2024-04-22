@@ -1,5 +1,6 @@
 ﻿
 using Shared.Domain.Entities.CommonEntities;
+using Shared.Domain.Enums;
 
 namespace Common.Domain.Entities.InstitutionEntities;
 

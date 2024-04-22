@@ -1,4 +1,5 @@
 ﻿using Shared.Domain.Entities.CommonEntities;
+using Shared.Domain.Enums;
 
 namespace Onboarding.Domain.Entities.PersonEntities;
 
