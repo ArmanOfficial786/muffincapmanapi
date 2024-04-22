@@ -1,5 +1,7 @@
-﻿namespace Shared.Domain.Entities.LookupEntities;
+﻿using Shared.Domain.Enums;
 
-public class DocumentType : BaseLookup
+namespace Shared.Domain.Entities.LookupEntities;
+
+public class DocumentType(string nameEng, string nameAlt, Status? status = null) : BaseLookup(nameEng, nameAlt, status)
 {
 }
