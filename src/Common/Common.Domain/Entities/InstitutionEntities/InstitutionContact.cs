@@ -1,7 +1,4 @@
-﻿
-using Shared.Domain.Entities.CommonEntities;
-
-namespace Common.Domain.Entities.InstitutionEntities;
+﻿namespace Common.Domain.Entities.InstitutionEntities;
 
 public class InstitutionContact : BaseContact
 {

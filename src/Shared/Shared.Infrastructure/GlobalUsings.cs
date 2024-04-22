@@ -7,4 +7,5 @@ global using Shared.Domain.Entities.LookupEntities;
 global using Onboarding.Domain.Entities.PersonEntities;
 global using Common.Domain.Entities.InstitutionEntities;
 global using Common.Domain.Entities.PersonEntities;
+global using Shared.Domain.Entities.CommonEntities; 
 

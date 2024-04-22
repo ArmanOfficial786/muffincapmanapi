@@ -1,5 +1,4 @@
-﻿
-namespace Shared.Infrastructure.Data.Configurations.LookupConfigurations;
+﻿namespace Shared.Infrastructure.Data.Configurations.LookupConfigurations;
 public class RelationTypeConfiguration : IEntityTypeConfiguration<RelationType>
 {
     public void Configure(EntityTypeBuilder<RelationType> builder)

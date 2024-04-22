@@ -1,5 +1,4 @@
-﻿
-namespace Common.Domain.Entities.PersonEntities;
+﻿namespace Common.Domain.Entities.PersonEntities;
 
 public class PersonRelative : BaseRelative
 {

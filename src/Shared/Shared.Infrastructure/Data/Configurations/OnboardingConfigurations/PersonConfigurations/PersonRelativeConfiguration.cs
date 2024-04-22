@@ -1,6 +1,4 @@
-﻿using Onboarding.Domain.Entities.PersonEntities;
-
-namespace Shared.Infrastructure.Data.Configurations.OnboardingConfigurations.PersonConfigurations;
+﻿namespace Shared.Infrastructure.Data.Configurations.OnboardingConfigurations.PersonConfigurations;
 internal class PersonRelativeConfiguration : IEntityTypeConfiguration<DirtyPersonRelative>
 {
     public void Configure(EntityTypeBuilder<DirtyPersonRelative> builder)
