@@ -1,4 +1,5 @@
-﻿using Common.Application.Queries.Lookup;
+﻿using Common.Application.Commands.Lookup;
+using Common.Application.Queries.Lookup;
 using MediatR;
 
 namespace Common.Api.Controllers.Lookup;
@@ -19,7 +20,7 @@ public class DocumentTypeController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<List<LookupViewModel>> Get()
+    public async Task<ActionResult<List<LookupViewModel>>> Get()
     {
         return await _sender.Send(new GetDocuementTypesQuery());
     }
@@ -31,9 +32,9 @@ public class DocumentTypeController : ControllerBase
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<ActionResult<LookupViewModel>> save([FromBody] CreateDocumentTypeCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
 
     [HttpPut]
