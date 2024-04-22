@@ -1,5 +1,4 @@
-﻿
-namespace Common.Api.Controllers.Institution; 
+﻿namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
 [Route("onboarding/[controller]")]
@@ -15,7 +14,7 @@ public class DirtyInstitutionAddressController : ControllerBase
     public DirtyInstitutionAddressController()
     {
 
-    } 
+    }
 
     [HttpGet]
     public IEnumerable<string> Get()

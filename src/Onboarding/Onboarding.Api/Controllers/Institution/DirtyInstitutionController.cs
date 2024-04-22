@@ -1,11 +1,10 @@
-﻿ 
-namespace Common.Api.Controllers.Institution;
+﻿namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
 [Route("onboarding/[controller]")]
 [Authorize]
 
-public class DirtyInstitutionController:ControllerBase
+public class DirtyInstitutionController : ControllerBase
 {
     private static readonly string[] s = new[]{
     "3","j","h","g",
@@ -26,7 +25,7 @@ public class DirtyInstitutionController:ControllerBase
     }
 
     [HttpPost]
-    public IEnumerable<string> save( )
+    public IEnumerable<string> save()
     {
         return s;
     }

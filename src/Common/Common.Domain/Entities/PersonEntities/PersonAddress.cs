@@ -1,52 +1,22 @@
-﻿using Common.Domain.Entities.AddressEntities;
-using Common.Domain.Enums;
+﻿namespace Common.Domain.Entities.PersonEntities;
 
-namespace Common.Domain.Entities.PersonEntities;
-
-public class PersonAddress:AuditableEntity
+public class PersonAddress : BaseAddress
 {
-    public Guid PersonId { get; set; }
-
-    public AddressType AddressTypeId { get; set; }
-
-    public int CountryId { get; set; }
-
-    public int? ProvinceId { get; set; }
-
-    public string? StateName { get; set; }
-
-    public string? City { get; set; }
-
-    public int? MuncipalityId { get; set; }
-
-    public int? WardNo { get; set; }
-
-    public string? AddressLine1 { get; set; }
-
-    public string? AddressLine2 { get; set; }
-
-    public virtual Country Country { get; set; }  
-
-    public virtual Municipality? Muncipality { get; set; }
-
-    public virtual Person Person { get; set; } 
-
-    public virtual Province? Province { get; set; }
-    public PersonAddress(Guid personId, AddressType addressTypeId, int countryId, int? provinceId, string? stateName, string? city, int? muncipalityId, int? wardNo, string? addressLine1, string? addressLine2, Country country, Person person, Province? province, Municipality? muncipality)
+    public PersonAddress(
+        AddressType addressType,
+        Country country,
+        Province? province,
+        string? stateName,
+        string? city,
+        Municipality? municipality,
+        int? wardNo,
+        string addressLine1,
+        string? addressLine2
+    )
+    : base(addressType, country, province, stateName, city, municipality, wardNo, addressLine1, addressLine2)
     {
-        PersonId = personId;
-        AddressTypeId = addressTypeId;
-        CountryId = countryId;
-        ProvinceId = provinceId;
-        StateName = stateName;
-        City = city;
-        MuncipalityId = muncipalityId;
-        WardNo = wardNo;
-        AddressLine1 = addressLine1;
-        AddressLine2 = addressLine2;
-        Country = country;
-        Person = person;
-        Province = province;
-        Muncipality = muncipality;
     }
+
+#pragma warning disable CS8618
+    private PersonAddress() { }
 }

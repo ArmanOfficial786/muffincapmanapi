@@ -1,11 +1,71 @@
-﻿using Common.Domain.Entities.PersonEntities;
+﻿namespace Onboarding.Domain.Entities.PersonEntities;
 
-namespace Onboarding.Domain.Entities.PersonEntities;
-
-#pragma warning disable S2094
-public class DirtyPerson : Person
+public class DirtyPerson : BasePerson
 {
-    public DirtyPerson(Guid id, string? photo, string firstName, string middleName, string lastName, GenderType gender, DateOnly? dob, string? boid) : base(id, photo, firstName, middleName, lastName, gender, dob, boid)
+    public virtual ICollection<DirtyPersonContact> ContactInfos { get; set; } = new List<DirtyPersonContact>();
+
+    private readonly List<DirtyPersonContact> _contacts = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<DirtyPersonContact> Contacts => _contacts.AsReadOnly();
+
+       private readonly List<DirtyPersonAddress> _addresses = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<DirtyPersonAddress> Addresses => _addresses.AsReadOnly();
+
+    public virtual ICollection<DirtyPersonRelative> Relatives { get; set; } = new List<DirtyPersonRelative>();
+
+    private readonly List<DirtyPersonOccupation> _occupation = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<DirtyPersonOccupation> Occupations => _occupation.AsReadOnly();
+
+    private readonly List<DirtyPersonDocument> _document = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<DirtyPersonDocument> Documents => _document.AsReadOnly();
+
+    public DirtyPerson(
+        string firstName,
+        string middleName,
+        string lastName,
+        Gender gender,
+        DateOnly? dob,
+        string? photo,
+        string? boid
+    ) : base(firstName, middleName, lastName, gender, dob, photo, boid)
     {
+    }
+
+    public void AddContact(DirtyPersonContact contact)
+    {
+        _contacts.Add(contact);
+    }
+
+    public void AddAddress(
+        AddressType addressType,
+        Country country,
+        Province? province,
+        string? stateName,
+        string? city,
+        Municipality? municipality,
+        int? wardNo,
+        string addressLine1,
+        string? addressLine2
+    )
+    {
+        var address = new DirtyPersonAddress(addressType, country, province, stateName, city, municipality, wardNo, addressLine1, addressLine2);
+        _addresses.Add(address);
+    }
+
+    public void AddOccupation(DirtyPersonOccupation Occupations)
+    {
+        _occupation.Add(Occupations);
+    }
+
+    public void RemoveOccupation(DirtyPersonOccupation Occupations)
+    {
+        _occupation.Remove(Occupations);
     }
 }

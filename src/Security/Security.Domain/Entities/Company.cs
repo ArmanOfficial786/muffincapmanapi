@@ -1,26 +1,41 @@
 ﻿namespace Security.Domain.Entities;
-
-public class Company(string engName,
-               string nepName,
-               string engAddress,
-               string nepAddress,
-               string phone1,
-               string phone2,
-               string email,
-               string url,
-               string pan,
-               string regNo)
+public class Company
 {
-    public int Id { get; set; }
-    public string EngName { get; set; } = engName;
-    public string NepName { get; set; } = nepName;
-    public string EngAddress { get; set; } = engAddress;
-    public string NepAddress { get; set; } = nepAddress;
-    public string Phone1 { get; set; } = phone1;
-    public string Phone2 { get; set; } = phone2;
-    public string Email { get; set; } = email;
-    public string Pan { get; set; } = pan;
-    public string RegNo { get; set; } = regNo;
-    public string Url { get; set; } = url;
-    public List<Agent> Agents { get; set; } = [];
+    public int Id { get; private set; }
+    public string EngName { get; private set; }
+    public string NepName { get; private set; }
+    public string EngAddress { get; private set; }
+    public string NepAddress { get; private set; }
+    public string Phone1 { get; private set; }
+    public string Phone2 { get; private set; }
+    public string Email { get; private set; }
+    public string Pan { get; private set; }
+    public string RegNo { get; private set; }
+    public string Url { get; private set; }
+    private readonly List<Agent> _agents = new();
+    [NotMapped]
+    public IReadOnlyCollection<Agent> Agents => _agents.AsReadOnly();
+
+    public Company(string engName,
+                   string nepName,
+                   string engAddress,
+                   string nepAddress,
+                   string phone1,
+                   string phone2,
+                   string email,
+                   string url,
+                   string pan,
+                   string regNo)
+    {
+        EngName = engName;
+        NepName = nepName;
+        EngAddress = engAddress;
+        NepAddress = nepAddress;
+        Phone1 = phone1;
+        Phone2 = phone2;
+        Email = email;
+        Pan = pan;
+        RegNo = regNo;
+        Url = url;
+    }
 }

@@ -1,12 +1,11 @@
-﻿using Common.Domain.Entities.LookupEntities;
-using Common.Domain.Entities.PersonEntities;
+﻿namespace Onboarding.Domain.Entities.PersonEntities;
 
-namespace Onboarding.Domain.Entities.PersonEntities;
-
-#pragma warning disable S2094
-public class DirtyPersonOccupation : PersonOccupation
+public class DirtyPersonOccupation : BasePersonOccupation
 {
-    public DirtyPersonOccupation(Guid personId, int seqNo, int? occupationTypeId, decimal annualIncome, DateOnly? fromDate,   OccupationType? occupation, Person person) : base(personId, seqNo, occupationTypeId, annualIncome, fromDate, occupation, person)
+    public DirtyPersonOccupation( int seqNo, decimal annualIncome, DateOnly? fromDate, DateOnly? toDate, OccupationType? occupation)
+        : base( seqNo, annualIncome, fromDate, toDate, occupation)
     {
     }
+#pragma warning disable CS8618
+    private DirtyPersonOccupation() { }
 }

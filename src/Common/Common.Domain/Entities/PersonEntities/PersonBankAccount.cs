@@ -1,23 +1,12 @@
 ﻿namespace Common.Domain.Entities.PersonEntities;
 
-public class PersonBankAccount:AuditableEntity
-{
-    public int BankAccoutId { get; set; }
-
-    public Guid PersonId { get; set; }
-
-    public int BankId { get; set; }
-
-    public string AccountNumber { get; set; }  
-
-    public virtual Person Person { get; set; }  
-
-    public PersonBankAccount(int id, Guid personId, int bankId, string accountNumber, Person person) 
+public class PersonBankAccount : BasePersonBankAccount
+{  
+    public PersonBankAccount( Bank bank, string accountNumber) 
+        : base(bank, accountNumber)
     {
-        BankAccoutId = id; 
-        PersonId = personId; 
-        BankId = bankId; 
-        AccountNumber = accountNumber; 
-        Person = person;
+
     }
+#pragma warning disable CS8618
+    private PersonBankAccount() { }
 }

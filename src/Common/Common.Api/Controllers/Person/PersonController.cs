@@ -1,8 +1,8 @@
-﻿namespace Common.Api.Controllers;
+﻿namespace Common.Api.Controllers.Person;
 [ApiController]
 [Route("common/[controller]")]
 [Authorize]
-public  class PersonController:ControllerBase
+public class PersonController : ControllerBase
 {
 
     private static readonly string[] Summaries = new[]

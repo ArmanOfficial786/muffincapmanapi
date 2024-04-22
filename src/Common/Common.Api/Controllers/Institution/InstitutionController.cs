@@ -1,11 +1,11 @@
-﻿ 
+﻿
 namespace Common.Api.Controllers.Institution;
 
 [ApiController]
 [Route("common/[controller]")]
 [Authorize]
 
-public class InstitutionController:ControllerBase
+public class InstitutionController : ControllerBase
 {
     private static readonly string[] s = new[]{
     "3","j","h","g",
@@ -26,7 +26,7 @@ public class InstitutionController:ControllerBase
     }
 
     [HttpPost]
-    public IEnumerable<string> save( )
+    public IEnumerable<string> save()
     {
         return s;
     }

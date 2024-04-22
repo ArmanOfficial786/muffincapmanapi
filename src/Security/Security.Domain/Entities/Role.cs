@@ -1,23 +1,28 @@
-﻿using Microsoft.AspNetCore.Identity;
-
-namespace Security.Domain.Entities;
+﻿namespace Security.Domain.Entities;
 
 public class Role : IdentityRole<Guid>
 {
-    public Branch Branch { get; set; }
     public string Desc { get; set; }
     public string EntryBy { get; set; } = "";
     public DateTime EntryDate { get; set; } = DateTime.UtcNow;
     public DateTime FromDate { get; set; } = DateTime.UtcNow;
     public DateTime? ToDate { get; set; }
-    public List<User>? Users { get; set; } = [];
-    public List<RoleAppModulePermission> RoleModulePermissions { get; set; } = [];
-    public List<AppModule>? Modules { get; set; }
 
-    public Role(Branch branch, string name, string desc)
+    private readonly List<Agent> _agents = new();
+    [NotMapped]
+    public IReadOnlyCollection<Agent> agents => _agents.AsReadOnly();
+
+    private readonly List<Branch> _branches = new();
+    [NotMapped]
+    public IReadOnlyCollection<Branch> branches => _branches.AsReadOnly();
+
+    private readonly List<RoleModulePermission> _roleModulePermissions = new();
+    [NotMapped]
+    public IReadOnlyCollection<RoleModulePermission> RoleModulePermissions => _roleModulePermissions.AsReadOnly();
+
+    public Role(string name, string desc)
     {
         Name = name;
-        Branch = branch;
         Desc = desc;
     }
 

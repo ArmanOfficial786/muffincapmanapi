@@ -1,11 +1,12 @@
 ﻿using System.Data;
 using System.Data.Common;
-using Common.Domain.Entities;
+using System.Reflection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore;
-using Security.Domain.Entities;
+using Onboarding.Domain.Entities.PersonEntities;
 using Shared.Application.Interfaces;
+using Shared.Domain.Entities.BaseEntities;
+using Shared.Domain.Entities.CommonEntities;
 using SecApplication = Security.Domain.Entities.Application;
 
 namespace Shared.Infrastructure.Data;
@@ -24,50 +25,74 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
         _currentUserService = currentUserService;
     }
 
-    public DbSet<SecApplication> Applications => Set<SecApplication>();
-    public DbSet<AppModulePermission> Functions => Set<AppModulePermission>();
-    public DbSet<AppModule> Modules => Set<AppModule>();
-    public DbSet<RoleAppModulePermission> RoleModuleFunctions => Set<RoleAppModulePermission>();
-    public DbSet<UserAppModulePermission> UserModuleFunctions => Set<UserAppModulePermission>();
-
-    public override DbSet<Role> Roles => Set<Role>();
+    #region Security
     public override DbSet<User> Users => Set<User>();
+    public override DbSet<Role> Roles => Set<Role>();
+    public DbSet<SecApplication> Applications => Set<SecApplication>();
+    public DbSet<ModulePermission> ModulePermissions => Set<ModulePermission>();
+    public DbSet<Security.Domain.Entities.Module> Modules => Set<Security.Domain.Entities.Module>();
+    public DbSet<RoleModulePermission> RoleModulePermissions => Set<RoleModulePermission>();
+    public DbSet<UserModulePermission> UserModulePermissions => Set<UserModulePermission>();
     public DbSet<UserStatus> UserStatuses => Set<UserStatus>();
     public DbSet<LoginLog> LoginLogs => Set<LoginLog>();
+    #endregion
 
+    #region Address
+    public DbSet<Country> Countries => Set<Country>();
+    public DbSet<Municipality> Municipalities => Set<Municipality>();
+    public DbSet<Province> Provinces => Set<Province>();
+    #endregion
+
+    #region Lookup
+    public DbSet<InstitutionDesignation> InstitutionDesignations => Set<InstitutionDesignation>();
+    public DbSet<OccupationType> OccupationTypes => Set<OccupationType>();
+    public DbSet<DocumentType> DocumentTypes => Set<DocumentType>();
+    public DbSet<RelationType> RelationTypes => Set<RelationType>();
+    #endregion
+
+    #region Onboarding
+    public DbSet<UserRegistration> UserRegistrations => Set<UserRegistration>();
+    public DbSet<DirtyPerson> DirtyPersons => Set<DirtyPerson>();
+    public DbSet<DirtyPersonContact> DirtyPersonContacts => Set<DirtyPersonContact>();
+    public DbSet<DirtyPersonRelative> DirtyPersonRelatives => Set<DirtyPersonRelative>();
+    public DbSet<DirtyPersonDocument> DirtyPersonDocuments => Set<DirtyPersonDocument>();
+    public DbSet<DirtyPersonOccupation> DirtyPersonOccupations => Set<DirtyPersonOccupation>();
+    public DbSet<DirtyInstitution> DirtyInstitutions => Set<DirtyInstitution>();
+    public DbSet<DirtyInstitutionContact> DirtyInstitutionContacts => Set<DirtyInstitutionContact>();
+    public DbSet<DirtyInstitutionContactPerson> DirtyInstitutionContactPersons => Set<DirtyInstitutionContactPerson>();
+    public DbSet<DirtyInstitutionDocument> DirtyInstitutionDocuments => Set<DirtyInstitutionDocument>();
+    #endregion
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        optionsBuilder.UseSnakeCaseNamingConvention();
+    }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+        builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
-        builder.Entity<Role>().ToTable("roles").HasKey(m => m.Id);
-        builder.Entity<IdentityUserRole<Guid> >().ToTable("user_roles")
+        builder.Entity<IdentityUserRole<Guid>>().ToTable("user_roles", Schemas.Security)
                 .HasKey(m => new
-        {
-            m.UserId,
-            m.RoleId
-        });
-        builder.Entity<IdentityUserLogin<Guid>>().ToTable("user_logins").
-            HasKey(
+                {
+                    m.UserId,
+                    m.RoleId
+                });
+        builder.Entity<IdentityUserLogin<Guid>>().ToTable("user_logins", Schemas.Security)
+            .HasKey(
                 m => new { m.LoginProvider, m.ProviderKey });
-        builder.Entity<IdentityUserClaim<Guid> >().ToTable("user_claims").
-            HasKey(
-                m => m.Id);
-        builder.Entity<IdentityRoleClaim<Guid> >().ToTable("role_claims").
-            HasKey(
-                m => m.Id);
-        builder.Entity<IdentityUserToken<Guid> >().ToTable("user_tokens").
-            HasKey(
+        builder.Entity<IdentityUserClaim<Guid>>().ToTable("user_claims", Schemas.Security)
+            .HasKey(m => m.Id);
+        builder.Entity<IdentityRoleClaim<Guid>>().ToTable("role_claims", Schemas.Security)
+            .HasKey(m => m.Id);
+        builder.Entity<IdentityUserToken<Guid>>().ToTable("user_tokens", Schemas.Security)
+            .HasKey(
                 m => new { m.UserId, m.LoginProvider, m.Name });
         builder.Entity<SecApplication>()
             .HasIndex(x => x.Name)
             .IsUnique();
 
-        builder.Entity<AppModule>()
-            .HasOne(x => x.Application)
-            .WithMany(x => x.Modules)
-            .HasForeignKey(x => x.ApplicationId)
-            .OnDelete(DeleteBehavior.Restrict);
         builder.Entity<User>()
             .HasOne(x => x.Company)
             .WithMany()
@@ -76,25 +101,6 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
             .HasOne(x => x.User)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
-        builder.Entity<AppModule>()
-            .HasIndex(x => new { x.ApplicationId, x.Name })
-            .IsUnique();
-        builder.Entity<AppModule>().HasMany(x => x.Roles).WithMany(
-            y => y.Modules).UsingEntity(join => join.ToTable("RoleModule"));
-        builder.Entity<RoleAppModulePermission>()
-            .HasKey(sc => new
-            {
-                sc.RoleId,
-                sc.ModuleFunctionId
-            });
-
-        builder.Entity<UserAppModulePermission>()
-            .HasKey(sc => new
-                {
-                    sc.User,
-                    sc.ModulePermission
-                });
-
     }
 
     public void BeginTransaction()

@@ -1,11 +1,33 @@
-﻿using Common.Domain.Entities.AddressEntities;
-using Common.Domain.Entities.InstitutionEntities;
+﻿namespace Onboarding.Domain.Entities.InstitutionEntities;
 
-namespace Onboarding.Domain.Entities.InstitutionEntities;
-
-public class DirtyInstitution : Institution
+public class DirtyInstitution : BaseInstitution
 {
-    public DirtyInstitution(int id, string first, string boid, string? telno, string? pan, int countryId, int? provinceId, string? stateName, string? city, int? muncipalityId, int? wardNo, string? addressLine1, string? addressLine2, string? contactPerson, string contactPersonNumber, Country country, Municipality? muncipality, Province? province) : base(id, first, boid, telno, pan, countryId, provinceId, stateName, city, muncipalityId, wardNo, addressLine1, addressLine2, contactPerson, contactPersonNumber, country, muncipality, province)
+
+    private readonly List<DirtyInstitutionAddress> _institutionAddresses = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<DirtyInstitutionAddress> InstitutionAddresses => _institutionAddresses.AsReadOnly();
+
+    private readonly List<DirtyInstitutionContact> _institutionContacts = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<DirtyInstitutionContact> InstitutionContacts => _institutionContacts.AsReadOnly();
+
+    private readonly List<DirtyInstitutionContactPerson> _institutionContactPersons = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<DirtyInstitutionContactPerson> InstitutionContactPersons=> _institutionContactPersons.AsReadOnly();
+
+    private readonly List<DirtyInstitutionDocument> _institutionDocuments= new();
+
+    [NotMapped]
+    public IReadOnlyCollection<DirtyInstitutionDocument> InstitutionDocuments => _institutionDocuments.AsReadOnly();
+
+    public DirtyInstitution(string name, string boid, string? telno, string? pan)
+        : base(name, boid, telno, pan)
     {
     }
+
+#pragma warning disable CS8618
+    private DirtyInstitution() { }
 }

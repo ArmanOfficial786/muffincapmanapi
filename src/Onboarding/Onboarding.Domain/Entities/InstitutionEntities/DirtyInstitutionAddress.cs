@@ -1,9 +1,22 @@
-﻿using Common.Domain.Entities.AddressEntities;
-using Common.Domain.Entities.InstitutionEntities;
+﻿namespace Onboarding.Domain.Entities.InstitutionEntities;
 
-namespace Onboarding.Domain.Entities.InstitutionEntities;
-
-#pragma warning disable S2094
-public class DirtyInstitutionAddress : InstitutionAddress
+public class DirtyInstitutionAddress : BaseAddress
 {
+    public DirtyInstitutionAddress(
+        AddressType addressType,
+        Country country,
+        Province? province,
+        string? stateName,
+        string? city,
+        Municipality? municipality,
+        int? wardNo,
+        string addressLine1,
+        string? addressLine2
+    )
+    : base(addressType, country, province, stateName, city, municipality, wardNo, addressLine1, addressLine2)
+    {
+    }
+
+#pragma warning disable CS8618
+    private DirtyInstitutionAddress() { }
 }

@@ -31,7 +31,7 @@ public class BankController : ControllerBase
     {
         return Summaries;
     }
-    
+
     [HttpDelete(Name = "DeleteBank ")]
     public IEnumerable<string> Delete()
     {

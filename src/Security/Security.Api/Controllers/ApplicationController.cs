@@ -14,12 +14,12 @@ public class ApplicationController : ControllerBase
     public ApplicationController()
     {
 
-    } 
+    }
     [HttpGet]
     public IEnumerable<string> Get()
     {
         return s;
-    } 
+    }
 
 
 }

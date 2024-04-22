@@ -1,68 +1,30 @@
-﻿using Common.Domain.Entities.AddressEntities;
+﻿namespace Common.Domain.Entities.InstitutionEntities;
 
-namespace Common.Domain.Entities.InstitutionEntities;
-
-public class Institution
+public class Institution : BaseInstitution
 {
-    public int Id { get; set; }
+    private readonly List<InstitutionAddress> _institutionAddresses = new();
 
-    public string First { get; set; }
+    [NotMapped]
+    public IReadOnlyCollection<InstitutionAddress> InstitutionAddresses => _institutionAddresses.AsReadOnly();
 
-    public string Boid { get; set; } 
-    public string First { get; set; }  
+    private readonly List<InstitutionContact> _institutionContacts = new();
 
-    public string Boid { get; set; } 
->>>>>>>>> Temporary merge branch 2
+    [NotMapped]
+    public IReadOnlyCollection<InstitutionContact> InstitutionContacts => _institutionContacts.AsReadOnly();
 
-    public string? Telno { get; set; }
+    private readonly List<InstitutionContactPerson> _institutionContactPersons = new();
 
-    public string? Pan { get; set; }
+    [NotMapped]
+    public IReadOnlyCollection<InstitutionContactPerson> InstitutionContactPersons => _institutionContactPersons.AsReadOnly();
 
-    public int CountryId { get; set; }
+    private readonly List<InstitutionDocument> _institutionDocuments = new();
 
-    public int? ProvinceId { get; set; }
+    [NotMapped]
+    public IReadOnlyCollection<InstitutionDocument> InstitutionDocuments => _institutionDocuments.AsReadOnly();
 
-    public string? StateName { get; set; }
-
-    public string? City { get; set; }
-
-    public int? MuncipalityId { get; set; }
-
-    public int? WardNo { get; set; }
-
-    public string? AddressLine1 { get; set; }
-
-    public string ContactPersonNumber { get; set; }
-    public string? ContactPerson { get; set; }
-
-<<<<<<<<< Temporary merge branch 1
-    public string ContactPersonNumber { get; set; }
-
-    public virtual Country Country { get; set; }
-
-    public virtual Municipality? Muncipality { get; set; }
-
-    public virtual Province? Province { get; set; }
-
-    public Institution(int id, string first, string boid, string? telno, string? pan, int countryId, int? provinceId, string? stateName, string? city, int? muncipalityId, int? wardNo, string? addressLine1, string? addressLine2, string? contactPerson, string contactPersonNumber, Country country, Municipality? muncipality, Province? province)
+    public Institution(string name, string boid, string? telno, string? pan)
+        : base(name, boid, telno, pan)
     {
-        Id = id;
-        First = first;
-        Boid = boid;
-        Telno = telno;
-        Pan = pan;
-        CountryId = countryId;
-        ProvinceId = provinceId;
-        StateName = stateName;
-        City = city;
-        MuncipalityId = muncipalityId;
-        WardNo = wardNo;
-        AddressLine1 = addressLine1;
-        AddressLine2 = addressLine2;
-        ContactPerson = contactPerson;
-        ContactPersonNumber = contactPersonNumber;
-        Country = country;
-        Muncipality = muncipality;
-        Province = province;
     }
+    private Institution() { }
 }

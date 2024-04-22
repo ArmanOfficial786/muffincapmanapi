@@ -1,16 +1,33 @@
 ﻿namespace Security.Domain.Entities;
 
-public class AppModule(Application application, string applicationId, string name, string description, DateTime fromDate, string menuId)
+public class Module
 {
-    public Guid Id { get; set; }
-    public string Name { get; set; } = name;
-    public string Description { get; set; } = description;
-    public DateTime FromDate { get; set; } = fromDate;
-    public DateTime? ToDate { get; set; }
-    public Guid ApplicationId { get; set; } = Guid.Parse(applicationId);
-    public Application Application { get; set; } = application;
-    public List<AppModulePermission>? AppModulePermissions { get; set; }
-    public Guid? MenuId { get; set; } = Guid.Parse(menuId);
-    public Menu? Menu { get; set; }
-    public List<Role>? Roles { get; set; }
+    public Guid Id { get; private set; }
+    public Guid ApplicationId { get; private set; }
+    public Application Application { get; private set; }
+    public string Name { get; private set; }
+    public string Description { get; private set; }
+    public DateTime FromDate { get; private set; }
+    public DateTime? ToDate { get; private set; }
+    public Guid? MenuId { get; private set; }
+    public Menu? Menu { get; private set; }
+
+    private readonly List<Role> _roles = new();
+    [NotMapped]
+    public IReadOnlyCollection<Role> Roles => _roles.AsReadOnly();
+
+    private readonly List<ModulePermission> _ModulePermissions = new();
+    [NotMapped]
+    public IReadOnlyCollection<ModulePermission> ModulePermissions => _ModulePermissions.AsReadOnly();
+
+    private Module(Application application, string name, string description, DateTime fromDate)
+    {
+        Application = application;
+        Name = name;
+        Description = description;
+        FromDate = fromDate;
+    }
+
+#pragma warning disable CS8618
+    private Module() { }
 }

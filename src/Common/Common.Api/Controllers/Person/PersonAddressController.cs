@@ -1,9 +1,9 @@
-﻿ 
+﻿
 namespace Common.Api.Controllers.Person;
 [ApiController]
 [Route("common/[controller]")]
 [Authorize]
-public  class PersonAddressController:ControllerBase
+public class PersonAddressController : ControllerBase
 {
 
     private static readonly string[] s = new[]
@@ -18,12 +18,12 @@ public  class PersonAddressController:ControllerBase
     public IEnumerable<string> SavePersonAddress()
     {
         return s;
-    } 
+    }
     [HttpPut]
     public IEnumerable<string> UpdatePersonAddress()
     {
         return s;
-    } 
+    }
     [HttpGet]
     public IEnumerable<string> GetPersonAddress()
     {

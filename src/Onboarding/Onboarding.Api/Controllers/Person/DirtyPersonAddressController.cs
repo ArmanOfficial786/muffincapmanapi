@@ -1,9 +1,8 @@
-﻿ 
-namespace Common.Api.Controllers.Person;
+﻿namespace Onboarding.Api.Controllers.Person;
 [ApiController]
 [Route("onboarding/[controller]")]
 [Authorize]
-public  class DirtyPersonAddressController:ControllerBase
+public class DirtyPersonAddressController : ControllerBase
 {
 
     private static readonly string[] s = new[]
@@ -18,12 +17,12 @@ public  class DirtyPersonAddressController:ControllerBase
     public IEnumerable<string> SavePersonAddress()
     {
         return s;
-    } 
+    }
     [HttpPut]
     public IEnumerable<string> UpdatePersonAddress()
     {
         return s;
-    } 
+    }
     [HttpGet]
     public IEnumerable<string> GetPersonAddress()
     {

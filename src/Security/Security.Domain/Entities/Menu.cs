@@ -1,25 +1,41 @@
 ﻿namespace Security.Domain.Entities;
-public class Menu(
-    AppModule module,
-    string menuText,
-    string toolTip,
-    int orderNo,
-    string? url,
-    Menu? parent,
-    string? icon,
-    string? color,
-    bool active = true
-)
+public class Menu
 {
-    public AppModule Module { get; set; } = module;
-    public Guid Id { get; set; } = Guid.NewGuid();
-    public string MenuText { get; set; } = menuText;
-    public string ToolTip { get; set; } = toolTip;
-    public int OrderNo { get; set; } = orderNo;
-    public string? Url { get; set; } = url;
-    public Menu? Parent { get; set; } = parent;
-    public string? Icon { get; set; } = icon;
-    public string? Color { get; set; } = color;
-    public bool Active { get; set; } = active;
-    public List<Menu>? Children { get; set; }
+    public Module Module { get; private set; }
+    public Guid Id { get; private set; } = Guid.NewGuid();
+    public string MenuText { get; private set; }
+    public string ToolTip { get; private set; }
+    public int OrderNo { get; private set; }
+    public string? Url { get; private set; }
+    public Menu? Parent { get; private set; }
+    public string? Icon { get; private set; }
+    public string? Color { get; private set; }
+    public bool Active { get; private set; }
+    public List<Menu>? Children { get; private set; }
+
+    public Menu(
+        Module module,
+        string menuText,
+        string toolTip,
+        int orderNo,
+        string? url,
+        Menu? parent,
+        string? icon,
+        string? color,
+        bool active = true
+)
+    {
+        Module = module;
+        MenuText = menuText;
+        ToolTip = toolTip;
+        OrderNo = orderNo;
+        Url = url;
+        Parent = parent;
+        Icon = icon;
+        Color = color;
+        Active = active;
+    }
+
+#pragma warning disable CS8618
+    private Menu() { }
 }

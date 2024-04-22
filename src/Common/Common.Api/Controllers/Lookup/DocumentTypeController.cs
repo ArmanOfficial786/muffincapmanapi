@@ -25,7 +25,7 @@ public class DocumentTypeController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public IEnumerable<string> Get( int id)
+    public IEnumerable<string> Get(int id)
     {
         return s;
     }

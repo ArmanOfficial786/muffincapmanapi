@@ -3,7 +3,7 @@
 [ApiController]
 [Route("common/[controller]")]
 [Authorize]
-public class InstitutionContactPersonInfoController:ControllerBase
+public class InstitutionContactPersonInfoController : ControllerBase
 {
     private static readonly string[] s = new[]{
     "3","j","h","g",

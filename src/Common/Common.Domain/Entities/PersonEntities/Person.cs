@@ -1,110 +1,49 @@
-﻿using Common.Domain.Entities.AddressEntities;
-using System.ComponentModel.DataAnnotations.Schema;
-using Common.Domain.Enums;
+﻿namespace Common.Domain.Entities.PersonEntities;
 
-namespace Common.Domain.Entities.PersonEntities;
-
-public class Person
+public class Person : BasePerson
 {
-    public Guid Id { get; set; }
 
-    public string? Photo { get; set; }
 
-    public string FirstName { get; set; }  
+    public virtual ICollection<PersonContact> ContactInfos { get; set; } = new List<PersonContact>();
 
-    public string MiddleName { get; set; }  
+    public virtual ICollection<PersonBankAccount> BankAccounts { get; set; } = new List<PersonBankAccount>();
 
-    public string LastName { get; set; }
+    public ICollection<PersonAddress> Addresses { get; set; } = new List<PersonAddress>();
 
-    public GenderType Gender { get; set; }
-    public DateOnly? Dob { get; set; }
-
-    public string? Boid { get; set; }
-      
+    public virtual ICollection<PersonRelative> Relatives { get; set; } = new List<PersonRelative>();
 
     //readonly
-
-    private readonly List<PersonContactInfo> _contactInfos = new();
-    [NotMapped]
-    public IReadOnlyCollection<PersonContactInfo> contactInfo => _contactInfos.AsReadOnly();
-
-    private readonly List<PersonBankAccount> _bankAccounts = new();
-    [NotMapped]
-    public IReadOnlyCollection<PersonBankAccount> bankAccount => _bankAccounts.AsReadOnly();
-
-
-    private readonly List<PersonAddress> _addresses = new();
-    [NotMapped]
-    public IReadOnlyCollection<PersonAddress> address => _addresses.AsReadOnly();
-
-
-    private readonly List<PersonOccupation> _occupations = new();
+    private readonly List<PersonOccupation> _occupation = new();
 
     [NotMapped]
-    public IReadOnlyCollection<PersonOccupation> occupation => _occupations.AsReadOnly();
-
-    private readonly List<Relative> _relatives = new();
+    public IReadOnlyCollection<PersonOccupation> Occupations => _occupation.AsReadOnly();
+    private readonly List<PersonDocument> _document = new();
 
     [NotMapped]
-    public IReadOnlyCollection<Relative> relative => _relatives.AsReadOnly();
-
-    public Person(Guid id, string? photo, string firstName, string middleName, string lastName, GenderType gender, DateOnly? dob, string? boid)
+    public IReadOnlyCollection<PersonDocument> Documents => _document.AsReadOnly();
+#pragma warning disable CS8618
+    private Person() { }
+    public Person(  string firstName, string middleName, string lastName, Gender gender, DateOnly? dob, string? photo, string? boid)
+        : base( firstName, middleName, lastName, gender, dob, photo, boid)
     {
-        Id = id;
-        Photo = photo;
-        FirstName = firstName;
-        MiddleName = middleName;
-        LastName = lastName;
-        Gender = gender;
-        Dob = dob;
-        Boid = boid;
+
     }
 
     public void AddAddress(PersonAddress address)
     {
-        _addresses.Add(address);
-    }
-    public void RemoveAddress(PersonAddress address)
-    {
-        address.ToDate = DateTime.UtcNow; 
+        Addresses.Add(address);
     }
 
     public void AddOccupation(PersonOccupation Occupations)
     {
-        _occupations.Add(Occupations);
+        _occupation.Add(Occupations);
     }
 
-    public void RemoveOccupation(PersonOccupation occupation)
+    public void RemoveOccupation(PersonOccupation Occupations)
     {
-        occupation.ToDate = DateTime.UtcNow; 
-    }
-    public void AddContactInfos(PersonContactInfo ContactInfo)
-    {
-        _contactInfos.Add(ContactInfo);
+        _occupation.Remove(Occupations);
     }
 
-    public void RemoveContactInfos(PersonContactInfo contactInfo)
-    {
-        contactInfo.ToDate = DateTime.UtcNow;
-    } 
-    public void AddBankAccounts(PersonBankAccount bankAccounts)
-    {
-        _bankAccounts.Add(bankAccounts);
-    }
-
-    public void RemoveBankAccounts(PersonBankAccount bankAccounts)
-    {
-        bankAccounts.ToDate = DateTime.UtcNow; 
-    }
-    public void AddRelatives(Relative Relatives)
-    {
-        _relatives.Add(Relatives);
-    }
-
-    public void RemoveRelatives(Relative relative)
-    {
-        relative.ToDate = DateTime.UtcNow; 
-    }
 
 
 }

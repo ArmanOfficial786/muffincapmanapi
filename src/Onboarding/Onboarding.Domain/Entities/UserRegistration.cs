@@ -3,16 +3,13 @@
 public class UserRegistration : AuditableEntity
 {
     public long SubmissionNo { get; set; }
-
+    [MaxLength(16)]
     public string Boid { get; set; } = null!;
 
-    public string OtpType { get; set; } = null!;
+    public OtpType OtpType { get; set; } 
 
+    [MaxLength(320)]
     public string? OtpContact { get; set; }
-
-    public Guid? PersonId { get; set; }
-
-    public Guid? InstitutionId { get; set; }
 
     public int? ReferrerTypeId { get; set; }
 

@@ -1,8 +1,8 @@
-﻿namespace Common.Api.Controllers;
+﻿namespace Onboarding.Api.Controllers.Person;
 [ApiController]
 [Route("onboarding/[controller]")]
 [Authorize]
-public  class DirtyPersonController:ControllerBase
+public class DirtyPersonController : ControllerBase
 {
 
     private static readonly string[] Summaries = new[]

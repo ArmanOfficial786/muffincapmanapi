@@ -2,17 +2,14 @@
 
 public class Application
 {
-    public Guid Id { get; set; }
-    public string Name { get; set; }
-    public string Desc { get; set; }
+    public Guid Id { get; private set; }
+    public string Name { get; private set; }
+    public string Desc { get; private set; }
 
-    public List<AppModule>? Modules { get; set; }
-    public Application(string id, string name, string desc)
-    {
-        Id = Guid.Parse(id);
-        Name = name;
-        Desc = desc;
-    }
+    private readonly List<Module> _modules = new();
+    [NotMapped]
+    public IReadOnlyCollection<Module> Modules => _modules.AsReadOnly();
+
     public Application(string name, string desc)
     {
         Name = name;

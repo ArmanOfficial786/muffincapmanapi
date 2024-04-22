@@ -1,7 +1,7 @@
-﻿ 
+﻿
 
-namespace Common.Api.Controllers.Person; 
- 
+namespace Common.Api.Controllers.Person;
+
 [ApiController]
 [Route("common/[controller]")]
 [Authorize]

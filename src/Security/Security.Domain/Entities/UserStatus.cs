@@ -1,10 +1,19 @@
 ﻿namespace Security.Domain.Entities;
 
-public class UserStatus(User user, string remarks)
+public class UserStatus
 {
-    public User User { get; set; } = user;
+    public Guid Id { get; private set; }
+    public User User { get; private set; }
+    public DateTime FromDate { get; private set; } = DateTime.UtcNow;
+    public DateTime ToDate { get; private set; }
+    public string Remarks { get; private set; }
 
-    public DateTime FromDate { get; set; } = DateTime.UtcNow;
-    public DateTime ToDate { get; set; }
-    public string Remarks { get; set; } = remarks;
+    public UserStatus(User user, string remarks)
+    {
+        User = user;
+        Remarks = remarks;
+    }
+
+#pragma warning disable CS8618
+    private UserStatus() { }
 }

@@ -25,6 +25,6 @@ public class LoginLogController : ControllerBase
     public IEnumerable<string> save()
     {
         return s;
-    } 
+    }
 }
 
