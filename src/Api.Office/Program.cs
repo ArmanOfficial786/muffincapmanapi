@@ -1,4 +1,5 @@
 ﻿using Api.Office.Configuration;
+using Security.Application;
 using Shared.Infrastructure;
 using Common.Application;
 namespace Api.Office;
@@ -15,6 +16,7 @@ public static class Program
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
+        builder.Services.AddSecurity();
         builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddInfrastructure(builder.Configuration);
 
@@ -33,7 +35,6 @@ public static class Program
 
         app.UseAuthentication();
         app.UseAuthorization();
-
 
         app.MapControllers();
 

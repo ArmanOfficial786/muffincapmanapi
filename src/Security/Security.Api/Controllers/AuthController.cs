@@ -6,7 +6,6 @@ namespace Security.Api.Controllers;
 
 [ApiController]
 [Route("security/[controller]")]
-[Authorize]
 public class AuthController : ControllerBase
 {
     private readonly IAuthService _authService;
@@ -15,7 +14,7 @@ public class AuthController : ControllerBase
         _authService = authService;
     }
 
-    [HttpPost]
+    [HttpPost("login")]
     public async Task<ActionResult<AuthResponse>> Login(string username, string password)
     {
         var result = await _authService.Login(username, password);

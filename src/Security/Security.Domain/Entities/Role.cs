@@ -8,14 +8,6 @@ public class Role : IdentityRole<Guid>
     public DateTime FromDate { get; set; } = DateTime.UtcNow;
     public DateTime? ToDate { get; set; }
 
-    private readonly List<Agent> _agents = new();
-    [NotMapped]
-    public IReadOnlyCollection<Agent> agents => _agents.AsReadOnly();
-
-    private readonly List<Branch> _branches = new();
-    [NotMapped]
-    public IReadOnlyCollection<Branch> branches => _branches.AsReadOnly();
-
     private readonly List<RoleModulePermission> _roleModulePermissions = new();
     [NotMapped]
     public IReadOnlyCollection<RoleModulePermission> RoleModulePermissions => _roleModulePermissions.AsReadOnly();
