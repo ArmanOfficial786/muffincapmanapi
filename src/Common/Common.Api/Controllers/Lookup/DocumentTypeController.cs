@@ -1,8 +1,4 @@
-﻿using Common.Application.Commands.Lookup;
-using Common.Application.Queries.Lookup;
-using MediatR;
-
-namespace Common.Api.Controllers.Lookup;
+﻿namespace Common.Api.Controllers.Lookup;
 
 [ApiController]
 [Route("lookup/[controller]")]

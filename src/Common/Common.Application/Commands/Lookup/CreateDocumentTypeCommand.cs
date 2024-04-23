@@ -1,6 +1,4 @@
-﻿using Common.Application.Queries.Lookup;
-using MediatR;
-
+﻿
 namespace Common.Application.Commands.Lookup;
 public class CreateDocumentTypeCommand : IRequest<LookupViewModel>
 {

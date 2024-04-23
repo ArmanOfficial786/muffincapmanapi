@@ -1,11 +1,4 @@
-﻿using AutoMapper;
-using AutoMapper.QueryableExtensions;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
-using Shared.Application.Interfaces;
-using Shared.Domain.Entities.LookupEntities;
-
-namespace Common.Application.Queries.Lookup;
+﻿namespace Common.Application.Queries.Lookup;
 
 public record GetDocuementTypesQuery : IRequest<List<LookupViewModel>>;
 
