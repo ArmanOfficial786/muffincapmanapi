@@ -7,4 +7,5 @@ public interface ICurrentUserService
     Guid UserId { get; }
     string UserName { get; }
     UserInfo UserInfo { get; }
+    int? CompanyId { get; }
 }

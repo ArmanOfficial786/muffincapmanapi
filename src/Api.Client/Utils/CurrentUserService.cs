@@ -12,6 +12,7 @@ public class CurrentUserService : ICurrentUserService
         _httpContextAccessor = httpContextAccessor;
     }
     public Guid UserId => Guid.Parse(GetClaimValue("UserId"));
+    public int? CompanyId => null;
     public string UserName => GetClaimValue("UserName");
 
     // public UserInfo UserInfo => !string.IsNullOrEmpty(GetClaimValue("LoginInfo")) ? EncryptionHelper.Decrypt<UserInfo>(GetClaimValue("LoginInfo")) : null;

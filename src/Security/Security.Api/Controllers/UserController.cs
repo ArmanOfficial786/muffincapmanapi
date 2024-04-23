@@ -1,40 +1,40 @@
-﻿namespace Security.Api.Controllers;
+﻿using MediatR;
+using Security.Application.ViewModels;
+using Shared.Domain.DTOs;
+
+namespace Security.Api.Controllers;
 [ApiController]
 [Route("security/[controller]")]
-[Authorize]
 public class UserController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-    };
+    private readonly ISender _sender;
 
-
-    public UserController()
+    public UserController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpGet]
-    public IEnumerable<string> Get()
+    public IActionResult Get()
     {
-        return s;
+        return Ok();
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public ActionResult<Response<UserViewModel>> save()
     {
-        return s;
+        return Created("", new Response<UserViewModel>());
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public IActionResult Update()
     {
-        return s;
+        return Ok();
     }
     [HttpDelete]
-    public IEnumerable<string> Delete()
+    public IActionResult Delete()
     {
-        return s;
+        return Ok();
     }
 }
 

@@ -3,12 +3,12 @@
 namespace Security.Application.ViewModels;
 public record AuthResponse
 {
-    public User? User { get; init; }
+    public AuthUser? User { get; init; }
     public string? Token { get; init; }
     public bool Success { get; init; }
     public string? Message { get; init; }
 
-    public static AuthResponse SuccessResponse(User user, string token)
+    public static AuthResponse SuccessResponse(AuthUser user, string token)
     {
         return new()
         {
@@ -28,12 +28,12 @@ public record AuthResponse
     }
 }
 
-public record User
+public record AuthUser
 {
     public string? Name { get; init; }
     public string? Email { get; init; }
     public string? UserName { get; init; }
-    public User(string? name, string? email, string? userName)
+    public AuthUser(string? name, string? email, string? userName)
     {
         Name = name;
         Email = email;

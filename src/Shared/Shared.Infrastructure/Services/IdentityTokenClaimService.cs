@@ -31,6 +31,7 @@ public class IdentityTokenClaimService : ITokenClaimsService
         claims.Add(new Claim("UserId", user.Id.ToString()));
         claims.Add(new Claim("UserName", user.Email ?? string.Empty));
         claims.Add(new Claim("Name", user.FullName ?? string.Empty));
+        claims.Add(new Claim("Company", user.Company.Id.ToString()));
 
         foreach (var role in roles)
         {
