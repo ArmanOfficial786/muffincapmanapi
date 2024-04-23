@@ -22,7 +22,7 @@ public class Agent
     [NotMapped]
     public IReadOnlyCollection<AgentRole> AgentRoles => _agentRoles.AsReadOnly();
 
-    public Agent(string engName, string nepName, string engAddress, string nepAddress, string pan, string regNo)
+    public Agent(string engName, string nepName, string engAddress, string nepAddress, string pan, string regNo, bool isparent)
     {
         EngName = engName;
         NepName = nepName;
@@ -30,5 +30,6 @@ public class Agent
         NepAddress = nepAddress;
         Pan = pan;
         RegNo = regNo;
+        IsParent = isparent;
     }
 }

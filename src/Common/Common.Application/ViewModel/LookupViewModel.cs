@@ -2,7 +2,7 @@
 using AutoMapper;
 using Shared.Domain.Entities.LookupEntities;
 
-namespace Common.Application.Queries.Lookup;
+namespace Common.Application.ViewModel;
 
 public record LookupViewModel
 {

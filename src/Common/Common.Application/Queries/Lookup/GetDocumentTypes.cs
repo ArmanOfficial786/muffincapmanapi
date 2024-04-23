@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Common.Application.ViewModel;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Shared.Application.Interfaces;

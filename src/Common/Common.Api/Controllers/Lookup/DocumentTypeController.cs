@@ -1,5 +1,6 @@
-﻿using Common.Application.Commands.Lookup;
+﻿using Common.Application.Commands.LookupCommands.CreateDocumentType;
 using Common.Application.Queries.Lookup;
+using Common.Application.ViewModel;
 using MediatR;
 
 namespace Common.Api.Controllers.Lookup;

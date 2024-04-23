@@ -1,4 +1,9 @@
 ﻿
+using MediatR;
+using Security.Application.Commands.AgentCommands.CreateAgent;
+using Security.Application.ViewModels;
+using Shared.Domain.DTOs;
+
 namespace Security.Api.Controllers;
 
 [ApiController]
@@ -6,19 +11,22 @@ namespace Security.Api.Controllers;
 [Authorize]
 public class AgentController : ControllerBase
 {
+    private readonly ISender _sender;
 
     private static readonly string[] s = new[]
     {
         "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
     };
-    public AgentController()
+    public AgentController(ISender sender)
     {
-
+        _sender = sender;
     }
+
     [HttpPost]
-    public IEnumerable<string> SaveAgent()
+    public async Task<ActionResult<Response<AgentVM>>> SaveAgent(CreateAgentCommand request)
     {
-        return s;
+        Response<AgentVM> response = await _sender.Send(request);
+        return response.Success ? Created("", response) : response;
     }
     [HttpPut]
     public IEnumerable<string> UpdateAgent()

@@ -1,10 +1,10 @@
 ﻿using AutoMapper;
-using Common.Application.Queries.Lookup;
+using Common.Application.ViewModel;
 using MediatR;
 using Shared.Application.Interfaces;
 using Shared.Domain.Entities.LookupEntities;
 
-namespace Common.Application.Commands.Lookup;
+namespace Common.Application.Commands.LookupCommands.CreateDocumentType;
 public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateDocumentTypeCommand, LookupViewModel>
 {
     private readonly IUnitOfWork _unitOfWork;
