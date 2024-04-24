@@ -121,12 +121,11 @@ public class GenericRepository<T> : IRepository<T> where T : class
             return await query.Select(selector).ToListAsync();
         }
     }
-    public IQueryable<T> GetAll()
-    {
-#pragma warning disable CS8603, CS8625
-        return GetAll(x => true, null, null);
-    }
-    public IQueryable<T> GetAll(Expression<Func<T, bool>> filter, Func<IQueryable<T>, IOrderedQueryable<T>> orderBy, params Expression<Func<T, object>>[] includes)
+    public IQueryable<T> GetAll(
+        Expression<Func<T, bool>>? filter = null,
+        Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
+        params Expression<Func<T, object>>[] includes
+    )
     {
         IQueryable<T> query = dbSet;
 

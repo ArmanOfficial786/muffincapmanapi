@@ -26,4 +26,19 @@ public class Role : IdentityRole<Guid>
         Desc = desc;
     }
 
+    public void AddRoleModulePermission(RoleModulePermission permission)
+    {
+        _roleModulePermissions.Add(permission);
+    }
+
+    public void AddToBranch(Branch branch)
+    {
+        _branches.Add(branch);
+    }
+
+    public void AddAgentToRole(Agent agent)
+    {
+        _agents.Add(agent);
+    }
+
 }

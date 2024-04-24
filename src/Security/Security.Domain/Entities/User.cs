@@ -29,9 +29,17 @@ public class User : IdentityUser<Guid>
     public List<UserModulePermission> UserModulePermissions { get; set; } = [];
     public Company Company { get; set; }
 
-    public User(Company company, string id, string userName, string email, User entryBy)
+    public User(
+        Company company,
+        string userName,
+        string firstName,
+        string? middleName,
+        string lastName,
+        string email,
+        User? entryBy
+    )
     {
-        Id = Guid.Parse(id);
+        Id = Guid.NewGuid();
         UserName = userName;
         Company = company;
         EntryBy = entryBy;

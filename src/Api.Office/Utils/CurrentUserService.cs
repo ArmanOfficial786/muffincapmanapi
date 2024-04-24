@@ -13,6 +13,7 @@ public class CurrentUserService : ICurrentUserService
     }
     public Guid UserId => Guid.Parse(GetClaimValue("UserId"));
     public string UserName => GetClaimValue("UserName");
+    public int? CompanyId => int.Parse(GetClaimValue("CompanyId"));
 
     // public UserInfo UserInfo => !string.IsNullOrEmpty(GetClaimValue("LoginInfo")) ? EncryptionHelper.Decrypt<UserInfo>(GetClaimValue("LoginInfo")) : null;
     public UserInfo UserInfo => new(UserId, UserName, GetClaimValue("Name"));

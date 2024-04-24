@@ -3,7 +3,7 @@ using Security.Application.Interfaces;
 using Security.Domain.Entities;
 using Shared.Application.Interfaces;
 using AuthResponse = Security.Application.ViewModels.AuthResponse;
-using UserVM = Security.Application.ViewModels.User;
+using UserVM = Security.Application.ViewModels.AuthUser;
 
 namespace Security.Application.Services;
 
