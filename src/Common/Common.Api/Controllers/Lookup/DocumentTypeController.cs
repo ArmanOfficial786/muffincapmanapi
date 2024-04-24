@@ -18,7 +18,7 @@ public class DocumentTypeController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<List<LookupViewModel>>> Get()
     {
-        return await _sender.Send(new GetDocuementTypesQuery());
+        return await _sender.Send(new GetDocumentTypesQuery());
     }
 
     [HttpGet("{id}")]

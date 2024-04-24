@@ -1,8 +1,8 @@
 ﻿namespace Common.Application.Queries.Lookup;
 
-public record GetDocuementTypesQuery : IRequest<List<LookupViewModel>>;
+public record GetDocumentTypesQuery : IRequest<List<LookupViewModel>>;
 
-public class GetDocumentTypesQueryHandler : IRequestHandler<GetDocuementTypesQuery, List<LookupViewModel>>
+public class GetDocumentTypesQueryHandler : IRequestHandler<GetDocumentTypesQuery, List<LookupViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -12,7 +12,7 @@ public class GetDocumentTypesQueryHandler : IRequestHandler<GetDocuementTypesQue
         _mapper = mapper;
     }
 
-    public async Task<List<LookupViewModel>> Handle(GetDocuementTypesQuery request, CancellationToken cancellationToken)
+    public async Task<List<LookupViewModel>> Handle(GetDocumentTypesQuery request, CancellationToken cancellationToken)
     {
         var repo = _unitOfWork.Repository<DocumentType>();
         return await repo.GetAll().ProjectTo<LookupViewModel>(_mapper.ConfigurationProvider).ToListAsync();

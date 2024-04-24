@@ -13,11 +13,5 @@ public class CountryController : ControllerBase
     public async Task<ActionResult<List<CountryViewModel>>> GetCountry()
     {
         return await _sender.Send(new GetCountriesQuery());
-    }
-
-    //[HttpGet("{id}")]
-    //public async Task<ActionResult<CountryViewModel>> GetCountryById(int id)
-    //{
-    //    return await _sender.Send(new GetCountryByIdQuery());
-    //}
+    } 
 }

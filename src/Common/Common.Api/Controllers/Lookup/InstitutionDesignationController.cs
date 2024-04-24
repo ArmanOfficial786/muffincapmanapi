@@ -1,25 +1,24 @@
-﻿
-namespace Common.Api.Controllers.Institution;
-
+﻿namespace Common.Api.Controllers.Lookup;
 [ApiController]
-[Route("common/[controller]")]
-[Authorize]
+[Route("lookup/[controller]")]
+//[Authorize]
 public class InstitutionDesignationController : ControllerBase
 {
+    private readonly ISender _sender;
     private static readonly string[] s = new[]{
     "3","j","h","g",
     };
 
 
-    public InstitutionDesignationController()
+    public InstitutionDesignationController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpGet]
-    public IEnumerable<string> Get()
+    public async Task<ActionResult<List<InstitutionDesignationViewModel>>> Get()
     {
-        return s;
+        return await _sender.Send(new GetInstitutionDesignationQuery());
     }
 
     [HttpPost]

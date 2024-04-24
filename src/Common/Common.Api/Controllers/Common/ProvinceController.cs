@@ -16,4 +16,10 @@ public class ProvinceController:ControllerBase
     {
         return await _sender.Send(new GetProvinceQuery());
     }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<List<ProvinceViewModel>>> GetProvinceByID(int id)
+    {
+        return await _sender.Send(new GetProvinceByIdQuery(id));
+    }
 }
