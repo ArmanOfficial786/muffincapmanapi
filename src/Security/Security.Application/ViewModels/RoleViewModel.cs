@@ -2,13 +2,18 @@
 using Security.Domain.Entities;
 
 namespace Security.Application.ViewModels;
-public record RoleVM
+public class RoleViewModel
 {
     public Guid Id { get; init; }
     public string Name { get; init; }
     public string Desc { get; init; }
 
-    public RoleVM(string name, string desc)
+#pragma warning disable CS8618
+    public RoleViewModel()
+    {
+    }
+
+    public RoleViewModel(string name, string desc)
     {
         Name = name;
         Desc = desc;
@@ -16,9 +21,9 @@ public record RoleVM
 
     private class Mapping : Profile
     {
-        public Mapping() 
+        public Mapping()
         {
-            CreateMap<Role,  RoleVM>();
+            CreateMap<Role, RoleViewModel>();
         }
     }
 

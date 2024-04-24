@@ -36,4 +36,9 @@ public class Role : IdentityRole<Guid>
         _branches.Add(branch);
     }
 
+    public void AddAgentToRole(Agent agent)
+    {
+        _agents.Add(agent);
+    }
+
 }

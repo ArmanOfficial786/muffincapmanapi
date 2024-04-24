@@ -8,7 +8,7 @@ using Shared.Domain.Constants;
 using Shared.Domain.DTOs;
 
 namespace Security.Application.Commands.RoleCommands.CreateRole;
-public class CreateRoleCommandHandler : IRequestHandler<CreateRoleCommand, Response<RoleVM>>
+public class CreateRoleCommandHandler : IRequestHandler<CreateRoleCommand, Response<RoleViewModel>>
 {
     private readonly RoleManager<Role> _roleManager;
     private readonly IUnitOfWork _unitOfWork;
@@ -20,12 +20,12 @@ public class CreateRoleCommandHandler : IRequestHandler<CreateRoleCommand, Respo
         _mapper = mapper;
     }
 
-    public async Task<Response<RoleVM>> Handle(CreateRoleCommand request, CancellationToken cancellationToken)
+    public async Task<Response<RoleViewModel>> Handle(CreateRoleCommand request, CancellationToken cancellationToken)
     {
         Role? existingRole = await _roleManager.FindByNameAsync(request.Name);
         if (existingRole != null)
         {
-            return Response<RoleVM>.FailureResponse(Errors.RoleExists);
+            return Response<RoleViewModel>.FailureResponse(Errors.RoleExists);
         }
 
         Role entity = new(request.Name, request.Desc);
@@ -40,10 +40,24 @@ public class CreateRoleCommandHandler : IRequestHandler<CreateRoleCommand, Respo
             entity.AddToBranch(branch);
         }
 
+        var agentRepo = _unitOfWork.Repository<Agent>();
+        var agents = agentRepo.GetAll(e => request.Agents.Contains(e.Id)).ToList();
+        foreach (Agent agent in agents)
+        {
+            entity.AddAgentToRole(agent);
+        }
+
+        var roleModulePermissionRepo = _unitOfWork.Repository<RoleModulePermission>();
+        var roleModulePermissions = roleModulePermissionRepo.GetAll(e => request.Permissions.Contains(e.ModulePermissionId)).ToList();
+        foreach(RoleModulePermission per in roleModulePermissions)
+        {
+            entity.AddRoleModulePermission(per);
+        }
+
         await _roleManager.CreateAsync(entity);
 
-        RoleVM createdRole = _mapper.Map<RoleVM>(entity);
+        RoleViewModel createdRole = _mapper.Map<RoleViewModel>(entity);
 
-        return Response<RoleVM>.SuccessResponse(createdRole);
+        return Response<RoleViewModel>.SuccessResponse(createdRole);
     }
 }
