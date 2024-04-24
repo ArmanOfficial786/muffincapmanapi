@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Queries.Common;
+﻿using Common.Application.Queries.Common.ViewModels;
+
+namespace Common.Application.Queries.Common;
 public record GetMunicipalityQuery : IRequest<List<MunicipalityViewModel>>; 
 public class GetMunicipalitiesHandler:IRequestHandler<GetMunicipalityQuery, List<MunicipalityViewModel>>
 {

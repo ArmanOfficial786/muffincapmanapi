@@ -6,20 +6,25 @@
 [Authorize]
 public class OccupationTypeController : ControllerBase
 {
+    private readonly ISender _sender;
     private static readonly string[] s = new[]{
     "3","j","h","g",
     };
 
 
-    public OccupationTypeController()
+    public OccupationTypeController(ISender sender)
     {
-
+        _sender = sender;
     }
-
     [HttpGet]
-    public IEnumerable<string> Get()
+    public async Task<ActionResult<Response<List<LookupViewModel>>>> Get()
     {
-        return s;
+        return await _sender.Send(new GetOccupationTypeQuery());
+    }
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Response<List<LookupViewModel>>>> GetById(Guid id)
+    {
+        return await _sender.Send(new GetOccupationTypeByIdQuery(id));
     }
 
     [HttpPost]

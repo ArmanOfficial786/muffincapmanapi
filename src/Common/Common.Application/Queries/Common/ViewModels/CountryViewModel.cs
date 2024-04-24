@@ -1,4 +1,4 @@
-﻿namespace Common.Application.Queries.Common;
+﻿namespace Common.Application.Queries.Common.ViewModels;
 public class CountryViewModel
 {
     public int Id { get; set; }
@@ -7,7 +7,7 @@ public class CountryViewModel
 
     public string? DialCode { get; set; }
 
-    public string CountryName { get; set; }   
+    public string CountryName { get; set; }
     public CountryViewModel(int id, string? cd2, string? cd3, string? dialCode, string countryName)
     {
         Id = id;
@@ -16,7 +16,7 @@ public class CountryViewModel
         DialCode = dialCode;
         CountryName = countryName;
     }
-    private class Mapping:Profile
+    private class Mapping : Profile
     {
         public Mapping()
         {

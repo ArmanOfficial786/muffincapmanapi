@@ -1,5 +1,4 @@
-﻿
-namespace Common.Api.Controllers.Lookup;
+﻿namespace Common.Api.Controllers.Lookup;
 
 
 [ApiController]
@@ -7,20 +6,27 @@ namespace Common.Api.Controllers.Lookup;
 [Authorize]
 public class RelationTypeController : ControllerBase
 {
+    private ISender _sender;
     private static readonly string[] s = new[]{
     "3","j","h","g",
     };
 
 
-    public RelationTypeController()
+    public RelationTypeController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpGet]
-    public IEnumerable<string> Get()
+    public async Task<Response<List<LookupViewModel>>> Get()
     {
-        return s;
+        return await _sender.Send(new GetRelationTypeQuery());
+    }
+
+    [HttpGet("{id}")]
+    public async Task<Response<List<LookupViewModel>>> GetById(Guid id)
+    {
+        return await _sender.Send(new GetRelationTypeByIdQuery(id)); 
     }
 
     [HttpPost]

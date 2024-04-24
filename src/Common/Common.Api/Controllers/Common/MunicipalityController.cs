@@ -1,6 +1,4 @@
-﻿
-
-namespace Common.Api.Controllers.Common;
+﻿namespace Common.Api.Controllers.Common;
 [ApiController]
 [Route("common/[controller]")]
 public class MunicipalityController:ControllerBase
@@ -16,7 +14,7 @@ public class MunicipalityController:ControllerBase
         return await _sender.Send(new GetMunicipalityQuery());
     }
     [HttpGet("{id}")]
-    public async Task<ActionResult<List<MunicipalityViewModel>>> GetMunicipalityById(int id)
+    public async Task<ActionResult<Response<List<MunicipalityViewModel>>>> GetMunicipalityById(int id)
     {
         return await _sender.Send(new GetMunicipalityByIdQuery(id));
     }

@@ -16,9 +16,14 @@ public class InstitutionDesignationController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<InstitutionDesignationViewModel>>> Get()
+    public async Task<ActionResult<Response<List<InstitutionDesignationViewModel>>>> Get()
     {
         return await _sender.Send(new GetInstitutionDesignationQuery());
+    }
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Response<List<InstitutionDesignationViewModel>>>> GetById(Guid id)
+    {
+        return await _sender.Send(new GetInstitutionDesignationByIdQuery(id));
     }
 
     [HttpPost]

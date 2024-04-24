@@ -1,6 +1,4 @@
-﻿using Common.Application.Commands.Common;
-
-namespace Common.Api.Controllers.Common;
+﻿namespace Common.Api.Controllers.Common;
 [ApiController]
 [Route("common/[controller]")]
 public class ProvinceController:ControllerBase
@@ -18,7 +16,7 @@ public class ProvinceController:ControllerBase
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<List<ProvinceViewModel>>> GetProvinceByID(int id)
+    public async Task<ActionResult<Response<List<ProvinceViewModel>>>> GetProvinceByID(int id)
     {
         return await _sender.Send(new GetProvinceByIdQuery(id));
     }

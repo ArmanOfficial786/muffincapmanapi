@@ -1,4 +1,6 @@
-﻿namespace Common.Api.Controllers.Lookup;
+﻿using Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentTypesById;
+
+namespace Common.Api.Controllers.Lookup;
 
 [ApiController]
 [Route("lookup/[controller]")]
@@ -16,15 +18,15 @@ public class DocumentTypeController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<LookupViewModel>>> Get()
+    public async Task<ActionResult<Response<List<LookupViewModel>>>> Get()
     {
         return await _sender.Send(new GetDocumentTypesQuery());
     }
 
-    [HttpGet("{id}")]
-    public IEnumerable<string> Get(int id)
+    [HttpGet("{id}")] 
+    public async Task<ActionResult<Response<List<LookupViewModel>>>> GetByid(Guid id)
     {
-        return s;
+        return await _sender.Send(new GetDocumentTypesByIdQuery(id));
     }
 
     [HttpPost]

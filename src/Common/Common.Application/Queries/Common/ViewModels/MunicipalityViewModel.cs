@@ -1,9 +1,9 @@
-﻿namespace Common.Application.Queries.Common;
+﻿namespace Common.Application.Queries.Common.ViewModels;
 public class MunicipalityViewModel
 {
     public int Id { get; set; }
     public string Name { get; set; }
-    public int ProvinceId { get; set; } 
+    public int ProvinceId { get; set; }
     public MunicipalityViewModel(int id, string name, int provinceId)
     {
         Id = id;
@@ -11,11 +11,11 @@ public class MunicipalityViewModel
         ProvinceId = provinceId;
     }
 
-    private class Mapping : Profile 
+    private class Mapping : Profile
     {
         public Mapping()
         {
-            CreateMap<Municipality, MunicipalityViewModel>();   
+            CreateMap<Municipality, MunicipalityViewModel>();
         }
     }
 

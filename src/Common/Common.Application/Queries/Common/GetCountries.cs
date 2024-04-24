@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Queries.Common;
+﻿using Common.Application.Queries.Common.ViewModels;
+
+namespace Common.Application.Queries.Common;
 public record GetCountriesQuery:IRequest<List<CountryViewModel>>;
 public class GetCountriesHandler :IRequestHandler<GetCountriesQuery, List<CountryViewModel>>
 {

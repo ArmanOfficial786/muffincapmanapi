@@ -1,4 +1,6 @@
-﻿namespace Common.Api.Controllers.Common;
+﻿using Common.Application.Queries.Common.ViewModels;
+
+namespace Common.Api.Controllers.Common;
 [ApiController]
 [Route("common/[controller]")]
 public class CountryController : ControllerBase

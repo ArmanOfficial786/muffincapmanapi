@@ -1,22 +1,10 @@
-﻿using System.Text.Json.Serialization;
-
-namespace Common.Application.Queries.Lookup;
-public record InstitutionDesignationViewModel
+﻿namespace Common.Application.Queries.Lookup;
+public record InstitutionDesignationViewModel:LookupViewModel
 {
-
-    public Guid Id { get; set; }
-    public string? NameEng { get; set; }
-    public string? NameAlt { get; set; }
-    [JsonConverter(typeof(JsonStringEnumConverter))]
-    public Status Status { get; set; }
-
     public string? Description { get; set; }
-    public InstitutionDesignationViewModel(Guid id, string? nameeng, string? namealt, Status status, string? description)
+    
+    public InstitutionDesignationViewModel(Guid id, string nameEng, string nameAlt, string description, Status status ) : base(id,nameEng, nameAlt, status)
     {
-        Id = id;
-        NameEng = nameeng;
-        NameAlt = namealt;
-        Status = status;
         Description = description;
     }
 
