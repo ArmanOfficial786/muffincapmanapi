@@ -35,7 +35,7 @@ steps:
     zipAfterPublish: false
     modifyOutputPath: false
 - task: DotNetCoreCLI@2
-  displayName: 'publish office api '
+  displayName: 'publish client api '
   inputs:
     command: 'publish'
     publishWebProjects: true
