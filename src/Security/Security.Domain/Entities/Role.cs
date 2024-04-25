@@ -17,7 +17,7 @@ public class Role : IdentityRole<Guid>
     public IReadOnlyCollection<Branch> branches => _branches.AsReadOnly();
 
     private readonly List<RoleModulePermission> _roleModulePermissions = new();
-    [NotMapped]
+
     public IReadOnlyCollection<RoleModulePermission> RoleModulePermissions => _roleModulePermissions.AsReadOnly();
 
     public Role(string name, string desc)
@@ -26,9 +26,9 @@ public class Role : IdentityRole<Guid>
         Desc = desc;
     }
 
-    public void AddRoleModulePermission(RoleModulePermission permission)
+    public void AddRoleModulePermission(ModulePermission permission)
     {
-        _roleModulePermissions.Add(permission);
+        _roleModulePermissions.Add(new RoleModulePermission(this, permission));
     }
 
     public void AddToBranch(Branch branch)

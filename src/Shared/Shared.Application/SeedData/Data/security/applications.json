@@ -1,0 +1,37 @@
+[
+  {
+    "id": "bfd2c4b3-2441-4364-bcdc-198c22ded027",
+    "name": "Security",
+    "desc": "Security"
+  },
+  {
+    "id": "a96d4f3c-1934-48c2-88ae-c9cddac2d148",
+    "name": "TransactionManagement",
+    "desc": "Transaction Management"
+  },
+  {
+    "id": "2fa07b58-c428-4c4b-ab37-136bb82a2d0b",
+    "name": "SipManagementSystem",
+    "desc": "SIP Management System"
+  },
+  {
+    "id": "f6592138-cea3-487d-9f36-219eefa5541b",
+    "name": "Verification",
+    "desc": "Verification"
+  },
+  {
+    "id": "7169e20e-ed84-4977-83c5-b9b0e6cd433f",
+    "name": "Setup",
+    "desc": "Setup"
+  },
+  {
+    "id": "179361c2-a157-45a2-bc1d-f7e0447dcf8f",
+    "name": "Reports",
+    "desc": "Reports"
+  },
+  {
+    "id": "0b52e4a1-caa0-4e21-88d4-820f6de4f413",
+    "name": "Utilities",
+    "desc": "Utilities"
+  }
+]

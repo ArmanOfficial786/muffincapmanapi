@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Security.Application.ViewModels;
 using Security.Domain.Entities;
@@ -47,9 +46,9 @@ public class CreateRoleCommandHandler : IRequestHandler<CreateRoleCommand, Respo
             entity.AddAgentToRole(agent);
         }
 
-        var roleModulePermissionRepo = _unitOfWork.Repository<RoleModulePermission>();
-        var roleModulePermissions = roleModulePermissionRepo.GetAll(e => request.Permissions.Contains(e.ModulePermissionId)).ToList();
-        foreach(RoleModulePermission per in roleModulePermissions)
+        var permissionRepo = _unitOfWork.Repository<ModulePermission>();
+        var permissions = permissionRepo.GetAll(e => request.Permissions.Contains(e.Id)).ToList();
+        foreach(ModulePermission per in permissions)
         {
             entity.AddRoleModulePermission(per);
         }

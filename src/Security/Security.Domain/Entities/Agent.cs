@@ -19,7 +19,7 @@ public class Agent
     private readonly List<Branch> _branches = new();
     public IReadOnlyCollection<Branch> Branches => _branches.AsReadOnly();
     private readonly List<AgentRole> _agentRoles = new();
-    [NotMapped]
+
     public IReadOnlyCollection<AgentRole> AgentRoles => _agentRoles.AsReadOnly();
 
 #pragma warning disable CS8618

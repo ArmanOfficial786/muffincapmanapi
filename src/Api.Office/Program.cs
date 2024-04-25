@@ -33,6 +33,8 @@ public static class Program
 
         app.UseHttpsRedirection();
 
+        app.UseExceptionHandler(options => { });
+
         app.UseAuthentication();
         app.UseAuthorization();
 

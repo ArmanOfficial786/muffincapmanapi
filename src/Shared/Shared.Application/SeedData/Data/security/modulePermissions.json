@@ -1,0 +1,37 @@
+[
+  {
+    "id": "67599263-9b9f-4071-95a9-f272e3248c50",
+    "moduleId": "c9d861a7-25ec-482e-9a18-54799da45fbc",
+    "Permission": "1"
+  },
+  {
+    "id": "9d9799bc-1dc6-4720-b65a-a920a4abdcef",
+    "moduleId": "c9d861a7-25ec-482e-9a18-54799da45fbc",
+    "Permission": "2"
+  },
+  {
+    "id": "714769a7-5e7d-41f9-8489-ac0d99104ad2",
+    "moduleId": "c9d861a7-25ec-482e-9a18-54799da45fbc",
+    "Permission": "3"
+  },
+  {
+    "id": "32abba4d-51a5-4d93-909a-693e12689e00",
+    "moduleId": "4669ea8e-1275-4046-ad24-dc97d46f70bc",
+    "Permission": "1"
+  },
+  {
+    "id": "f6dc2b7a-0728-4ebe-b209-b74b31b14063",
+    "moduleId": "4669ea8e-1275-4046-ad24-dc97d46f70bc",
+    "Permission": "2"
+  },
+  {
+    "id": "ca7c01ce-765b-4b3e-adb7-8ab0e9acc636",
+    "moduleId": "4669ea8e-1275-4046-ad24-dc97d46f70bc",
+    "Permission": "3"
+  },
+  {
+    "id": "cb3591d1-ab21-472b-bf11-866b5a00ff5b",
+    "moduleId": "38217bc0-5b7b-4277-a8eb-791c396e8c63",
+    "Permission": "2"
+  }
+]

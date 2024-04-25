@@ -1,4 +1,6 @@
-﻿namespace Shared.Domain.Entities.CommonEntities;
+﻿using System.Text.Json;
+
+namespace Shared.Domain.Entities.CommonEntities;
 
 public class Country
 {
@@ -11,17 +13,19 @@ public class Country
     public string? DialCode { get; set; }
     [MaxLength(100)]
 
-    public string CountryName { get; set; }
+    public string Name { get; set; }
     private readonly List<Province> _provinces = new();
     [NotMapped]
     public IReadOnlyCollection<Province> Provinces => _provinces.AsReadOnly();
 
-    public Country(int id, string? cd2, string? cd3, string? dialCode, string countryName)
+    public Country(int id, string? cd2, string? cd3, string? dialCode, string name)
     {
         Id = id;
         Cd2 = cd2;
         Cd3 = cd3;
         DialCode = dialCode;
-        CountryName = countryName;
+        Name = name;
     }
+
+
 }

@@ -1,5 +1,4 @@
-﻿using MediatR;
-using Security.Application.ViewModels;
+﻿using Security.Application.ViewModels;
 using Shared.Domain.DTOs;
 
 namespace Security.Application.Commands.RoleCommands.CreateRole;
@@ -25,9 +24,3 @@ public class CreateRoleCommand : IRequest<Response<RoleViewModel>>
         Agents = agents;
     }
 }
-
-//public record RoleModulePermissionDTO
-//{
-//    public Guid RoleId { get; init; }
-//    public Guid PermissionId { get; init; }
-//}
