@@ -1,15 +1,9 @@
 ﻿namespace Security.Domain.Entities;
-public class BranchRole
+public class BranchRole : AuditableEntity
 {
-    public int Id { get; private set; }
-    public Branch Branch { get; private set; }
     public Role Role { get; private set; }
-    public DateTime FromDate { get; private set; }
-    public DateTime? ToDate { get; private set; }
-
-    public BranchRole(Role role, Branch branch)
+    public BranchRole(Role role)
     {
-        Branch = branch;
         Role = role;
     }
 

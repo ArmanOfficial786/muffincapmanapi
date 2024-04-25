@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Security.Application.ViewModels;
 using Security.Domain.Entities;
@@ -25,17 +24,8 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
     {
         try
         {
-            Agent entity = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, request.IsParent);
-
-            if(request.Roles is not null)
-            {
-                var roleRepo = _unitOfWork.Repository<Role>();
-                List<Role> roles = _roleManager.Roles.Where(x => request.Roles.Contains(x.Id)).ToList();
-                foreach(Role role in roles)
-                {
-                    entity.AddAgentRole(role);
-                }
-            }
+            CompanyRole role = default!;
+            Agent entity = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, request.IsParent, role);
 
             var repo = _unitOfWork.Repository<Agent>();
             repo.Insert(entity);

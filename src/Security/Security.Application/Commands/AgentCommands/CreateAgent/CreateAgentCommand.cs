@@ -12,7 +12,7 @@ public class CreateAgentCommand : IRequest<Response<AgentViewModel>>
     public string Pan { get; private set; }
     public string RegNo { get; private set; }
     public bool IsParent { get; private set; }
-    public List<Guid>? Roles { get; private set; }
+    public Guid RoleId {  get; private set; }
 
     public CreateAgentCommand(
         string engname, 
@@ -22,7 +22,7 @@ public class CreateAgentCommand : IRequest<Response<AgentViewModel>>
         string pan, 
         string regno, 
         bool isparent,
-        List<Guid>? roles)
+        Guid roleId)
     {
         EngName = engname;
         NepName = nepname;
@@ -31,6 +31,6 @@ public class CreateAgentCommand : IRequest<Response<AgentViewModel>>
         Pan = pan;
         RegNo = regno;
         IsParent = isparent;
-        Roles = roles;
+        RoleId = roleId;
     }
 }

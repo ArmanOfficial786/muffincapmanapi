@@ -35,17 +35,8 @@ public class CreateRoleCommandHandler : IRequestHandler<CreateRoleCommand, Respo
         var branches = branchRepo.GetAll(e => request.Branches.Contains(e.Id))
                                 .ToList();
 
-        foreach (Branch branch in branches)
-        {
-            entity.AddToBranch(branch);
-        }
-
         var agentRepo = _unitOfWork.Repository<Agent>();
         var agents = agentRepo.GetAll(e => request.Agents.Contains(e.Id)).ToList();
-        foreach (Agent agent in agents)
-        {
-            entity.AddAgentToRole(agent);
-        }
 
         var roleModulePermissionRepo = _unitOfWork.Repository<RoleModulePermission>();
         var roleModulePermissions = roleModulePermissionRepo.GetAll(e => request.Permissions.Contains(e.ModulePermissionId)).ToList();

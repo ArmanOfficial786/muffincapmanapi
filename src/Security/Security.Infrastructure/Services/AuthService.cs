@@ -1,12 +1,12 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Security.Application.Interfaces;
+using Security.Application.ViewModels;
 using Security.Domain.Entities;
 using Shared.Application.Interfaces;
-using AuthResponse = Security.Application.ViewModels.AuthResponse;
 using UserVM = Security.Application.ViewModels.AuthUser;
 
-namespace Security.Application.Services;
-
+namespace Security.Infrastructure.Services;
 public class AuthService : IAuthService
 {
     private readonly UserManager<User> _userManager;
@@ -36,7 +36,9 @@ public class AuthService : IAuthService
                 return AuthResponse.Failure();
             }
 
-            var user = await _userManager.FindByNameAsync(username);
+            var user = await _userManager.Users.Include(user => user.Company)
+                .SingleOrDefaultAsync(user => user.UserName == username);
+
             var token = await _tokenClaimService.GetTokenAsync(user!);
 
             var userVM = new UserVM(user!.FullName, user.Email, user.UserName);

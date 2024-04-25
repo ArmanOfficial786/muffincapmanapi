@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Security.Application.Commands.UserCommands.CreateUser;
 using Security.Application.ViewModels;
 using Shared.Domain.DTOs;
 
@@ -21,9 +22,9 @@ public class UserController : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult<Response<UserViewModel>> save()
+    public async Task<ActionResult<Response<UserViewModel>>> save([FromBody] CreateUserCommand request)
     {
-        return Created("", new Response<UserViewModel>());
+        return await _sender.Send(request);
     }
 
     [HttpPut]

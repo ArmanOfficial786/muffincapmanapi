@@ -2,7 +2,7 @@
 
 public abstract class BaseDatedEntity() : BaseEntity
 {
-    public DateTime FromDate { get; set; } = DateTime.Now;
+    public DateTime FromDate { get; set; } = DateTime.UtcNow;
 
     public DateOnly? ToDate { get; private set; }
 
