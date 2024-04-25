@@ -11,28 +11,51 @@ pool:
 
 variables:
   solution: 'MuffinsCapman.sln'
+  officeSolution: '**/Api.Office.csproj'
+  clientSolution: '**/Api.Client.csproj'
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
-  publishPath: '$(build.artifactStagingDirectory)\WebApp' 
+  OfficePublishPath: '$(build.artifactStagingDirectory)\OfficeApp' 
+  ClientPublishPath: '$(build.artifactStagingDirectory)\ClientApp' 
 steps:
 - task: DotNetCoreCLI@2
+  displayName: 'restore nuget packages all for solution'
   inputs:
     command: 'restore'
     projects:  '$(solution)'
     feedsToUse: 'select'
 
 - task: DotNetCoreCLI@2
+  displayName: 'publish office api '
   inputs:
     command: 'publish'
     publishWebProjects: true
-    arguments: '-o $(publishPath)'
+    projects: '$(officeSolution)'
+    arguments: '-o $(OfficePublishPath)'
+    zipAfterPublish: false
+    modifyOutputPath: false
+- task: DotNetCoreCLI@2
+  displayName: 'publish office api '
+  inputs:
+    command: 'publish'
+    publishWebProjects: true
+    projects: '$(clientSolution)'
+    arguments: '-o $(ClientPublishPath)'
     zipAfterPublish: false
     modifyOutputPath: false
 
 - task: PublishBuildArtifacts@1
+  displayName: 'publish office api'
   inputs:
-    PathtoPublish: '$(publishPath)'
-    ArtifactName: 'PublishFiles'
+    PathtoPublish: '$(OfficePublishPath)'
+    ArtifactName: 'OfficePublishFiles'
+    publishLocation: 'Container'
+
+- task: PublishBuildArtifacts@1
+  displayName: 'publish client api'
+  inputs:
+    PathtoPublish: '$(ClientPublishPath)'
+    ArtifactName: 'ClientPublishFiles'
     publishLocation: 'Container'
     
 
