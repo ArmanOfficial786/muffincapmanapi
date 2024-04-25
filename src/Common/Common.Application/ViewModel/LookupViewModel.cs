@@ -23,7 +23,7 @@ public record LookupViewModel
         {
             CreateMap<DocumentType, LookupViewModel>();
             CreateMap<OccupationType, LookupViewModel>();
-            CreateMap<RelationType, LookupViewModel>(); 
+            CreateMap<RelationType, LookupViewModel>();
         }
     }
 }

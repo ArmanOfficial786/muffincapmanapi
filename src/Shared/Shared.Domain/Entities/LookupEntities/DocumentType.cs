@@ -7,5 +7,5 @@ public class DocumentType : BaseLookup
     public DocumentType(string nameEng, string nameAlt, Status? status = null) : base(nameEng, nameAlt, status)
     {
     }
-    private DocumentType() : base() { }
+    public DocumentType() : base() { }
 }

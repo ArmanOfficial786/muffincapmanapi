@@ -1,5 +1,5 @@
 ﻿namespace Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentTypesById;
-public class GetDocumentTypesByIdQueryHandler: IRequestHandler<GetDocumentTypesByIdQuery, Response<List<LookupViewModel>>>
+public class GetDocumentTypesByIdQueryHandler : IRequestHandler<GetDocumentTypesByIdQuery, Response<List<LookupViewModel>>>
 {
 
     private IUnitOfWork _unitOfWork;
@@ -18,6 +18,6 @@ public class GetDocumentTypesByIdQueryHandler: IRequestHandler<GetDocumentTypesB
         if (documentTypes.Count == 0)
             return Response<List<LookupViewModel>>.FailureResponse(Errors.NotFound);
         else
-            return Response<List<LookupViewModel>>.SuccessResponse(documentTypes); 
+            return Response<List<LookupViewModel>>.SuccessResponse(documentTypes);
     }
 }

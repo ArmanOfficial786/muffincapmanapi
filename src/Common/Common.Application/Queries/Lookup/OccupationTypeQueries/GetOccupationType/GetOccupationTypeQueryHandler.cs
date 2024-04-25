@@ -1,4 +1,4 @@
-﻿namespace Common.Application.Queries.Lookup.OccupationTypeQueries.GetOccupationType; 
+﻿namespace Common.Application.Queries.Lookup.OccupationTypeQueries.GetOccupationType;
 public class GetOccupationTypeQueryHandler : IRequestHandler<GetOccupationTypeQuery, Response<List<LookupViewModel>>>
 {
     private IUnitOfWork _unitOfWork;
@@ -17,6 +17,6 @@ public class GetOccupationTypeQueryHandler : IRequestHandler<GetOccupationTypeQu
         if (relationTypes.Count == 0)
             return Response<List<LookupViewModel>>.FailureResponse(Errors.NotFound);
         else
-            return Response<List<LookupViewModel>>.SuccessResponse(relationTypes); 
+            return Response<List<LookupViewModel>>.SuccessResponse(relationTypes);
     }
 }

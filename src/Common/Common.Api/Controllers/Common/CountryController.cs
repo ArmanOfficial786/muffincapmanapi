@@ -12,7 +12,7 @@ public class CountryController : ControllerBase
     } 
 
     [HttpGet]
-    public async Task<ActionResult<List<CountryViewModel>>> GetCountry()
+    public async Task<ActionResult<Response<List<CountryViewModel>>>> GetCountry()
     {
         return await _sender.Send(new GetCountriesQuery());
     } 

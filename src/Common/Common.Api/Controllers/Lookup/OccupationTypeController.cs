@@ -2,8 +2,7 @@
 
 
 [ApiController]
-[Route("lookup/[controller]")]
-[Authorize]
+[Route("lookup/[controller]")] 
 public class OccupationTypeController : ControllerBase
 {
     private readonly ISender _sender;
@@ -28,9 +27,9 @@ public class OccupationTypeController : ControllerBase
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<Response<LookupViewModel>> save([FromBody] CreateOccupationTypeCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
 
     [HttpPut]

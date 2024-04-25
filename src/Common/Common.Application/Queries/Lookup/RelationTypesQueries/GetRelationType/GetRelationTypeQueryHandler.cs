@@ -17,6 +17,6 @@ public class GetOccupationTypeQueryHandler : IRequestHandler<GetRelationTypeQuer
         if (relationTypes.Count == 0)
             return Response<List<LookupViewModel>>.FailureResponse(Errors.NotFound);
         else
-            return Response<List<LookupViewModel>>.SuccessResponse(relationTypes); 
+            return Response<List<LookupViewModel>>.SuccessResponse(relationTypes);
     }
 }

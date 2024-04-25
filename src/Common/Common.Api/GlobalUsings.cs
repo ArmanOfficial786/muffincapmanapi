@@ -4,7 +4,6 @@ global using Common.Application.Queries.Lookup;
 global using MediatR;
 global using Common.Application.Queries.Common; 
 global using Common.Application.ViewModel;
-global using Common.Application.Commands.LookupCommands.CreateDocumentType;
 global using Shared.Domain.DTOs; 
 global using Common.Application.Queries.Common.GetMunicipalityById;
 global using Common.Application.Queries.Common.ViewModels;
@@ -16,3 +15,6 @@ global using Common.Application.Queries.Lookup.OccupationTypeQueries.GetOccupati
 global using Common.Application.Queries.Lookup.OccupationTypeQueries.GetOccupationTypeById;
 global using Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationType;
 global using Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationTypeById;
+global using Common.Application.Commands.LookupCommands.OccupationTypeCommand.CreateOccupationType;
+global using Common.Application.Commands.LookupCommands.RelationTypeCommand.CreateRelationType;
+

@@ -3,7 +3,6 @@
 
 [ApiController]
 [Route("lookup/[controller]")]
-[Authorize]
 public class RelationTypeController : ControllerBase
 {
     private ISender _sender;
@@ -30,9 +29,9 @@ public class RelationTypeController : ControllerBase
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<Response<LookupViewModel>> save([FromBody] CreateRelationTypeCommand request)
     {
-        return s;
+        return await _sender.Send(request); 
     }
 
     [HttpPut]

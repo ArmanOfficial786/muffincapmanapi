@@ -1,6 +1,5 @@
-﻿
-namespace Common.Application.Commands.LookupCommands.CreateDocumentType;
-public class CreateDocumentTypeCommand : IRequest<LookupViewModel>
+﻿namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
+public class CreateDocumentTypeCommand : IRequest<Response<LookupViewModel>>
 {
     public string NameEng { get; private set; }
     public string NameAlt { get; private set; }

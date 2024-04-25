@@ -1,6 +1,4 @@
-﻿using Common.Application.Queries.Common.ViewModels;
-
-namespace Common.Application.Queries.Common;
+﻿namespace Common.Application.Queries.Common;
 public record GetProvinceQuery : IRequest<List<ProvinceViewModel>>;
 
 public class GetProvinceHandler : IRequestHandler<GetProvinceQuery, List<ProvinceViewModel>>

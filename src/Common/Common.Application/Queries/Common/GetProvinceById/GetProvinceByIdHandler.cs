@@ -1,6 +1,4 @@
-﻿using Common.Application.Queries.Common.ViewModels;
-
-namespace Common.Application.Queries.Common.GetProvinceById;
+﻿namespace Common.Application.Queries.Common.GetProvinceById;
 public class GetProvinceByIdHandler : IRequestHandler<GetProvinceByIdQuery, Response<List<ProvinceViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;

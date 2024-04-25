@@ -18,6 +18,6 @@ public class GetInstitutionDesignationQueryHandler : IRequestHandler<GetInstitut
         if (resp.Count == 0)
             return Response<List<InstitutionDesignationViewModel>>.FailureResponse(Errors.NotFound);
         else
-            return Response<List<InstitutionDesignationViewModel>>.SuccessResponse(resp); 
+            return Response<List<InstitutionDesignationViewModel>>.SuccessResponse(resp);
     }
 }

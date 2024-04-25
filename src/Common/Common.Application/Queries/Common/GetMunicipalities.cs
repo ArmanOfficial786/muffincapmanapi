@@ -1,14 +1,12 @@
-﻿using Common.Application.Queries.Common.ViewModels;
-
-namespace Common.Application.Queries.Common;
-public record GetMunicipalityQuery : IRequest<List<MunicipalityViewModel>>; 
-public class GetMunicipalitiesHandler:IRequestHandler<GetMunicipalityQuery, List<MunicipalityViewModel>>
+﻿namespace Common.Application.Queries.Common;
+public record GetMunicipalityQuery : IRequest<List<MunicipalityViewModel>>;
+public class GetMunicipalitiesHandler : IRequestHandler<GetMunicipalityQuery, List<MunicipalityViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-  public GetMunicipalitiesHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public GetMunicipalitiesHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
-        _unitOfWork = unitOfWork;  
+        _unitOfWork = unitOfWork;
         _mapper = mapper;
     }
 

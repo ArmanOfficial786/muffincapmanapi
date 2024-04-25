@@ -14,7 +14,7 @@ public class GetDocumentTypesQueryHandler : IRequestHandler<GetDocumentTypesQuer
     public async Task<Response<List<LookupViewModel>>> Handle(GetDocumentTypesQuery request, CancellationToken cancellationToken)
     {
         var repo = _unitOfWork.Repository<DocumentType>();
-        var documentTypes= await repo.GetAll()
+        var documentTypes = await repo.GetAll()
             .ProjectTo<LookupViewModel>(_mapper.ConfigurationProvider).ToListAsync();
 
         if (documentTypes.Count == 0)
