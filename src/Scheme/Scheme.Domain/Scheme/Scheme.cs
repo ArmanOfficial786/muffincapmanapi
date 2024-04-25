@@ -1,0 +1,55 @@
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Scheme.Domain.Scheme;
+
+public class Scheme : BaseDatedEntity
+{
+    public int CompanyId { get; set; }
+    [Key]
+    public string SchemeNameEng { get; set; }
+    public string AddressEng1 { get; set; }
+    public string AddressEng2 { get; set; }
+    public string PhoneNumberEng { get; set; }
+    [Key]
+    public string SchemeNameNp { get; set; }
+    public string AddressNp1 { get; set; }
+    public string AddressNp2 { get; set; }
+    public string PhoneNumberNp { get; set; }
+    public string Email { get; set; }
+    public string Image { get; set; }
+
+    private readonly List<SchemeCharge> _schemeCharges= new();
+
+    [NotMapped]
+    public IReadOnlyCollection<SchemeCharge> SchemeCharges => _schemeCharges.AsReadOnly();
+    private readonly List<SchemeParameter> _schemeParameters = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<SchemeParameter> SchemeParameters => _schemeParameters.AsReadOnly();
+    public Scheme(string schemeNameEng,
+                  string addressEng1,
+                  string addressEng2,
+                  string phoneNumberEng,
+                  string schemeNameNp,
+                  string addressNp1,
+                  string addressNp2,
+                  string phoneNumberNp,
+                  string email,
+                  string image)
+    {
+        SchemeNameEng = schemeNameEng;
+        AddressEng1 = addressEng1;
+        AddressEng2 = addressEng2;
+        PhoneNumberEng = phoneNumberEng;
+        SchemeNameNp = schemeNameNp;
+        AddressNp1 = addressNp1;
+        AddressNp2 = addressNp2;
+        PhoneNumberNp = phoneNumberNp;
+        Email = email;
+        Image = image;
+    }
+#pragma warning disable CS8618
+    private Scheme() { }
+}
+
+
