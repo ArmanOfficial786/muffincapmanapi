@@ -1,16 +1,14 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-
-namespace Scheme.Domain.Scheme;
+﻿namespace MutualFund.Domain.Entities.SchemeEntities;
 
 public class Scheme : BaseDatedEntity
 {
-    public int CompanyId { get; set; }
-    [Key]
+    public Company Company { get; set; }
+
     public string SchemeNameEng { get; set; }
     public string AddressEng1 { get; set; }
     public string AddressEng2 { get; set; }
     public string PhoneNumberEng { get; set; }
-    [Key]
+
     public string SchemeNameNp { get; set; }
     public string AddressNp1 { get; set; }
     public string AddressNp2 { get; set; }
@@ -18,15 +16,17 @@ public class Scheme : BaseDatedEntity
     public string Email { get; set; }
     public string Image { get; set; }
 
-    private readonly List<SchemeCharge> _schemeCharges= new();
+    private readonly List<SchemeCharge> _schemeCharges = new();
 
     [NotMapped]
     public IReadOnlyCollection<SchemeCharge> SchemeCharges => _schemeCharges.AsReadOnly();
+
     private readonly List<SchemeParameter> _schemeParameters = new();
 
     [NotMapped]
     public IReadOnlyCollection<SchemeParameter> SchemeParameters => _schemeParameters.AsReadOnly();
-    public Scheme(string schemeNameEng,
+    public Scheme(Company company,
+                  string schemeNameEng,
                   string addressEng1,
                   string addressEng2,
                   string phoneNumberEng,
@@ -37,6 +37,7 @@ public class Scheme : BaseDatedEntity
                   string email,
                   string image)
     {
+        Company = company;
         SchemeNameEng = schemeNameEng;
         AddressEng1 = addressEng1;
         AddressEng2 = addressEng2;

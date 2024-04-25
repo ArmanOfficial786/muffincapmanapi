@@ -8,7 +8,7 @@
     <ProjectReference Include="..\..\Grievance\Grievance.Domain\Grievance.Domain.csproj" />
     <ProjectReference Include="..\..\Payment\Payment.Domain\Payment.Domain.csproj" />
     <ProjectReference Include="..\..\Workflow\Workflow.Domain\Workflow.Domain.csproj" />
-    <ProjectReference Include="..\..\Scheme\Scheme.Domain\Scheme.Domain.csproj" />
+    <ProjectReference Include="..\..\Scheme\Scheme.Domain\MutualFund.Domain.csproj" />
     <ProjectReference Include="..\..\Onboarding\Onboarding.Domain\Onboarding.Domain.csproj" />
     <ProjectReference Include="..\..\Setup\Setup.Domain\Setup.Domain.csproj" />
     <ProjectReference Include="..\Shared.Domain\Shared.Domain.csproj" />
