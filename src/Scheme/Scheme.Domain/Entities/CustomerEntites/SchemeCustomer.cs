@@ -1,4 +1,6 @@
-﻿namespace MutualFund.Domain.Entities.CustomerEntites;
+﻿
+
+namespace MutualFund.Domain.Entities.CustomerEntites;
 public class SchemeCustomer : BaseDatedEntity
 {
     public Company Company { get; private set; }
