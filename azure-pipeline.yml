@@ -13,15 +13,12 @@ variables:
   solution: 'MuffinsCapman.sln'
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
-  publishPath: '$(build.artifactStagingDirectory)\WebApp'
-
+  publishPath: '$(build.artifactStagingDirectory)\WebApp' 
 steps:
-- task: NuGetToolInstaller@1
-
-- task: NuGetCommand@2
+- task: DotNetCoreCLI@2
   inputs:
     command: 'restore'
-    restoreSolution: '$(solution)'
+    projects:  '$(solution)'
     feedsToUse: 'select'
 
 - task: DotNetCoreCLI@2
