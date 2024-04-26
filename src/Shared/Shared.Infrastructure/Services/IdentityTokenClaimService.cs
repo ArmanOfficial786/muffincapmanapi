@@ -26,12 +26,14 @@ public class IdentityTokenClaimService : ITokenClaimsService
         var key = Encoding.ASCII.GetBytes(_config.ApiKey);
         //var user = await _userManager.FindByEmailAsync(email);
         var roles = await _userManager.GetRolesAsync(user);
-        var claims = new List<Claim> { new Claim(ClaimTypes.Email, user.Email ?? string.Empty) };
-        claims.Add(new Claim(ClaimTypes.Name, user.UserName ?? string.Empty));
-        claims.Add(new Claim("UserId", user.Id.ToString()));
-        claims.Add(new Claim("UserName", user.Email ?? string.Empty));
-        claims.Add(new Claim("Name", user.FullName ?? string.Empty));
-        claims.Add(new Claim("Company", user.Company.Id.ToString()));
+        var claims = new List<Claim>
+        {
+            new Claim(ClaimTypes.Email, user.Email ?? string.Empty),
+            new Claim("UserId", user.Id.ToString()),
+            new Claim("UserName", user.UserName ?? string.Empty),
+            new Claim("Name", user.FullName ?? string.Empty),
+            new Claim("CompanyId", user.Company.Id.ToString())
+        };
 
         foreach (var role in roles)
         {

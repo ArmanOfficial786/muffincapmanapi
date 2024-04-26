@@ -1,12 +1,15 @@
-﻿using AutoMapper;
+﻿using System.Linq.Expressions;
+using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 using Security.Application.Commands.UserCommands.CreateUser;
 using Security.Application.ViewModels;
 using Security.Domain.Entities;
 using Shared.Application.Interfaces;
+using Shared.Domain.Constants;
+using Shared.Domain.DTOs;
 
 namespace Common.Application.Commands.Lookup;
-public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserCommand, UserViewModel>
+public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserCommand, Response<UserViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -25,23 +28,36 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
         _userManager = userManager;
     }
 
-    public async Task<UserViewModel> Handle(CreateUserCommand request, CancellationToken cancellationToken)
+    public async Task<Response<UserViewModel>> Handle(CreateUserCommand request, CancellationToken cancellationToken)
     {
-        var userRepo = _unitOfWork.Repository<User>();
-        var companyRepo = _unitOfWork.Repository<Company>();
-
-        User? entryBy = null;
-        int companyId = _currentUserService.CompanyId ?? 1;
-        Company company = companyRepo.GetById(companyId)!;
-
-        if (_currentUserService.UserInfo != null)
+        try
         {
-            entryBy = userRepo.GetById(_currentUserService.UserInfo.Id);
+            var userRepo = _unitOfWork.Repository<User>();
+            var companyRepo = _unitOfWork.Repository<Company>();
+
+            User? entryBy = null;
+            int companyId = _currentUserService.CompanyId ?? 1;
+            Company company = companyRepo.GetById(companyId)!;
+
+            if (_currentUserService.UserInfo != null)
+            {
+                entryBy = userRepo.GetById(_currentUserService.UserInfo.Id);
+            }
+
+            User user = new(company, request.UserName, request.FirstName, request.MiddleName, request.LastName, request.Email, request.Contact, entryBy);
+            var result = await _userManager.CreateAsync(user, "Test@123");
+            if (!result.Succeeded)
+            {
+                return Response<UserViewModel>.FailureResponse(result.Errors.Select(err => Errors.Custom(err.Code + ": " + err.Description)).ToArray());
+            }
+
+            var userVM = _mapper.Map<UserViewModel>(user);
+            await _unitOfWork.SaveChangesAsync();
+            return Response<UserViewModel>.SuccessResponse(userVM);
         }
-
-        User user = new(company, request.UserName, request.FirstName, request.MiddleName, request.LastName, request.Email, entryBy);
-        var result = await _userManager.CreateAsync(user, "test@123");
-
-        return _mapper.Map<UserViewModel>(user);
+        catch (Exception ex)
+        {
+            return Response<UserViewModel>.FailureResponse(Errors.Exception(ex));
+        }
     }
 }

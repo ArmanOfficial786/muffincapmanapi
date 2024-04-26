@@ -4,8 +4,8 @@ namespace Shared.Application.Interfaces;
 
 public interface ICurrentUserService
 {
-    Guid UserId { get; }
-    string UserName { get; }
-    UserInfo UserInfo { get; }
+    Guid? UserId { get; }
+    string? UserName { get; }
+    UserInfo? UserInfo { get; }
     int? CompanyId { get; }
 }

@@ -1,4 +1,4 @@
-﻿namespace Shared.Domain.Enums;
+﻿namespace Security.Domain.Enums;
 
 public enum VerificationStatus
 {

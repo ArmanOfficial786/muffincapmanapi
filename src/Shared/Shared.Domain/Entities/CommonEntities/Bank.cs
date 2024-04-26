@@ -1,6 +1,6 @@
 ﻿namespace Shared.Domain.Entities.CommonEntities;
 
-public class Bank:BaseDatedEntity
+public class Bank : BaseDatedEntity
 {
     [MaxLength(50)]
     public string BankName { get; set; }

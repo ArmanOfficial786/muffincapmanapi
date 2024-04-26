@@ -12,8 +12,11 @@ public class Company
     public string Pan { get; private set; }
     public string RegNo { get; private set; }
     public string Url { get; private set; }
+
+    private readonly List<CompanyRole> _rolesForAgent = new();
+    public IReadOnlyCollection<CompanyRole> RolesForAgent => _rolesForAgent.AsReadOnly();
+
     private readonly List<Agent> _agents = new();
-    [NotMapped]
     public IReadOnlyCollection<Agent> Agents => _agents.AsReadOnly();
 
     public Company(string engName,

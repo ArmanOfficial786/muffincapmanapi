@@ -18,14 +18,25 @@ public class Agent
     public bool IsParent { get; set; }
     private readonly List<Branch> _branches = new();
     public IReadOnlyCollection<Branch> Branches => _branches.AsReadOnly();
-    private readonly List<AgentRole> _agentRoles = new();
+    private readonly List<AgentRole> _rolesForBranch = new();
+    public IReadOnlyCollection<AgentRole> RolesForBranch => _rolesForBranch.AsReadOnly();
 
-    public IReadOnlyCollection<AgentRole> AgentRoles => _agentRoles.AsReadOnly();
+    public CompanyRole Role { get; set; }
 
 #pragma warning disable CS8618
     public Agent() { }
+#pragma warning restore CS8618
 
-    public Agent(string engName, string nepName, string engAddress, string nepAddress, string pan, string regNo, bool isparent)
+    public Agent(
+        string engName,
+        string nepName,
+        string engAddress,
+        string nepAddress,
+        string pan,
+        string regNo,
+        bool isparent,
+        CompanyRole role
+    )
     {
         EngName = engName;
         NepName = nepName;
@@ -34,10 +45,11 @@ public class Agent
         Pan = pan;
         RegNo = regNo;
         IsParent = isparent;
+        Role = role;
     }
 
     public void AddAgentRole(Role role)
     {
-        _agentRoles.Add(new AgentRole(role, this));
+        _rolesForBranch.Add(new AgentRole(role));
     }
 }

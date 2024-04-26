@@ -7,5 +7,10 @@ public class CompanyConfiguration : IEntityTypeConfiguration<Company>
         builder.HasMany(x => x.Agents)
             .WithOne()
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .HasMany(c => c.RolesForAgent)
+            .WithOne()
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }
