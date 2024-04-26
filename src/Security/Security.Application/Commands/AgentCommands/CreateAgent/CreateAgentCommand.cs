@@ -1,7 +1,4 @@
-﻿using Security.Application.ViewModels;
-using Shared.Domain.DTOs;
-
-namespace Security.Application.Commands.AgentCommands.CreateAgent;
+﻿namespace Security.Application.Commands.AgentCommands.CreateAgent;
 
 public class CreateAgentCommand : IRequest<Response<AgentViewModel>>
 {

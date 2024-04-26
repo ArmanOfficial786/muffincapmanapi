@@ -1,6 +1,5 @@
 ﻿using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
-using FluentValidation;
 using Security.Application.Common.Behaviors;
 
 namespace Security.Application;

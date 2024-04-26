@@ -1,6 +1,4 @@
-﻿using FluentValidation;
-
-namespace Security.Application.Commands.AgentCommands.UpdateAgent;
+﻿namespace Security.Application.Commands.AgentCommands.UpdateAgent;
 public class UpdateAgentCommandValidator : AbstractValidator<UpdateAgentCommand>
 {
     public UpdateAgentCommandValidator()
@@ -13,5 +11,6 @@ public class UpdateAgentCommandValidator : AbstractValidator<UpdateAgentCommand>
         RuleFor(x => x.Pan).NotEmpty().Length(9, 9);
         RuleFor(x => x.RegNo).NotEmpty().MaximumLength(20);
         RuleFor(x => x.IsParent).NotNull();
+        RuleFor(x => x.RoleId).NotEmpty();
     }
 }

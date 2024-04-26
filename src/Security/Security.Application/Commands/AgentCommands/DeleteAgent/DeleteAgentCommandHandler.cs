@@ -1,9 +1,4 @@
-﻿using Security.Domain.Entities;
-using Shared.Application.Interfaces;
-using Shared.Domain.Constants;
-using Shared.Domain.DTOs;
-
-namespace Security.Application.Commands.AgentCommands.DeleteAgent;
+﻿namespace Security.Application.Commands.AgentCommands.DeleteAgent;
 public class DeleteAgentCommandHandler : IRequestHandler<DeleteAgentCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -24,6 +19,10 @@ public class DeleteAgentCommandHandler : IRequestHandler<DeleteAgentCommand, Res
             }
 
             repo.Delete(entityToDelete);
+
+            //entityToDelete.Terminate();
+            //repo.Update(entityToDelete);
+
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<string>.SuccessResponse("Successfully Deleted");
         }

@@ -1,7 +1,4 @@
-﻿using Security.Application.ViewModels;
-using Shared.Domain.DTOs;
-
-namespace Security.Application.Commands.AgentCommands.UpdateAgent;
+﻿namespace Security.Application.Commands.AgentCommands.UpdateAgent;
 public class UpdateAgentCommand : IRequest<Response<AgentViewModel>>
 {
     public int Id { get; private set; }
@@ -12,6 +9,7 @@ public class UpdateAgentCommand : IRequest<Response<AgentViewModel>>
     public string Pan { get; private set; }
     public string RegNo { get; private set; }
     public bool IsParent { get; private set; }
+    public Guid RoleId { get; private set; }
 
     public UpdateAgentCommand(
         int id, 
@@ -21,7 +19,8 @@ public class UpdateAgentCommand : IRequest<Response<AgentViewModel>>
         string nepaddress, 
         string pan, 
         string regno, 
-        bool isparent
+        bool isparent,
+        Guid roleid
     )
     {
         Id = id;
@@ -32,5 +31,6 @@ public class UpdateAgentCommand : IRequest<Response<AgentViewModel>>
         Pan = pan;
         RegNo = regno;
         IsParent = isparent;
+        RoleId = roleid;
     }
 }

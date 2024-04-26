@@ -11,6 +11,7 @@ namespace Security.Api.Controllers;
 
 [ApiController]
 [Route("security/[controller]")]
+[Authorize]
 public class AgentController : ControllerBase
 {
     private readonly ISender _sender;

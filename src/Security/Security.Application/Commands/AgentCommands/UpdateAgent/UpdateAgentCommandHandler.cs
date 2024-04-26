@@ -1,9 +1,4 @@
 ﻿using AutoMapper;
-using Security.Application.ViewModels;
-using Security.Domain.Entities;
-using Shared.Application.Interfaces;
-using Shared.Domain.Constants;
-using Shared.Domain.DTOs;
 
 namespace Security.Application.Commands.AgentCommands.UpdateAgent;
 public class UpdateAgentCommandHandler : IRequestHandler<UpdateAgentCommand, Response<AgentViewModel>>
@@ -30,6 +25,13 @@ public class UpdateAgentCommandHandler : IRequestHandler<UpdateAgentCommand, Res
                 return Response<AgentViewModel>.FailureResponse(Errors.NotFound);
             }
 
+            var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
+            CompanyRole? role = (await companyRoleRepo.GetByIdAsync(request.RoleId));
+            if (role == null)
+            {
+                return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
+            }
+
             entityToUpdate.EngName = request.EngName;
             entityToUpdate.NepName = request.NepName;
             entityToUpdate.EngAddress = request.EngAddress;
@@ -37,6 +39,7 @@ public class UpdateAgentCommandHandler : IRequestHandler<UpdateAgentCommand, Res
             entityToUpdate.Pan = request.Pan;
             entityToUpdate.RegNo = request.RegNo;
             entityToUpdate.IsParent = request.IsParent;
+            entityToUpdate.Role = role;
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 

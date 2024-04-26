@@ -8,6 +8,7 @@ public class Errors
 
     public static ErrorDTO InvalidLogin = new("1000", "Invalid Login");
     public static ErrorDTO UserExists = new("1001", "User Already Exists");
+    public static ErrorDTO RoleIsRequired = new("1002", "Please Assign Valid Role");
 
     public static ErrorDTO RoleExists = new("2000", "Role Already Exists");
 
