@@ -19,7 +19,7 @@ public class DeleteOccupationTypeCommandHandler:IRequestHandler<DeleteOccupation
             }
             repo.Delete(entityToDelete);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-            return Response<string>.SuccessResponse("Successfully Deleted");
+            return Response<string>.SuccessResponse(Messages.DeletedSuccessfully);
         }
         catch (Exception ex)
         {

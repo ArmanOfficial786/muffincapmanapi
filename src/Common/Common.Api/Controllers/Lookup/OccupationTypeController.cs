@@ -1,15 +1,11 @@
 ﻿namespace Common.Api.Controllers.Lookup;
 
-
 [ApiController]
 [Route("lookup/[controller]")] 
 public class OccupationTypeController : ControllerBase
 {
     private readonly ISender _sender;
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-    };
-
+   
 
     public OccupationTypeController(ISender sender)
     {
@@ -33,14 +29,14 @@ public class OccupationTypeController : ControllerBase
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<Response<LookupViewModel>> update([FromBody] UpdateOccupationTypeCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<Response<string>>> Delete(Guid id)
     {
-        return s;
+        return await _sender.Send(new DeleteOccupationTypeCommand(id));
     }
 }
 

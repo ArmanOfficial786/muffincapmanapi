@@ -1,4 +1,8 @@
-﻿namespace Common.Api.Controllers.Lookup;
+﻿using Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
+using Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.DelelteInstitutionDesignation;
+using Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
+
+namespace Common.Api.Controllers.Lookup;
 [ApiController]
 [Route("lookup/[controller]")]
 //[Authorize]
@@ -20,6 +24,7 @@ public class InstitutionDesignationController : ControllerBase
     {
         return await _sender.Send(new GetInstitutionDesignationQuery());
     }
+
     [HttpGet("{id}")]
     public async Task<ActionResult<Response<List<InstitutionDesignationViewModel>>>> GetById(Guid id)
     {
@@ -27,19 +32,18 @@ public class InstitutionDesignationController : ControllerBase
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<ActionResult<Response<InstitutionDesignationViewModel>>> save([FromBody] CreateInstitutionDesignationCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<InstitutionDesignationViewModel>>> Update([FromBody] UpdateInstitutionDesignationCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<Response<string>>> Delete(Guid id)
     {
-        return s;
+        return await _sender.Send(new DeleteInstitutionDesignationCommand(id));
     }
 }

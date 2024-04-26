@@ -1,6 +1,5 @@
 ﻿global using Microsoft.AspNetCore.Authorization;
-global using Microsoft.AspNetCore.Mvc; 
-global using Common.Application.Queries.Lookup;
+global using Microsoft.AspNetCore.Mvc;  
 global using MediatR;
 global using Common.Application.Queries.Common; 
 global using Common.Application.ViewModel;
@@ -17,4 +16,10 @@ global using Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationT
 global using Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationTypeById;
 global using Common.Application.Commands.LookupCommands.OccupationTypeCommand.CreateOccupationType;
 global using Common.Application.Commands.LookupCommands.RelationTypeCommand.CreateRelationType;
+global using Common.Application.Commands.LookupCommands.OccupationTypeCommand.DeleteOccupationType;
+global using Common.Application.Commands.LookupCommands.OccupationTypeCommand.UpdateOccupationType;
+global using Common.Application.Commands.LookupCommands.RelationTypeCommand.DeleteRelationType;
+global using Common.Application.Commands.LookupCommands.RelationTypeCommand.UpdateRelationType;
+
+
 

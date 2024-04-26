@@ -20,7 +20,7 @@ public class CreateRelationTypeCommandHandler:IRequestHandler<CreateRelationType
             await repo.InsertAsync(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<LookupViewModel>(entity);
-            return Response<LookupViewModel>.SuccessResponse(resp);
+            return Response<LookupViewModel>.SuccessResponse(resp,Messages.SavedSuccessfully);
         }
         catch (Exception ex)
         {

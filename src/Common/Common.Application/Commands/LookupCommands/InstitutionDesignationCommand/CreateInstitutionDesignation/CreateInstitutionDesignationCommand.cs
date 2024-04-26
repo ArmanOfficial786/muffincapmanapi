@@ -1,10 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
-internal class CreateInstitutionDesignationCommand
+﻿namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
+public class CreateInstitutionDesignationCommand : IRequest<Response<InstitutionDesignationViewModel>> 
 {
+    public string NameEng { get; private set; }
+    public string NameAlt { get; private set; }
+    public string Description { get; private set; }
+
+    public CreateInstitutionDesignationCommand(string nameeng, string namealt, string description)
+    {
+        NameEng = nameeng;
+        NameAlt = namealt;
+        Description = description;
+    }
 }

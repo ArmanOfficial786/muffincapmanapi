@@ -6,9 +6,6 @@
 public class RelationTypeController : ControllerBase
 {
     private ISender _sender;
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-    };
 
 
     public RelationTypeController(ISender sender)
@@ -35,13 +32,13 @@ public class RelationTypeController : ControllerBase
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<Response<LookupViewModel>> Update([FromBody] UpdateRelationTypeCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<Response<String>>> Delte(Guid id)
     {
-        return s;
+        return await _sender.Send(new DeleteRelationTypeCommand(id));
     }
 }
