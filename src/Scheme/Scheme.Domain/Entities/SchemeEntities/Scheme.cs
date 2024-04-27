@@ -1,4 +1,8 @@
-﻿namespace MutualFund.Domain.Entities.SchemeEntities;
+﻿using MutualFund.Domain.Entities.AgentEntities;
+using MutualFund.Domain.Entities.CustomerEntites;
+using MutualFund.Domain.Entities.NavEntities;
+
+namespace MutualFund.Domain.Entities.SchemeEntities;
 
 public class Scheme : BaseDatedEntity
 {
@@ -25,6 +29,15 @@ public class Scheme : BaseDatedEntity
 
     [NotMapped]
     public IReadOnlyCollection<SchemeParameter> SchemeParameters => _schemeParameters.AsReadOnly();
+    private readonly List<Nav> _schemeNAVs = new();
+
+    [NotMapped]
+    public IReadOnlyCollection<Nav> SchemeNAVs => _schemeNAVs.AsReadOnly();
+
+    private readonly List<SchemeAgent> _schemeAgents = new();
+    [NotMapped]
+    public IReadOnlyCollection<SchemeAgent> SchemeAgents => _schemeAgents.AsReadOnly();
+ 
     public Scheme(Company company,
                   string schemeNameEng,
                   string addressEng1,

@@ -22,6 +22,7 @@ public class Agent
     [NotMapped]
     public IReadOnlyCollection<AgentRole> AgentRoles => _agentRoles.AsReadOnly();
 
+
     public Agent(string engName, string nepName, string engAddress, string nepAddress, string pan, string regNo)
     {
         EngName = engName;

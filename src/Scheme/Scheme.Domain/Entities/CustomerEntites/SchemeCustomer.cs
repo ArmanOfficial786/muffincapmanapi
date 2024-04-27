@@ -3,7 +3,6 @@
 namespace MutualFund.Domain.Entities.CustomerEntites;
 public class SchemeCustomer : BaseDatedEntity
 {
-    public Company Company { get; private set; }
     public Agent Agent { get; private set; }
     public Scheme Scheme { get; private set; }
     public Person? Person { get; private set; }
@@ -11,9 +10,14 @@ public class SchemeCustomer : BaseDatedEntity
     public decimal TotalUnits { get; private set; }
     public bool IsSIP { get; private set; }
     public bool IsDERP { get; private set; }
-    public SchemeCustomer(Company company, Agent agent, Scheme scheme, Person? person, Institution? institution, decimal TotalUnits, bool IsSIP, bool IsDERP)
+    public SchemeCustomer(Agent agent,
+                          Scheme scheme,
+                          Person? person,
+                          Institution? institution,
+                          decimal TotalUnits,
+                          bool IsSIP,
+                          bool IsDERP)
     {
-        Company = company;
         Agent = agent;
         Scheme = scheme;
         Institution = institution;

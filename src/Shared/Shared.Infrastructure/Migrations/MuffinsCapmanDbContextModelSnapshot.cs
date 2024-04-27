@@ -770,6 +770,353 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("user_tokens", "security");
                 });
 
+            modelBuilder.Entity("MutualFund.Domain.Entities.AgentEntities.SchemeAgent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<int>("AgentId")
+                        .HasColumnType("int")
+                        .HasColumnName("agent_id");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<Guid>("SchemeId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_agents");
+
+                    b.HasIndex("AgentId")
+                        .HasDatabaseName("ix_scheme_agents_agent_id");
+
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_scheme_agents_company_id");
+
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_scheme_agents_scheme_id");
+
+                    b.ToTable("scheme_agents", "mutual_fund");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<int>("AgentId")
+                        .HasColumnType("int")
+                        .HasColumnName("agent_id");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<Guid?>("InstitutionId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("institution_id");
+
+                    b.Property<bool>("IsDERP")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_derp");
+
+                    b.Property<bool>("IsSIP")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_sip");
+
+                    b.Property<Guid?>("PersonId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("person_id");
+
+                    b.Property<Guid>("SchemeId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<decimal>("TotalUnits")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("total_units");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_customers");
+
+                    b.HasIndex("AgentId")
+                        .HasDatabaseName("ix_scheme_customers_agent_id");
+
+                    b.HasIndex("InstitutionId")
+                        .HasDatabaseName("ix_scheme_customers_institution_id");
+
+                    b.HasIndex("PersonId")
+                        .HasDatabaseName("ix_scheme_customers_person_id");
+
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_scheme_customers_scheme_id");
+
+                    b.ToTable("scheme_customers", "mutual_fund");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.CustomerEntites.SchemeCustomerUnits", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<decimal>("AvailableUnits")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("available_units");
+
+                    b.Property<decimal>("PurchaseAmount")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("purchase_amount");
+
+                    b.Property<DateOnly>("PurchaseDate")
+                        .HasColumnType("date")
+                        .HasColumnName("purchase_date");
+
+                    b.Property<Guid>("SchemeCustomerId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_customer_id");
+
+                    b.Property<decimal>("UnitsPurchased")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("units_purchased");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_customer_units");
+
+                    b.HasIndex("SchemeCustomerId")
+                        .HasDatabaseName("ix_scheme_customer_units_scheme_customer_id");
+
+                    b.ToTable("scheme_customer_units", "mutual_fund");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.NavEntities.Nav", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<bool>("AllocationComplete")
+                        .HasColumnType("bit")
+                        .HasColumnName("allocation_complete");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<DateOnly>("NavDate")
+                        .HasColumnType("date")
+                        .HasColumnName("nav_date");
+
+                    b.Property<decimal>("NavValue")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("nav_value");
+
+                    b.Property<bool>("RedemptionComplete")
+                        .HasColumnType("bit")
+                        .HasColumnName("redemption_complete");
+
+                    b.Property<Guid?>("SchemeId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_navs");
+
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_scheme_navs_scheme_id");
+
+                    b.ToTable("scheme_navs", "mutual_fund");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.Scheme", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<string>("AddressEng1")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("address_eng1");
+
+                    b.Property<string>("AddressEng2")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("address_eng2");
+
+                    b.Property<string>("AddressNp1")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("address_np1");
+
+                    b.Property<string>("AddressNp2")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("address_np2");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("email");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<string>("Image")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("image");
+
+                    b.Property<string>("PhoneNumberEng")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("phone_number_eng");
+
+                    b.Property<string>("PhoneNumberNp")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("phone_number_np");
+
+                    b.Property<string>("SchemeNameEng")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("scheme_name_eng");
+
+                    b.Property<string>("SchemeNameNp")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("scheme_name_np");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.HasKey("Id")
+                        .HasName("pk_schemes");
+
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_schemes_company_id");
+
+                    b.ToTable("schemes", "mutual_fund");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.SchemeCharge", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<int>("CalculationMode")
+                        .HasColumnType("int")
+                        .HasColumnName("calculation_mode");
+
+                    b.Property<int>("ChargeType")
+                        .HasColumnType("int")
+                        .HasColumnName("charge_type");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<decimal>("RangeFrom")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("range_from");
+
+                    b.Property<decimal>("RangeTo")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("range_to");
+
+                    b.Property<decimal>("Rate")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("rate");
+
+                    b.Property<Guid?>("SchemeId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_charges");
+
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_scheme_charges_scheme_id");
+
+                    b.ToTable("scheme_charges", "mutual_fund");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.SchemeParameter", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<string>("ParameterName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("parameter_name");
+
+                    b.Property<string>("ParameterValue")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("parameter_value");
+
+                    b.Property<Guid>("SchemeId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_parameters");
+
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_scheme_parameters_scheme_id");
+
+                    b.ToTable("scheme_parameters", "mutual_fund");
+                });
+
             modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitution", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2712,6 +3059,125 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_user_tokens_users_user_id");
                 });
 
+            modelBuilder.Entity("MutualFund.Domain.Entities.AgentEntities.SchemeAgent", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Agent", "Agent")
+                        .WithMany()
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_agents_agent_agent_id");
+
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_agents_company_company_id");
+
+                    b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", "Scheme")
+                        .WithMany()
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_agents_scheme_scheme_id");
+
+                    b.Navigation("Agent");
+
+                    b.Navigation("Company");
+
+                    b.Navigation("Scheme");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Agent", "Agent")
+                        .WithMany()
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_customers_agent_agent_id");
+
+                    b.HasOne("Common.Domain.Entities.InstitutionEntities.Institution", "Institution")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .HasConstraintName("fk_scheme_customers_institutions_institution_id");
+
+                    b.HasOne("Common.Domain.Entities.PersonEntities.Person", "Person")
+                        .WithMany()
+                        .HasForeignKey("PersonId")
+                        .HasConstraintName("fk_scheme_customers_persons_person_id");
+
+                    b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", "Scheme")
+                        .WithMany()
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_customers_scheme_scheme_id");
+
+                    b.Navigation("Agent");
+
+                    b.Navigation("Institution");
+
+                    b.Navigation("Person");
+
+                    b.Navigation("Scheme");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.CustomerEntites.SchemeCustomerUnits", b =>
+                {
+                    b.HasOne("MutualFund.Domain.Entities.CustomerEntites.SchemeCustomer", "SchemeCustomer")
+                        .WithMany()
+                        .HasForeignKey("SchemeCustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_customer_units_scheme_customers_scheme_customer_id");
+
+                    b.Navigation("SchemeCustomer");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.NavEntities.Nav", b =>
+                {
+                    b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", null)
+                        .WithMany("SchemeNAVs")
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_scheme_navs_schemes_scheme_id");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.Scheme", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_schemes_company_company_id");
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.SchemeCharge", b =>
+                {
+                    b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", null)
+                        .WithMany("SchemeCharges")
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_scheme_charges_schemes_scheme_id");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.SchemeParameter", b =>
+                {
+                    b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", "Scheme")
+                        .WithMany("SchemeParameters")
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_parameters_schemes_scheme_id");
+
+                    b.Navigation("Scheme");
+                });
+
             modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitutionAddress", b =>
                 {
                     b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
@@ -3215,6 +3681,15 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Occupations");
 
                     b.Navigation("Relatives");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.Scheme", b =>
+                {
+                    b.Navigation("SchemeCharges");
+
+                    b.Navigation("SchemeNAVs");
+
+                    b.Navigation("SchemeParameters");
                 });
 
             modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitution", b =>
