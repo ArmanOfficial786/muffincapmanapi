@@ -37,20 +37,3 @@ steps:
 
     
     
-
-- task: PublishBuildArtifacts@1
-  displayName: 'publish office api artifact'
-  inputs:
-    
-    PathtoPublish: '$(OfficePublishPath)'
-    ArtifactName: 'OfficePublishFiles'
-    publishLocation: 'Container'
-
-- task: PublishBuildArtifacts@1
-  displayName: 'publish client api artifact'
-  inputs:
-    PathtoPublish: '$(ClientPublishPath)'
-    ArtifactName: 'ClientPublishFiles'
-    publishLocation: 'Container'
-    
-
