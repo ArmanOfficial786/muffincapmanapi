@@ -13,7 +13,7 @@ variables:
   solution: 'MuffinsCapman.sln'
   officeSolution: 'src/Api.Office/Api.Office.csproj'
   clientSolution: 'src/Api.Client/Api.Client.csproj'
-  buildPlatform: 'Any CPU'
+  buildPlatform: 'x64'
   buildConfiguration: 'Release'
   PublishPath: '$(build.artifactStagingDirectory)\PublishFiles' 
 
