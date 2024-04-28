@@ -1,29 +1,37 @@
-﻿namespace Security.Api.Controllers;
+﻿using MediatR;
+using Security.Application.Commands.RoleCommands.CreateRole;
+using Security.Application.Queries.RoleQueries.GetAllRoles;
+using Security.Application.ViewModels;
+using Shared.Domain.DTOs;
+
+namespace Security.Api.Controllers;
 [ApiController]
 [Route("security/[controller]")]
-[Authorize]
 public class RoleController : ControllerBase
 {
+    private readonly ISender _sender;
     private static readonly string[] s = new[]{
     "3","j","h","g",
     };
 
 
-    public RoleController()
+    public RoleController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpGet]
-    public IEnumerable<string> Get()
+    public async Task<ActionResult<Response<List<RoleViewModel>>>> Get()
     {
-        return s;
+        GetAllRolesQuery query = new GetAllRolesQuery();
+        return await _sender.Send(query);
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<ActionResult<Response<RoleViewModel>>> save(CreateRoleCommand request)
     {
-        return s;
+        Response<RoleViewModel> response = await _sender.Send(request);
+        return response.Success ? Created("", response) : response;
     }
 
     [HttpPut]

@@ -1,0 +1,1682 @@
+[
+  {
+    "id": 1,
+    "name": "Afghanistan",
+    "dialCode": "93",
+    "cd2": "AF",
+    "cd3": "AFG"
+  },
+  {
+    "id": 2,
+    "name": "Albania",
+    "dialCode": "355",
+    "cd2": "AL",
+    "cd3": "ALB"
+  },
+  {
+    "id": 3,
+    "name": "Algeria",
+    "dialCode": "213",
+    "cd2": "DZ",
+    "cd3": "DZA"
+  },
+  {
+    "id": 4,
+    "name": "American Samoa",
+    "dialCode": "1-684",
+    "cd2": "AS",
+    "cd3": "ASM"
+  },
+  {
+    "id": 5,
+    "name": "Andorra",
+    "dialCode": "376",
+    "cd2": "AD",
+    "cd3": "AND"
+  },
+  {
+    "id": 6,
+    "name": "Angola",
+    "dialCode": "244",
+    "cd2": "AO",
+    "cd3": "AGO"
+  },
+  {
+    "id": 7,
+    "name": "Anguilla",
+    "dialCode": "1-264",
+    "cd2": "AI",
+    "cd3": "AIA"
+  },
+  {
+    "id": 8,
+    "name": "Antarctica",
+    "dialCode": "672",
+    "cd2": "AQ",
+    "cd3": "ATA"
+  },
+  {
+    "id": 9,
+    "name": "Antigua and Barbuda",
+    "dialCode": "1-268",
+    "cd2": "AG",
+    "cd3": "ATG"
+  },
+  {
+    "id": 10,
+    "name": "Argentina",
+    "dialCode": "54",
+    "cd2": "AR",
+    "cd3": "ARG"
+  },
+  {
+    "id": 11,
+    "name": "Armenia",
+    "dialCode": "374",
+    "cd2": "AM",
+    "cd3": "ARM"
+  },
+  {
+    "id": 12,
+    "name": "Aruba",
+    "dialCode": "297",
+    "cd2": "AW",
+    "cd3": "ABW"
+  },
+  {
+    "id": 13,
+    "name": "Australia",
+    "dialCode": "61",
+    "cd2": "AU",
+    "cd3": "AUS"
+  },
+  {
+    "id": 14,
+    "name": "Austria",
+    "dialCode": "43",
+    "cd2": "AT",
+    "cd3": "AUT"
+  },
+  {
+    "id": 15,
+    "name": "Azerbaijan",
+    "dialCode": "994",
+    "cd2": "AZ",
+    "cd3": "AZE"
+  },
+  {
+    "id": 16,
+    "name": "Bahamas",
+    "dialCode": "1-242",
+    "cd2": "BS",
+    "cd3": "BHS"
+  },
+  {
+    "id": 17,
+    "name": "Bahrain",
+    "dialCode": "973",
+    "cd2": "BH",
+    "cd3": "BHR"
+  },
+  {
+    "id": 18,
+    "name": "Bangladesh",
+    "dialCode": "880",
+    "cd2": "BD",
+    "cd3": "BGD"
+  },
+  {
+    "id": 19,
+    "name": "Barbados",
+    "dialCode": "1-246",
+    "cd2": "BB",
+    "cd3": "BRB"
+  },
+  {
+    "id": 20,
+    "name": "Belarus",
+    "dialCode": "375",
+    "cd2": "BY",
+    "cd3": "BLR"
+  },
+  {
+    "id": 21,
+    "name": "Belgium",
+    "dialCode": "32",
+    "cd2": "BE",
+    "cd3": "BEL"
+  },
+  {
+    "id": 22,
+    "name": "Belize",
+    "dialCode": "501",
+    "cd2": "BZ",
+    "cd3": "BLZ"
+  },
+  {
+    "id": 23,
+    "name": "Benin",
+    "dialCode": "229",
+    "cd2": "BJ",
+    "cd3": "BEN"
+  },
+  {
+    "id": 24,
+    "name": "Bermuda",
+    "dialCode": "1-441",
+    "cd2": "BM",
+    "cd3": "BMU"
+  },
+  {
+    "id": 25,
+    "name": "Bhutan",
+    "dialCode": "975",
+    "cd2": "BT",
+    "cd3": "BTN"
+  },
+  {
+    "id": 26,
+    "name": "Bolivia",
+    "dialCode": "591",
+    "cd2": "BO",
+    "cd3": "BOL"
+  },
+  {
+    "id": 27,
+    "name": "Bosnia and Herzegovina",
+    "dialCode": "387",
+    "cd2": "BA",
+    "cd3": "BIH"
+  },
+  {
+    "id": 28,
+    "name": "Botswana",
+    "dialCode": "267",
+    "cd2": "BW",
+    "cd3": "BWA"
+  },
+  {
+    "id": 29,
+    "name": "Brazil",
+    "dialCode": "55",
+    "cd2": "BR",
+    "cd3": "BRA"
+  },
+  {
+    "id": 30,
+    "name": "British Indian Ocean Territory",
+    "dialCode": "246",
+    "cd2": "IO",
+    "cd3": "IOT"
+  },
+  {
+    "id": 31,
+    "name": "British Virgin Islands",
+    "dialCode": "1-284",
+    "cd2": "VG",
+    "cd3": "VGB"
+  },
+  {
+    "id": 32,
+    "name": "Brunei",
+    "dialCode": "673",
+    "cd2": "BN",
+    "cd3": "BRN"
+  },
+  {
+    "id": 33,
+    "name": "Bulgaria",
+    "dialCode": "359",
+    "cd2": "BG",
+    "cd3": "BGR"
+  },
+  {
+    "id": 34,
+    "name": "Burkina Faso",
+    "dialCode": "226",
+    "cd2": "BF",
+    "cd3": "BFA"
+  },
+  {
+    "id": 35,
+    "name": "Burundi",
+    "dialCode": "257",
+    "cd2": "BI",
+    "cd3": "BDI"
+  },
+  {
+    "id": 36,
+    "name": "Cambodia",
+    "dialCode": "855",
+    "cd2": "KH",
+    "cd3": "KHM"
+  },
+  {
+    "id": 37,
+    "name": "Cameroon",
+    "dialCode": "237",
+    "cd2": "CM",
+    "cd3": "CMR"
+  },
+  {
+    "id": 38,
+    "name": "Canada",
+    "dialCode": "1",
+    "cd2": "CA",
+    "cd3": "CAN"
+  },
+  {
+    "id": 39,
+    "name": "Cape Verde",
+    "dialCode": "238",
+    "cd2": "CV",
+    "cd3": "CPV"
+  },
+  {
+    "id": 40,
+    "name": "Cayman Islands",
+    "dialCode": "1-345",
+    "cd2": "KY",
+    "cd3": "CYM"
+  },
+  {
+    "id": 41,
+    "name": "Central African Republic",
+    "dialCode": "236",
+    "cd2": "CF",
+    "cd3": "CAF"
+  },
+  {
+    "id": 42,
+    "name": "Chad",
+    "dialCode": "235",
+    "cd2": "TD",
+    "cd3": "TCD"
+  },
+  {
+    "id": 43,
+    "name": "Chile",
+    "dialCode": "56",
+    "cd2": "CL",
+    "cd3": "CHL"
+  },
+  {
+    "id": 44,
+    "name": "China",
+    "dialCode": "86",
+    "cd2": "CN",
+    "cd3": "CHN"
+  },
+  {
+    "id": 45,
+    "name": "Christmas Island",
+    "dialCode": "61",
+    "cd2": "CX",
+    "cd3": "CXR"
+  },
+  {
+    "id": 46,
+    "name": "Cocos Islands",
+    "dialCode": "61",
+    "cd2": "CC",
+    "cd3": "CCK"
+  },
+  {
+    "id": 47,
+    "name": "Colombia",
+    "dialCode": "57",
+    "cd2": "CO",
+    "cd3": "COL"
+  },
+  {
+    "id": 48,
+    "name": "Comoros",
+    "dialCode": "269",
+    "cd2": "KM",
+    "cd3": "COM"
+  },
+  {
+    "id": 49,
+    "name": "Cook Islands",
+    "dialCode": "682",
+    "cd2": "CK",
+    "cd3": "COK"
+  },
+  {
+    "id": 50,
+    "name": "Costa Rica",
+    "dialCode": "506",
+    "cd2": "CR",
+    "cd3": "CRI"
+  },
+  {
+    "id": 51,
+    "name": "Croatia",
+    "dialCode": "385",
+    "cd2": "HR",
+    "cd3": "HRV"
+  },
+  {
+    "id": 52,
+    "name": "Cuba",
+    "dialCode": "53",
+    "cd2": "CU",
+    "cd3": "CUB"
+  },
+  {
+    "id": 53,
+    "name": "Curacao",
+    "dialCode": "599",
+    "cd2": "CW",
+    "cd3": "CUW"
+  },
+  {
+    "id": 54,
+    "name": "Cyprus",
+    "dialCode": "357",
+    "cd2": "CY",
+    "cd3": "CYP"
+  },
+  {
+    "id": 55,
+    "name": "Czech Republic",
+    "dialCode": "420",
+    "cd2": "CZ",
+    "cd3": "CZE"
+  },
+  {
+    "id": 56,
+    "name": "Democratic Republic of the Congo",
+    "dialCode": "243",
+    "cd2": "CD",
+    "cd3": "COD"
+  },
+  {
+    "id": 57,
+    "name": "Denmark",
+    "dialCode": "45",
+    "cd2": "DK",
+    "cd3": "DNK"
+  },
+  {
+    "id": 58,
+    "name": "Djibouti",
+    "dialCode": "253",
+    "cd2": "DJ",
+    "cd3": "DJI"
+  },
+  {
+    "id": 59,
+    "name": "Dominica",
+    "dialCode": "1-767",
+    "cd2": "DM",
+    "cd3": "DMA"
+  },
+  {
+    "id": 60,
+    "name": "Dominican Republic",
+    "dialCode": "1-809, 1-829, 1-849",
+    "cd2": "DO",
+    "cd3": "DOM"
+  },
+  {
+    "id": 61,
+    "name": "East Timor",
+    "dialCode": "670",
+    "cd2": "TL",
+    "cd3": "TLS"
+  },
+  {
+    "id": 62,
+    "name": "Ecuador",
+    "dialCode": "593",
+    "cd2": "EC",
+    "cd3": "ECU"
+  },
+  {
+    "id": 63,
+    "name": "Egypt",
+    "dialCode": "20",
+    "cd2": "EG",
+    "cd3": "EGY"
+  },
+  {
+    "id": 64,
+    "name": "El Salvador",
+    "dialCode": "503",
+    "cd2": "SV",
+    "cd3": "SLV"
+  },
+  {
+    "id": 65,
+    "name": "Equatorial Guinea",
+    "dialCode": "240",
+    "cd2": "GQ",
+    "cd3": "GNQ"
+  },
+  {
+    "id": 66,
+    "name": "Eritrea",
+    "dialCode": "291",
+    "cd2": "ER",
+    "cd3": "ERI"
+  },
+  {
+    "id": 67,
+    "name": "Estonia",
+    "dialCode": "372",
+    "cd2": "EE",
+    "cd3": "EST"
+  },
+  {
+    "id": 68,
+    "name": "Ethiopia",
+    "dialCode": "251",
+    "cd2": "ET",
+    "cd3": "ETH"
+  },
+  {
+    "id": 69,
+    "name": "Falkland Islands",
+    "dialCode": "500",
+    "cd2": "FK",
+    "cd3": "FLK"
+  },
+  {
+    "id": 70,
+    "name": "Faroe Islands",
+    "dialCode": "298",
+    "cd2": "FO",
+    "cd3": "FRO"
+  },
+  {
+    "id": 71,
+    "name": "Fiji",
+    "dialCode": "679",
+    "cd2": "FJ",
+    "cd3": "FJI"
+  },
+  {
+    "id": 72,
+    "name": "Finland",
+    "dialCode": "358",
+    "cd2": "FI",
+    "cd3": "FIN"
+  },
+  {
+    "id": 73,
+    "name": "France",
+    "dialCode": "33",
+    "cd2": "FR",
+    "cd3": "FRA"
+  },
+  {
+    "id": 74,
+    "name": "French Polynesia",
+    "dialCode": "689",
+    "cd2": "PF",
+    "cd3": "PYF"
+  },
+  {
+    "id": 75,
+    "name": "Gabon",
+    "dialCode": "241",
+    "cd2": "GA",
+    "cd3": "GAB"
+  },
+  {
+    "id": 76,
+    "name": "Gambia",
+    "dialCode": "220",
+    "cd2": "GM",
+    "cd3": "GMB"
+  },
+  {
+    "id": 77,
+    "name": "Georgia",
+    "dialCode": "995",
+    "cd2": "GE",
+    "cd3": "GEO"
+  },
+  {
+    "id": 78,
+    "name": "Germany",
+    "dialCode": "49",
+    "cd2": "DE",
+    "cd3": "DEU"
+  },
+  {
+    "id": 79,
+    "name": "Ghana",
+    "dialCode": "233",
+    "cd2": "GH",
+    "cd3": "GHA"
+  },
+  {
+    "id": 80,
+    "name": "Gibraltar",
+    "dialCode": "350",
+    "cd2": "GI",
+    "cd3": "GIB"
+  },
+  {
+    "id": 81,
+    "name": "Greece",
+    "dialCode": "30",
+    "cd2": "GR",
+    "cd3": "GRC"
+  },
+  {
+    "id": 82,
+    "name": "Greenland",
+    "dialCode": "299",
+    "cd2": "GL",
+    "cd3": "GRL"
+  },
+  {
+    "id": 83,
+    "name": "Grenada",
+    "dialCode": "1-473",
+    "cd2": "GD",
+    "cd3": "GRD"
+  },
+  {
+    "id": 84,
+    "name": "Guam",
+    "dialCode": "1-671",
+    "cd2": "GU",
+    "cd3": "GUM"
+  },
+  {
+    "id": 85,
+    "name": "Guatemala",
+    "dialCode": "502",
+    "cd2": "GT",
+    "cd3": "GTM"
+  },
+  {
+    "id": 86,
+    "name": "Guernsey",
+    "dialCode": "44-1481",
+    "cd2": "GG",
+    "cd3": "GGY"
+  },
+  {
+    "id": 87,
+    "name": "Guinea",
+    "dialCode": "224",
+    "cd2": "GN",
+    "cd3": "GIN"
+  },
+  {
+    "id": 88,
+    "name": "Guinea-Bissau",
+    "dialCode": "245",
+    "cd2": "GW",
+    "cd3": "GNB"
+  },
+  {
+    "id": 89,
+    "name": "Guyana",
+    "dialCode": "592",
+    "cd2": "GY",
+    "cd3": "GUY"
+  },
+  {
+    "id": 90,
+    "name": "Haiti",
+    "dialCode": "509",
+    "cd2": "HT",
+    "cd3": "HTI"
+  },
+  {
+    "id": 91,
+    "name": "Honduras",
+    "dialCode": "504",
+    "cd2": "HN",
+    "cd3": "HND"
+  },
+  {
+    "id": 92,
+    "name": "Hong Kong",
+    "dialCode": "852",
+    "cd2": "HK",
+    "cd3": "HKG"
+  },
+  {
+    "id": 93,
+    "name": "Hungary",
+    "dialCode": "36",
+    "cd2": "HU",
+    "cd3": "HUN"
+  },
+  {
+    "id": 94,
+    "name": "Iceland",
+    "dialCode": "354",
+    "cd2": "IS",
+    "cd3": "ISL"
+  },
+  {
+    "id": 95,
+    "name": "India",
+    "dialCode": "91",
+    "cd2": "IN",
+    "cd3": "IND"
+  },
+  {
+    "id": 96,
+    "name": "Indonesia",
+    "dialCode": "62",
+    "cd2": "ID",
+    "cd3": "IDN"
+  },
+  {
+    "id": 97,
+    "name": "Iran",
+    "dialCode": "98",
+    "cd2": "IR",
+    "cd3": "IRN"
+  },
+  {
+    "id": 98,
+    "name": "Iraq",
+    "dialCode": "964",
+    "cd2": "IQ",
+    "cd3": "IRQ"
+  },
+  {
+    "id": 99,
+    "name": "Ireland",
+    "dialCode": "353",
+    "cd2": "IE",
+    "cd3": "IRL"
+  },
+  {
+    "id": 100,
+    "name": "Isle of Man",
+    "dialCode": "44-1624",
+    "cd2": "IM",
+    "cd3": "IMN"
+  },
+  {
+    "id": 101,
+    "name": "Israel",
+    "dialCode": "972",
+    "cd2": "IL",
+    "cd3": "ISR"
+  },
+  {
+    "id": 102,
+    "name": "Italy",
+    "dialCode": "39",
+    "cd2": "IT",
+    "cd3": "ITA"
+  },
+  {
+    "id": 103,
+    "name": "Ivory Coast",
+    "dialCode": "225",
+    "cd2": "CI",
+    "cd3": "CIV"
+  },
+  {
+    "id": 104,
+    "name": "Jamaica",
+    "dialCode": "1-876",
+    "cd2": "JM",
+    "cd3": "JAM"
+  },
+  {
+    "id": 105,
+    "name": "Japan",
+    "dialCode": "81",
+    "cd2": "JP",
+    "cd3": "JPN"
+  },
+  {
+    "id": 106,
+    "name": "Jersey",
+    "dialCode": "44-1534",
+    "cd2": "JE",
+    "cd3": "JEY"
+  },
+  {
+    "id": 107,
+    "name": "Jordan",
+    "dialCode": "962",
+    "cd2": "JO",
+    "cd3": "JOR"
+  },
+  {
+    "id": 108,
+    "name": "Kazakhstan",
+    "dialCode": "7",
+    "cd2": "KZ",
+    "cd3": "KAZ"
+  },
+  {
+    "id": 109,
+    "name": "Kenya",
+    "dialCode": "254",
+    "cd2": "KE",
+    "cd3": "KEN"
+  },
+  {
+    "id": 110,
+    "name": "Kiribati",
+    "dialCode": "686",
+    "cd2": "KI",
+    "cd3": "KIR"
+  },
+  {
+    "id": 111,
+    "name": "Kosovo",
+    "dialCode": "383",
+    "cd2": "XK",
+    "cd3": "XKX"
+  },
+  {
+    "id": 112,
+    "name": "Kuwait",
+    "dialCode": "965",
+    "cd2": "KW",
+    "cd3": "KWT"
+  },
+  {
+    "id": 113,
+    "name": "Kyrgyzstan",
+    "dialCode": "996",
+    "cd2": "KG",
+    "cd3": "KGZ"
+  },
+  {
+    "id": 114,
+    "name": "Laos",
+    "dialCode": "856",
+    "cd2": "LA",
+    "cd3": "LAO"
+  },
+  {
+    "id": 115,
+    "name": "Latvia",
+    "dialCode": "371",
+    "cd2": "LV",
+    "cd3": "LVA"
+  },
+  {
+    "id": 116,
+    "name": "Lebanon",
+    "dialCode": "961",
+    "cd2": "LB",
+    "cd3": "LBN"
+  },
+  {
+    "id": 117,
+    "name": "Lesotho",
+    "dialCode": "266",
+    "cd2": "LS",
+    "cd3": "LSO"
+  },
+  {
+    "id": 118,
+    "name": "Liberia",
+    "dialCode": "231",
+    "cd2": "LR",
+    "cd3": "LBR"
+  },
+  {
+    "id": 119,
+    "name": "Libya",
+    "dialCode": "218",
+    "cd2": "LY",
+    "cd3": "LBY"
+  },
+  {
+    "id": 120,
+    "name": "Liechtenstein",
+    "dialCode": "423",
+    "cd2": "LI",
+    "cd3": "LIE"
+  },
+  {
+    "id": 121,
+    "name": "Lithuania",
+    "dialCode": "370",
+    "cd2": "LT",
+    "cd3": "LTU"
+  },
+  {
+    "id": 122,
+    "name": "Luxembourg",
+    "dialCode": "352",
+    "cd2": "LU",
+    "cd3": "LUX"
+  },
+  {
+    "id": 123,
+    "name": "Macau",
+    "dialCode": "853",
+    "cd2": "MO",
+    "cd3": "MAC"
+  },
+  {
+    "id": 124,
+    "name": "Macedonia",
+    "dialCode": "389",
+    "cd2": "MK",
+    "cd3": "MKD"
+  },
+  {
+    "id": 125,
+    "name": "Madagascar",
+    "dialCode": "261",
+    "cd2": "MG",
+    "cd3": "MDG"
+  },
+  {
+    "id": 126,
+    "name": "Malawi",
+    "dialCode": "265",
+    "cd2": "MW",
+    "cd3": "MWI"
+  },
+  {
+    "id": 127,
+    "name": "Malaysia",
+    "dialCode": "60",
+    "cd2": "MY",
+    "cd3": "MYS"
+  },
+  {
+    "id": 128,
+    "name": "Maldives",
+    "dialCode": "960",
+    "cd2": "MV",
+    "cd3": "MDV"
+  },
+  {
+    "id": 129,
+    "name": "Mali",
+    "dialCode": "223",
+    "cd2": "ML",
+    "cd3": "MLI"
+  },
+  {
+    "id": 130,
+    "name": "Malta",
+    "dialCode": "356",
+    "cd2": "MT",
+    "cd3": "MLT"
+  },
+  {
+    "id": 131,
+    "name": "Marshall Islands",
+    "dialCode": "692",
+    "cd2": "MH",
+    "cd3": "MHL"
+  },
+  {
+    "id": 132,
+    "name": "Mauritania",
+    "dialCode": "222",
+    "cd2": "MR",
+    "cd3": "MRT"
+  },
+  {
+    "id": 133,
+    "name": "Mauritius",
+    "dialCode": "230",
+    "cd2": "MU",
+    "cd3": "MUS"
+  },
+  {
+    "id": 134,
+    "name": "Mayotte",
+    "dialCode": "262",
+    "cd2": "YT",
+    "cd3": "MYT"
+  },
+  {
+    "id": 135,
+    "name": "Mexico",
+    "dialCode": "52",
+    "cd2": "MX",
+    "cd3": "MEX"
+  },
+  {
+    "id": 136,
+    "name": "Micronesia",
+    "dialCode": "691",
+    "cd2": "FM",
+    "cd3": "FSM"
+  },
+  {
+    "id": 137,
+    "name": "Moldova",
+    "dialCode": "373",
+    "cd2": "MD",
+    "cd3": "MDA"
+  },
+  {
+    "id": 138,
+    "name": "Monaco",
+    "dialCode": "377",
+    "cd2": "MC",
+    "cd3": "MCO"
+  },
+  {
+    "id": 139,
+    "name": "Mongolia",
+    "dialCode": "976",
+    "cd2": "MN",
+    "cd3": "MNG"
+  },
+  {
+    "id": 140,
+    "name": "Montenegro",
+    "dialCode": "382",
+    "cd2": "ME",
+    "cd3": "MNE"
+  },
+  {
+    "id": 141,
+    "name": "Montserrat",
+    "dialCode": "1-664",
+    "cd2": "MS",
+    "cd3": "MSR"
+  },
+  {
+    "id": 142,
+    "name": "Morocco",
+    "dialCode": "212",
+    "cd2": "MA",
+    "cd3": "MAR"
+  },
+  {
+    "id": 143,
+    "name": "Mozambique",
+    "dialCode": "258",
+    "cd2": "MZ",
+    "cd3": "MOZ"
+  },
+  {
+    "id": 144,
+    "name": "Myanmar",
+    "dialCode": "95",
+    "cd2": "MM",
+    "cd3": "MMR"
+  },
+  {
+    "id": 145,
+    "name": "Namibia",
+    "dialCode": "264",
+    "cd2": "NA",
+    "cd3": "NAM"
+  },
+  {
+    "id": 146,
+    "name": "Nauru",
+    "dialCode": "674",
+    "cd2": "NR",
+    "cd3": "NRU"
+  },
+  {
+    "id": 147,
+    "name": "Nepal",
+    "dialCode": "977",
+    "cd2": "NP",
+    "cd3": "NPL"
+  },
+  {
+    "id": 148,
+    "name": "Netherlands",
+    "dialCode": "31",
+    "cd2": "NL",
+    "cd3": "NLD"
+  },
+  {
+    "id": 149,
+    "name": "Netherlands Antilles",
+    "dialCode": "599",
+    "cd2": "AN",
+    "cd3": "ANT"
+  },
+  {
+    "id": 150,
+    "name": "New Caledonia",
+    "dialCode": "687",
+    "cd2": "NC",
+    "cd3": "NCL"
+  },
+  {
+    "id": 151,
+    "name": "New Zealand",
+    "dialCode": "64",
+    "cd2": "NZ",
+    "cd3": "NZL"
+  },
+  {
+    "id": 152,
+    "name": "Nicaragua",
+    "dialCode": "505",
+    "cd2": "NI",
+    "cd3": "NIC"
+  },
+  {
+    "id": 153,
+    "name": "Niger",
+    "dialCode": "227",
+    "cd2": "NE",
+    "cd3": "NER"
+  },
+  {
+    "id": 154,
+    "name": "Nigeria",
+    "dialCode": "234",
+    "cd2": "NG",
+    "cd3": "NGA"
+  },
+  {
+    "id": 155,
+    "name": "Niue",
+    "dialCode": "683",
+    "cd2": "NU",
+    "cd3": "NIU"
+  },
+  {
+    "id": 156,
+    "name": "North Korea",
+    "dialCode": "850",
+    "cd2": "KP",
+    "cd3": "PRK"
+  },
+  {
+    "id": 157,
+    "name": "Northern Mariana Islands",
+    "dialCode": "1-670",
+    "cd2": "MP",
+    "cd3": "MNP"
+  },
+  {
+    "id": 158,
+    "name": "Norway",
+    "dialCode": "47",
+    "cd2": "NO",
+    "cd3": "NOR"
+  },
+  {
+    "id": 159,
+    "name": "Oman",
+    "dialCode": "968",
+    "cd2": "OM",
+    "cd3": "OMN"
+  },
+  {
+    "id": 160,
+    "name": "Pakistan",
+    "dialCode": "92",
+    "cd2": "PK",
+    "cd3": "PAK"
+  },
+  {
+    "id": 161,
+    "name": "Palau",
+    "dialCode": "680",
+    "cd2": "PW",
+    "cd3": "PLW"
+  },
+  {
+    "id": 162,
+    "name": "Palestine",
+    "dialCode": "970",
+    "cd2": "PS",
+    "cd3": "PSE"
+  },
+  {
+    "id": 163,
+    "name": "Panama",
+    "dialCode": "507",
+    "cd2": "PA",
+    "cd3": "PAN"
+  },
+  {
+    "id": 164,
+    "name": "Papua New Guinea",
+    "dialCode": "675",
+    "cd2": "PG",
+    "cd3": "PNG"
+  },
+  {
+    "id": 165,
+    "name": "Paraguay",
+    "dialCode": "595",
+    "cd2": "PY",
+    "cd3": "PRY"
+  },
+  {
+    "id": 166,
+    "name": "Peru",
+    "dialCode": "51",
+    "cd2": "PE",
+    "cd3": "PER"
+  },
+  {
+    "id": 167,
+    "name": "Philippines",
+    "dialCode": "63",
+    "cd2": "PH",
+    "cd3": "PHL"
+  },
+  {
+    "id": 168,
+    "name": "Pitcairn",
+    "dialCode": "64",
+    "cd2": "PN",
+    "cd3": "PCN"
+  },
+  {
+    "id": 169,
+    "name": "Poland",
+    "dialCode": "48",
+    "cd2": "PL",
+    "cd3": "POL"
+  },
+  {
+    "id": 170,
+    "name": "Portugal",
+    "dialCode": "351",
+    "cd2": "PT",
+    "cd3": "PRT"
+  },
+  {
+    "id": 171,
+    "name": "Puerto Rico",
+    "dialCode": "1-787, 1-939",
+    "cd2": "PR",
+    "cd3": "PRI"
+  },
+  {
+    "id": 172,
+    "name": "Qatar",
+    "dialCode": "974",
+    "cd2": "QA",
+    "cd3": "QAT"
+  },
+  {
+    "id": 173,
+    "name": "Republic of the Congo",
+    "dialCode": "242",
+    "cd2": "CG",
+    "cd3": "COG"
+  },
+  {
+    "id": 174,
+    "name": "Reunion",
+    "dialCode": "262",
+    "cd2": "RE",
+    "cd3": "REU"
+  },
+  {
+    "id": 175,
+    "name": "Romania",
+    "dialCode": "40",
+    "cd2": "RO",
+    "cd3": "ROU"
+  },
+  {
+    "id": 176,
+    "name": "Russia",
+    "dialCode": "7",
+    "cd2": "RU",
+    "cd3": "RUS"
+  },
+  {
+    "id": 177,
+    "name": "Rwanda",
+    "dialCode": "250",
+    "cd2": "RW",
+    "cd3": "RWA"
+  },
+  {
+    "id": 178,
+    "name": "Saint Barthelemy",
+    "dialCode": "590",
+    "cd2": "BL",
+    "cd3": "BLM"
+  },
+  {
+    "id": 179,
+    "name": "Saint Helena",
+    "dialCode": "290",
+    "cd2": "SH",
+    "cd3": "SHN"
+  },
+  {
+    "id": 180,
+    "name": "Saint Kitts and Nevis",
+    "dialCode": "1-869",
+    "cd2": "KN",
+    "cd3": "KNA"
+  },
+  {
+    "id": 181,
+    "name": "Saint Lucia",
+    "dialCode": "1-758",
+    "cd2": "LC",
+    "cd3": "LCA"
+  },
+  {
+    "id": 182,
+    "name": "Saint Martin",
+    "dialCode": "590",
+    "cd2": "MF",
+    "cd3": "MAF"
+  },
+  {
+    "id": 183,
+    "name": "Saint Pierre and Miquelon",
+    "dialCode": "508",
+    "cd2": "PM",
+    "cd3": "SPM"
+  },
+  {
+    "id": 184,
+    "name": "Saint Vincent and the Grenadines",
+    "dialCode": "1-784",
+    "cd2": "VC",
+    "cd3": "VCT"
+  },
+  {
+    "id": 185,
+    "name": "Samoa",
+    "dialCode": "685",
+    "cd2": "WS",
+    "cd3": "WSM"
+  },
+  {
+    "id": 186,
+    "name": "San Marino",
+    "dialCode": "378",
+    "cd2": "SM",
+    "cd3": "SMR"
+  },
+  {
+    "id": 187,
+    "name": "Sao Tome and Principe",
+    "dialCode": "239",
+    "cd2": "ST",
+    "cd3": "STP"
+  },
+  {
+    "id": 188,
+    "name": "Saudi Arabia",
+    "dialCode": "966",
+    "cd2": "SA",
+    "cd3": "SAU"
+  },
+  {
+    "id": 189,
+    "name": "Senegal",
+    "dialCode": "221",
+    "cd2": "SN",
+    "cd3": "SEN"
+  },
+  {
+    "id": 190,
+    "name": "Serbia",
+    "dialCode": "381",
+    "cd2": "RS",
+    "cd3": "SRB"
+  },
+  {
+    "id": 191,
+    "name": "Seychelles",
+    "dialCode": "248",
+    "cd2": "SC",
+    "cd3": "SYC"
+  },
+  {
+    "id": 192,
+    "name": "Sierra Leone",
+    "dialCode": "232",
+    "cd2": "SL",
+    "cd3": "SLE"
+  },
+  {
+    "id": 193,
+    "name": "Singapore",
+    "dialCode": "65",
+    "cd2": "SG",
+    "cd3": "SGP"
+  },
+  {
+    "id": 194,
+    "name": "Sint Maarten",
+    "dialCode": "1-721",
+    "cd2": "SX",
+    "cd3": "SXM"
+  },
+  {
+    "id": 195,
+    "name": "Slovakia",
+    "dialCode": "421",
+    "cd2": "SK",
+    "cd3": "SVK"
+  },
+  {
+    "id": 196,
+    "name": "Slovenia",
+    "dialCode": "386",
+    "cd2": "SI",
+    "cd3": "SVN"
+  },
+  {
+    "id": 197,
+    "name": "Solomon Islands",
+    "dialCode": "677",
+    "cd2": "SB",
+    "cd3": "SLB"
+  },
+  {
+    "id": 198,
+    "name": "Somalia",
+    "dialCode": "252",
+    "cd2": "SO",
+    "cd3": "SOM"
+  },
+  {
+    "id": 199,
+    "name": "South Africa",
+    "dialCode": "27",
+    "cd2": "ZA",
+    "cd3": "ZAF"
+  },
+  {
+    "id": 200,
+    "name": "South Korea",
+    "dialCode": "82",
+    "cd2": "KR",
+    "cd3": "KOR"
+  },
+  {
+    "id": 201,
+    "name": "South Sudan",
+    "dialCode": "211",
+    "cd2": "SS",
+    "cd3": "SSD"
+  },
+  {
+    "id": 202,
+    "name": "Spain",
+    "dialCode": "34",
+    "cd2": "ES",
+    "cd3": "ESP"
+  },
+  {
+    "id": 203,
+    "name": "Sri Lanka",
+    "dialCode": "94",
+    "cd2": "LK",
+    "cd3": "LKA"
+  },
+  {
+    "id": 204,
+    "name": "Sudan",
+    "dialCode": "249",
+    "cd2": "SD",
+    "cd3": "SDN"
+  },
+  {
+    "id": 205,
+    "name": "Suriname",
+    "dialCode": "597",
+    "cd2": "SR",
+    "cd3": "SUR"
+  },
+  {
+    "id": 206,
+    "name": "Svalbard and Jan Mayen",
+    "dialCode": "47",
+    "cd2": "SJ",
+    "cd3": "SJM"
+  },
+  {
+    "id": 207,
+    "name": "Swaziland",
+    "dialCode": "268",
+    "cd2": "SZ",
+    "cd3": "SWZ"
+  },
+  {
+    "id": 208,
+    "name": "Sweden",
+    "dialCode": "46",
+    "cd2": "SE",
+    "cd3": "SWE"
+  },
+  {
+    "id": 209,
+    "name": "Switzerland",
+    "dialCode": "41",
+    "cd2": "CH",
+    "cd3": "CHE"
+  },
+  {
+    "id": 210,
+    "name": "Syria",
+    "dialCode": "963",
+    "cd2": "SY",
+    "cd3": "SYR"
+  },
+  {
+    "id": 211,
+    "name": "Taiwan",
+    "dialCode": "886",
+    "cd2": "TW",
+    "cd3": "TWN"
+  },
+  {
+    "id": 212,
+    "name": "Tajikistan",
+    "dialCode": "992",
+    "cd2": "TJ",
+    "cd3": "TJK"
+  },
+  {
+    "id": 213,
+    "name": "Tanzania",
+    "dialCode": "255",
+    "cd2": "TZ",
+    "cd3": "TZA"
+  },
+  {
+    "id": 214,
+    "name": "Thailand",
+    "dialCode": "66",
+    "cd2": "TH",
+    "cd3": "THA"
+  },
+  {
+    "id": 215,
+    "name": "Togo",
+    "dialCode": "228",
+    "cd2": "TG",
+    "cd3": "TGO"
+  },
+  {
+    "id": 216,
+    "name": "Tokelau",
+    "dialCode": "690",
+    "cd2": "TK",
+    "cd3": "TKL"
+  },
+  {
+    "id": 217,
+    "name": "Tonga",
+    "dialCode": "676",
+    "cd2": "TO",
+    "cd3": "TON"
+  },
+  {
+    "id": 218,
+    "name": "Trinidad and Tobago",
+    "dialCode": "1-868",
+    "cd2": "TT",
+    "cd3": "TTO"
+  },
+  {
+    "id": 219,
+    "name": "Tunisia",
+    "dialCode": "216",
+    "cd2": "TN",
+    "cd3": "TUN"
+  },
+  {
+    "id": 220,
+    "name": "Turkey",
+    "dialCode": "90",
+    "cd2": "TR",
+    "cd3": "TUR"
+  },
+  {
+    "id": 221,
+    "name": "Turkmenistan",
+    "dialCode": "993",
+    "cd2": "TM",
+    "cd3": "TKM"
+  },
+  {
+    "id": 222,
+    "name": "Turks and Caicos Islands",
+    "dialCode": "1-649",
+    "cd2": "TC",
+    "cd3": "TCA"
+  },
+  {
+    "id": 223,
+    "name": "Tuvalu",
+    "dialCode": "688",
+    "cd2": "TV",
+    "cd3": "TUV"
+  },
+  {
+    "id": 224,
+    "name": "U.S. Virgin Islands",
+    "dialCode": "1-340",
+    "cd2": "VI",
+    "cd3": "VIR"
+  },
+  {
+    "id": 225,
+    "name": "Uganda",
+    "dialCode": "256",
+    "cd2": "UG",
+    "cd3": "UGA"
+  },
+  {
+    "id": 226,
+    "name": "Ukraine",
+    "dialCode": "380",
+    "cd2": "UA",
+    "cd3": "UKR"
+  },
+  {
+    "id": 227,
+    "name": "United Arab Emirates",
+    "dialCode": "971",
+    "cd2": "AE",
+    "cd3": "ARE"
+  },
+  {
+    "id": 228,
+    "name": "United Kingdom",
+    "dialCode": "44",
+    "cd2": "GB",
+    "cd3": "GBR"
+  },
+  {
+    "id": 229,
+    "name": "United States",
+    "dialCode": "1",
+    "cd2": "US",
+    "cd3": "USA"
+  },
+  {
+    "id": 230,
+    "name": "Uruguay",
+    "dialCode": "598",
+    "cd2": "UY",
+    "cd3": "URY"
+  },
+  {
+    "id": 231,
+    "name": "Uzbekistan",
+    "dialCode": "998",
+    "cd2": "UZ",
+    "cd3": "UZB"
+  },
+  {
+    "id": 232,
+    "name": "Vanuatu",
+    "dialCode": "678",
+    "cd2": "VU",
+    "cd3": "VUT"
+  },
+  {
+    "id": 233,
+    "name": "Vatican",
+    "dialCode": "379",
+    "cd2": "VA",
+    "cd3": "VAT"
+  },
+  {
+    "id": 234,
+    "name": "Venezuela",
+    "dialCode": "58",
+    "cd2": "VE",
+    "cd3": "VEN"
+  },
+  {
+    "id": 235,
+    "name": "Vietnam",
+    "dialCode": "84",
+    "cd2": "VN",
+    "cd3": "VNM"
+  },
+  {
+    "id": 236,
+    "name": "Wallis and Futuna",
+    "dialCode": "681",
+    "cd2": "WF",
+    "cd3": "WLF"
+  },
+  {
+    "id": 237,
+    "name": "Western Sahara",
+    "dialCode": "212",
+    "cd2": "EH",
+    "cd3": "ESH"
+  },
+  {
+    "id": 238,
+    "name": "Yemen",
+    "dialCode": "967",
+    "cd2": "YE",
+    "cd3": "YEM"
+  },
+  {
+    "id": 239,
+    "name": "Zambia",
+    "dialCode": "260",
+    "cd2": "ZM",
+    "cd3": "ZMB"
+  },
+  {
+    "id": 240,
+    "name": "Zimbabwe",
+    "dialCode": "263",
+    "cd2": "ZW",
+    "cd3": "ZWE"
+  }
+]

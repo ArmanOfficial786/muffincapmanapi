@@ -10,16 +10,24 @@ public class Branch
     public Agent Agent { get; private set; }
     public bool IsParent { get; private set; }
 
-    private readonly List<BranchRole> _branchRoles = new();
-    [NotMapped]
-    public IReadOnlyCollection<BranchRole> BranchRoles => _branchRoles.AsReadOnly();
-    public Branch(string engName, string nepName, string engAddress, string nepAddress, Agent agent)
+    private readonly List<BranchRole> _rolesForUser = new();
+    public IReadOnlyCollection<BranchRole> RolesForUser => _rolesForUser.AsReadOnly();
+    public AgentRole Role { get; private set; }
+    public Branch(
+        string engName,
+        string nepName,
+        string engAddress,
+        string nepAddress,
+        Agent agent,
+        AgentRole role
+    )
     {
         EngName = engName;
         NepName = nepName;
         EngAddress = engAddress;
         NepAddress = nepAddress;
         Agent = agent;
+        Role = role;
     }
 
 #pragma warning disable CS8618

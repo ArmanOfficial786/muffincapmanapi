@@ -16,16 +16,17 @@ public interface IRepository<T> : IDisposable where T : class
         bool disableTracking = true
     );
     public Task<List<TResult>> GetList<TResult>(
-    Expression<Func<T, bool>> predicate,
-    Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
-    // Func<IQueryable<T>, IIncludableQueryable<T, object>> include,
-    Expression<Func<T, TResult>> selector,
-    bool disableTracking = true
-);
+        Expression<Func<T, bool>> predicate,
+        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
+        // Func<IQueryable<T>, IIncludableQueryable<T, object>> include,
+        Expression<Func<T, TResult>> selector,
+        bool disableTracking = true
+    );
+
     IQueryable<T> GetAll
         (
-        Expression<Func<T, bool>> filter,
-        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
+        Expression<Func<T, bool>>? filter = null,
+        Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
         params Expression<Func<T, object>>[] includes
         );
     T? GetById(object id);

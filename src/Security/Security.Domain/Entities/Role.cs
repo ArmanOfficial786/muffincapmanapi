@@ -3,21 +3,12 @@
 public class Role : IdentityRole<Guid>
 {
     public string Desc { get; set; }
-    public string EntryBy { get; set; } = "";
+    public User? EntryBy { get; private set; }
     public DateTime EntryDate { get; set; } = DateTime.UtcNow;
     public DateTime FromDate { get; set; } = DateTime.UtcNow;
     public DateTime? ToDate { get; set; }
 
-    private readonly List<Agent> _agents = new();
-    [NotMapped]
-    public IReadOnlyCollection<Agent> agents => _agents.AsReadOnly();
-
-    private readonly List<Branch> _branches = new();
-    [NotMapped]
-    public IReadOnlyCollection<Branch> branches => _branches.AsReadOnly();
-
     private readonly List<RoleModulePermission> _roleModulePermissions = new();
-    [NotMapped]
     public IReadOnlyCollection<RoleModulePermission> RoleModulePermissions => _roleModulePermissions.AsReadOnly();
 
     public Role(string name, string desc)
@@ -26,4 +17,8 @@ public class Role : IdentityRole<Guid>
         Desc = desc;
     }
 
+    public void AddRoleModulePermission(ModulePermission permission)
+    {
+        _roleModulePermissions.Add(new RoleModulePermission(this, permission));
+    }
 }

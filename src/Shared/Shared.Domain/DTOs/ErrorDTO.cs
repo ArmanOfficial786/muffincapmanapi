@@ -1,6 +1,4 @@
 ﻿namespace Shared.Domain.DTOs;
-public class ErrorDTO
+public record ErrorDTO(string Code, string Message)
 {
-    public string Code { get; set; } = string.Empty;
-    public string Message { get; set; } = string.Empty;
 }

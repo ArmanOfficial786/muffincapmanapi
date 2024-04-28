@@ -1,4 +1,4 @@
-﻿namespace Onboarding.Domain.Entities.InstitutionEntities;
+﻿﻿namespace Onboarding.Domain.Entities.InstitutionEntities;
 
 public class DirtyInstitutionAddress : BaseAddress
 {

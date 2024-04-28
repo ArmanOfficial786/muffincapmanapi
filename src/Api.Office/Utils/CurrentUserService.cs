@@ -11,11 +11,49 @@ public class CurrentUserService : ICurrentUserService
     {
         _httpContextAccessor = httpContextAccessor;
     }
-    public Guid UserId => Guid.Parse(GetClaimValue("UserId"));
-    public string UserName => GetClaimValue("UserName");
+    public Guid? UserId
+    {
+        get
+        {
+            var userId = GetClaimValue("UserId");
+            return string.IsNullOrEmpty(userId) ? null : Guid.Parse(userId);
+        }
+    }
+    public string? UserName
+    {
+        get
+        {
+            var userName = GetClaimValue("UserName");
+            return string.IsNullOrEmpty(userName) ? null : userName;
+        }
+    }
+    public int? CompanyId
+    {
+        get
+        {
+            var companyId = GetClaimValue("CompanyId");
+            try
+            {
+                return string.IsNullOrEmpty(companyId) ? null : int.Parse(companyId);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+    }
 
     // public UserInfo UserInfo => !string.IsNullOrEmpty(GetClaimValue("LoginInfo")) ? EncryptionHelper.Decrypt<UserInfo>(GetClaimValue("LoginInfo")) : null;
-    public UserInfo UserInfo => new(UserId, UserName, GetClaimValue("Name"));
+    public UserInfo? UserInfo
+    {
+        get
+        {
+            if (UserId.HasValue && !string.IsNullOrEmpty(UserName))
+                return new(UserId ?? Guid.Empty, UserName, GetClaimValue("Name"));
+            else
+                return null;
+        }
+    }
 
     private string GetClaimValue(string claimType)
     {

@@ -121,7 +121,11 @@ public class GenericRepository<T> : IRepository<T> where T : class
             return await query.Select(selector).ToListAsync();
         }
     }
-    public IQueryable<T> GetAll(Expression<Func<T, bool>> filter, Func<IQueryable<T>, IOrderedQueryable<T>> orderBy, params Expression<Func<T, object>>[] includes)
+    public IQueryable<T> GetAll(
+        Expression<Func<T, bool>>? filter = null,
+        Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
+        params Expression<Func<T, object>>[] includes
+    )
     {
         IQueryable<T> query = dbSet;
 
@@ -131,8 +135,9 @@ public class GenericRepository<T> : IRepository<T> where T : class
         if (orderBy != null)
             query = orderBy(query);
 
-        foreach (var include in includes)
-            query = query.Include(include);
+        if (includes != null)
+            foreach (var include in includes)
+                query = query.Include(include);
 
         return query;
     }
