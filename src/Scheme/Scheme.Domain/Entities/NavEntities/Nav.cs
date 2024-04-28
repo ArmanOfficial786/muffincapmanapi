@@ -1,7 +1,7 @@
 ﻿namespace MutualFund.Domain.Entities.NavEntities;
 public class Nav : AuditableEntity
 {
- 
+
     public decimal NavValue { get; set; }
     public DateOnly NavDate { get; set; }
 

@@ -1,31 +1,24 @@
-﻿
-
-
-
-namespace MutualFund.Domain.Entities.TranasactionEntities;
-public class UnitTransaction:BaseEntity
+﻿namespace MutualFund.Domain.Entities.TransactionEntities;
+public class UnitTransaction : BaseEntity
 {
     public Scheme Scheme { get; set; }
     public SchemeCustomer SchemeCustomer { get; set; }
-    public string TransactionId { get; set; }
     public TransactionSource TransactionSource { get; set; }
-    public decimal Unit { get; set; }
-    public decimal Amount { get; set; }
+    public List<UnitTransactionDetail> UnitTransactionDetails { get; set; }
     public DateTime TransactionDate { get; set; }
     public UnitTransaction(Scheme scheme,
-        SchemeCustomer schemeCustomer,  
-                           string transactionId,
+                           SchemeCustomer schemeCustomer,
                            TransactionSource transactionSource,
-                           decimal unit,
-                           decimal amount,
+                           List<UnitTransactionDetail> unitTransactionDetails,
                            DateTime transactionDate)
     {
         Scheme = scheme;
         SchemeCustomer = schemeCustomer;
-        TransactionId = transactionId;
         TransactionSource = transactionSource;
-        Unit = unit;
-        Amount = amount;
+        UnitTransactionDetails = unitTransactionDetails;
         TransactionDate = transactionDate;
     }
+
+#pragma warning disable CS8618
+    private UnitTransaction() { }
 }
