@@ -14,4 +14,8 @@
     <Folder Include="Exceptions\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\Security\Security.Domain\Security.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

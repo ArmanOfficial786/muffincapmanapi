@@ -1,42 +1,42 @@
 ﻿namespace Common.Api.Controllers.Lookup;
 
-
 [ApiController]
-[Route("lookup/[controller]")]
-[Authorize]
+[Route("lookup/[controller]")] 
 public class OccupationTypeController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-    };
+    private readonly ISender _sender;
+   
 
-
-    public OccupationTypeController()
+    public OccupationTypeController(ISender sender)
     {
-
+        _sender = sender;
     }
-
     [HttpGet]
-    public IEnumerable<string> Get()
+    public async Task<ActionResult<Response<List<LookupViewModel>>>> Get()
     {
-        return s;
+        return await _sender.Send(new GetOccupationTypeQuery());
+    }
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Response<List<LookupViewModel>>>> GetById(Guid id)
+    {
+        return await _sender.Send(new GetOccupationTypeByIdQuery(id));
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<Response<LookupViewModel>> save([FromBody] CreateOccupationTypeCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<Response<LookupViewModel>> update([FromBody] UpdateOccupationTypeCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<Response<string>>> Delete(Guid id)
     {
-        return s;
+        return await _sender.Send(new DeleteOccupationTypeCommand(id));
     }
 }
 

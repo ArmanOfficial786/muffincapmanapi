@@ -1,49 +1,47 @@
-﻿
+﻿using Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
+using Common.Application.Commands.LookupCommands.DocumentTypeCommand.DeleteDocumentType;
+using Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
+using Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentTypesById;
 
 namespace Common.Api.Controllers.Lookup;
 
-
 [ApiController]
 [Route("lookup/[controller]")]
-[Authorize]
 public class DocumentTypeController : ControllerBase
-{
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-    };
+{ 
+    private readonly ISender _sender;
 
-
-    public DocumentTypeController()
+    public DocumentTypeController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpGet]
-    public IEnumerable<string> Get()
+    public async Task<ActionResult<Response<List<LookupViewModel>>>> Get()
     {
-        return s;
+        return await _sender.Send(new GetDocumentTypesQuery());
     }
 
     [HttpGet("{id}")]
-    public IEnumerable<string> Get(int id)
+    public async Task<ActionResult<Response<List<LookupViewModel>>>> GetByid(Guid id)
     {
-        return s;
+        return await _sender.Send(new GetDocumentTypesByIdQuery(id));
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<ActionResult<Response<LookupViewModel>>> save([FromBody] CreateDocumentTypeCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<LookupViewModel>>> Update([FromBody] UpdateDocumntTypeCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{id}")]
+    public async Task<Response<string>> DeleteDocumentType(Guid id)
     {
-        return s;
+        return await _sender.Send(new DeleteDocumntTypeCommand(id));
     }
 }

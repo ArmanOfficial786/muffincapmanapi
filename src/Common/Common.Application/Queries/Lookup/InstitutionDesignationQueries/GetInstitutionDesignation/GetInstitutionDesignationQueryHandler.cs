@@ -1,0 +1,23 @@
+﻿namespace Common.Application.Queries.Lookup.InstitutionDesignationQueries.GetInstitutionDesignation;
+public class GetInstitutionDesignationQueryHandler : IRequestHandler<GetInstitutionDesignationQuery, Response<List<InstitutionDesignationViewModel>>>
+{
+    private IUnitOfWork _unitOfWork;
+    private IMapper _mapper;
+    public GetInstitutionDesignationQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    {
+        _unitOfWork = unitOfWork;
+        _mapper = mapper;
+    }
+
+    public async Task<Response<List<InstitutionDesignationViewModel>>> Handle(GetInstitutionDesignationQuery request, CancellationToken cancellation)
+    {
+        var repo = _unitOfWork.Repository<InstitutionDesignation>();
+        var resp = await repo.GetAll()
+            .ProjectTo<InstitutionDesignationViewModel>(_mapper.ConfigurationProvider).ToListAsync();
+
+        if (resp.Count == 0)
+            return Response<List<InstitutionDesignationViewModel>>.FailureResponse(Errors.NotFound);
+        else
+            return Response<List<InstitutionDesignationViewModel>>.SuccessResponse(resp);
+    }
+}

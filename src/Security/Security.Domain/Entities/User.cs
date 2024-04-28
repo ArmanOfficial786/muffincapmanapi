@@ -3,39 +3,53 @@
 public class User : IdentityUser<Guid>
 {
     [MaxLength(100)]
-    public string? UserId { get; set; }
+    public string? UserId { get; private set; }
     [MaxLength(30)]
-    public string? FirstName { get; set; }
+    public string? FirstName { get; private set; }
     [MaxLength(30)]
-    public string? MiddleName { get; set; }
+    public string? MiddleName { get; private set; }
     [MaxLength(30)]
-    public string? LastName { get; set; }
+    public string? LastName { get; private set; }
     public string? FullName => FirstName + " "
         + (!String.IsNullOrEmpty(MiddleName) ? MiddleName + " " : "")
         + LastName;
     [MaxLength(256)]
-    public string? Contact { get; set; }
+    public string? Contact { get; private set; }
 
     [NotMapped]
     [MaxLength(256)]
-    public string? Password { get; set; }
+    public string? Password { get; private set; }
     [MaxLength(256)]
-    public string? PasswordResetToken { get; set; }
-    public DateTime? PasswordResetTokenExpiry { get; set; }
-    public User? EntryBy { get; set; }
-    public DateTime EntryDate { get; set; } = DateTime.UtcNow;
+    public string? PasswordResetToken { get; private set; }
+    public DateTime? PasswordResetTokenExpiry { get; private set; }
+    public User? EntryBy { get; private set; }
+    public DateTime EntryDate { get; private set; } = DateTime.UtcNow;
     [MaxLength(256)]
-    public string? sessionId { get; set; }
-    public List<UserModulePermission> UserModulePermissions { get; set; } = [];
-    public Company Company { get; set; }
+    public string? sessionId { get; private set; }
+    public List<UserModulePermission> UserModulePermissions { get; private set; } = [];
+    public Company Company { get; private set; }
+    public bool IsAdmin { get; private set; }
 
-    public User(Company company, string id, string userName, string email, User entryBy)
+    public User(
+        Company company,
+        string userName,
+        string firstName,
+        string? middleName,
+        string lastName,
+        string email,
+        string? contact,
+        User? entryBy
+    )
     {
-        Id = Guid.Parse(id);
+        Id = Guid.NewGuid();
         UserName = userName;
+        FirstName = firstName;
+        MiddleName = middleName;
+        LastName = lastName;
+        Email = email;
+        Contact = contact;
         Company = company;
         EntryBy = entryBy;
-        Email = email;
         EntryDate = DateTime.UtcNow;
     }
 

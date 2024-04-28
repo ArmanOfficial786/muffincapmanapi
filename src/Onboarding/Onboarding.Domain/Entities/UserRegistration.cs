@@ -2,6 +2,7 @@
 
 public class UserRegistration : AuditableEntity
 {
+    [Key]
     public long SubmissionNo { get; set; }
     [MaxLength(16)]
     public string Boid { get; set; } = null!;

@@ -144,21 +144,22 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
     public override async Task<int> SaveChangesAsync(
         CancellationToken cancellationToken = new CancellationToken())
     {
+        var currentUser = Users.SingleOrDefault<User>(user => user.Id == _currentUserService.UserId);
+
         foreach (var entry in ChangeTracker.Entries<AuditableEntity>())
         {
             switch (entry.State)
             {
                 case EntityState.Added:
-                    entry.Entity.EntryById = _currentUserService.UserId;
-                    entry.Entity.EntryDate = DateTime.Now;
+                    entry.Entity.SetEntry(currentUser);
                     break;
                 case EntityState.Modified:
-                    entry.Property(nameof(entry.Entity.EntryById)).IsModified =
-                        false;
+                    var zz = entry.Entity;
+                    //entry.Property(nameof(entry.Entity.EntryBy)).IsModified =
+                        //false;
                     entry.Property(nameof(entry.Entity.EntryDate)).IsModified =
                         false;
-                    entry.Entity.UpdatedById = _currentUserService.UserId;
-                    entry.Entity.UpdatedDate = DateTime.Now;
+                    entry.Entity.SetUpdate(currentUser);
                     break;
             }
         }

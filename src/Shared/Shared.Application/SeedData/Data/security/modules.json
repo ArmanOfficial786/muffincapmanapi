@@ -1,0 +1,122 @@
+[
+  {
+    "id": "55eccd07-f762-4245-805f-59960613e86e",
+    "applicationId": "bfd2c4b3-2441-4364-bcdc-198c22ded027",
+    "name": "Role",
+    "description": "Role"
+  },
+  {
+    "id": "a6f6ed49-e64d-4ed6-9eb4-2971338d4a43",
+    "applicationId": "bfd2c4b3-2441-4364-bcdc-198c22ded027",
+    "name": "User",
+    "description": "User"
+  },
+  {
+    "id": "ec1d2bf4-9528-422c-bd88-5bbebe2b9568",
+    "applicationId": "bfd2c4b3-2441-4364-bcdc-198c22ded027",
+    "name": "OnlineUser",
+    "description": "Online User"
+  },
+  {
+    "id": "847aad96-d8d5-437d-8a2f-35d9258b4a51",
+    "applicationId": "a96d4f3c-1934-48c2-88ae-c9cddac2d148",
+    "name": "UnitPurchase",
+    "description": "Unit Purchase"
+  },
+  {
+    "id": "4d79d775-ed8a-4776-8fe8-a26856247acd",
+    "applicationId": "a96d4f3c-1934-48c2-88ae-c9cddac2d148",
+    "name": "SipPurchase",
+    "description": "SIP Purchase"
+  },
+  {
+    "id": "3774868b-0a51-4212-ba90-918202baa11b",
+    "applicationId": "a96d4f3c-1934-48c2-88ae-c9cddac2d148",
+    "name": "UnitRedemption",
+    "description": "Unit Redemption"
+  },
+  {
+    "id": "8403f07b-9ec4-4d6a-9f53-18da4f5c70e8",
+    "applicationId": "2fa07b58-c428-4c4b-ab37-136bb82a2d0b",
+    "name": "SipRegistration",
+    "description": "SIP Registration"
+  },
+  {
+    "id": "0a3bca3a-b30c-450e-a6da-456ae96757b2",
+    "applicationId": "2fa07b58-c428-4c4b-ab37-136bb82a2d0b",
+    "name": "FundCollection",
+    "description": "Fund Collection"
+  },
+  {
+    "id": "b4f5394f-a969-4c35-af33-ddac91c0fbf6",
+    "applicationId": "2fa07b58-c428-4c4b-ab37-136bb82a2d0b",
+    "name": "SipAmendment",
+    "description": "SIP Amendment"
+  },
+  {
+    "id": "61432585-98d2-42c6-b51e-91bbb7a2118a",
+    "applicationId": "2fa07b58-c428-4c4b-ab37-136bb82a2d0b",
+    "name": "SipCancellation",
+    "description": "SIP Cancellation"
+  },
+  {
+    "id": "38217bc0-5b7b-4277-a8eb-791c396e8c63",
+    "applicationId": "f6592138-cea3-487d-9f36-219eefa5541b",
+    "name": "UnitPurchase",
+    "description": "Unit Purchase"
+  },
+  {
+    "id": "80aa1809-98f8-49c4-8137-8a5d127bbe29",
+    "applicationId": "f6592138-cea3-487d-9f36-219eefa5541b",
+    "name": "UnitRedemptions",
+    "description": "Unit Redemptions"
+  },
+  {
+    "id": "cdae58d5-9595-4983-9dbb-515b87116add",
+    "applicationId": "f6592138-cea3-487d-9f36-219eefa5541b",
+    "name": "SipRegistration",
+    "description": "SIP Registration"
+  },
+  {
+    "id": "63973d74-491a-4ee3-b374-5fb229c14d48",
+    "applicationId": "f6592138-cea3-487d-9f36-219eefa5541b",
+    "name": "SipAmendment",
+    "description": "SIP Amendment"
+  },
+  {
+    "id": "b7672b5d-d787-4901-9d78-c154afff6f58",
+    "applicationId": "f6592138-cea3-487d-9f36-219eefa5541b",
+    "name": "SipCancellation",
+    "description": "SIP Cancellation"
+  },
+  {
+    "id": "4669ea8e-1275-4046-ad24-dc97d46f70bc",
+    "applicationId": "7169e20e-ed84-4977-83c5-b9b0e6cd433f",
+    "name": "SchemeSetup",
+    "description": "Scheme Setup"
+  },
+  {
+    "id": "ff7b4af0-3451-4f95-ba4f-e2532bf76220",
+    "applicationId": "7169e20e-ed84-4977-83c5-b9b0e6cd433f",
+    "name": "ActiveSipSystem",
+    "description": "Active SIP System"
+  },
+  {
+    "id": "c9d861a7-25ec-482e-9a18-54799da45fbc",
+    "applicationId": "7169e20e-ed84-4977-83c5-b9b0e6cd433f",
+    "name": "CompanySetup",
+    "description": "Company Setup"
+  },
+  {
+    "id": "038209b5-0a57-4687-bc9f-a4d293989b3a",
+    "applicationId": "7169e20e-ed84-4977-83c5-b9b0e6cd433f",
+    "name": "Agent",
+    "description": "Agent"
+  },
+  {
+    "id": "7dd7b988-5e8b-4f14-9ae1-608edc52d84e",
+    "applicationId": "7169e20e-ed84-4977-83c5-b9b0e6cd433f",
+    "name": "Branch",
+    "description": "Branch"
+  }
+]

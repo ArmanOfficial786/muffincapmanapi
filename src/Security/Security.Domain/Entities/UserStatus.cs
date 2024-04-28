@@ -5,7 +5,7 @@ public class UserStatus
     public Guid Id { get; private set; }
     public User User { get; private set; }
     public DateTime FromDate { get; private set; } = DateTime.UtcNow;
-    public DateTime ToDate { get; private set; }
+    public DateTime? ToDate { get; private set; }
     public string Remarks { get; private set; }
 
     public UserStatus(User user, string remarks)
