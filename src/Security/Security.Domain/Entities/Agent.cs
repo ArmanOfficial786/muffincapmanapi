@@ -1,7 +1,8 @@
 ﻿namespace Security.Domain.Entities;
 
-public class Agent : AuditableEntity
+public class Agent
 {
+    public int Id { get; set; }
     [MaxLength(250)]
     public string EngName { get; set; }
     [MaxLength(250)]

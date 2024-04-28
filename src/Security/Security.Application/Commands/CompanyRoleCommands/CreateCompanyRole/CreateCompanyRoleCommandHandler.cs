@@ -22,7 +22,7 @@ public class CreateCompanyRoleCommandHandler : IRequestHandler<CreateCompanyRole
             companyRoleRepo.Insert(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(entity.Role));
+            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(entity));
         }
         catch (Exception ex)
         {
