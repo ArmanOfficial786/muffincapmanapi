@@ -1,6 +1,6 @@
 ﻿
 namespace MutualFund.Domain.Entities.SchemeEntities;
-public class SchemeCharge : BaseDatedEntity
+public class SchemeCharge : AuditableEntity
 {
 
    

@@ -1,5 +1,5 @@
 ﻿namespace MutualFund.Domain.Entities.CustomerEntites;
-public class SchemeCustomerUnits : BaseEntity
+public class SchemeCustomerUnits : AuditableEntity
 {
     public SchemeCustomer SchemeCustomer { get; private set; }
     public decimal UnitsPurchased { get; private set; }

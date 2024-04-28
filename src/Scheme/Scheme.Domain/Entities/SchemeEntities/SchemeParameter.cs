@@ -1,5 +1,5 @@
 ﻿namespace MutualFund.Domain.Entities.SchemeEntities;
-public class SchemeParameter : BaseDatedEntity
+public class SchemeParameter : AuditableEntity
 {
 
     public Scheme Scheme { get; private set; }

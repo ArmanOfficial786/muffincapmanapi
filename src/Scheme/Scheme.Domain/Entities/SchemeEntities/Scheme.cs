@@ -4,7 +4,7 @@ using MutualFund.Domain.Entities.NavEntities;
 
 namespace MutualFund.Domain.Entities.SchemeEntities;
 
-public class Scheme : BaseDatedEntity
+public class Scheme : AuditableEntity
 {
     public Company Company { get; set; }
 

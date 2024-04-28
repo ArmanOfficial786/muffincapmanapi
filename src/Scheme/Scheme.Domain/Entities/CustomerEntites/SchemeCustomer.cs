@@ -1,7 +1,7 @@
 ﻿
 
 namespace MutualFund.Domain.Entities.CustomerEntites;
-public class SchemeCustomer : BaseDatedEntity
+public class SchemeCustomer : AuditableEntity
 {
     public Branch Branch { get; private set; }
     public Scheme Scheme { get; private set; }

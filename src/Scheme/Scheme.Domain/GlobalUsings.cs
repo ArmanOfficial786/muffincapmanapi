@@ -6,3 +6,4 @@ global using MutualFund.Domain.Entities.SchemeEntities;
 global using MutualFund.Domain.Enums;
 global using Security.Domain.Entities;
 global using Shared.Domain.Entities.BaseEntities;
+global using MutualFund.Domain.Entities.CustomerEntites;
