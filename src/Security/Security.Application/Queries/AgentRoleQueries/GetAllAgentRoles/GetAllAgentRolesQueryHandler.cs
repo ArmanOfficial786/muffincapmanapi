@@ -3,7 +3,7 @@ using AutoMapper.QueryableExtensions;
 using Security.Application.Queries.AgentRoleQueries.GetAllRoles;
 
 namespace Security.Application.Queries.AgentRoleQueries.GetAllAgentRoles;
-public class GetAllAgentRolesQueryHandler : IRequestHandler<GetAllAgentRolesQuery, Response<List<RoleViewModel>>>
+public class GetAllAgentRolesQueryHandler : IRequestHandler<GetAllAgentRolesQuery, Response<List<RoleShortViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -13,22 +13,22 @@ public class GetAllAgentRolesQueryHandler : IRequestHandler<GetAllAgentRolesQuer
         _mapper = mapper;
     }
 
-    public async Task<Response<List<RoleViewModel>>> Handle(GetAllAgentRolesQuery request, CancellationToken cancellationToken)
+    public async Task<Response<List<RoleShortViewModel>>> Handle(GetAllAgentRolesQuery request, CancellationToken cancellationToken)
     {
         try
         {
             await Task.Delay(0, cancellationToken);
             var agentRolesRepo = _unitOfWork.Repository<AgentRole>();
 
-            List<RoleViewModel> agentRoles = agentRolesRepo
+            List<RoleShortViewModel> agentRoles = agentRolesRepo
                 .GetAll()
-                .ProjectTo<RoleViewModel>(_mapper.ConfigurationProvider)
+                .ProjectTo<RoleShortViewModel>(_mapper.ConfigurationProvider)
                 .ToList();
-            return Response<List<RoleViewModel>>.SuccessResponse(agentRoles);
+            return Response<List<RoleShortViewModel>>.SuccessResponse(agentRoles);
         }
         catch (Exception ex)
         {
-            return Response<List<RoleViewModel>>.FailureResponse(Errors.Exception(ex));
+            return Response<List<RoleShortViewModel>>.FailureResponse(Errors.Exception(ex));
         }
     }
 }

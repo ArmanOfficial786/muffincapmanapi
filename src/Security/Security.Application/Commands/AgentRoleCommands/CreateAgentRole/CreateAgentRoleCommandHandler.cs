@@ -17,12 +17,15 @@ public class CreateAgentRoleCommandHandler : IRequestHandler<CreateAgentRoleComm
         {
             Role roleEntity = new(request.Name, request.Desc);
 
-            var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
-            IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
-                .GetAll(e => request.RoleModulePermissions.Contains(e.Id));
-            foreach(ModulePermission permission in modulePermissions)
+            if (request.RoleModulePermissions.Count > 0)
             {
-                roleEntity.AddRoleModulePermission(permission);
+                var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
+                IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
+                    .GetAll(e => request.RoleModulePermissions.Contains(e.Id));
+                foreach (ModulePermission permission in modulePermissions)
+                {
+                    roleEntity.AddRoleModulePermission(permission);
+                }
             }
 
             AgentRole entity = new(roleEntity);

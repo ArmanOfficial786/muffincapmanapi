@@ -25,18 +25,31 @@ public class CreateCompanyRoleCommandHandler : IRequestHandler<CreateCompanyRole
             if (companyId != null)
             {
                 var companyRepo = _unitOfWork.Repository<Company>();
-                Company? entity = companyRepo.GetById(_currentUserService.CompanyId!);
+                Company? company = companyRepo.GetAll(x => x.Id == companyId, null, x => x.RolesForAgent).FirstOrDefault();
 
-                if (entity != null)
+                if (company != null)
                 {
                     Role role = new(request.Name, request.Desc);
+                    if (request.RoleModulePermissions.Count > 0)
+                    {
+                        var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
+                        IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
+                            .GetAll(e => request.RoleModulePermissions.Contains(e.Id));
+                        foreach (ModulePermission permission in modulePermissions)
+                        {
+                            role.AddRoleModulePermission(permission);
+                        }
+                    }
                     CompanyRole companyRole = new(role);
 
-                    entity.AddCompanyRole(companyRole);
-                    companyRepo.Insert(entity);
+                    var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
+                    companyRoleRepo.Insert(companyRole);
+
+                    company.AddCompanyRole(companyRole);
+                    companyRepo.Update(company);
                     await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-                    return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(entity.RolesForAgent));
+                    return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(companyRole));
                 }
             }
             return Response<RoleViewModel>.FailureResponse(Errors.NotFound);

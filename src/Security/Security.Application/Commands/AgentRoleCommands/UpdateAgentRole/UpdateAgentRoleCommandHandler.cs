@@ -25,7 +25,7 @@ public class UpdateAgentRoleCommandHandler : IRequestHandler<UpdateAgentRoleComm
                 return Response<RoleViewModel>.FailureResponse(Errors.NotFound);
             }
 
-            if (entityToUpdate.Role.RoleModulePermissions.Count > 0)
+            if (request.RoleModulePermissions.Count > 0)
             {
                 List<Guid> permissionsToAdd = request.RoleModulePermissions
                     .Where(x => !entityToUpdate.Role.RoleModulePermissions.Select(x => x.ModulePermissionId).Contains(x))
@@ -56,6 +56,5 @@ public class UpdateAgentRoleCommandHandler : IRequestHandler<UpdateAgentRoleComm
         {
             return Response<RoleViewModel>.FailureResponse(Errors.Exception(ex));
         }
-        throw new NotImplementedException();
     }
 }
