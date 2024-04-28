@@ -3,14 +3,14 @@
 namespace MutualFund.Domain.Entities.CustomerEntites;
 public class SchemeCustomer : BaseDatedEntity
 {
-    public Agent Agent { get; private set; }
+    public Branch Branch { get; private set; }
     public Scheme Scheme { get; private set; }
     public Person? Person { get; private set; }
     public Institution? Institution { get; private set; }
     public decimal TotalUnits { get; private set; }
     public bool IsSIP { get; private set; }
     public bool IsDERP { get; private set; }
-    public SchemeCustomer(Agent agent,
+    public SchemeCustomer(Branch branch,
                           Scheme scheme,
                           Person? person,
                           Institution? institution,
@@ -18,7 +18,7 @@ public class SchemeCustomer : BaseDatedEntity
                           bool IsSIP,
                           bool IsDERP)
     {
-        Agent = agent;
+        Branch = branch;
         Scheme = scheme;
         Institution = institution;
         Person = person;
