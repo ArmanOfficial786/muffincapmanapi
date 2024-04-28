@@ -1,7 +1,4 @@
-﻿using System.Text.Json.Serialization;
-using AutoMapper;
-using Shared.Domain.Entities.LookupEntities;
-
+﻿
 namespace Common.Application.ViewModel;
 
 public record LookupViewModel
@@ -25,6 +22,9 @@ public record LookupViewModel
         public Mapping()
         {
             CreateMap<DocumentType, LookupViewModel>();
+            CreateMap<OccupationType, LookupViewModel>();
+            CreateMap<RelationType, LookupViewModel>();
+
         }
     }
 }

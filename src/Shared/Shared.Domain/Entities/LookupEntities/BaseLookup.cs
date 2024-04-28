@@ -19,5 +19,10 @@ public abstract class BaseLookup : BaseEntity
     }
 
     protected BaseLookup() { }
+    public void UpdateDetails(string nameEng, string nameAlt)
+    {
+        NameEng = nameEng;
+        NameAlt = nameAlt;
+    }
 }
 

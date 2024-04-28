@@ -12,4 +12,9 @@ public class InstitutionDesignation : BaseLookup
         Description = description;
     }
     private InstitutionDesignation() : base() { }
+    public void updateInstitutionDes(string nameEng, string nameAlt, string description)
+    {
+        UpdateDetails(nameEng, nameAlt);
+        Description = description; 
+    }
 }
