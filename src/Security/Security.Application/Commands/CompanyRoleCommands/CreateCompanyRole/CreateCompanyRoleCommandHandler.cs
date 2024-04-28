@@ -5,24 +5,41 @@ public class CreateCompanyRoleCommandHandler : IRequestHandler<CreateCompanyRole
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    public CreateCompanyRoleCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    private readonly ICurrentUserService _currentUserService;
+    public CreateCompanyRoleCommandHandler(
+        IUnitOfWork unitOfWork,
+        IMapper mapper,
+        ICurrentUserService currentUserService
+    )
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _currentUserService = currentUserService;
     }
 
     public async Task<Response<RoleViewModel>> Handle(CreateCompanyRoleCommand request, CancellationToken cancellationToken)
     {
         try
         {
-            Role roleEntity = new(request.Name, request.Desc);
-            CompanyRole entity = new(roleEntity);
+            int? companyId = _currentUserService.CompanyId;
+            if (companyId != null)
+            {
+                var companyRepo = _unitOfWork.Repository<Company>();
+                Company? entity = companyRepo.GetById(_currentUserService.CompanyId!);
 
-            var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
-            companyRoleRepo.Insert(entity);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+                if (entity != null)
+                {
+                    Role role = new(request.Name, request.Desc);
+                    CompanyRole companyRole = new(role);
 
-            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(entity));
+                    entity.AddCompanyRole(companyRole);
+                    companyRepo.Insert(entity);
+                    await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+                    return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(entity.RolesForAgent));
+                }
+            }
+            return Response<RoleViewModel>.FailureResponse(Errors.NotFound);
         }
         catch (Exception ex)
         {

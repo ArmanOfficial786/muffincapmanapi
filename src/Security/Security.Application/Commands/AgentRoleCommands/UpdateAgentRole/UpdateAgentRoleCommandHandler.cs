@@ -16,22 +16,19 @@ public class UpdateAgentRoleCommandHandler : IRequestHandler<UpdateAgentRoleComm
         try
         {
             var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
-            AgentRole? entityToUpdate = agentRoleRepo.GetAll(x => x.Id == request.Id, null, x => x.Role).FirstOrDefault();
+            AgentRole? entityToUpdate = agentRoleRepo
+                .GetAll(x => x.Id == request.Id, null, x => x.Role, x => x.Role.RoleModulePermissions)
+                .FirstOrDefault();
 
             if (entityToUpdate == null)
             {
                 return Response<RoleViewModel>.FailureResponse(Errors.NotFound);
             }
 
-            var roleModulePermissionRepo = _unitOfWork.Repository<RoleModulePermission>();
-            List<RoleModulePermission> existingPermissions = roleModulePermissionRepo
-                .GetAll(x => x.RoleId == entityToUpdate.Role.Id, null, x => x.ModulePermission)
-                .ToList();
-
-            if (existingPermissions.Count > 0)
+            if (entityToUpdate.Role.RoleModulePermissions.Count > 0)
             {
                 List<Guid> permissionsToAdd = request.RoleModulePermissions
-                    .Where(x => !existingPermissions.Select(x => x.ModulePermissionId).Contains(x))
+                    .Where(x => !entityToUpdate.Role.RoleModulePermissions.Select(x => x.ModulePermissionId).Contains(x))
                     .ToList();
 
                 if (permissionsToAdd.Count > 0)

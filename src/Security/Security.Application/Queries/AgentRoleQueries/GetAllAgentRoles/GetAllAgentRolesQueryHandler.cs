@@ -21,7 +21,7 @@ public class GetAllAgentRolesQueryHandler : IRequestHandler<GetAllAgentRolesQuer
             var agentRolesRepo = _unitOfWork.Repository<AgentRole>();
 
             List<RoleViewModel> agentRoles = agentRolesRepo
-                .GetAll(null, null, x => x.Role)
+                .GetAll()
                 .ProjectTo<RoleViewModel>(_mapper.ConfigurationProvider)
                 .ToList();
             return Response<List<RoleViewModel>>.SuccessResponse(agentRoles);

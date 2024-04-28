@@ -41,4 +41,9 @@ public class Company
         RegNo = regNo;
         Url = url;
     }
+
+    public void AddCompanyRole(CompanyRole role)
+    {
+        _rolesForAgent.Add(role);
+    }
 }
