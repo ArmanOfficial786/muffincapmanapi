@@ -1,0 +1,28 @@
+﻿namespace Common.Application.Queries.Common.ViewModels;
+public class CountryViewModel
+{
+    public int Id { get; set; }
+    public string? Cd2 { get; set; }
+    public string? Cd3 { get; set; }
+
+    public string? DialCode { get; set; }
+
+    public string CountryName { get; set; }
+    public CountryViewModel(int id, string? cd2, string? cd3, string? dialCode, string countryName)
+    {
+        Id = id;
+        Cd2 = cd2;
+        Cd3 = cd3;
+        DialCode = dialCode;
+        CountryName = countryName;
+    }
+    private class Mapping : Profile
+    {
+        public Mapping()
+        {
+            CreateMap<Country, CountryViewModel>();
+        }
+    }
+
+
+}
