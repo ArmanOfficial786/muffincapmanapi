@@ -1,5 +1,5 @@
 ﻿namespace Common.Application.Commands.LookupCommands.RelationTypeCommand.CreateRelationType;
-public class CreateRelationTypeCommand:IRequest<Response<LookupViewModel>>
+public class CreateRelationTypeCommand : IRequest<Response<LookupViewModel>>
 {
     public string NameEng { get; private set; }
     public string NameAlt { get; private set; }

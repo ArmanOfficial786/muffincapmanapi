@@ -1,14 +1,7 @@
-﻿using System.Linq.Expressions;
-using AutoMapper;
+﻿using AutoMapper;
 using Microsoft.AspNetCore.Identity;
-using Security.Application.Commands.UserCommands.CreateUser;
-using Security.Application.ViewModels;
-using Security.Domain.Entities;
-using Shared.Application.Interfaces;
-using Shared.Domain.Constants;
-using Shared.Domain.DTOs;
 
-namespace Common.Application.Commands.Lookup;
+namespace Security.Application.Commands.UserCommands.CreateUser;
 public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserCommand, Response<UserViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -36,8 +29,8 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
             var companyRepo = _unitOfWork.Repository<Company>();
 
             User? entryBy = null;
-            int companyId = _currentUserService.CompanyId ?? 1;
-            Company company = companyRepo.GetById(companyId)!;
+            var companyId = _currentUserService.CompanyId ?? 1;
+            var company = companyRepo.GetById(companyId)!;
 
             if (_currentUserService.UserInfo != null)
             {

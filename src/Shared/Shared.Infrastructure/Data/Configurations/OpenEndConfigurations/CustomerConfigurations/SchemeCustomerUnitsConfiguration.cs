@@ -1,4 +1,5 @@
-﻿namespace Shared.Infrastructure.Data.Configurations.MutualFundConfigurations.CustomerConfigurations;
+﻿
+namespace Shared.Infrastructure.Data.Configurations.OpenEndConfigurations.CustomerConfigurations;
 internal class SchemeCustomerUnitsConfiguration : IEntityTypeConfiguration<SchemeCustomerUnits>
 {
     public void Configure(EntityTypeBuilder<SchemeCustomerUnits> builder)

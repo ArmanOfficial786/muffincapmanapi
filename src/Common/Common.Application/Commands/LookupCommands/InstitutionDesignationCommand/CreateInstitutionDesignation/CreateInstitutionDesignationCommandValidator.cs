@@ -1,5 +1,5 @@
 ﻿namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
-public class CreateInstitutionDesignationCommandValidator:AbstractValidator<CreateInstitutionDesignationCommand>
+public class CreateInstitutionDesignationCommandValidator : AbstractValidator<CreateInstitutionDesignationCommand>
 {
     public CreateInstitutionDesignationCommandValidator()
     {

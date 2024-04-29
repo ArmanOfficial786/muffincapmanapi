@@ -8,7 +8,7 @@ namespace Common.Api.Controllers.Lookup;
 [ApiController]
 [Route("lookup/[controller]")]
 public class DocumentTypeController : ControllerBase
-{ 
+{
     private readonly ISender _sender;
 
     public DocumentTypeController(ISender sender)

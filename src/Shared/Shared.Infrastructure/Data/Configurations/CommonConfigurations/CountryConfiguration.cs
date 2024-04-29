@@ -1,7 +1,4 @@
-﻿using Microsoft.Extensions.Options;
-using Shared.Application.Configuration;
-
-namespace Shared.Infrastructure.Data.Configurations.CommonConfigurations;
+﻿namespace Shared.Infrastructure.Data.Configurations.CommonConfigurations;
 internal class CountryConfiguration : IEntityTypeConfiguration<Country>
 {
     //private readonly AppConfig _config;

@@ -1,4 +1,6 @@
 ﻿
+using Security.Domain.Entities.BaseEntities;
+
 namespace MutualFund.Domain.Entities.SchemeEntities;
 public class SchemeCharge : AuditableEntity
 {

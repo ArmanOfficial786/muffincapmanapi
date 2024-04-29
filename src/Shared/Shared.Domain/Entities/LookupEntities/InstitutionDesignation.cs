@@ -15,6 +15,6 @@ public class InstitutionDesignation : BaseLookup
     public void updateInstitutionDes(string nameEng, string nameAlt, string description)
     {
         UpdateDetails(nameEng, nameAlt);
-        Description = description; 
+        Description = description;
     }
 }

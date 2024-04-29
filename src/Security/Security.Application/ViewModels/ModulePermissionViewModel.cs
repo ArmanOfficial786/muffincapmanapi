@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Security.Domain.Enums;
 
 namespace Security.Application.ViewModels;
 public class ModulePermissionViewModel

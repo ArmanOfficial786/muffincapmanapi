@@ -1,5 +1,5 @@
 ﻿namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
-public class UpdateDocumntTypeCommandHandler:IRequestHandler<UpdateDocumntTypeCommand, Response<LookupViewModel>>
+public class UpdateDocumntTypeCommandHandler : IRequestHandler<UpdateDocumntTypeCommand, Response<LookupViewModel>>
 {
 
     private readonly IUnitOfWork _unitOfWork;
@@ -15,18 +15,18 @@ public class UpdateDocumntTypeCommandHandler:IRequestHandler<UpdateDocumntTypeCo
         try
         {
 
-        var repo = _unitOfWork.Repository<DocumentType>();
-        DocumentType? entityToUpdate = await repo.GetByIdAsync(request.Id); 
-        if(entityToUpdate == null)
-        {
-            return Response<LookupViewModel>.FailureResponse(Errors.NotFound);
-        }
+            var repo = _unitOfWork.Repository<DocumentType>();
+            DocumentType? entityToUpdate = await repo.GetByIdAsync(request.Id);
+            if (entityToUpdate == null)
+            {
+                return Response<LookupViewModel>.FailureResponse(Errors.NotFound);
+            }
 
-        entityToUpdate.UpdateDetails(request.NameEng, request.NameAlt);
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
+            entityToUpdate.UpdateDetails(request.NameEng, request.NameAlt);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        var resp = _mapper.Map<LookupViewModel>(entityToUpdate);
-        return Response<LookupViewModel>.SuccessResponse(resp, Messages.UpdatedSuccessfully);
+            var resp = _mapper.Map<LookupViewModel>(entityToUpdate);
+            return Response<LookupViewModel>.SuccessResponse(resp, Messages.UpdatedSuccessfully);
         }
         catch (Exception ex)
         {

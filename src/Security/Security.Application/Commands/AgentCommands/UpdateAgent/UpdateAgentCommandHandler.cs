@@ -26,7 +26,7 @@ public class UpdateAgentCommandHandler : IRequestHandler<UpdateAgentCommand, Res
             }
 
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
-            CompanyRole? role = (await companyRoleRepo.GetByIdAsync(request.RoleId));
+            CompanyRole? role = await companyRoleRepo.GetByIdAsync(request.RoleId);
             if (role == null)
             {
                 return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);

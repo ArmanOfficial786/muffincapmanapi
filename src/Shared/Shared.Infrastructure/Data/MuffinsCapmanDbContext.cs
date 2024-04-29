@@ -3,10 +3,8 @@ using System.Data.Common;
 using System.Reflection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Onboarding.Domain.Entities.PersonEntities;
+using Security.Domain.Entities.BaseEntities;
 using Shared.Application.Interfaces;
-using Shared.Domain.Entities.BaseEntities;
-using Shared.Domain.Entities.CommonEntities;
 using SecApplication = Security.Domain.Entities.Application;
 
 namespace Shared.Infrastructure.Data;
@@ -156,7 +154,7 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
                 case EntityState.Modified:
                     var zz = entry.Entity;
                     //entry.Property(nameof(entry.Entity.EntryBy)).IsModified =
-                        //false;
+                    //false;
                     entry.Property(nameof(entry.Entity.EntryDate)).IsModified =
                         false;
                     entry.Entity.SetUpdate(currentUser);

@@ -1,6 +1,7 @@
 ﻿
+using Security.Domain.Entities.BaseEntities;
 
-namespace MutualFund.Domain.Entities.CustomerEntites;
+namespace OpenEnd.Domain.Entities.CustomerEntites;
 public class SchemeCustomer : AuditableEntity
 {
     public Branch Branch { get; private set; }

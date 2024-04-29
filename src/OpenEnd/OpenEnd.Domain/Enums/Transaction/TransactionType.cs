@@ -1,4 +1,4 @@
-﻿namespace MutualFund.Domain.Enums.Transaction;
+﻿namespace OpenEnd.Domain.Enums.Transaction;
 public enum TransactionType
 {
     [Description("Systematic Investment Plan")]

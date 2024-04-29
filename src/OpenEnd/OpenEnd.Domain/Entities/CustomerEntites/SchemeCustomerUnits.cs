@@ -1,4 +1,6 @@
-﻿namespace MutualFund.Domain.Entities.CustomerEntites;
+﻿using Security.Domain.Entities.BaseEntities;
+
+namespace OpenEnd.Domain.Entities.CustomerEntites;
 public class SchemeCustomerUnits : AuditableEntity
 {
     public SchemeCustomer SchemeCustomer { get; private set; }

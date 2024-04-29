@@ -1,4 +1,6 @@
-﻿namespace MutualFund.Domain.Entities.NavEntities;
+﻿using Security.Domain.Entities.BaseEntities;
+
+namespace MutualFund.Domain.Entities.NavEntities;
 public class Nav : AuditableEntity
 {
 

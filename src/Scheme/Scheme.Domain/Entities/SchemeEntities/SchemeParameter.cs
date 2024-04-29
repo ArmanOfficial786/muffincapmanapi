@@ -1,4 +1,6 @@
-﻿namespace MutualFund.Domain.Entities.SchemeEntities;
+﻿using Security.Domain.Entities.BaseEntities;
+
+namespace MutualFund.Domain.Entities.SchemeEntities;
 public class SchemeParameter : AuditableEntity
 {
 

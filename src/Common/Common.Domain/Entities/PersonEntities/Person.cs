@@ -1,6 +1,4 @@
-﻿using Shared.Domain.Enums;
-
-namespace Common.Domain.Entities.PersonEntities;
+﻿namespace Common.Domain.Entities.PersonEntities;
 
 public class Person : BasePerson
 {
@@ -25,8 +23,8 @@ public class Person : BasePerson
     public IReadOnlyCollection<PersonDocument> Documents => _document.AsReadOnly();
 #pragma warning disable CS8618
     private Person() { }
-    public Person(  string firstName, string middleName, string lastName, Gender gender, DateOnly? dob, string? photo, string? boid)
-        : base( firstName, middleName, lastName, gender, dob, photo, boid)
+    public Person(string firstName, string middleName, string lastName, Gender gender, DateOnly? dob, string? photo, string? boid)
+        : base(firstName, middleName, lastName, gender, dob, photo, boid)
     {
 
     }

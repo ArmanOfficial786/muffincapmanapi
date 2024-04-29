@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <ProjectReference Include="..\..\OpenEnd\OpenEnd.Domain\OpenEnd.Domain.csproj" />
     <ProjectReference Include="..\..\Security\Security.Domain\Security.Domain.csproj" />
     <ProjectReference Include="..\Shared.Application\Shared.Application.csproj" />
     <ProjectReference Include="..\..\Common\Common.Domain\Common.Domain.csproj" />

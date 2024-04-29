@@ -1,6 +1,5 @@
 ﻿using Security.Application.Interfaces;
 using Security.Application.ViewModels;
-using Shared.Domain.DTOs;
 
 namespace Security.Api.Controllers;
 

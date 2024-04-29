@@ -1,4 +1,6 @@
-﻿namespace MutualFund.Domain.Entities.AgentEntities;
+﻿using Security.Domain.Entities.BaseEntities;
+
+namespace MutualFund.Domain.Entities.AgentEntities;
 public class SchemeAgent : AuditableEntity
 {
     public Guid SchemeId { get; private set; }

@@ -1,4 +1,6 @@
-﻿namespace MutualFund.Domain.Entities.TransactionEntities;
+﻿
+
+namespace OpenEnd.Domain.Entities.TransactionEntities;
 public class UnitTransactionDetail : BaseEntity
 {
     public UnitTransaction UnitTransaction { get; set; }

@@ -1,5 +1,5 @@
 ﻿namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
-public class UpdateInstitutionDesignationCommand:IRequest<Response<InstitutionDesignationViewModel>>
+public class UpdateInstitutionDesignationCommand : IRequest<Response<InstitutionDesignationViewModel>>
 {
     public Guid Id { get; init; }
     public string NameEng { get; init; }
