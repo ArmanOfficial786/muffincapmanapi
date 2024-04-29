@@ -2,9 +2,13 @@
 
 public class Branch : AuditableEntity
 {
+    [MaxLength(256)]
     public string EngName { get; private set; }
+    [MaxLength(256)]
     public string NepName { get; private set; }
+    [MaxLength(500)]
     public string EngAddress { get; private set; }
+    [MaxLength(500)]
     public string NepAddress { get; private set; }
     public Agent Agent { get; private set; }
     public bool IsParent { get; private set; }

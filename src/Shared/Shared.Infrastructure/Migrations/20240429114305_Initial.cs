@@ -1040,12 +1040,19 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_AspNetUserRoles", x => new { x.user_id, x.role_id });
+                table.PrimaryKey("pk_asp_net_user_roles", x => new { x.user_id, x.role_id });
                 table.ForeignKey(
                     name: "fk_asp_net_user_roles_asp_net_roles_role_id",
                     column: x => x.role_id,
                     principalSchema: "security",
                     principalTable: "roles",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_asp_net_user_roles_asp_net_users_user_id",
+                    column: x => x.user_id,
+                    principalSchema: "security",
+                    principalTable: "users",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
             });
@@ -1121,232 +1128,30 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "institution_addresses",
-            schema: "common",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                address_type = table.Column<int>(type: "int", nullable: false),
-                country_id = table.Column<int>(type: "int", nullable: false),
-                province_id = table.Column<int>(type: "int", nullable: true),
-                state_name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                city = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                municipality_id = table.Column<int>(type: "int", nullable: true),
-                ward_no = table.Column<int>(type: "int", nullable: true),
-                address_line1 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
-                address_line2 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: true)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_institution_addresses", x => x.id);
-                table.ForeignKey(
-                    name: "fk_institution_addresses_countries_country_id",
-                    column: x => x.country_id,
-                    principalSchema: "common",
-                    principalTable: "countries",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_institution_addresses_institutions_institution_id",
-                    column: x => x.institution_id,
-                    principalSchema: "common",
-                    principalTable: "institutions",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_institution_addresses_municipalities_municipality_id",
-                    column: x => x.municipality_id,
-                    principalSchema: "common",
-                    principalTable: "municipalities",
-                    principalColumn: "id");
-                table.ForeignKey(
-                    name: "fk_institution_addresses_provinces_province_id",
-                    column: x => x.province_id,
-                    principalSchema: "common",
-                    principalTable: "provinces",
-                    principalColumn: "id");
-            });
-
-        migrationBuilder.CreateTable(
-            name: "institution_addresses",
-            schema: "onboarding",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                address_type = table.Column<int>(type: "int", nullable: false),
-                country_id = table.Column<int>(type: "int", nullable: false),
-                province_id = table.Column<int>(type: "int", nullable: true),
-                state_name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                city = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                municipality_id = table.Column<int>(type: "int", nullable: true),
-                ward_no = table.Column<int>(type: "int", nullable: true),
-                address_line1 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
-                address_line2 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: true)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_institution_addresses", x => x.id);
-                table.ForeignKey(
-                    name: "fk_institution_addresses_countries_country_id",
-                    column: x => x.country_id,
-                    principalSchema: "common",
-                    principalTable: "countries",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_institution_addresses_institutions_institution_id",
-                    column: x => x.institution_id,
-                    principalSchema: "onboarding",
-                    principalTable: "institutions",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_institution_addresses_municipalities_municipality_id",
-                    column: x => x.municipality_id,
-                    principalSchema: "common",
-                    principalTable: "municipalities",
-                    principalColumn: "id");
-                table.ForeignKey(
-                    name: "fk_institution_addresses_provinces_province_id",
-                    column: x => x.province_id,
-                    principalSchema: "common",
-                    principalTable: "provinces",
-                    principalColumn: "id");
-            });
-
-        migrationBuilder.CreateTable(
-            name: "person_addresses",
-            schema: "common",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                person_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                address_type = table.Column<int>(type: "int", nullable: false),
-                country_id = table.Column<int>(type: "int", nullable: false),
-                province_id = table.Column<int>(type: "int", nullable: true),
-                state_name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                city = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                municipality_id = table.Column<int>(type: "int", nullable: true),
-                ward_no = table.Column<int>(type: "int", nullable: true),
-                address_line1 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
-                address_line2 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: true)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_person_addresses", x => x.id);
-                table.ForeignKey(
-                    name: "fk_person_addresses_countries_country_id",
-                    column: x => x.country_id,
-                    principalSchema: "common",
-                    principalTable: "countries",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_person_addresses_municipalities_municipality_id",
-                    column: x => x.municipality_id,
-                    principalSchema: "common",
-                    principalTable: "municipalities",
-                    principalColumn: "id");
-                table.ForeignKey(
-                    name: "fk_person_addresses_persons_person_id",
-                    column: x => x.person_id,
-                    principalSchema: "common",
-                    principalTable: "persons",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_person_addresses_provinces_province_id",
-                    column: x => x.province_id,
-                    principalSchema: "common",
-                    principalTable: "provinces",
-                    principalColumn: "id");
-            });
-
-        migrationBuilder.CreateTable(
-            name: "person_addresses",
-            schema: "onboarding",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                person_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                address_type = table.Column<int>(type: "int", nullable: false),
-                country_id = table.Column<int>(type: "int", nullable: false),
-                province_id = table.Column<int>(type: "int", nullable: true),
-                state_name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                city = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                municipality_id = table.Column<int>(type: "int", nullable: true),
-                ward_no = table.Column<int>(type: "int", nullable: true),
-                address_line1 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
-                address_line2 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: true)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_person_addresses", x => x.id);
-                table.ForeignKey(
-                    name: "fk_person_addresses_countries_country_id",
-                    column: x => x.country_id,
-                    principalSchema: "common",
-                    principalTable: "countries",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_person_addresses_municipalities_municipality_id",
-                    column: x => x.municipality_id,
-                    principalSchema: "common",
-                    principalTable: "municipalities",
-                    principalColumn: "id");
-                table.ForeignKey(
-                    name: "fk_person_addresses_persons_person_id",
-                    column: x => x.person_id,
-                    principalSchema: "onboarding",
-                    principalTable: "persons",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_person_addresses_provinces_province_id",
-                    column: x => x.province_id,
-                    principalSchema: "common",
-                    principalTable: "provinces",
-                    principalColumn: "id");
-            });
-
-        migrationBuilder.CreateTable(
             name: "user_roles",
             schema: "security",
             columns: table => new
             {
-                user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateTime>(type: "datetime2", nullable: true)
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                verification_status = table.Column<int>(type: "int", nullable: false)
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_user_roles", x => new { x.user_id, x.role_id });
+                table.PrimaryKey("pk_user_roles", x => x.id);
                 table.ForeignKey(
-                    name: "fk_asp_net_user_roles_asp_net_roles_role_id",
+                    name: "fk_user_roles_roles_role_id",
                     column: x => x.role_id,
                     principalSchema: "security",
                     principalTable: "roles",
                     principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_user_roles_asp_net_user_roles_user_id_role_id",
-                    columns: x => new { x.user_id, x.role_id },
-                    principalTable: "AspNetUserRoles",
-                    principalColumns: new[] { "user_id", "role_id" },
                     onDelete: ReferentialAction.Cascade);
                 table.ForeignKey(
                     name: "fk_user_roles_roles_user_id",
@@ -1360,6 +1165,13 @@ public partial class Initial : Migration
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Restrict);
+                table.ForeignKey(
+                    name: "fk_user_roles_users_updated_by_id",
+                    column: x => x.updated_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
                     principalColumn: "id");
                 table.ForeignKey(
                     name: "fk_user_roles_users_user_id",
@@ -1368,6 +1180,206 @@ public partial class Initial : Migration
                     principalTable: "users",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "institution_addresses",
+            schema: "common",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                address_type = table.Column<int>(type: "int", nullable: false),
+                country_id = table.Column<int>(type: "int", nullable: false),
+                province_id = table.Column<int>(type: "int", nullable: true),
+                state_name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                city = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                municipality_id = table.Column<int>(type: "int", nullable: true),
+                ward_no = table.Column<int>(type: "int", nullable: true),
+                address_line1 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
+                address_line2 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_institution_addresses", x => x.id);
+                table.ForeignKey(
+                    name: "fk_institution_addresses_countries_country_id",
+                    column: x => x.country_id,
+                    principalSchema: "common",
+                    principalTable: "countries",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_institution_addresses_institutions_institution_id",
+                    column: x => x.institution_id,
+                    principalSchema: "common",
+                    principalTable: "institutions",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_institution_addresses_municipalities_municipality_id",
+                    column: x => x.municipality_id,
+                    principalSchema: "common",
+                    principalTable: "municipalities",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_institution_addresses_provinces_province_id",
+                    column: x => x.province_id,
+                    principalSchema: "common",
+                    principalTable: "provinces",
+                    principalColumn: "id");
+            });
+
+        migrationBuilder.CreateTable(
+            name: "institution_addresses",
+            schema: "onboarding",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                address_type = table.Column<int>(type: "int", nullable: false),
+                country_id = table.Column<int>(type: "int", nullable: false),
+                province_id = table.Column<int>(type: "int", nullable: true),
+                state_name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                city = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                municipality_id = table.Column<int>(type: "int", nullable: true),
+                ward_no = table.Column<int>(type: "int", nullable: true),
+                address_line1 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
+                address_line2 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_institution_addresses", x => x.id);
+                table.ForeignKey(
+                    name: "fk_institution_addresses_countries_country_id",
+                    column: x => x.country_id,
+                    principalSchema: "common",
+                    principalTable: "countries",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_institution_addresses_institutions_institution_id",
+                    column: x => x.institution_id,
+                    principalSchema: "onboarding",
+                    principalTable: "institutions",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_institution_addresses_municipalities_municipality_id",
+                    column: x => x.municipality_id,
+                    principalSchema: "common",
+                    principalTable: "municipalities",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_institution_addresses_provinces_province_id",
+                    column: x => x.province_id,
+                    principalSchema: "common",
+                    principalTable: "provinces",
+                    principalColumn: "id");
+            });
+
+        migrationBuilder.CreateTable(
+            name: "person_addresses",
+            schema: "common",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                person_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                address_type = table.Column<int>(type: "int", nullable: false),
+                country_id = table.Column<int>(type: "int", nullable: false),
+                province_id = table.Column<int>(type: "int", nullable: true),
+                state_name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                city = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                municipality_id = table.Column<int>(type: "int", nullable: true),
+                ward_no = table.Column<int>(type: "int", nullable: true),
+                address_line1 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
+                address_line2 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_person_addresses", x => x.id);
+                table.ForeignKey(
+                    name: "fk_person_addresses_countries_country_id",
+                    column: x => x.country_id,
+                    principalSchema: "common",
+                    principalTable: "countries",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_person_addresses_municipalities_municipality_id",
+                    column: x => x.municipality_id,
+                    principalSchema: "common",
+                    principalTable: "municipalities",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_person_addresses_persons_person_id",
+                    column: x => x.person_id,
+                    principalSchema: "common",
+                    principalTable: "persons",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_person_addresses_provinces_province_id",
+                    column: x => x.province_id,
+                    principalSchema: "common",
+                    principalTable: "provinces",
+                    principalColumn: "id");
+            });
+
+        migrationBuilder.CreateTable(
+            name: "person_addresses",
+            schema: "onboarding",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                person_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                address_type = table.Column<int>(type: "int", nullable: false),
+                country_id = table.Column<int>(type: "int", nullable: false),
+                province_id = table.Column<int>(type: "int", nullable: true),
+                state_name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                city = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                municipality_id = table.Column<int>(type: "int", nullable: true),
+                ward_no = table.Column<int>(type: "int", nullable: true),
+                address_line1 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
+                address_line2 = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_person_addresses", x => x.id);
+                table.ForeignKey(
+                    name: "fk_person_addresses_countries_country_id",
+                    column: x => x.country_id,
+                    principalSchema: "common",
+                    principalTable: "countries",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_person_addresses_municipalities_municipality_id",
+                    column: x => x.municipality_id,
+                    principalSchema: "common",
+                    principalTable: "municipalities",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_person_addresses_persons_person_id",
+                    column: x => x.person_id,
+                    principalSchema: "onboarding",
+                    principalTable: "persons",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_person_addresses_provinces_province_id",
+                    column: x => x.province_id,
+                    principalSchema: "common",
+                    principalTable: "provinces",
+                    principalColumn: "id");
             });
 
         migrationBuilder.CreateTable(
@@ -1477,10 +1489,10 @@ public partial class Initial : Migration
             columns: table => new
             {
                 id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                eng_name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                nep_name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                eng_address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                nep_address = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                eng_name = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
+                nep_name = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
+                eng_address = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                nep_address = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
                 agent_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 is_parent = table.Column<bool>(type: "bit", nullable: false),
                 role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
@@ -2588,16 +2600,28 @@ public partial class Initial : Migration
             column: "updated_by_id");
 
         migrationBuilder.CreateIndex(
-            name: "ix_asp_net_user_roles_role_id",
+            name: "ix_user_roles_entry_by_id",
+            schema: "security",
+            table: "user_roles",
+            column: "entry_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_user_roles_role_id",
             schema: "security",
             table: "user_roles",
             column: "role_id");
 
         migrationBuilder.CreateIndex(
-            name: "ix_user_roles_entry_by_id",
+            name: "ix_user_roles_updated_by_id",
             schema: "security",
             table: "user_roles",
-            column: "entry_by_id");
+            column: "updated_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_user_roles_user_id",
+            schema: "security",
+            table: "user_roles",
+            column: "user_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_user_statuses_user_id",
@@ -2649,6 +2673,9 @@ public partial class Initial : Migration
             name: "fk_menus_modules_menu_id",
             schema: "security",
             table: "menus");
+
+        migrationBuilder.DropTable(
+            name: "AspNetUserRoles");
 
         migrationBuilder.DropTable(
             name: "branch_roles",
@@ -2821,9 +2848,6 @@ public partial class Initial : Migration
         migrationBuilder.DropTable(
             name: "persons",
             schema: "onboarding");
-
-        migrationBuilder.DropTable(
-            name: "AspNetUserRoles");
 
         migrationBuilder.DropTable(
             name: "agent_roles",

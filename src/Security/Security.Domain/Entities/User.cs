@@ -61,6 +61,6 @@ public class User : IdentityUser<Guid>
 
     public void AddRole(Role role)
     {
-        _userRoles.Add(new UserRole(this.Id, role.Id));
+        _userRoles.Add(new UserRole(role));
     }
 }

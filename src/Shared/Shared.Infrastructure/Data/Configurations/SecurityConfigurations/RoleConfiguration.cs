@@ -8,7 +8,7 @@ public class RoleConfiguration : IEntityTypeConfiguration<Role>
         builder
             .HasMany(u => u.UserRoles)
             .WithOne()
-            .HasForeignKey(u => u.UserId)
+            .HasForeignKey("user_id")
             .OnDelete(DeleteBehavior.Restrict);
     }
 }
