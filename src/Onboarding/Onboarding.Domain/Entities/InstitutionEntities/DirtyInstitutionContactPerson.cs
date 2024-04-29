@@ -2,9 +2,9 @@
 
 public class DirtyInstitutionContactPerson : BaseInstitutionContactPerson
 {
-    public Person Person { get; set; }
+    public DirtyPerson Person { get; set; }
 
-    public DirtyInstitutionContactPerson(int seqNo, Person person, InstitutionDesignation designation)
+    public DirtyInstitutionContactPerson(int seqNo, DirtyPerson person, InstitutionDesignation designation)
     : base(seqNo, designation)
     {
         Person = person;
