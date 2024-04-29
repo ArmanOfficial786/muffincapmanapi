@@ -4857,13 +4857,6 @@ namespace Shared.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_asp_net_user_roles_asp_net_roles_role_id");
-
-                    b.HasOne("Security.Domain.Entities.User", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_asp_net_user_roles_asp_net_users_user_id");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
@@ -5485,6 +5478,20 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("EntryById")
                         .HasConstraintName("fk_user_roles_users_entry_by_id");
 
+                    b.HasOne("Security.Domain.Entities.Role", null)
+                        .WithMany("UserRoles")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_roles_roles_user_id");
+
+                    b.HasOne("Security.Domain.Entities.User", null)
+                        .WithMany("UserRoles")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_roles_users_user_id");
+
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityUserRole<System.Guid>", null)
                         .WithOne()
                         .HasForeignKey("Security.Domain.Entities.UserRole", "UserId", "RoleId")
@@ -5575,11 +5582,15 @@ namespace Shared.Infrastructure.Migrations
             modelBuilder.Entity("Security.Domain.Entities.Role", b =>
                 {
                     b.Navigation("RoleModulePermissions");
+
+                    b.Navigation("UserRoles");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.User", b =>
                 {
                     b.Navigation("UserModulePermissions");
+
+                    b.Navigation("UserRoles");
                 });
 
             modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Province", b =>

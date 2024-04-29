@@ -9,5 +9,11 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             .HasOne(u => u.EntryBy)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .HasMany(u => u.UserRoles)
+            .WithOne()
+            .HasForeignKey(u => u.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

@@ -11,4 +11,12 @@ public class UserRole : IdentityUserRole<Guid>
         ToDate = DateTime.UtcNow;
     }
 
+    public UserRole(Guid userid, Guid roleid)
+    {
+        UserId = userid;
+        RoleId = roleid;
+    }
+
+    private UserRole() { }
+
 }

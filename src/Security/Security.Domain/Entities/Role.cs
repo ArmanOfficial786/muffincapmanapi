@@ -8,6 +8,7 @@ public class Role : IdentityRole<Guid>
     public DateTime EntryDate { get; private set; } = DateTime.UtcNow;
     public DateTime FromDate { get; private set; } = DateTime.UtcNow;
     public DateTime? ToDate { get; private set; }
+    public ICollection<UserRole> UserRoles { get; private set; } = [];
 
     public void Terminate()
     {

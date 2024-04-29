@@ -1048,13 +1048,6 @@ public partial class Initial : Migration
                     principalTable: "roles",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_asp_net_user_roles_asp_net_users_user_id",
-                    column: x => x.user_id,
-                    principalSchema: "security",
-                    principalTable: "users",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
             });
 
         migrationBuilder.CreateTable(
@@ -1350,24 +1343,31 @@ public partial class Initial : Migration
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
                 table.ForeignKey(
-                    name: "fk_asp_net_user_roles_asp_net_users_user_id",
-                    column: x => x.user_id,
-                    principalSchema: "security",
-                    principalTable: "users",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
                     name: "fk_user_roles_asp_net_user_roles_user_id_role_id",
                     columns: x => new { x.user_id, x.role_id },
                     principalTable: "AspNetUserRoles",
                     principalColumns: new[] { "user_id", "role_id" },
                     onDelete: ReferentialAction.Cascade);
                 table.ForeignKey(
+                    name: "fk_user_roles_roles_user_id",
+                    column: x => x.user_id,
+                    principalSchema: "security",
+                    principalTable: "roles",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Restrict);
+                table.ForeignKey(
                     name: "fk_user_roles_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_user_roles_users_user_id",
+                    column: x => x.user_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
             });
 
         migrationBuilder.CreateTable(
