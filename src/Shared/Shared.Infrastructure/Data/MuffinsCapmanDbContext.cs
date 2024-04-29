@@ -73,12 +73,6 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
         base.OnModelCreating(builder);
         builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
-        builder.Entity<IdentityUserRole<Guid>>().ToTable("user_roles", Schemas.Security)
-                .HasKey(m => new
-                {
-                    m.UserId,
-                    m.RoleId
-                });
         builder.Entity<IdentityUserLogin<Guid>>().ToTable("user_logins", Schemas.Security)
             .HasKey(
                 m => new { m.LoginProvider, m.ProviderKey });

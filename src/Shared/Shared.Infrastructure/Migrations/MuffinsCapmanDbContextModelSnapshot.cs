@@ -745,13 +745,14 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("role_id");
 
-                    b.HasKey("UserId", "RoleId")
-                        .HasName("pk_user_roles");
+                    b.HasKey("UserId", "RoleId");
 
                     b.HasIndex("RoleId")
-                        .HasDatabaseName("ix_user_roles_role_id");
+                        .HasDatabaseName("ix_asp_net_user_roles_role_id");
 
-                    b.ToTable("user_roles", "security");
+                    b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.UseTptMappingStrategy();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
@@ -1439,12 +1440,10 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Security.Domain.Entities.Agent", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int?>("CompanyId")
                         .HasColumnType("int")
@@ -1461,6 +1460,18 @@ namespace Shared.Infrastructure.Migrations
                         .HasMaxLength(250)
                         .HasColumnType("nvarchar(250)")
                         .HasColumnName("eng_name");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
 
                     b.Property<bool>("IsParent")
                         .HasColumnType("bit")
@@ -1493,14 +1504,36 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("role_id");
 
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
                     b.HasKey("Id")
                         .HasName("pk_agents");
 
                     b.HasIndex("CompanyId")
                         .HasDatabaseName("ix_agents_company_id");
 
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_agents_entry_by_id");
+
                     b.HasIndex("RoleId")
                         .HasDatabaseName("ix_agents_role_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_agents_updated_by_id");
 
                     b.ToTable("agents", "security");
                 });
@@ -1512,8 +1545,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<int?>("AgentId")
-                        .HasColumnType("int")
+                    b.Property<Guid?>("AgentId")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("agent_id");
 
                     b.Property<Guid?>("EntryById")
@@ -1595,15 +1628,13 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Security.Domain.Entities.Branch", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("AgentId")
-                        .HasColumnType("int")
+                    b.Property<Guid>("AgentId")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("agent_id");
 
                     b.Property<string>("EngAddress")
@@ -1615,6 +1646,18 @@ namespace Shared.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("eng_name");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
 
                     b.Property<bool>("IsParent")
                         .HasColumnType("bit")
@@ -1630,9 +1673,25 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("nep_name");
 
-                    b.Property<Guid>("RoleId")
+                    b.Property<Guid?>("RoleId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("role_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
 
                     b.HasKey("Id")
                         .HasName("pk_branches");
@@ -1640,8 +1699,14 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("AgentId")
                         .HasDatabaseName("ix_branches_agent_id");
 
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_branches_entry_by_id");
+
                     b.HasIndex("RoleId")
                         .HasDatabaseName("ix_branches_role_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_branches_updated_by_id");
 
                     b.ToTable("branches", "security");
                 });
@@ -1653,8 +1718,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<int?>("BranchId")
-                        .HasColumnType("int")
+                    b.Property<Guid?>("BranchId")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("branch_id");
 
                     b.Property<Guid?>("EntryById")
@@ -1716,8 +1781,8 @@ namespace Shared.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("BranchId")
-                        .HasColumnType("int")
+                    b.Property<Guid>("BranchId")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("branch_id");
 
                     b.Property<DateTime>("FromDate")
@@ -2389,20 +2454,1942 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(10)")
                         .HasColumnName("cd3");
 
-                    b.Property<string>("CountryName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
-                        .HasColumnName("country_name");
-
                     b.Property<string>("DialCode")
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("dial_code");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name");
 
                     b.HasKey("Id")
                         .HasName("pk_countries");
 
                     b.ToTable("countries", "common");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Cd2 = "AF",
+                            Cd3 = "AFG",
+                            DialCode = "93",
+                            Name = "Afghanistan"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Cd2 = "AL",
+                            Cd3 = "ALB",
+                            DialCode = "355",
+                            Name = "Albania"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Cd2 = "DZ",
+                            Cd3 = "DZA",
+                            DialCode = "213",
+                            Name = "Algeria"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Cd2 = "AS",
+                            Cd3 = "ASM",
+                            DialCode = "1-684",
+                            Name = "American Samoa"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Cd2 = "AD",
+                            Cd3 = "AND",
+                            DialCode = "376",
+                            Name = "Andorra"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Cd2 = "AO",
+                            Cd3 = "AGO",
+                            DialCode = "244",
+                            Name = "Angola"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Cd2 = "AI",
+                            Cd3 = "AIA",
+                            DialCode = "1-264",
+                            Name = "Anguilla"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Cd2 = "AQ",
+                            Cd3 = "ATA",
+                            DialCode = "672",
+                            Name = "Antarctica"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Cd2 = "AG",
+                            Cd3 = "ATG",
+                            DialCode = "1-268",
+                            Name = "Antigua and Barbuda"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Cd2 = "AR",
+                            Cd3 = "ARG",
+                            DialCode = "54",
+                            Name = "Argentina"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Cd2 = "AM",
+                            Cd3 = "ARM",
+                            DialCode = "374",
+                            Name = "Armenia"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Cd2 = "AW",
+                            Cd3 = "ABW",
+                            DialCode = "297",
+                            Name = "Aruba"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Cd2 = "AU",
+                            Cd3 = "AUS",
+                            DialCode = "61",
+                            Name = "Australia"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Cd2 = "AT",
+                            Cd3 = "AUT",
+                            DialCode = "43",
+                            Name = "Austria"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Cd2 = "AZ",
+                            Cd3 = "AZE",
+                            DialCode = "994",
+                            Name = "Azerbaijan"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Cd2 = "BS",
+                            Cd3 = "BHS",
+                            DialCode = "1-242",
+                            Name = "Bahamas"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Cd2 = "BH",
+                            Cd3 = "BHR",
+                            DialCode = "973",
+                            Name = "Bahrain"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Cd2 = "BD",
+                            Cd3 = "BGD",
+                            DialCode = "880",
+                            Name = "Bangladesh"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Cd2 = "BB",
+                            Cd3 = "BRB",
+                            DialCode = "1-246",
+                            Name = "Barbados"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Cd2 = "BY",
+                            Cd3 = "BLR",
+                            DialCode = "375",
+                            Name = "Belarus"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Cd2 = "BE",
+                            Cd3 = "BEL",
+                            DialCode = "32",
+                            Name = "Belgium"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Cd2 = "BZ",
+                            Cd3 = "BLZ",
+                            DialCode = "501",
+                            Name = "Belize"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Cd2 = "BJ",
+                            Cd3 = "BEN",
+                            DialCode = "229",
+                            Name = "Benin"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Cd2 = "BM",
+                            Cd3 = "BMU",
+                            DialCode = "1-441",
+                            Name = "Bermuda"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Cd2 = "BT",
+                            Cd3 = "BTN",
+                            DialCode = "975",
+                            Name = "Bhutan"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Cd2 = "BO",
+                            Cd3 = "BOL",
+                            DialCode = "591",
+                            Name = "Bolivia"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Cd2 = "BA",
+                            Cd3 = "BIH",
+                            DialCode = "387",
+                            Name = "Bosnia and Herzegovina"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Cd2 = "BW",
+                            Cd3 = "BWA",
+                            DialCode = "267",
+                            Name = "Botswana"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Cd2 = "BR",
+                            Cd3 = "BRA",
+                            DialCode = "55",
+                            Name = "Brazil"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Cd2 = "IO",
+                            Cd3 = "IOT",
+                            DialCode = "246",
+                            Name = "British Indian Ocean Territory"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Cd2 = "VG",
+                            Cd3 = "VGB",
+                            DialCode = "1-284",
+                            Name = "British Virgin Islands"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Cd2 = "BN",
+                            Cd3 = "BRN",
+                            DialCode = "673",
+                            Name = "Brunei"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Cd2 = "BG",
+                            Cd3 = "BGR",
+                            DialCode = "359",
+                            Name = "Bulgaria"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Cd2 = "BF",
+                            Cd3 = "BFA",
+                            DialCode = "226",
+                            Name = "Burkina Faso"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Cd2 = "BI",
+                            Cd3 = "BDI",
+                            DialCode = "257",
+                            Name = "Burundi"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Cd2 = "KH",
+                            Cd3 = "KHM",
+                            DialCode = "855",
+                            Name = "Cambodia"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Cd2 = "CM",
+                            Cd3 = "CMR",
+                            DialCode = "237",
+                            Name = "Cameroon"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Cd2 = "CA",
+                            Cd3 = "CAN",
+                            DialCode = "1",
+                            Name = "Canada"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Cd2 = "CV",
+                            Cd3 = "CPV",
+                            DialCode = "238",
+                            Name = "Cape Verde"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Cd2 = "KY",
+                            Cd3 = "CYM",
+                            DialCode = "1-345",
+                            Name = "Cayman Islands"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Cd2 = "CF",
+                            Cd3 = "CAF",
+                            DialCode = "236",
+                            Name = "Central African Republic"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Cd2 = "TD",
+                            Cd3 = "TCD",
+                            DialCode = "235",
+                            Name = "Chad"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Cd2 = "CL",
+                            Cd3 = "CHL",
+                            DialCode = "56",
+                            Name = "Chile"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Cd2 = "CN",
+                            Cd3 = "CHN",
+                            DialCode = "86",
+                            Name = "China"
+                        },
+                        new
+                        {
+                            Id = 45,
+                            Cd2 = "CX",
+                            Cd3 = "CXR",
+                            DialCode = "61",
+                            Name = "Christmas Island"
+                        },
+                        new
+                        {
+                            Id = 46,
+                            Cd2 = "CC",
+                            Cd3 = "CCK",
+                            DialCode = "61",
+                            Name = "Cocos Islands"
+                        },
+                        new
+                        {
+                            Id = 47,
+                            Cd2 = "CO",
+                            Cd3 = "COL",
+                            DialCode = "57",
+                            Name = "Colombia"
+                        },
+                        new
+                        {
+                            Id = 48,
+                            Cd2 = "KM",
+                            Cd3 = "COM",
+                            DialCode = "269",
+                            Name = "Comoros"
+                        },
+                        new
+                        {
+                            Id = 49,
+                            Cd2 = "CK",
+                            Cd3 = "COK",
+                            DialCode = "682",
+                            Name = "Cook Islands"
+                        },
+                        new
+                        {
+                            Id = 50,
+                            Cd2 = "CR",
+                            Cd3 = "CRI",
+                            DialCode = "506",
+                            Name = "Costa Rica"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            Cd2 = "HR",
+                            Cd3 = "HRV",
+                            DialCode = "385",
+                            Name = "Croatia"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            Cd2 = "CU",
+                            Cd3 = "CUB",
+                            DialCode = "53",
+                            Name = "Cuba"
+                        },
+                        new
+                        {
+                            Id = 53,
+                            Cd2 = "CW",
+                            Cd3 = "CUW",
+                            DialCode = "599",
+                            Name = "Curacao"
+                        },
+                        new
+                        {
+                            Id = 54,
+                            Cd2 = "CY",
+                            Cd3 = "CYP",
+                            DialCode = "357",
+                            Name = "Cyprus"
+                        },
+                        new
+                        {
+                            Id = 55,
+                            Cd2 = "CZ",
+                            Cd3 = "CZE",
+                            DialCode = "420",
+                            Name = "Czech Republic"
+                        },
+                        new
+                        {
+                            Id = 56,
+                            Cd2 = "CD",
+                            Cd3 = "COD",
+                            DialCode = "243",
+                            Name = "Democratic Republic of the Congo"
+                        },
+                        new
+                        {
+                            Id = 57,
+                            Cd2 = "DK",
+                            Cd3 = "DNK",
+                            DialCode = "45",
+                            Name = "Denmark"
+                        },
+                        new
+                        {
+                            Id = 58,
+                            Cd2 = "DJ",
+                            Cd3 = "DJI",
+                            DialCode = "253",
+                            Name = "Djibouti"
+                        },
+                        new
+                        {
+                            Id = 59,
+                            Cd2 = "DM",
+                            Cd3 = "DMA",
+                            DialCode = "1-767",
+                            Name = "Dominica"
+                        },
+                        new
+                        {
+                            Id = 60,
+                            Cd2 = "DO",
+                            Cd3 = "DOM",
+                            DialCode = "1-809, 1-829, 1-849",
+                            Name = "Dominican Republic"
+                        },
+                        new
+                        {
+                            Id = 61,
+                            Cd2 = "TL",
+                            Cd3 = "TLS",
+                            DialCode = "670",
+                            Name = "East Timor"
+                        },
+                        new
+                        {
+                            Id = 62,
+                            Cd2 = "EC",
+                            Cd3 = "ECU",
+                            DialCode = "593",
+                            Name = "Ecuador"
+                        },
+                        new
+                        {
+                            Id = 63,
+                            Cd2 = "EG",
+                            Cd3 = "EGY",
+                            DialCode = "20",
+                            Name = "Egypt"
+                        },
+                        new
+                        {
+                            Id = 64,
+                            Cd2 = "SV",
+                            Cd3 = "SLV",
+                            DialCode = "503",
+                            Name = "El Salvador"
+                        },
+                        new
+                        {
+                            Id = 65,
+                            Cd2 = "GQ",
+                            Cd3 = "GNQ",
+                            DialCode = "240",
+                            Name = "Equatorial Guinea"
+                        },
+                        new
+                        {
+                            Id = 66,
+                            Cd2 = "ER",
+                            Cd3 = "ERI",
+                            DialCode = "291",
+                            Name = "Eritrea"
+                        },
+                        new
+                        {
+                            Id = 67,
+                            Cd2 = "EE",
+                            Cd3 = "EST",
+                            DialCode = "372",
+                            Name = "Estonia"
+                        },
+                        new
+                        {
+                            Id = 68,
+                            Cd2 = "ET",
+                            Cd3 = "ETH",
+                            DialCode = "251",
+                            Name = "Ethiopia"
+                        },
+                        new
+                        {
+                            Id = 69,
+                            Cd2 = "FK",
+                            Cd3 = "FLK",
+                            DialCode = "500",
+                            Name = "Falkland Islands"
+                        },
+                        new
+                        {
+                            Id = 70,
+                            Cd2 = "FO",
+                            Cd3 = "FRO",
+                            DialCode = "298",
+                            Name = "Faroe Islands"
+                        },
+                        new
+                        {
+                            Id = 71,
+                            Cd2 = "FJ",
+                            Cd3 = "FJI",
+                            DialCode = "679",
+                            Name = "Fiji"
+                        },
+                        new
+                        {
+                            Id = 72,
+                            Cd2 = "FI",
+                            Cd3 = "FIN",
+                            DialCode = "358",
+                            Name = "Finland"
+                        },
+                        new
+                        {
+                            Id = 73,
+                            Cd2 = "FR",
+                            Cd3 = "FRA",
+                            DialCode = "33",
+                            Name = "France"
+                        },
+                        new
+                        {
+                            Id = 74,
+                            Cd2 = "PF",
+                            Cd3 = "PYF",
+                            DialCode = "689",
+                            Name = "French Polynesia"
+                        },
+                        new
+                        {
+                            Id = 75,
+                            Cd2 = "GA",
+                            Cd3 = "GAB",
+                            DialCode = "241",
+                            Name = "Gabon"
+                        },
+                        new
+                        {
+                            Id = 76,
+                            Cd2 = "GM",
+                            Cd3 = "GMB",
+                            DialCode = "220",
+                            Name = "Gambia"
+                        },
+                        new
+                        {
+                            Id = 77,
+                            Cd2 = "GE",
+                            Cd3 = "GEO",
+                            DialCode = "995",
+                            Name = "Georgia"
+                        },
+                        new
+                        {
+                            Id = 78,
+                            Cd2 = "DE",
+                            Cd3 = "DEU",
+                            DialCode = "49",
+                            Name = "Germany"
+                        },
+                        new
+                        {
+                            Id = 79,
+                            Cd2 = "GH",
+                            Cd3 = "GHA",
+                            DialCode = "233",
+                            Name = "Ghana"
+                        },
+                        new
+                        {
+                            Id = 80,
+                            Cd2 = "GI",
+                            Cd3 = "GIB",
+                            DialCode = "350",
+                            Name = "Gibraltar"
+                        },
+                        new
+                        {
+                            Id = 81,
+                            Cd2 = "GR",
+                            Cd3 = "GRC",
+                            DialCode = "30",
+                            Name = "Greece"
+                        },
+                        new
+                        {
+                            Id = 82,
+                            Cd2 = "GL",
+                            Cd3 = "GRL",
+                            DialCode = "299",
+                            Name = "Greenland"
+                        },
+                        new
+                        {
+                            Id = 83,
+                            Cd2 = "GD",
+                            Cd3 = "GRD",
+                            DialCode = "1-473",
+                            Name = "Grenada"
+                        },
+                        new
+                        {
+                            Id = 84,
+                            Cd2 = "GU",
+                            Cd3 = "GUM",
+                            DialCode = "1-671",
+                            Name = "Guam"
+                        },
+                        new
+                        {
+                            Id = 85,
+                            Cd2 = "GT",
+                            Cd3 = "GTM",
+                            DialCode = "502",
+                            Name = "Guatemala"
+                        },
+                        new
+                        {
+                            Id = 86,
+                            Cd2 = "GG",
+                            Cd3 = "GGY",
+                            DialCode = "44-1481",
+                            Name = "Guernsey"
+                        },
+                        new
+                        {
+                            Id = 87,
+                            Cd2 = "GN",
+                            Cd3 = "GIN",
+                            DialCode = "224",
+                            Name = "Guinea"
+                        },
+                        new
+                        {
+                            Id = 88,
+                            Cd2 = "GW",
+                            Cd3 = "GNB",
+                            DialCode = "245",
+                            Name = "Guinea-Bissau"
+                        },
+                        new
+                        {
+                            Id = 89,
+                            Cd2 = "GY",
+                            Cd3 = "GUY",
+                            DialCode = "592",
+                            Name = "Guyana"
+                        },
+                        new
+                        {
+                            Id = 90,
+                            Cd2 = "HT",
+                            Cd3 = "HTI",
+                            DialCode = "509",
+                            Name = "Haiti"
+                        },
+                        new
+                        {
+                            Id = 91,
+                            Cd2 = "HN",
+                            Cd3 = "HND",
+                            DialCode = "504",
+                            Name = "Honduras"
+                        },
+                        new
+                        {
+                            Id = 92,
+                            Cd2 = "HK",
+                            Cd3 = "HKG",
+                            DialCode = "852",
+                            Name = "Hong Kong"
+                        },
+                        new
+                        {
+                            Id = 93,
+                            Cd2 = "HU",
+                            Cd3 = "HUN",
+                            DialCode = "36",
+                            Name = "Hungary"
+                        },
+                        new
+                        {
+                            Id = 94,
+                            Cd2 = "IS",
+                            Cd3 = "ISL",
+                            DialCode = "354",
+                            Name = "Iceland"
+                        },
+                        new
+                        {
+                            Id = 95,
+                            Cd2 = "IN",
+                            Cd3 = "IND",
+                            DialCode = "91",
+                            Name = "India"
+                        },
+                        new
+                        {
+                            Id = 96,
+                            Cd2 = "ID",
+                            Cd3 = "IDN",
+                            DialCode = "62",
+                            Name = "Indonesia"
+                        },
+                        new
+                        {
+                            Id = 97,
+                            Cd2 = "IR",
+                            Cd3 = "IRN",
+                            DialCode = "98",
+                            Name = "Iran"
+                        },
+                        new
+                        {
+                            Id = 98,
+                            Cd2 = "IQ",
+                            Cd3 = "IRQ",
+                            DialCode = "964",
+                            Name = "Iraq"
+                        },
+                        new
+                        {
+                            Id = 99,
+                            Cd2 = "IE",
+                            Cd3 = "IRL",
+                            DialCode = "353",
+                            Name = "Ireland"
+                        },
+                        new
+                        {
+                            Id = 100,
+                            Cd2 = "IM",
+                            Cd3 = "IMN",
+                            DialCode = "44-1624",
+                            Name = "Isle of Man"
+                        },
+                        new
+                        {
+                            Id = 101,
+                            Cd2 = "IL",
+                            Cd3 = "ISR",
+                            DialCode = "972",
+                            Name = "Israel"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            Cd2 = "IT",
+                            Cd3 = "ITA",
+                            DialCode = "39",
+                            Name = "Italy"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            Cd2 = "CI",
+                            Cd3 = "CIV",
+                            DialCode = "225",
+                            Name = "Ivory Coast"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            Cd2 = "JM",
+                            Cd3 = "JAM",
+                            DialCode = "1-876",
+                            Name = "Jamaica"
+                        },
+                        new
+                        {
+                            Id = 105,
+                            Cd2 = "JP",
+                            Cd3 = "JPN",
+                            DialCode = "81",
+                            Name = "Japan"
+                        },
+                        new
+                        {
+                            Id = 106,
+                            Cd2 = "JE",
+                            Cd3 = "JEY",
+                            DialCode = "44-1534",
+                            Name = "Jersey"
+                        },
+                        new
+                        {
+                            Id = 107,
+                            Cd2 = "JO",
+                            Cd3 = "JOR",
+                            DialCode = "962",
+                            Name = "Jordan"
+                        },
+                        new
+                        {
+                            Id = 108,
+                            Cd2 = "KZ",
+                            Cd3 = "KAZ",
+                            DialCode = "7",
+                            Name = "Kazakhstan"
+                        },
+                        new
+                        {
+                            Id = 109,
+                            Cd2 = "KE",
+                            Cd3 = "KEN",
+                            DialCode = "254",
+                            Name = "Kenya"
+                        },
+                        new
+                        {
+                            Id = 110,
+                            Cd2 = "KI",
+                            Cd3 = "KIR",
+                            DialCode = "686",
+                            Name = "Kiribati"
+                        },
+                        new
+                        {
+                            Id = 111,
+                            Cd2 = "XK",
+                            Cd3 = "XKX",
+                            DialCode = "383",
+                            Name = "Kosovo"
+                        },
+                        new
+                        {
+                            Id = 112,
+                            Cd2 = "KW",
+                            Cd3 = "KWT",
+                            DialCode = "965",
+                            Name = "Kuwait"
+                        },
+                        new
+                        {
+                            Id = 113,
+                            Cd2 = "KG",
+                            Cd3 = "KGZ",
+                            DialCode = "996",
+                            Name = "Kyrgyzstan"
+                        },
+                        new
+                        {
+                            Id = 114,
+                            Cd2 = "LA",
+                            Cd3 = "LAO",
+                            DialCode = "856",
+                            Name = "Laos"
+                        },
+                        new
+                        {
+                            Id = 115,
+                            Cd2 = "LV",
+                            Cd3 = "LVA",
+                            DialCode = "371",
+                            Name = "Latvia"
+                        },
+                        new
+                        {
+                            Id = 116,
+                            Cd2 = "LB",
+                            Cd3 = "LBN",
+                            DialCode = "961",
+                            Name = "Lebanon"
+                        },
+                        new
+                        {
+                            Id = 117,
+                            Cd2 = "LS",
+                            Cd3 = "LSO",
+                            DialCode = "266",
+                            Name = "Lesotho"
+                        },
+                        new
+                        {
+                            Id = 118,
+                            Cd2 = "LR",
+                            Cd3 = "LBR",
+                            DialCode = "231",
+                            Name = "Liberia"
+                        },
+                        new
+                        {
+                            Id = 119,
+                            Cd2 = "LY",
+                            Cd3 = "LBY",
+                            DialCode = "218",
+                            Name = "Libya"
+                        },
+                        new
+                        {
+                            Id = 120,
+                            Cd2 = "LI",
+                            Cd3 = "LIE",
+                            DialCode = "423",
+                            Name = "Liechtenstein"
+                        },
+                        new
+                        {
+                            Id = 121,
+                            Cd2 = "LT",
+                            Cd3 = "LTU",
+                            DialCode = "370",
+                            Name = "Lithuania"
+                        },
+                        new
+                        {
+                            Id = 122,
+                            Cd2 = "LU",
+                            Cd3 = "LUX",
+                            DialCode = "352",
+                            Name = "Luxembourg"
+                        },
+                        new
+                        {
+                            Id = 123,
+                            Cd2 = "MO",
+                            Cd3 = "MAC",
+                            DialCode = "853",
+                            Name = "Macau"
+                        },
+                        new
+                        {
+                            Id = 124,
+                            Cd2 = "MK",
+                            Cd3 = "MKD",
+                            DialCode = "389",
+                            Name = "Macedonia"
+                        },
+                        new
+                        {
+                            Id = 125,
+                            Cd2 = "MG",
+                            Cd3 = "MDG",
+                            DialCode = "261",
+                            Name = "Madagascar"
+                        },
+                        new
+                        {
+                            Id = 126,
+                            Cd2 = "MW",
+                            Cd3 = "MWI",
+                            DialCode = "265",
+                            Name = "Malawi"
+                        },
+                        new
+                        {
+                            Id = 127,
+                            Cd2 = "MY",
+                            Cd3 = "MYS",
+                            DialCode = "60",
+                            Name = "Malaysia"
+                        },
+                        new
+                        {
+                            Id = 128,
+                            Cd2 = "MV",
+                            Cd3 = "MDV",
+                            DialCode = "960",
+                            Name = "Maldives"
+                        },
+                        new
+                        {
+                            Id = 129,
+                            Cd2 = "ML",
+                            Cd3 = "MLI",
+                            DialCode = "223",
+                            Name = "Mali"
+                        },
+                        new
+                        {
+                            Id = 130,
+                            Cd2 = "MT",
+                            Cd3 = "MLT",
+                            DialCode = "356",
+                            Name = "Malta"
+                        },
+                        new
+                        {
+                            Id = 131,
+                            Cd2 = "MH",
+                            Cd3 = "MHL",
+                            DialCode = "692",
+                            Name = "Marshall Islands"
+                        },
+                        new
+                        {
+                            Id = 132,
+                            Cd2 = "MR",
+                            Cd3 = "MRT",
+                            DialCode = "222",
+                            Name = "Mauritania"
+                        },
+                        new
+                        {
+                            Id = 133,
+                            Cd2 = "MU",
+                            Cd3 = "MUS",
+                            DialCode = "230",
+                            Name = "Mauritius"
+                        },
+                        new
+                        {
+                            Id = 134,
+                            Cd2 = "YT",
+                            Cd3 = "MYT",
+                            DialCode = "262",
+                            Name = "Mayotte"
+                        },
+                        new
+                        {
+                            Id = 135,
+                            Cd2 = "MX",
+                            Cd3 = "MEX",
+                            DialCode = "52",
+                            Name = "Mexico"
+                        },
+                        new
+                        {
+                            Id = 136,
+                            Cd2 = "FM",
+                            Cd3 = "FSM",
+                            DialCode = "691",
+                            Name = "Micronesia"
+                        },
+                        new
+                        {
+                            Id = 137,
+                            Cd2 = "MD",
+                            Cd3 = "MDA",
+                            DialCode = "373",
+                            Name = "Moldova"
+                        },
+                        new
+                        {
+                            Id = 138,
+                            Cd2 = "MC",
+                            Cd3 = "MCO",
+                            DialCode = "377",
+                            Name = "Monaco"
+                        },
+                        new
+                        {
+                            Id = 139,
+                            Cd2 = "MN",
+                            Cd3 = "MNG",
+                            DialCode = "976",
+                            Name = "Mongolia"
+                        },
+                        new
+                        {
+                            Id = 140,
+                            Cd2 = "ME",
+                            Cd3 = "MNE",
+                            DialCode = "382",
+                            Name = "Montenegro"
+                        },
+                        new
+                        {
+                            Id = 141,
+                            Cd2 = "MS",
+                            Cd3 = "MSR",
+                            DialCode = "1-664",
+                            Name = "Montserrat"
+                        },
+                        new
+                        {
+                            Id = 142,
+                            Cd2 = "MA",
+                            Cd3 = "MAR",
+                            DialCode = "212",
+                            Name = "Morocco"
+                        },
+                        new
+                        {
+                            Id = 143,
+                            Cd2 = "MZ",
+                            Cd3 = "MOZ",
+                            DialCode = "258",
+                            Name = "Mozambique"
+                        },
+                        new
+                        {
+                            Id = 144,
+                            Cd2 = "MM",
+                            Cd3 = "MMR",
+                            DialCode = "95",
+                            Name = "Myanmar"
+                        },
+                        new
+                        {
+                            Id = 145,
+                            Cd2 = "NA",
+                            Cd3 = "NAM",
+                            DialCode = "264",
+                            Name = "Namibia"
+                        },
+                        new
+                        {
+                            Id = 146,
+                            Cd2 = "NR",
+                            Cd3 = "NRU",
+                            DialCode = "674",
+                            Name = "Nauru"
+                        },
+                        new
+                        {
+                            Id = 147,
+                            Cd2 = "NP",
+                            Cd3 = "NPL",
+                            DialCode = "977",
+                            Name = "Nepal"
+                        },
+                        new
+                        {
+                            Id = 148,
+                            Cd2 = "NL",
+                            Cd3 = "NLD",
+                            DialCode = "31",
+                            Name = "Netherlands"
+                        },
+                        new
+                        {
+                            Id = 149,
+                            Cd2 = "AN",
+                            Cd3 = "ANT",
+                            DialCode = "599",
+                            Name = "Netherlands Antilles"
+                        },
+                        new
+                        {
+                            Id = 150,
+                            Cd2 = "NC",
+                            Cd3 = "NCL",
+                            DialCode = "687",
+                            Name = "New Caledonia"
+                        },
+                        new
+                        {
+                            Id = 151,
+                            Cd2 = "NZ",
+                            Cd3 = "NZL",
+                            DialCode = "64",
+                            Name = "New Zealand"
+                        },
+                        new
+                        {
+                            Id = 152,
+                            Cd2 = "NI",
+                            Cd3 = "NIC",
+                            DialCode = "505",
+                            Name = "Nicaragua"
+                        },
+                        new
+                        {
+                            Id = 153,
+                            Cd2 = "NE",
+                            Cd3 = "NER",
+                            DialCode = "227",
+                            Name = "Niger"
+                        },
+                        new
+                        {
+                            Id = 154,
+                            Cd2 = "NG",
+                            Cd3 = "NGA",
+                            DialCode = "234",
+                            Name = "Nigeria"
+                        },
+                        new
+                        {
+                            Id = 155,
+                            Cd2 = "NU",
+                            Cd3 = "NIU",
+                            DialCode = "683",
+                            Name = "Niue"
+                        },
+                        new
+                        {
+                            Id = 156,
+                            Cd2 = "KP",
+                            Cd3 = "PRK",
+                            DialCode = "850",
+                            Name = "North Korea"
+                        },
+                        new
+                        {
+                            Id = 157,
+                            Cd2 = "MP",
+                            Cd3 = "MNP",
+                            DialCode = "1-670",
+                            Name = "Northern Mariana Islands"
+                        },
+                        new
+                        {
+                            Id = 158,
+                            Cd2 = "NO",
+                            Cd3 = "NOR",
+                            DialCode = "47",
+                            Name = "Norway"
+                        },
+                        new
+                        {
+                            Id = 159,
+                            Cd2 = "OM",
+                            Cd3 = "OMN",
+                            DialCode = "968",
+                            Name = "Oman"
+                        },
+                        new
+                        {
+                            Id = 160,
+                            Cd2 = "PK",
+                            Cd3 = "PAK",
+                            DialCode = "92",
+                            Name = "Pakistan"
+                        },
+                        new
+                        {
+                            Id = 161,
+                            Cd2 = "PW",
+                            Cd3 = "PLW",
+                            DialCode = "680",
+                            Name = "Palau"
+                        },
+                        new
+                        {
+                            Id = 162,
+                            Cd2 = "PS",
+                            Cd3 = "PSE",
+                            DialCode = "970",
+                            Name = "Palestine"
+                        },
+                        new
+                        {
+                            Id = 163,
+                            Cd2 = "PA",
+                            Cd3 = "PAN",
+                            DialCode = "507",
+                            Name = "Panama"
+                        },
+                        new
+                        {
+                            Id = 164,
+                            Cd2 = "PG",
+                            Cd3 = "PNG",
+                            DialCode = "675",
+                            Name = "Papua New Guinea"
+                        },
+                        new
+                        {
+                            Id = 165,
+                            Cd2 = "PY",
+                            Cd3 = "PRY",
+                            DialCode = "595",
+                            Name = "Paraguay"
+                        },
+                        new
+                        {
+                            Id = 166,
+                            Cd2 = "PE",
+                            Cd3 = "PER",
+                            DialCode = "51",
+                            Name = "Peru"
+                        },
+                        new
+                        {
+                            Id = 167,
+                            Cd2 = "PH",
+                            Cd3 = "PHL",
+                            DialCode = "63",
+                            Name = "Philippines"
+                        },
+                        new
+                        {
+                            Id = 168,
+                            Cd2 = "PN",
+                            Cd3 = "PCN",
+                            DialCode = "64",
+                            Name = "Pitcairn"
+                        },
+                        new
+                        {
+                            Id = 169,
+                            Cd2 = "PL",
+                            Cd3 = "POL",
+                            DialCode = "48",
+                            Name = "Poland"
+                        },
+                        new
+                        {
+                            Id = 170,
+                            Cd2 = "PT",
+                            Cd3 = "PRT",
+                            DialCode = "351",
+                            Name = "Portugal"
+                        },
+                        new
+                        {
+                            Id = 171,
+                            Cd2 = "PR",
+                            Cd3 = "PRI",
+                            DialCode = "1-787, 1-939",
+                            Name = "Puerto Rico"
+                        },
+                        new
+                        {
+                            Id = 172,
+                            Cd2 = "QA",
+                            Cd3 = "QAT",
+                            DialCode = "974",
+                            Name = "Qatar"
+                        },
+                        new
+                        {
+                            Id = 173,
+                            Cd2 = "CG",
+                            Cd3 = "COG",
+                            DialCode = "242",
+                            Name = "Republic of the Congo"
+                        },
+                        new
+                        {
+                            Id = 174,
+                            Cd2 = "RE",
+                            Cd3 = "REU",
+                            DialCode = "262",
+                            Name = "Reunion"
+                        },
+                        new
+                        {
+                            Id = 175,
+                            Cd2 = "RO",
+                            Cd3 = "ROU",
+                            DialCode = "40",
+                            Name = "Romania"
+                        },
+                        new
+                        {
+                            Id = 176,
+                            Cd2 = "RU",
+                            Cd3 = "RUS",
+                            DialCode = "7",
+                            Name = "Russia"
+                        },
+                        new
+                        {
+                            Id = 177,
+                            Cd2 = "RW",
+                            Cd3 = "RWA",
+                            DialCode = "250",
+                            Name = "Rwanda"
+                        },
+                        new
+                        {
+                            Id = 178,
+                            Cd2 = "BL",
+                            Cd3 = "BLM",
+                            DialCode = "590",
+                            Name = "Saint Barthelemy"
+                        },
+                        new
+                        {
+                            Id = 179,
+                            Cd2 = "SH",
+                            Cd3 = "SHN",
+                            DialCode = "290",
+                            Name = "Saint Helena"
+                        },
+                        new
+                        {
+                            Id = 180,
+                            Cd2 = "KN",
+                            Cd3 = "KNA",
+                            DialCode = "1-869",
+                            Name = "Saint Kitts and Nevis"
+                        },
+                        new
+                        {
+                            Id = 181,
+                            Cd2 = "LC",
+                            Cd3 = "LCA",
+                            DialCode = "1-758",
+                            Name = "Saint Lucia"
+                        },
+                        new
+                        {
+                            Id = 182,
+                            Cd2 = "MF",
+                            Cd3 = "MAF",
+                            DialCode = "590",
+                            Name = "Saint Martin"
+                        },
+                        new
+                        {
+                            Id = 183,
+                            Cd2 = "PM",
+                            Cd3 = "SPM",
+                            DialCode = "508",
+                            Name = "Saint Pierre and Miquelon"
+                        },
+                        new
+                        {
+                            Id = 184,
+                            Cd2 = "VC",
+                            Cd3 = "VCT",
+                            DialCode = "1-784",
+                            Name = "Saint Vincent and the Grenadines"
+                        },
+                        new
+                        {
+                            Id = 185,
+                            Cd2 = "WS",
+                            Cd3 = "WSM",
+                            DialCode = "685",
+                            Name = "Samoa"
+                        },
+                        new
+                        {
+                            Id = 186,
+                            Cd2 = "SM",
+                            Cd3 = "SMR",
+                            DialCode = "378",
+                            Name = "San Marino"
+                        },
+                        new
+                        {
+                            Id = 187,
+                            Cd2 = "ST",
+                            Cd3 = "STP",
+                            DialCode = "239",
+                            Name = "Sao Tome and Principe"
+                        },
+                        new
+                        {
+                            Id = 188,
+                            Cd2 = "SA",
+                            Cd3 = "SAU",
+                            DialCode = "966",
+                            Name = "Saudi Arabia"
+                        },
+                        new
+                        {
+                            Id = 189,
+                            Cd2 = "SN",
+                            Cd3 = "SEN",
+                            DialCode = "221",
+                            Name = "Senegal"
+                        },
+                        new
+                        {
+                            Id = 190,
+                            Cd2 = "RS",
+                            Cd3 = "SRB",
+                            DialCode = "381",
+                            Name = "Serbia"
+                        },
+                        new
+                        {
+                            Id = 191,
+                            Cd2 = "SC",
+                            Cd3 = "SYC",
+                            DialCode = "248",
+                            Name = "Seychelles"
+                        },
+                        new
+                        {
+                            Id = 192,
+                            Cd2 = "SL",
+                            Cd3 = "SLE",
+                            DialCode = "232",
+                            Name = "Sierra Leone"
+                        },
+                        new
+                        {
+                            Id = 193,
+                            Cd2 = "SG",
+                            Cd3 = "SGP",
+                            DialCode = "65",
+                            Name = "Singapore"
+                        },
+                        new
+                        {
+                            Id = 194,
+                            Cd2 = "SX",
+                            Cd3 = "SXM",
+                            DialCode = "1-721",
+                            Name = "Sint Maarten"
+                        },
+                        new
+                        {
+                            Id = 195,
+                            Cd2 = "SK",
+                            Cd3 = "SVK",
+                            DialCode = "421",
+                            Name = "Slovakia"
+                        },
+                        new
+                        {
+                            Id = 196,
+                            Cd2 = "SI",
+                            Cd3 = "SVN",
+                            DialCode = "386",
+                            Name = "Slovenia"
+                        },
+                        new
+                        {
+                            Id = 197,
+                            Cd2 = "SB",
+                            Cd3 = "SLB",
+                            DialCode = "677",
+                            Name = "Solomon Islands"
+                        },
+                        new
+                        {
+                            Id = 198,
+                            Cd2 = "SO",
+                            Cd3 = "SOM",
+                            DialCode = "252",
+                            Name = "Somalia"
+                        },
+                        new
+                        {
+                            Id = 199,
+                            Cd2 = "ZA",
+                            Cd3 = "ZAF",
+                            DialCode = "27",
+                            Name = "South Africa"
+                        },
+                        new
+                        {
+                            Id = 200,
+                            Cd2 = "KR",
+                            Cd3 = "KOR",
+                            DialCode = "82",
+                            Name = "South Korea"
+                        },
+                        new
+                        {
+                            Id = 201,
+                            Cd2 = "SS",
+                            Cd3 = "SSD",
+                            DialCode = "211",
+                            Name = "South Sudan"
+                        },
+                        new
+                        {
+                            Id = 202,
+                            Cd2 = "ES",
+                            Cd3 = "ESP",
+                            DialCode = "34",
+                            Name = "Spain"
+                        },
+                        new
+                        {
+                            Id = 203,
+                            Cd2 = "LK",
+                            Cd3 = "LKA",
+                            DialCode = "94",
+                            Name = "Sri Lanka"
+                        },
+                        new
+                        {
+                            Id = 204,
+                            Cd2 = "SD",
+                            Cd3 = "SDN",
+                            DialCode = "249",
+                            Name = "Sudan"
+                        },
+                        new
+                        {
+                            Id = 205,
+                            Cd2 = "SR",
+                            Cd3 = "SUR",
+                            DialCode = "597",
+                            Name = "Suriname"
+                        },
+                        new
+                        {
+                            Id = 206,
+                            Cd2 = "SJ",
+                            Cd3 = "SJM",
+                            DialCode = "47",
+                            Name = "Svalbard and Jan Mayen"
+                        },
+                        new
+                        {
+                            Id = 207,
+                            Cd2 = "SZ",
+                            Cd3 = "SWZ",
+                            DialCode = "268",
+                            Name = "Swaziland"
+                        },
+                        new
+                        {
+                            Id = 208,
+                            Cd2 = "SE",
+                            Cd3 = "SWE",
+                            DialCode = "46",
+                            Name = "Sweden"
+                        },
+                        new
+                        {
+                            Id = 209,
+                            Cd2 = "CH",
+                            Cd3 = "CHE",
+                            DialCode = "41",
+                            Name = "Switzerland"
+                        },
+                        new
+                        {
+                            Id = 210,
+                            Cd2 = "SY",
+                            Cd3 = "SYR",
+                            DialCode = "963",
+                            Name = "Syria"
+                        },
+                        new
+                        {
+                            Id = 211,
+                            Cd2 = "TW",
+                            Cd3 = "TWN",
+                            DialCode = "886",
+                            Name = "Taiwan"
+                        },
+                        new
+                        {
+                            Id = 212,
+                            Cd2 = "TJ",
+                            Cd3 = "TJK",
+                            DialCode = "992",
+                            Name = "Tajikistan"
+                        },
+                        new
+                        {
+                            Id = 213,
+                            Cd2 = "TZ",
+                            Cd3 = "TZA",
+                            DialCode = "255",
+                            Name = "Tanzania"
+                        },
+                        new
+                        {
+                            Id = 214,
+                            Cd2 = "TH",
+                            Cd3 = "THA",
+                            DialCode = "66",
+                            Name = "Thailand"
+                        },
+                        new
+                        {
+                            Id = 215,
+                            Cd2 = "TG",
+                            Cd3 = "TGO",
+                            DialCode = "228",
+                            Name = "Togo"
+                        },
+                        new
+                        {
+                            Id = 216,
+                            Cd2 = "TK",
+                            Cd3 = "TKL",
+                            DialCode = "690",
+                            Name = "Tokelau"
+                        },
+                        new
+                        {
+                            Id = 217,
+                            Cd2 = "TO",
+                            Cd3 = "TON",
+                            DialCode = "676",
+                            Name = "Tonga"
+                        },
+                        new
+                        {
+                            Id = 218,
+                            Cd2 = "TT",
+                            Cd3 = "TTO",
+                            DialCode = "1-868",
+                            Name = "Trinidad and Tobago"
+                        },
+                        new
+                        {
+                            Id = 219,
+                            Cd2 = "TN",
+                            Cd3 = "TUN",
+                            DialCode = "216",
+                            Name = "Tunisia"
+                        },
+                        new
+                        {
+                            Id = 220,
+                            Cd2 = "TR",
+                            Cd3 = "TUR",
+                            DialCode = "90",
+                            Name = "Turkey"
+                        },
+                        new
+                        {
+                            Id = 221,
+                            Cd2 = "TM",
+                            Cd3 = "TKM",
+                            DialCode = "993",
+                            Name = "Turkmenistan"
+                        },
+                        new
+                        {
+                            Id = 222,
+                            Cd2 = "TC",
+                            Cd3 = "TCA",
+                            DialCode = "1-649",
+                            Name = "Turks and Caicos Islands"
+                        },
+                        new
+                        {
+                            Id = 223,
+                            Cd2 = "TV",
+                            Cd3 = "TUV",
+                            DialCode = "688",
+                            Name = "Tuvalu"
+                        },
+                        new
+                        {
+                            Id = 224,
+                            Cd2 = "VI",
+                            Cd3 = "VIR",
+                            DialCode = "1-340",
+                            Name = "U.S. Virgin Islands"
+                        },
+                        new
+                        {
+                            Id = 225,
+                            Cd2 = "UG",
+                            Cd3 = "UGA",
+                            DialCode = "256",
+                            Name = "Uganda"
+                        },
+                        new
+                        {
+                            Id = 226,
+                            Cd2 = "UA",
+                            Cd3 = "UKR",
+                            DialCode = "380",
+                            Name = "Ukraine"
+                        },
+                        new
+                        {
+                            Id = 227,
+                            Cd2 = "AE",
+                            Cd3 = "ARE",
+                            DialCode = "971",
+                            Name = "United Arab Emirates"
+                        },
+                        new
+                        {
+                            Id = 228,
+                            Cd2 = "GB",
+                            Cd3 = "GBR",
+                            DialCode = "44",
+                            Name = "United Kingdom"
+                        },
+                        new
+                        {
+                            Id = 229,
+                            Cd2 = "US",
+                            Cd3 = "USA",
+                            DialCode = "1",
+                            Name = "United States"
+                        },
+                        new
+                        {
+                            Id = 230,
+                            Cd2 = "UY",
+                            Cd3 = "URY",
+                            DialCode = "598",
+                            Name = "Uruguay"
+                        },
+                        new
+                        {
+                            Id = 231,
+                            Cd2 = "UZ",
+                            Cd3 = "UZB",
+                            DialCode = "998",
+                            Name = "Uzbekistan"
+                        },
+                        new
+                        {
+                            Id = 232,
+                            Cd2 = "VU",
+                            Cd3 = "VUT",
+                            DialCode = "678",
+                            Name = "Vanuatu"
+                        },
+                        new
+                        {
+                            Id = 233,
+                            Cd2 = "VA",
+                            Cd3 = "VAT",
+                            DialCode = "379",
+                            Name = "Vatican"
+                        },
+                        new
+                        {
+                            Id = 234,
+                            Cd2 = "VE",
+                            Cd3 = "VEN",
+                            DialCode = "58",
+                            Name = "Venezuela"
+                        },
+                        new
+                        {
+                            Id = 235,
+                            Cd2 = "VN",
+                            Cd3 = "VNM",
+                            DialCode = "84",
+                            Name = "Vietnam"
+                        },
+                        new
+                        {
+                            Id = 236,
+                            Cd2 = "WF",
+                            Cd3 = "WLF",
+                            DialCode = "681",
+                            Name = "Wallis and Futuna"
+                        },
+                        new
+                        {
+                            Id = 237,
+                            Cd2 = "EH",
+                            Cd3 = "ESH",
+                            DialCode = "212",
+                            Name = "Western Sahara"
+                        },
+                        new
+                        {
+                            Id = 238,
+                            Cd2 = "YE",
+                            Cd3 = "YEM",
+                            DialCode = "967",
+                            Name = "Yemen"
+                        },
+                        new
+                        {
+                            Id = 239,
+                            Cd2 = "ZM",
+                            Cd3 = "ZMB",
+                            DialCode = "260",
+                            Name = "Zambia"
+                        },
+                        new
+                        {
+                            Id = 240,
+                            Cd2 = "ZW",
+                            Cd3 = "ZWE",
+                            DialCode = "263",
+                            Name = "Zimbabwe"
+                        });
                 });
 
             modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Municipality", b =>
@@ -2570,6 +4557,32 @@ namespace Shared.Infrastructure.Migrations
                         .HasName("pk_relation_types");
 
                     b.ToTable("relation_types", "lookup");
+                });
+
+            modelBuilder.Entity("Security.Domain.Entities.UserRole", b =>
+                {
+                    b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityUserRole<System.Guid>");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<DateTime?>("ToDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("to_date");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_user_roles_entry_by_id");
+
+                    b.ToTable("user_roles", "security");
                 });
 
             modelBuilder.Entity("Common.Domain.Entities.InstitutionEntities.InstitutionAddress", b =>
@@ -2843,14 +4856,14 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_user_roles_roles_role_id");
+                        .HasConstraintName("fk_asp_net_user_roles_asp_net_roles_role_id");
 
                     b.HasOne("Security.Domain.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_user_roles_users_user_id");
+                        .HasConstraintName("fk_asp_net_user_roles_asp_net_users_user_id");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
@@ -2931,12 +4944,12 @@ namespace Shared.Infrastructure.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_institution_contact_persons_institutions_institution_id");
 
-                    b.HasOne("Common.Domain.Entities.PersonEntities.Person", "Person")
+                    b.HasOne("Onboarding.Domain.Entities.PersonEntities.DirtyPerson", "Person")
                         .WithMany()
                         .HasForeignKey("PersonId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_institution_contact_persons_persons_person_id");
+                        .HasConstraintName("fk_institution_contact_persons_dirty_persons_person_id");
 
                     b.Navigation("InstitutionDesignation");
 
@@ -3117,6 +5130,11 @@ namespace Shared.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_agents_company_company_id");
 
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_agents_asp_net_users_entry_by_id");
+
                     b.HasOne("Security.Domain.Entities.CompanyRole", "Role")
                         .WithMany()
                         .HasForeignKey("RoleId")
@@ -3124,7 +5142,16 @@ namespace Shared.Infrastructure.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_agents_company_role_role_id");
 
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_agents_asp_net_users_updated_by_id");
+
+                    b.Navigation("EntryBy");
+
                     b.Navigation("Role");
+
+                    b.Navigation("UpdatedBy");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.AgentRole", b =>
@@ -3168,16 +5195,29 @@ namespace Shared.Infrastructure.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_branches_agents_agent_id");
 
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_branches_asp_net_users_entry_by_id");
+
                     b.HasOne("Security.Domain.Entities.AgentRole", "Role")
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_branches_agent_roles_role_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_branches_asp_net_users_updated_by_id");
 
                     b.Navigation("Agent");
 
+                    b.Navigation("EntryBy");
+
                     b.Navigation("Role");
+
+                    b.Navigation("UpdatedBy");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.BranchRole", b =>
@@ -3436,6 +5476,23 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_provinces_countries_country_id");
 
                     b.Navigation("Country");
+                });
+
+            modelBuilder.Entity("Security.Domain.Entities.UserRole", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_user_roles_users_entry_by_id");
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUserRole<System.Guid>", null)
+                        .WithOne()
+                        .HasForeignKey("Security.Domain.Entities.UserRole", "UserId", "RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_roles_asp_net_user_roles_user_id_role_id");
+
+                    b.Navigation("EntryBy");
                 });
 
             modelBuilder.Entity("Common.Domain.Entities.InstitutionEntities.Institution", b =>

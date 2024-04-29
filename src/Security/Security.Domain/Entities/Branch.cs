@@ -1,8 +1,7 @@
 ﻿namespace Security.Domain.Entities;
 
-public class Branch
+public class Branch : AuditableEntity
 {
-    public int Id { get; private set; }
     public string EngName { get; private set; }
     public string NepName { get; private set; }
     public string EngAddress { get; private set; }
@@ -12,7 +11,7 @@ public class Branch
 
     private readonly List<BranchRole> _rolesForUser = new();
     public IReadOnlyCollection<BranchRole> RolesForUser => _rolesForUser.AsReadOnly();
-    public AgentRole Role { get; private set; }
+    public AgentRole? Role { get; private set; }
     public Branch(
         string engName,
         string nepName,

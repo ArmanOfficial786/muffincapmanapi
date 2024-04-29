@@ -48,8 +48,7 @@ public class UpdateAgentRoleCommandHandler : IRequestHandler<UpdateAgentRoleComm
                 }
             }
 
-            entityToUpdate.Role.Name = request.Name;
-            entityToUpdate.Role.Desc = request.Desc;
+            entityToUpdate.Role.Update( request.Name, request.Desc);
 
             agentRoleRepo.Update(entityToUpdate);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
