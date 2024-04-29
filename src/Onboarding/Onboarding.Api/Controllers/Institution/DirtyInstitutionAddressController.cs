@@ -1,19 +1,24 @@
-﻿namespace Onboarding.Api.Controllers.Institution;
+﻿using MediatR;
+using Onboarding.Application.Commands.Institution.DirtyInstitutionAddressCommands.CreateDirtyInstitution;
+using Onboarding.Application.ViewModels.Institution;
+using Shared.Domain.DTOs;
+
+namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
-[Route("onboarding/[controller]")]
-[Authorize]
+[Route("onboarding/[controller]")] 
 
 public class DirtyInstitutionAddressController : ControllerBase
 {
     private static readonly string[] s = new[]{
     "3","j","h","g",
     };
+    private ISender _sender;
 
 
-    public DirtyInstitutionAddressController()
+    public DirtyInstitutionAddressController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpGet]
@@ -23,9 +28,9 @@ public class DirtyInstitutionAddressController : ControllerBase
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async  Task<ActionResult<Response<DirtyInstitutionAddressViewModel>>> save([FromBody] CreateDirtyInstitutionAddressCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
 
     [HttpPut]

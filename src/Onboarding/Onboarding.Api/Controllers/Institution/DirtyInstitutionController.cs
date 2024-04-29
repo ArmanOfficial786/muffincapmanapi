@@ -1,8 +1,13 @@
-﻿namespace Onboarding.Api.Controllers.Institution;
+﻿using MediatR;
+using Onboarding.Application.Queries.Institution.GetDirtyInstitutionById;
+using Onboarding.Application.Queries.Institution.GetInstitution;
+using Onboarding.Application.ViewModels.Institution;
+using Shared.Domain.DTOs;
+
+namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
-[Route("onboarding/[controller]")]
-[Authorize]
+[Route("onboarding/[controller]")] 
 
 public class DirtyInstitutionController : ControllerBase
 {
@@ -10,20 +15,26 @@ public class DirtyInstitutionController : ControllerBase
     "3","j","h","g",
 };
 
+    private readonly ISender _sender;
 
-    public DirtyInstitutionController()
+
+    public DirtyInstitutionController(ISender sender)
     {
-
+        _sender = sender;
     }
 
 
+    [HttpGet]
+    public async Task<ActionResult<Response<List<DirtyInstitutionViewModel>>>> Get()
+    {
+        return await  _sender.Send(new GetDirtyInstitutionQuery());
+    }
 
     [HttpGet("{id}")]
-    public IEnumerable<string> Get(int id)
+    public async Task<Response<DirtyInstitutionViewModel>> GetByID(Guid id)
     {
-        return s;
+        return await _sender.Send(new GetDirtyInstitutionByIdQuery(id));
     }
-
     [HttpPost]
     public IEnumerable<string> save()
     {

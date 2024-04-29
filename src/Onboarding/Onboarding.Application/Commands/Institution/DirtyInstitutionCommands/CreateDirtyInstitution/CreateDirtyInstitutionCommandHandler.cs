@@ -1,0 +1,4 @@
+﻿namespace Onboarding.Application.Commands.Institution.InstitutionCommands.CreateInstitution;
+internal class CreateDirtyInstitutionCommandHandler
+{
+}

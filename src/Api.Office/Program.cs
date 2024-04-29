@@ -3,6 +3,7 @@ using Security.Application;
 using Shared.Infrastructure;
 using Security.Infrastructure;
 using Common.Application;
+using Onboarding.Application;
 using Shared.Application.Configuration;
 namespace Api.Office;
 
@@ -23,6 +24,7 @@ public static class Program
         builder.Services.AddSecurityInfrastructure();
         builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddInfrastructure(builder.Configuration);
+        builder.Services.AddOnboarding();
 
         builder.Services.AddCommonApplicationService();
 
