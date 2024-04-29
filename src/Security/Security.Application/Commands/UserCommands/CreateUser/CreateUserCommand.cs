@@ -12,6 +12,7 @@ public class CreateUserCommand : IRequest<Response<UserViewModel>>
     public string Password { get; private set; }
     public string Email { get; private set; }
     public List<string> Roles { get; private set; } = new();
+    public int Branch { get; private set; }
 
     public CreateUserCommand(
         string userName,

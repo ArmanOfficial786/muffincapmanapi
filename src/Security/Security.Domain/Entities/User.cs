@@ -29,6 +29,8 @@ public class User : IdentityUser<Guid>
     public List<UserModulePermission> UserModulePermissions { get; private set; } = [];
     public Company Company { get; private set; }
     public bool IsAdmin { get; private set; }
+    private List<BranchUser> _branchUsers = [];
+    public IReadOnlyCollection<BranchUser> BranchUsers => _branchUsers.AsReadOnly();
 
     public User(
         Company company,
@@ -55,4 +57,13 @@ public class User : IdentityUser<Guid>
 
 #pragma warning disable CS8618
     private User() { }
+
+    public void AddToBranch(Branch branch)
+    {
+        _branchUsers.ForEach(bu =>
+        {
+            bu.Terminate();
+        });
+        _branchUsers.Add(new BranchUser(this, branch));
+    }
 }

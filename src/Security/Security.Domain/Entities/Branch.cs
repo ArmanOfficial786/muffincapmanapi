@@ -12,14 +12,14 @@ public class Branch
 
     private readonly List<BranchRole> _rolesForUser = new();
     public IReadOnlyCollection<BranchRole> RolesForUser => _rolesForUser.AsReadOnly();
-    public AgentRole Role { get; private set; }
+    public AgentRole? Role { get; private set; }
     public Branch(
         string engName,
         string nepName,
         string engAddress,
         string nepAddress,
         Agent agent,
-        AgentRole role
+        AgentRole? role
     )
     {
         EngName = engName;

@@ -34,10 +34,13 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
         {
             var userRepo = _unitOfWork.Repository<User>();
             var companyRepo = _unitOfWork.Repository<Company>();
+            var branchRepo = _unitOfWork.Repository<Branch>();
 
             User? entryBy = null;
             int companyId = _currentUserService.CompanyId ?? 1;
             Company company = companyRepo.GetById(companyId)!;
+
+            Branch branch = branchRepo.GetById(request.Branch)!;
 
             if (_currentUserService.UserInfo != null)
             {
@@ -45,6 +48,7 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
             }
 
             User user = new(company, request.UserName, request.FirstName, request.MiddleName, request.LastName, request.Email, request.Contact, entryBy);
+            user.AddToBranch(branch);
             var result = await _userManager.CreateAsync(user, "Test@123");
             if (!result.Succeeded)
             {
