@@ -2,12 +2,15 @@
 
 namespace Security.Domain.Entities;
 
-public class Branch
+public class Branch : AuditableEntity
 {
-    public int Id { get; private set; }
+    [MaxLength(256)]
     public string EngName { get; private set; }
+    [MaxLength(256)]
     public string NepName { get; private set; }
+    [MaxLength(500)]
     public string EngAddress { get; private set; }
+    [MaxLength(500)]
     public string NepAddress { get; private set; }
     public Agent Agent { get; private set; }
     public bool IsParent { get; private set; }

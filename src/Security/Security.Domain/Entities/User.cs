@@ -32,6 +32,9 @@ public class User : IdentityUser<Guid>
     private List<BranchUser> _branchUsers = [];
     public IReadOnlyCollection<BranchUser> BranchUsers => _branchUsers.AsReadOnly();
 
+    private List<UserRole> _userRoles = [];
+    public IReadOnlyCollection<UserRole> UserRoles => _userRoles.AsReadOnly();
+
     public User(
         Company company,
         string userName,
