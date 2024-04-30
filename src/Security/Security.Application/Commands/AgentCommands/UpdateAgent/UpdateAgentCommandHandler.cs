@@ -18,9 +18,9 @@ public class UpdateAgentCommandHandler : IRequestHandler<UpdateAgentCommand, Res
         {
             var repo = _unitOfWork.Repository<Agent>();
 
-            Agent? entityToUpdate = await repo.GetByIdAsync(request.Id);
+            Agent? agent = await repo.GetByIdAsync(request.Id);
 
-            if (entityToUpdate == null)
+            if (agent == null)
             {
                 return Response<AgentViewModel>.FailureResponse(Errors.NotFound);
             }
@@ -32,18 +32,11 @@ public class UpdateAgentCommandHandler : IRequestHandler<UpdateAgentCommand, Res
                 return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
             }
 
-            entityToUpdate.EngName = request.EngName;
-            entityToUpdate.NepName = request.NepName;
-            entityToUpdate.EngAddress = request.EngAddress;
-            entityToUpdate.NepAddress = request.NepAddress;
-            entityToUpdate.Pan = request.Pan;
-            entityToUpdate.RegNo = request.RegNo;
-            entityToUpdate.IsParent = request.IsParent;
-            entityToUpdate.Role = role;
+            agent.Update(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, role);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return Response<AgentViewModel>.SuccessResponse(_mapper.Map<AgentViewModel>(entityToUpdate));
+            return Response<AgentViewModel>.SuccessResponse(_mapper.Map<AgentViewModel>(agent));
         }
         catch (Exception ex)
         {

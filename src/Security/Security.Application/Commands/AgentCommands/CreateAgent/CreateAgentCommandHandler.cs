@@ -5,11 +5,13 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
+    private readonly ICurrentUserService _currentUserService;
 
-    public CreateAgentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public CreateAgentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _currentUserService = currentUserService;
     }
 
     public async Task<Response<AgentViewModel>> Handle(CreateAgentCommand request, CancellationToken cancellationToken)
@@ -17,12 +19,16 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
         try
         {
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
-            CompanyRole? role = (await companyRoleRepo.GetByIdAsync(request.RoleId));
-            if (role == null)
+            CompanyRole? role = default;
+            if (request.RoleId != null)
             {
-                return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
+                role = (await companyRoleRepo.GetByIdAsync(request.RoleId));
+                if (role == null)
+                {
+                    return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
+                }
             }
-            Agent entity = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, request.IsParent, role);
+            Agent entity = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, role);
             var repo = _unitOfWork.Repository<Agent>();
             repo.Insert(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);

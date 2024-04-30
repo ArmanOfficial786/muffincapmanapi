@@ -1,19 +1,18 @@
 ﻿using MediatR;
 using Security.Application.Commands.BranchCommands.CreateBranch;
+using Security.Application.Commands.BranchCommands.DeleteBranch;
+using Security.Application.Commands.BranchCommands.UpdateBranch;
 using Security.Application.Queries.BranchQueries.GetAllBranches;
+using Security.Application.Queries.BranchQueries.GetBranchById;
 using Security.Application.ViewModels;
 using Shared.Domain.DTOs;
 
 namespace Security.Api.Controllers;
 [ApiController]
 [Route("security/[controller]")]
-[Authorize]
+//[Authorize]
 public class BranchController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-    };
-
     private readonly ISender _sender;
 
     public BranchController(ISender sender)
@@ -22,9 +21,16 @@ public class BranchController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<Response<List<BranchViewModel>>>> GetBranch()
+    public async Task<ActionResult<Response<List<BranchShortViewModel>>>> GetBranch()
     {
         GetAllBranchesQuery query = new();
+        return await _sender.Send(query);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Response<BranchViewModel>>> GetBranch(int id)
+    {
+        GetBranchByIdQuery query = new(id);
         return await _sender.Send(query);
     }
 
@@ -36,14 +42,15 @@ public class BranchController : ControllerBase
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<BranchViewModel>>> UpdateBranch([FromBody] UpdateBranchCommand command)
     {
-        return s;
+        return await _sender.Send(command);
     }
 
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<Response<string>>> DeleteBranch(int id)
     {
-        return s;
+        DeleteBranchCommand command = new(id);
+        return await _sender.Send(command);
     }
 }

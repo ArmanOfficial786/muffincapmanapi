@@ -1,4 +1,6 @@
-﻿namespace Security.Domain.Entities;
+﻿using System.Data;
+
+namespace Security.Domain.Entities;
 
 public class Branch
 {
@@ -32,4 +34,26 @@ public class Branch
 
 #pragma warning disable CS8618
     private Branch() { }
+
+    public void Update(
+        string engName,
+        string nepName,
+        string engAddress,
+        string nepAddress,
+        Agent agent,
+        AgentRole role
+    )
+    {
+        EngName = engName;
+        NepName = nepName;
+        EngAddress = engAddress;
+        NepAddress = nepAddress;
+        Agent = agent;
+        Role = role;
+    }
+
+    public void AddBranchRole(BranchRole role)
+    {
+        _rolesForUser.Add(role);
+    }
 }

@@ -1,5 +1,4 @@
-﻿
-namespace Security.Application.Commands.CompanyRoleCommands.DeleteCompanyRole;
+﻿namespace Security.Application.Commands.CompanyRoleCommands.DeleteCompanyRole;
 public class DeleteCompanyRoleCommandHandler : IRequestHandler<DeleteCompanyRoleCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;

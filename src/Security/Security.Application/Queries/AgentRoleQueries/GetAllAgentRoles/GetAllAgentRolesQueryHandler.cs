@@ -1,16 +1,18 @@
-﻿using AutoMapper;
+﻿using System.Xml.Schema;
+using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using Security.Application.Queries.AgentRoleQueries.GetAllRoles;
 
 namespace Security.Application.Queries.AgentRoleQueries.GetAllAgentRoles;
 public class GetAllAgentRolesQueryHandler : IRequestHandler<GetAllAgentRolesQuery, Response<List<RoleShortViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    public GetAllAgentRolesQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    private readonly ICurrentUserService _currentUserService;
+    public GetAllAgentRolesQueryHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _currentUserService = currentUserService;
     }
 
     public async Task<Response<List<RoleShortViewModel>>> Handle(GetAllAgentRolesQuery request, CancellationToken cancellationToken)
@@ -18,12 +20,31 @@ public class GetAllAgentRolesQueryHandler : IRequestHandler<GetAllAgentRolesQuer
         try
         {
             await Task.Delay(0, cancellationToken);
-            var agentRolesRepo = _unitOfWork.Repository<AgentRole>();
+            var agentId = _currentUserService.AgentId;
+            var agentRepo = _unitOfWork.Repository<Agent>();
 
-            List<RoleShortViewModel> agentRoles = agentRolesRepo
-                .GetAll()
+            Agent agent = agentRepo
+                .GetAll(x => x.Id == agentId, null, x => x.RolesForBranch)
+                .Single();
+
+
+
+            var gg = agent.RolesForBranch.AsQueryable();
+            var hh = gg.ProjectTo<RoleShortViewModel>(_mapper.ConfigurationProvider);
+            var ii = hh.ToList();
+
+            List<RoleShortViewModel> agentRoles = agentRepo
+                .GetAll(x => x.Id == agentId, null, x => x.RolesForBranch)
+                .Single()
+                .RolesForBranch
+                .AsQueryable()
                 .ProjectTo<RoleShortViewModel>(_mapper.ConfigurationProvider)
                 .ToList();
+
+            //agentRolesRepo
+            //.GetAll()
+            //.ProjectTo<RoleShortViewModel>(_mapper.ConfigurationProvider)
+            //.ToList();
             return Response<List<RoleShortViewModel>>.SuccessResponse(agentRoles);
         }
         catch (Exception ex)

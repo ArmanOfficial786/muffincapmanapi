@@ -4,7 +4,6 @@ public record CreateBranchCommand(
     string NepName,
     string EngAddress,
     string NepAddress,
-    int Agent,
-    Guid? AgentRole,
-    bool IsParent
+    int AgentId,
+    Guid? RoleId
 ) : IRequest<Response<BranchViewModel>>;

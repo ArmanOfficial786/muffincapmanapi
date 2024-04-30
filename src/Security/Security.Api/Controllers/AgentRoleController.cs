@@ -3,7 +3,7 @@ using Security.Application.Commands.AgentRoleCommands.CreateAgentRole;
 using Security.Application.Commands.AgentRoleCommands.DeleteAgentRole;
 using Security.Application.Commands.AgentRoleCommands.UpdateAgentRole;
 using Security.Application.Queries.AgentRoleQueries.GetAgentRoleById;
-using Security.Application.Queries.AgentRoleQueries.GetAllRoles;
+using Security.Application.Queries.AgentRoleQueries.GetAllAgentRoles;
 using Security.Application.ViewModels;
 using Shared.Domain.DTOs;
 

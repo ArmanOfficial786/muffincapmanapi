@@ -43,6 +43,38 @@ public class CurrentUserService : ICurrentUserService
         }
     }
 
+    public int? AgentId
+    {
+        get
+        {
+            var agentId = GetClaimValue("AgentId");
+            try
+            {
+                return string.IsNullOrEmpty(agentId) ? null : int.Parse(agentId);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+    }
+
+    public int? BranchId
+    {
+        get
+        {
+            var branchId = GetClaimValue("BranchId");
+            try
+            {
+                return string.IsNullOrEmpty(branchId) ? null : int.Parse(branchId);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+    }
+
     // public UserInfo UserInfo => !string.IsNullOrEmpty(GetClaimValue("LoginInfo")) ? EncryptionHelper.Decrypt<UserInfo>(GetClaimValue("LoginInfo")) : null;
     public UserInfo? UserInfo
     {

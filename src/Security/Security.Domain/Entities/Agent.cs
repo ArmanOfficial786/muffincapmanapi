@@ -2,26 +2,26 @@
 
 public class Agent
 {
-    public int Id { get; set; }
+    public int Id { get; private set; }
     [MaxLength(250)]
-    public string EngName { get; set; }
+    public string EngName { get; private set; }
     [MaxLength(250)]
-    public string NepName { get; set; }
+    public string NepName { get; private set; }
     [MaxLength(500)]
-    public string EngAddress { get; set; }
+    public string EngAddress { get; private set; }
     [MaxLength(500)]
-    public string NepAddress { get; set; }
+    public string NepAddress { get; private set; }
     [Length(9, 9)]
-    public string Pan { get; set; }
+    public string Pan { get; private set; }
     [MaxLength(20)]
-    public string RegNo { get; set; }
-    public bool IsParent { get; set; }
+    public string RegNo { get; private set; }
+    public bool IsParent { get; private set; }
     private readonly List<Branch> _branches = new();
     public IReadOnlyCollection<Branch> Branches => _branches.AsReadOnly();
     private readonly List<AgentRole> _rolesForBranch = new();
     public IReadOnlyCollection<AgentRole> RolesForBranch => _rolesForBranch.AsReadOnly();
 
-    public CompanyRole Role { get; set; }
+    public CompanyRole? Role { get; private set; }
 
 #pragma warning disable CS8618
     public Agent() { }
@@ -34,8 +34,7 @@ public class Agent
         string nepAddress,
         string pan,
         string regNo,
-        bool isparent,
-        CompanyRole role
+        CompanyRole? role
     )
     {
         EngName = engName;
@@ -44,12 +43,30 @@ public class Agent
         NepAddress = nepAddress;
         Pan = pan;
         RegNo = regNo;
-        IsParent = isparent;
         Role = role;
     }
 
-    public void AddAgentRole(Role role)
+    public void AddAgentRole(AgentRole role)
     {
-        _rolesForBranch.Add(new AgentRole(role));
+        _rolesForBranch.Add(role);
+    }
+
+    public void Update(
+        string engName,
+        string nepName,
+        string engAddress,
+        string nepAddress,
+        string pan,
+        string regNo,
+        CompanyRole? role
+    )
+    {
+        EngName = engName;
+        NepName = nepName;
+        EngAddress = engAddress;
+        NepAddress = nepAddress;
+        Pan = pan;
+        RegNo = regNo;
+        Role = role;
     }
 }

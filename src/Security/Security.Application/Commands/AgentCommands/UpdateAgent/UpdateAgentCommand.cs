@@ -7,7 +7,6 @@ public record UpdateAgentCommand(
     string NepAddress,
     string Pan,
     string RegNo,
-    bool IsParent,
     Guid RoleId
 ) : IRequest<Response<AgentViewModel>>;
 

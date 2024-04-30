@@ -1,7 +1,4 @@
-﻿using Security.Application.ViewModels;
-using Shared.Domain.DTOs;
-
-namespace Security.Application.Commands.UserCommands.CreateUser;
+﻿namespace Security.Application.Commands.UserCommands.CreateUser;
 public class CreateUserCommand : IRequest<Response<UserViewModel>>
 {
     public string UserName { get; private set; }

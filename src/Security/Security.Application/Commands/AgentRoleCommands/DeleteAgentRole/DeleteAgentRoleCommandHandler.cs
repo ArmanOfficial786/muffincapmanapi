@@ -11,14 +11,14 @@ public class DeleteAgentRoleCommandHandler : IRequestHandler<DeleteAgentRoleComm
         try
         {
             var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
-            AgentRole? entityToDelete = await agentRoleRepo.GetByIdAsync(request.id);
-            if (entityToDelete == null)
+            AgentRole? agentRole = await agentRoleRepo.GetByIdAsync(request.id);
+            if (agentRole == null)
             {
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
 
-            entityToDelete.Terminate();
-            agentRoleRepo.Update(entityToDelete);
+            agentRole.Terminate();
+            agentRoleRepo.Update(agentRole);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<string>.SuccessResponse("Successfully Deleted");
         }

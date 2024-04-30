@@ -2,7 +2,7 @@
 using AutoMapper.QueryableExtensions;
 
 namespace Security.Application.Queries.BranchQueries.GetAllBranches;
-public class GetAllBranchesQueryHandler : IRequestHandler<GetAllBranchesQuery, Response<List<BranchViewModel>>>
+public class GetAllBranchesQueryHandler : IRequestHandler<GetAllBranchesQuery, Response<List<BranchShortViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -13,23 +13,23 @@ public class GetAllBranchesQueryHandler : IRequestHandler<GetAllBranchesQuery, R
         _mapper = mapper;
     }
 
-    public async Task<Response<List<BranchViewModel>>> Handle(GetAllBranchesQuery request, CancellationToken cancellationToken)
+    public async Task<Response<List<BranchShortViewModel>>> Handle(GetAllBranchesQuery request, CancellationToken cancellationToken)
     {
         try
         {
             await Task.Delay(0, cancellationToken);
             var branchRepo = _unitOfWork.Repository<Branch>();
 
-#pragma warning disable CS8603
-            List<Branch> branches = branchRepo
-                .GetAll(null, null, x => x.Agent, x => x.Role)
+            List<BranchShortViewModel> branches = branchRepo
+                .GetAll()
+                .ProjectTo<BranchShortViewModel>(_mapper.ConfigurationProvider)
                 .ToList();
 
-            return Response<List<BranchViewModel>>.SuccessResponse(_mapper.Map<List<BranchViewModel>>(branches));
+            return Response<List<BranchShortViewModel>>.SuccessResponse(branches);
         }
         catch (Exception ex)
         {
-            return Response<List<BranchViewModel>>.FailureResponse(Errors.Exception(ex));
+            return Response<List<BranchShortViewModel>>.FailureResponse(Errors.Exception(ex));
         }
     }
 }
