@@ -32,7 +32,7 @@ public class CreateBranchCommandHandler : IRequestHandler<CreateBranchCommand, R
                         return Response<BranchViewModel>.FailureResponse(Errors.AgentRoleNotFoundForBranch);
                     }
                 }
-                Branch branch = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, agent, agentRole);
+                Branch branch = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, agent, false, agentRole);
                 branchRepo.Insert(branch);
                 await _unitOfWork.SaveChangesAsync(cancellationToken);
                 return Response<BranchViewModel>.SuccessResponse(_mapper.Map<BranchViewModel>(branch));

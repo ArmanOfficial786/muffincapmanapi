@@ -8,9 +8,7 @@ public class RoleViewModel
     public string? Desc { get; init; }
     public List<Guid>? ModulePermissions { get; init; }
 
-    public RoleViewModel()
-    {
-    }
+    public RoleViewModel() { }
 
     private class Mapping : Profile
     {
@@ -33,7 +31,7 @@ public class RoleViewModel
     }
 }
 
-public class RoleShortViewModel
+public class RoleListViewModel
 {
     public Guid Id { get; private set; }
     public string? Name { get; private set; }
@@ -43,14 +41,14 @@ public class RoleShortViewModel
     {
         public Mapping()
         {
-            CreateMap<Role, RoleShortViewModel>();
-            CreateMap<CompanyRole, RoleShortViewModel>()
+            CreateMap<Role, RoleListViewModel>();
+            CreateMap<CompanyRole, RoleListViewModel>()
                 .ForMember(x => x.Name, vm => vm.MapFrom(prop => prop.Role.Name))
                 .ForMember(x => x.Desc, vm => vm.MapFrom(prop => prop.Role.Desc));
-            CreateMap<AgentRole, RoleShortViewModel>()
+            CreateMap<AgentRole, RoleListViewModel>()
                 .ForMember(x => x.Name, vm => vm.MapFrom(prop => prop.Role.Name))
                 .ForMember(x => x.Desc, vm => vm.MapFrom(prop => prop.Role.Desc));
-            CreateMap<BranchRole, RoleShortViewModel>()
+            CreateMap<BranchRole, RoleListViewModel>()
                 .ForMember(x => x.Name, vm => vm.MapFrom(prop => prop.Role.Name))
                 .ForMember(x => x.Desc, vm => vm.MapFrom(prop => prop.Role.Desc));
         }

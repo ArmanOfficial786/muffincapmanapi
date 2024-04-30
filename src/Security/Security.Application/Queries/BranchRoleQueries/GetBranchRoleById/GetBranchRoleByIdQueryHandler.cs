@@ -19,7 +19,7 @@ public class GetBranchRoleByIdQueryHandler : IRequestHandler<GetBranchRoleByIdQu
             var branchRolesRepo = _unitOfWork.Repository<BranchRole>();
 
             RoleViewModel? branchRole = branchRolesRepo
-                .GetAll(x => x.Id == request.id, null, x => x.Role)
+                .GetAll(x => x.Id == request.id && x.ToDate == null, null, x => x.Role)
                 .ProjectTo<RoleViewModel>(_mapper.ConfigurationProvider)
                 .FirstOrDefault();
 

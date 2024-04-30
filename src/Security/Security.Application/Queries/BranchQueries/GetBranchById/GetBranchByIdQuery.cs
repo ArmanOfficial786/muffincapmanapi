@@ -1,2 +1,2 @@
 ﻿namespace Security.Application.Queries.BranchQueries.GetBranchById;
-public record GetBranchByIdQuery(int Id) : IRequest<Response<BranchViewModel>>;
+public record GetBranchByIdQuery(Guid Id) : IRequest<Response<BranchViewModel>>;

@@ -43,14 +43,14 @@ public class CurrentUserService : ICurrentUserService
         }
     }
 
-    public int? AgentId
+    public Guid? AgentId
     {
         get
         {
             var agentId = GetClaimValue("AgentId");
             try
             {
-                return string.IsNullOrEmpty(agentId) ? null : int.Parse(agentId);
+                return string.IsNullOrEmpty(agentId) ? null : Guid.Parse(agentId);
             }
             catch
             {
@@ -59,14 +59,14 @@ public class CurrentUserService : ICurrentUserService
         }
     }
 
-    public int? BranchId
+    public Guid? BranchId
     {
         get
         {
             var branchId = GetClaimValue("BranchId");
             try
             {
-                return string.IsNullOrEmpty(branchId) ? null : int.Parse(branchId);
+                return string.IsNullOrEmpty(branchId) ? null : Guid.Parse(branchId);
             }
             catch
             {

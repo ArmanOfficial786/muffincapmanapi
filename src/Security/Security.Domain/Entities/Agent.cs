@@ -33,6 +33,7 @@ public class Agent : AuditableEntity
         string nepAddress,
         string pan,
         string regNo,
+        bool isParent,
         CompanyRole? role
     )
     {
@@ -42,6 +43,7 @@ public class Agent : AuditableEntity
         NepAddress = nepAddress;
         Pan = pan;
         RegNo = regNo;
+        IsParent = isParent;
         Role = role;
     }
 
@@ -67,5 +69,10 @@ public class Agent : AuditableEntity
         Pan = pan;
         RegNo = regNo;
         Role = role;
+    }
+
+    public void AddBranch(Branch branch)
+    {
+        _branches.Add(branch);
     }
 }

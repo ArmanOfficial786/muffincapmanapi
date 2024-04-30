@@ -10,7 +10,7 @@ using Shared.Domain.DTOs;
 namespace Security.Api.Controllers;
 [ApiController]
 [Route("security/[controller]")]
-//[Authorize]
+[Authorize]
 public class BranchController : ControllerBase
 {
     private readonly ISender _sender;
@@ -21,14 +21,14 @@ public class BranchController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<Response<List<BranchShortViewModel>>>> GetBranch()
+    public async Task<ActionResult<Response<List<BranchListViewModel>>>> GetBranch()
     {
         GetAllBranchesQuery query = new();
         return await _sender.Send(query);
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<Response<BranchViewModel>>> GetBranch(int id)
+    public async Task<ActionResult<Response<BranchViewModel>>> GetBranch(Guid id)
     {
         GetBranchByIdQuery query = new(id);
         return await _sender.Send(query);

@@ -1,2 +1,2 @@
 ﻿namespace Security.Application.Queries.BranchRoleQueries.GetAllBranchRoles;
-public record GetAllBranchRolesQuery : IRequest<Response<List<RoleShortViewModel>>>;
+public record GetAllBranchRolesQuery : IRequest<Response<List<RoleListViewModel>>>;

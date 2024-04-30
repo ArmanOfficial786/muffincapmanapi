@@ -1,37 +1,18 @@
 ﻿using AutoMapper;
 
 namespace Security.Application.ViewModels;
-public record AgentViewModel
+public class AgentViewModel
 {
-    public int Id { get; init; }
-    public string EngName { get; init; }
-    public string NepName { get; init; }
-    public string EngAddress { get; init; }
-    public string NepAddress { get; init; }
-    public string Pan { get; init; }
-    public string RegNo { get; init; }
-    public bool IsParent { get; init; }
+    public Guid Id { get; private set; }
+    public string? EngName { get; private set; }
+    public string? NepName { get; private set; }
+    public string? EngAddress { get; private set; }
+    public string? NepAddress { get; private set; }
+    public string? Pan { get; private set; }
+    public string? RegNo { get; private set; }
+    public bool IsParent { get; private set; }
 
-    public AgentViewModel(
-        int id,
-        string engname,
-        string nepname,
-        string engaddress,
-        string nepaddress,
-        string pan,
-        string regno,
-        bool isparent
-    )
-    {
-        Id = id;
-        EngName = engname;
-        NepName = nepname;
-        EngAddress = engaddress;
-        NepAddress = nepaddress;
-        Pan = pan;
-        RegNo = regno;
-        IsParent = isparent;
-    }
+    public AgentViewModel() { }
 
     public class Mapping : Profile
     {

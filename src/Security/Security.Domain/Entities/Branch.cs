@@ -24,6 +24,7 @@ public class Branch : AuditableEntity
         string engAddress,
         string nepAddress,
         Agent agent,
+        bool isParent,
         AgentRole? role
     )
     {
@@ -32,6 +33,7 @@ public class Branch : AuditableEntity
         EngAddress = engAddress;
         NepAddress = nepAddress;
         Agent = agent;
+        IsParent = isParent;
         Role = role;
     }
 

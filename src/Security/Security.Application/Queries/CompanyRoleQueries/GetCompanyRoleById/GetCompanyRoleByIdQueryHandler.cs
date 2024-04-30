@@ -19,7 +19,7 @@ public class GetCompanyRoleByIdQueryHandler : IRequestHandler<GetCompanyRoleById
             var companyRolesRepo = _unitOfWork.Repository<CompanyRole>();
 
             RoleViewModel? companyRole = companyRolesRepo
-                .GetAll(x => x.Id == request.id, null, x => x.Role)
+                .GetAll(x => x.Id == request.id && x.ToDate == null, null, x => x.Role)
                 .ProjectTo<RoleViewModel>(_mapper.ConfigurationProvider)
                 .FirstOrDefault();
 

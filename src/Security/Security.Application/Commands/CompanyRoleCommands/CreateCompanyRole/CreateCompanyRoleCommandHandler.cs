@@ -21,10 +21,7 @@ public class CreateCompanyRoleCommandHandler : IRequestHandler<CreateCompanyRole
     {
         try
         {
-            int? companyId = _currentUserService.CompanyId;
-
-            if (companyId == null)
-                throw new UnauthorizedAccessException();
+            int? companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
 
             var companyRepo = _unitOfWork.Repository<Company>();
             Company? company = companyRepo

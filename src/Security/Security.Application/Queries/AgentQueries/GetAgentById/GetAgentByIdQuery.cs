@@ -1,5 +1,2 @@
-﻿using Security.Application.ViewModels;
-using Shared.Domain.DTOs;
-
-namespace Security.Application.Queries.AgentQueries.GetAgentById;
-public record GetAgentByIdQuery(int Id) : IRequest<Response<AgentViewModel>>;
+﻿namespace Security.Application.Queries.AgentQueries.GetAgentById;
+public record GetAgentByIdQuery(Guid Id) : IRequest<Response<AgentViewModel>>;

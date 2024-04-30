@@ -1,0 +1,157 @@
+﻿using Microsoft.EntityFrameworkCore.Migrations;
+
+#nullable disable
+
+namespace Shared.Infrastructure.Migrations;
+
+/// <inheritdoc />
+public partial class TestTwo : Migration
+{
+    /// <inheritdoc />
+    protected override void Up(MigrationBuilder migrationBuilder)
+    {
+        migrationBuilder.AlterColumn<string>(
+            name: "reg_no",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(20)",
+            maxLength: 20,
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(max)");
+
+        migrationBuilder.AlterColumn<string>(
+            name: "phone2",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(20)",
+            maxLength: 20,
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(max)");
+
+        migrationBuilder.AlterColumn<string>(
+            name: "phone1",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(20)",
+            maxLength: 20,
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(max)");
+
+        migrationBuilder.AlterColumn<string>(
+            name: "nep_name",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(256)",
+            maxLength: 256,
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(max)");
+
+        migrationBuilder.AlterColumn<string>(
+            name: "nep_address",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(500)",
+            maxLength: 500,
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(max)");
+
+        migrationBuilder.AlterColumn<string>(
+            name: "eng_name",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(256)",
+            maxLength: 256,
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(max)");
+
+        migrationBuilder.AlterColumn<string>(
+            name: "eng_address",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(500)",
+            maxLength: 500,
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(max)");
+    }
+
+    /// <inheritdoc />
+    protected override void Down(MigrationBuilder migrationBuilder)
+    {
+        migrationBuilder.AlterColumn<string>(
+            name: "reg_no",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(max)",
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(20)",
+            oldMaxLength: 20);
+
+        migrationBuilder.AlterColumn<string>(
+            name: "phone2",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(max)",
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(20)",
+            oldMaxLength: 20);
+
+        migrationBuilder.AlterColumn<string>(
+            name: "phone1",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(max)",
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(20)",
+            oldMaxLength: 20);
+
+        migrationBuilder.AlterColumn<string>(
+            name: "nep_name",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(max)",
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(256)",
+            oldMaxLength: 256);
+
+        migrationBuilder.AlterColumn<string>(
+            name: "nep_address",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(max)",
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(500)",
+            oldMaxLength: 500);
+
+        migrationBuilder.AlterColumn<string>(
+            name: "eng_name",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(max)",
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(256)",
+            oldMaxLength: 256);
+
+        migrationBuilder.AlterColumn<string>(
+            name: "eng_address",
+            schema: "security",
+            table: "companies",
+            type: "nvarchar(max)",
+            nullable: false,
+            oldClrType: typeof(string),
+            oldType: "nvarchar(500)",
+            oldMaxLength: 500);
+    }
+}

@@ -21,7 +21,7 @@ public class GetAllApplicationsQueryHandler : IRequestHandler<GetAllApplications
             var applicationRepo = _unitOfWork.Repository<Appl>();
 
             List<ApplicationViewModel> apps = applicationRepo
-                .GetAll()
+                .GetAll(null, null, x => x.Modules)
                 .ProjectTo<ApplicationViewModel>(_mapper.ConfigurationProvider)
                 .ToList();
 

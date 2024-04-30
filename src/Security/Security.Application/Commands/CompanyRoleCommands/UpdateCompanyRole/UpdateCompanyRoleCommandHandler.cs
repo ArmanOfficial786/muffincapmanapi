@@ -45,8 +45,7 @@ public class UpdateCompanyRoleCommandHandler : IRequestHandler<UpdateCompanyRole
                 }
             }
 
-            companyRole.Role.Name = request.Name;
-            companyRole.Role.Desc = request.Desc;
+            companyRole.Role.Update(request.Name, request.Desc);
 
             companyRoleRepo.Update(companyRole);
             await _unitOfWork.SaveChangesAsync(cancellationToken);

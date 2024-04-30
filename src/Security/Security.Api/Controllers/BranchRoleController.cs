@@ -29,7 +29,7 @@ public class BranchRoleController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<Response<List<RoleShortViewModel>>>> GetBranchRole()
+    public async Task<ActionResult<Response<List<RoleListViewModel>>>> GetBranchRole()
     {
         GetAllBranchRolesQuery query = new();
         return await _sender.Send(query);

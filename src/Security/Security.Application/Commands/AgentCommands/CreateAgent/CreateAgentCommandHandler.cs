@@ -28,11 +28,11 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
                     return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
                 }
             }
-            Agent entity = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, role);
+            Agent agent = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, false, role);
             var repo = _unitOfWork.Repository<Agent>();
-            repo.Insert(entity);
+            repo.Insert(agent);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-            AgentViewModel createdAgent = _mapper.Map<AgentViewModel>(entity);
+            AgentViewModel createdAgent = _mapper.Map<AgentViewModel>(agent);
             return Response<AgentViewModel>.SuccessResponse(createdAgent);
         }
         catch (Exception ex)

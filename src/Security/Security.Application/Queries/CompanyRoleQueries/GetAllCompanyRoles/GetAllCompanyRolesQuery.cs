@@ -1,2 +1,2 @@
 ﻿namespace Security.Application.Queries.CompanyRoleQueries.GetAllCompanyRoles;
-public record GetAllCompanyRolesQuery : IRequest<Response<List<RoleShortViewModel>>>;
+public record GetAllCompanyRolesQuery : IRequest<Response<List<RoleListViewModel>>>;

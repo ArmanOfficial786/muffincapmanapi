@@ -34,7 +34,7 @@ public class CompanyRoleController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<Response<List<RoleShortViewModel>>>> GetCompanyRole()
+    public async Task<ActionResult<Response<List<RoleListViewModel>>>> GetCompanyRole()
     {
         GetAllCompanyRolesQuery query = new();
         return await _sender.Send(query);

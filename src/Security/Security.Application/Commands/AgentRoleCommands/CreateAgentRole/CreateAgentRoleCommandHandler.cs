@@ -17,38 +17,30 @@ public class CreateAgentRoleCommandHandler : IRequestHandler<CreateAgentRoleComm
     {
         try
         {
-            int? agentId = _currentUserService.AgentId;
-            if (agentId != null)
+            Guid agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
+            var agentRepo = _unitOfWork.Repository<Agent>();
+            Agent agent = agentRepo.GetAll(x => x.Id == agentId, null, x => x.RolesForBranch).FirstOrDefault()
+                          ?? throw new UnauthorizedAccessException();
+
+            Role role = new(request.Name, request.Desc);
+            if (request.RoleModulePermissions.Count > 0)
             {
-                var agentRepo = _unitOfWork.Repository<Agent>();
-                Agent? agent = agentRepo.GetAll(x => x.Id == agentId, null, x => x.RolesForBranch).FirstOrDefault();
-
-                if (agent != null)
+                var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
+                IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
+                    .GetAll(e => request.RoleModulePermissions.Contains(e.Id));
+                foreach (ModulePermission permission in modulePermissions)
                 {
-                    Role role = new(request.Name, request.Desc);
-                    if (request.RoleModulePermissions.Count > 0)
-                    {
-                        var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
-                        IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
-                            .GetAll(e => request.RoleModulePermissions.Contains(e.Id));
-                        foreach (ModulePermission permission in modulePermissions)
-                        {
-                            role.AddRoleModulePermission(permission);
-                        }
-                    }
-                    AgentRole agentRole = new(role);
-
-                    var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
-                    agentRoleRepo.Insert(agentRole);
-
-                    agent.AddAgentRole(agentRole);
-                    agentRepo.Update(agent);
-                    await _unitOfWork.SaveChangesAsync(cancellationToken);
-
-                    return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(agentRole));
+                    role.AddRoleModulePermission(permission);
                 }
             }
-            return Response<RoleViewModel>.FailureResponse(Errors.NotFound);
+            AgentRole agentRole = new(role);
+
+            agent.AddAgentRole(agentRole);
+            agentRepo.Update(agent);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(agentRole));
+
         }
         catch (Exception ex)
         {

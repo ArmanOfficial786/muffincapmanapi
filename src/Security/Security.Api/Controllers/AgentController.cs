@@ -11,7 +11,7 @@ namespace Security.Api.Controllers;
 
 [ApiController]
 [Route("security/[controller]")]
-//[Authorize]
+[Authorize]
 public class AgentController : ControllerBase
 {
     private readonly ISender _sender;
@@ -39,9 +39,9 @@ public class AgentController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<Response<AgentViewModel>>> GetAgent(int id)
+    public async Task<ActionResult<Response<AgentViewModel>>> GetAgent(Guid id)
     {
-        GetAgentByIdQuery query = new GetAgentByIdQuery(id);
+        GetAgentByIdQuery query = new(id);
         return await _sender.Send(query);
     }
 
@@ -53,7 +53,7 @@ public class AgentController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    public async Task<ActionResult<Response<string>>> Delete(int id)
+    public async Task<ActionResult<Response<string>>> Delete(Guid id)
     {
         DeleteAgentCommand command = new(id);
         return await _sender.Send(command);

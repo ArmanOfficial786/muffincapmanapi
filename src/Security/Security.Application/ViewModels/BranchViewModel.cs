@@ -3,12 +3,12 @@
 namespace Security.Application.ViewModels;
 public class BranchViewModel
 {
-    public int Id { get; private set; }
+    public Guid Id { get; private set; }
     public string? EngName { get; private set; }
     public string? NepName { get; private set; }
     public string? EngAddress { get; private set; }
     public string? NepAddress { get; private set; }
-    public int AgentId { get; private set; }
+    public Guid AgentId { get; private set; }
     public Guid? RoleId { get; private set; }
     public bool IsParent { get; private set; }
     public class Mapping : Profile
@@ -35,7 +35,7 @@ public class BranchViewModel
     }
 }
 
-public class BranchShortViewModel
+public class BranchListViewModel
 {
     public int Id { get; private set; }
     public string? EngName { get; private set; }
@@ -43,11 +43,14 @@ public class BranchShortViewModel
     public string? EngAddress { get; private set; }
     public string? NepAddress { get; private set; }
     public bool IsParent { get; private set; }
+
+    public BranchListViewModel() { }
+
     public class Mapping : Profile
     {
         public Mapping()
         {
-            CreateMap<Branch, BranchShortViewModel>();
+            CreateMap<Branch, BranchListViewModel>();
         }
     }
 }

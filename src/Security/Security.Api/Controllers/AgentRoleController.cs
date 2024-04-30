@@ -34,7 +34,7 @@ public class AgentRoleController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<Response<List<RoleShortViewModel>>>> GetAgentRole()
+    public async Task<ActionResult<Response<List<RoleListViewModel>>>> GetAgentRole()
     {
         GetAllAgentRolesQuery query = new();
         return await _sender.Send(query);

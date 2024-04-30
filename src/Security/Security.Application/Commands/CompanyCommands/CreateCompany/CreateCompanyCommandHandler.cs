@@ -1,0 +1,57 @@
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Identity;
+
+namespace Security.Application.Commands.CompanyCommands.CreateCompany;
+public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand, Response<CompanyViewModel>>
+{
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
+    private readonly UserManager<User> _userManager;
+
+    public CreateCompanyCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, UserManager<User> userManager)
+    {
+        _unitOfWork = unitOfWork;
+        _mapper = mapper;
+        _userManager = userManager;
+    }
+
+    public async Task<Response<CompanyViewModel>> Handle(CreateCompanyCommand request, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var companyRepo = _unitOfWork.Repository<Company>();
+
+            Company company = new(
+                request.EngName,
+                request.NepName,
+                request.EngAddress,
+                request.NepAddress,
+                request.Phone1,
+                request.Phone2,
+                request.Email,
+                request.Url,
+                request.Pan,
+                request.RegNo);
+
+            Agent agent = new("Main Agent", "प्रमुख एजेन्ट", request.EngAddress, request.NepAddress, request.Pan, request.RegNo, true, null);
+            Branch branch = new("Main Branch", "मु्ख्य शाखा", request.EngAddress, request.NepAddress, agent, true, null);
+
+            agent.AddBranch(branch);
+            company.AddAgent(agent);
+
+            companyRepo.Insert(company);
+
+            User user = new(company, request.MainUserUsername, "Main", null, "User", request.MainUserEmail, request.MainUserContact, null);
+            user.AddToBranch(branch);
+            await _userManager.CreateAsync(user, "Test@123");
+
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            return Response<CompanyViewModel>.SuccessResponse(_mapper.Map<CompanyViewModel>(company));
+        }
+        catch (Exception ex)
+        {
+            return Response<CompanyViewModel>.FailureResponse(Errors.Exception(ex));
+        }
+    }
+}

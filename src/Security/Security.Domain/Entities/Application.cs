@@ -7,7 +7,6 @@ public class Application
     public string Desc { get; private set; }
 
     private readonly List<Module> _modules = new();
-    [NotMapped]
     public IReadOnlyCollection<Module> Modules => _modules.AsReadOnly();
 
     public Application(string name, string desc)

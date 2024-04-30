@@ -2,15 +2,25 @@
 public class Company
 {
     public int Id { get; private set; }
+    [MaxLength(256)]
     public string EngName { get; private set; }
+    [MaxLength(256)]
     public string NepName { get; private set; }
+    [MaxLength(500)]
     public string EngAddress { get; private set; }
+    [MaxLength(500)]
     public string NepAddress { get; private set; }
+    [MaxLength(20)]
     public string Phone1 { get; private set; }
+    [MaxLength(20)]
     public string Phone2 { get; private set; }
+    [DataType(DataType.EmailAddress)]
     public string Email { get; private set; }
+    [Length(9, 9)]
     public string Pan { get; private set; }
+    [MaxLength(20)]
     public string RegNo { get; private set; }
+    [DataType(DataType.Url)]
     public string Url { get; private set; }
 
     private readonly List<CompanyRole> _rolesForAgent = new();
@@ -45,5 +55,10 @@ public class Company
     public void AddCompanyRole(CompanyRole role)
     {
         _rolesForAgent.Add(role);
+    }
+
+    public void AddAgent(Agent agent)
+    {
+        _agents.Add(agent);
     }
 }

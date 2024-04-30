@@ -21,7 +21,7 @@ public class GetBranchByIdQueryHandler : IRequestHandler<GetBranchByIdQuery, Res
 
 #pragma warning disable CS8603
             Branch branch = branchRepo
-                .GetAll(x => x.Id == request.Id, null, x => x.Agent, x => x.Role)
+                .GetAll(x => x.Id == request.Id && x.ToDate == null, null, x => x.Agent, x => x.Role)
                 .First();
 
             return Response<BranchViewModel>.SuccessResponse(_mapper.Map<BranchViewModel>(branch));

@@ -21,7 +21,7 @@ public class CreateBranchRoleCommandHandler : IRequestHandler<CreateBranchRoleCo
     {
         try
         {
-            int? branchId = _currentUserService.BranchId;
+            Guid? branchId = _currentUserService.BranchId;
             if (branchId != null)
             {
                 var branchRepo = _unitOfWork.Repository<Branch>();
