@@ -16,6 +16,6 @@ public class Errors
     public static ErrorDTO AgentRoleNotFoundForBranch = new("3001", "Provided Role(s) Not Found");
     public static ErrorDTO AgentRoleInvalidForBranch = new("3002", "Provided Role(s) Not Available for This Branch");
 
-    public static ErrorDTO Exception(Exception ex) => new("9998", ex.Message);
+    public static ErrorDTO Exception(Exception ex) => new("9998", ex.InnerException?.Message ?? ex.Message);
     public static ErrorDTO Custom(string message) => new("9995", message);
 }
