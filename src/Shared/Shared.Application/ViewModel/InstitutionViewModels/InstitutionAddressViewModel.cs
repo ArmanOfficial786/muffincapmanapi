@@ -1,8 +1,5 @@
-﻿using System.Text.Json.Serialization;
-using Shared.Domain.Enums;
-
-namespace Onboarding.Application.ViewModels.Institution;
-public class DirtyInstitutionAddressViewModel
+﻿namespace Shared.Application.ViewModel.InstitutionViewModels;
+public class InstitutionAddressViewModel
 {
      public Guid AddressId { get; init; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
@@ -15,7 +12,7 @@ public class DirtyInstitutionAddressViewModel
     public int WardNo { get; init; }
     public string AddressLine1 { get; init; }
     public string AddressLine2 { get; init; }
-    public DirtyInstitutionAddressViewModel(Guid id,AddressType addressType, int countryId, 
+    public InstitutionAddressViewModel(Guid id,AddressType addressType, int countryId, 
                                 int provinceId,  string stateName,
                                 string city, int municipalityId, 
                                 int wardNo, string addressLine1, string addressLine2)
@@ -36,7 +33,7 @@ public class DirtyInstitutionAddressViewModel
     {
         public  Mapping()
         {
-            CreateMap<DirtyInstitutionAddress, DirtyInstitutionAddressViewModel>();
+            CreateMap<DirtyInstitutionAddress, InstitutionAddressViewModel>();
             
         }
     }

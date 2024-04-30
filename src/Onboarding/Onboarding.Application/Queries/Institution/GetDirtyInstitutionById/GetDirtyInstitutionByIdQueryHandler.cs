@@ -1,8 +1,5 @@
-﻿using Onboarding.Application.ViewModels.Institution;
-using Shared.Domain.DTOs;
-
-namespace Onboarding.Application.Queries.Institution.GetDirtyInstitutionById;
-public class GetDirtyInstitutionByIdQueryHandler :IRequestHandler<GetDirtyInstitutionByIdQuery, Response<DirtyInstitutionViewModel>>
+﻿namespace Onboarding.Application.Queries.Institution.GetDirtyInstitutionById;
+public class GetDirtyInstitutionByIdQueryHandler :IRequestHandler<GetDirtyInstitutionByIdQuery, Response<InstitutionViewModel>>
 { 
     private IUnitOfWork _unitOfWork;
     private IMapper _mapper;
@@ -11,7 +8,7 @@ public class GetDirtyInstitutionByIdQueryHandler :IRequestHandler<GetDirtyInstit
         _unitOfWork = unitOfWork;
         _mapper = mapper;
     }
-    public async Task<Response<DirtyInstitutionViewModel>> Handle(GetDirtyInstitutionByIdQuery request, CancellationToken cancellationToken)
+    public async Task<Response<InstitutionViewModel>> Handle(GetDirtyInstitutionByIdQuery request, CancellationToken cancellationToken)
     {
         try
         {
@@ -19,13 +16,13 @@ public class GetDirtyInstitutionByIdQueryHandler :IRequestHandler<GetDirtyInstit
         var repo = _unitOfWork.Repository<DirtyInstitution>();
         DirtyInstitution? resp = await repo.GetByIdAsync(request.id); 
         if (resp != null)
-        return Response<DirtyInstitutionViewModel>.SuccessResponse(_mapper.Map<DirtyInstitutionViewModel>(resp)); 
+        return Response<InstitutionViewModel>.SuccessResponse(_mapper.Map<InstitutionViewModel>(resp)); 
         else
-            return Response<DirtyInstitutionViewModel>.FailureResponse(Errors.NotFound);
+            return Response<InstitutionViewModel>.FailureResponse(Errors.NotFound);
         }
         catch (Exception ex)
         {
-            return Response<DirtyInstitutionViewModel>.FailureResponse(Errors.Exception(ex));
+            return Response<InstitutionViewModel>.FailureResponse(Errors.Exception(ex));
         }
     }
 }

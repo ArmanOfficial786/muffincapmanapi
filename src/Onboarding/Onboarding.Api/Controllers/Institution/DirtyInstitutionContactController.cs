@@ -1,9 +1,4 @@
-﻿using MediatR;
-using Onboarding.Application.Commands.Institution.DirtyInstitutionContactCommands.CreateDirtyInstitutionContact;
-using Onboarding.Application.ViewModels.Institution;
-using Shared.Domain.DTOs;
-
-namespace Onboarding.Api.Controllers.Institution;
+﻿namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
 [Route("onboarding/[controller]")] 
@@ -26,11 +21,6 @@ public class DirtyInstitutionContactController : ControllerBase
         return s;
     }
 
-    [HttpPost]
-    public async Task<ActionResult<Response<DirtyInstitutionContactViewModel>>> save([FromBody] CreateDirtyInstitutionContactCommand request)
-    {
-        return await _sender.Send(request); //CreateDirtyInstitutionContactCommand
-    }
 
     [HttpPut]
     public IEnumerable<string> Update()

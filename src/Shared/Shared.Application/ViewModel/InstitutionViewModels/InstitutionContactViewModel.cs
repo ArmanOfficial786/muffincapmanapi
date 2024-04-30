@@ -1,5 +1,5 @@
-﻿namespace Onboarding.Application.ViewModels.Institution;
-public class DirtyInstitutionContactViewModel
+﻿namespace Shared.Application.ViewModel.InstitutionViewModels;
+public class InstitutionContactViewModel
 {
     public Guid ContactId { get; init; }
     public int SeqNo { get; init; }
@@ -7,7 +7,7 @@ public class DirtyInstitutionContactViewModel
     public ContactType ContactType { get; init; } 
     public string? ContactValue { get; init; }
     public int CountryId { get; init; }
-    public DirtyInstitutionContactViewModel(Guid contactId, int seqNo, ContactType contactType, string? contactValue, int countryId)
+    public InstitutionContactViewModel(Guid contactId, int seqNo, ContactType contactType, string? contactValue, int countryId)
     {
         ContactId = contactId;
         SeqNo = seqNo;
@@ -20,7 +20,7 @@ public class DirtyInstitutionContactViewModel
     {
         public Mapping()
         {
-            CreateMap<DirtyInstitutionContact, DirtyInstitutionContactViewModel>();
+            CreateMap<DirtyInstitutionContact, InstitutionContactViewModel>();
         }
     }
 }

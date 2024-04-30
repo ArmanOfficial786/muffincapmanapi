@@ -1,9 +1,4 @@
-﻿using Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
-using Common.Application.Commands.LookupCommands.DocumentTypeCommand.DeleteDocumentType;
-using Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
-using Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentTypesById;
-
-namespace Common.Api.Controllers.Lookup;
+﻿namespace Common.Api.Controllers.Lookup;
 
 [ApiController]
 [Route("lookup/[controller]")]

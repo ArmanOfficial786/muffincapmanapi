@@ -1,5 +1,5 @@
 ﻿namespace Onboarding.Application.Queries.Institution.GetInstitution;
-public class GetDirtyInstitutionQueryHandler:IRequestHandler<GetDirtyInstitutionQuery, Response<List<DirtyInstitutionViewModel>>>
+public class GetDirtyInstitutionQueryHandler:IRequestHandler<GetDirtyInstitutionQuery, Response<List<InstitutionViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -8,18 +8,18 @@ public class GetDirtyInstitutionQueryHandler:IRequestHandler<GetDirtyInstitution
         _unitOfWork = unitOfWork;   
         _mapper = mapper;
     }
-    public async Task<Response<List<DirtyInstitutionViewModel>>> Handle(GetDirtyInstitutionQuery request, CancellationToken cancellationToken)
+    public async Task<Response<List<InstitutionViewModel>>> Handle(GetDirtyInstitutionQuery request, CancellationToken cancellationToken)
     {
         try
         {
             var repo = _unitOfWork.Repository<DirtyInstitution>();
-            var resp = repo.GetAll().ProjectTo<DirtyInstitutionViewModel>(_mapper.ConfigurationProvider).ToList();
+            var resp = repo.GetAll().ProjectTo<InstitutionViewModel>(_mapper.ConfigurationProvider).ToList();
             await Task.Delay(0, cancellationToken);
-            return Response<List<DirtyInstitutionViewModel>>.SuccessResponse(resp);
+            return Response<List<InstitutionViewModel>>.SuccessResponse(resp);
         }
         catch (Exception ex)
         {
-            return Response<List<DirtyInstitutionViewModel>>.FailureResponse(Errors.Exception(ex));
+            return Response<List<InstitutionViewModel>>.FailureResponse(Errors.Exception(ex));
         }
 
 

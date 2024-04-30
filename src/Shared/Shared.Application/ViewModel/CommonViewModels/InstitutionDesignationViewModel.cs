@@ -1,4 +1,4 @@
-﻿namespace Common.Application.ViewModel;
+﻿namespace Shared.Application.ViewModel.CommonViewModel;
 public record InstitutionDesignationViewModel : LookupViewModel
 {
     public string? Description { get; init; }

@@ -1,7 +1,7 @@
 ﻿using Shared.Domain.Entities.CommonEntities;
 
 namespace Onboarding.Application.Commands.Institution.DirtyInstitutionAddressCommands.CreateDirtyInstitution;
-public class CreateDirtyInstitutionAddressCommand:IRequest<Response<DirtyInstitutionAddressViewModel>>
+public class CreateDirtyInstitutionAddressCommand:IRequest<Response<InstitutionAddressViewModel>>
 {
 
     public AddressType AddressType { get; set; }

@@ -1,5 +1,4 @@
-﻿
-namespace Common.Application.ViewModel;
+﻿namespace Shared.Application.ViewModel.CommonViewModel;
 
 public record LookupViewModel
 {

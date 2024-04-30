@@ -1,5 +1,5 @@
-﻿namespace Onboarding.Application.ViewModels.Institution;
-public class DirtyInstitutionDocumentViewModel
+﻿namespace Shared.Application.ViewModel.InstitutionViewModels;
+public class InstitutionDocumentViewModel
 {
     public Guid DocumentId { get; init; }
     public int SeqNo { get; init; } 
@@ -8,7 +8,7 @@ public class DirtyInstitutionDocumentViewModel
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public DocumentType DocumentType { get; init; }
 
-    public DirtyInstitutionDocumentViewModel(Guid documentId, int seqNo, string documentNo , string file, DocumentType documentType)
+    public InstitutionDocumentViewModel(Guid documentId, int seqNo, string documentNo , string file, DocumentType documentType)
     {
         DocumentId = documentId;
         SeqNo = seqNo;
@@ -21,7 +21,7 @@ public class DirtyInstitutionDocumentViewModel
     {
         public Mapping()
         {
-            CreateMap<DirtyInstitutionDocument, DirtyInstitutionDocumentViewModel>();
+            CreateMap<DirtyInstitutionDocument, InstitutionDocumentViewModel>();
         }
     }
 

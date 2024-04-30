@@ -18,7 +18,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Commands\Institution\DirtyInstitutionCommands\DeleteDirtyInstitution\" />
     <Folder Include="Queries\Institution\GetInstitutionContactPerson\" />
     <Folder Include="Queries\Institution\GetInstitutionDocument\" />
   </ItemGroup>

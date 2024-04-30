@@ -29,10 +29,22 @@
         }
 
     #pragma warning disable CS8618
-        private DirtyInstitution() { }
+        public DirtyInstitution() { }
 
     public void AddAddress(DirtyInstitutionAddress address)
     {
         _institutionAddresses.Add(address);
+    }
+    public void AddContact(DirtyInstitutionContact contact)
+    {
+        _institutionContacts.Add(contact);
+    }
+    public void AddContactperson(DirtyInstitutionContactPerson contactPerson)
+    {
+        _institutionContactPersons.Add(contactPerson);
+    }
+    public void AddDocument(DirtyInstitutionDocument document)
+    {
+        _institutionDocuments.Add(document);
     }
     }

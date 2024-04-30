@@ -1,8 +1,7 @@
 ﻿global using Microsoft.AspNetCore.Authorization;
 global using Microsoft.AspNetCore.Mvc;  
 global using MediatR;
-global using Common.Application.Queries.Common; 
-global using Common.Application.ViewModel;
+global using Common.Application.Queries.Common;  
 global using Shared.Domain.DTOs; 
 global using Common.Application.Queries.Common.GetMunicipalityById;
 global using Common.Application.Queries.Common.ViewModels;
@@ -20,6 +19,11 @@ global using Common.Application.Commands.LookupCommands.OccupationTypeCommand.De
 global using Common.Application.Commands.LookupCommands.OccupationTypeCommand.UpdateOccupationType;
 global using Common.Application.Commands.LookupCommands.RelationTypeCommand.DeleteRelationType;
 global using Common.Application.Commands.LookupCommands.RelationTypeCommand.UpdateRelationType;
+global using Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
+global using Common.Application.Commands.LookupCommands.DocumentTypeCommand.DeleteDocumentType;
+global using Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
+global using Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentTypesById;
+global using Shared.Application.ViewModel.CommonViewModel;
 
 
 

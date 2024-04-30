@@ -1,10 +1,4 @@
-﻿using MediatR;
-using Onboarding.Application.Queries.Institution.GetDirtyInstitutionById;
-using Onboarding.Application.Queries.Institution.GetInstitution;
-using Onboarding.Application.ViewModels.Institution;
-using Shared.Domain.DTOs;
-
-namespace Onboarding.Api.Controllers.Institution;
+﻿namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
 [Route("onboarding/[controller]")] 
@@ -25,13 +19,13 @@ public class DirtyInstitutionController : ControllerBase
 
 
     [HttpGet]
-    public async Task<ActionResult<Response<List<DirtyInstitutionViewModel>>>> Get()
+    public async Task<ActionResult<Response<List<InstitutionViewModel>>>> Get()
     {
         return await  _sender.Send(new GetDirtyInstitutionQuery());
     }
 
     [HttpGet("{id}")]
-    public async Task<Response<DirtyInstitutionViewModel>> GetByID(Guid id)
+    public async Task<Response<InstitutionViewModel>> GetByID(Guid id)
     {
         return await _sender.Send(new GetDirtyInstitutionByIdQuery(id));
     }

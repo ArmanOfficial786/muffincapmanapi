@@ -1,11 +1,11 @@
-﻿namespace Onboarding.Application.ViewModels.Institution;
-public class DirtyInstitutionContactPersonViewModel
+﻿namespace Shared.Application.ViewModel.InstitutionViewModels;
+public class InstitutionContactPersonViewModel
 {
     public Guid ContactId {  get; init; }
      public Guid PersonId { get; init; }
     public int SeqNo { get; init; }
     public string InstitutionDesignationId { get; init; }
-    public DirtyInstitutionContactPersonViewModel(Guid contactId, Guid personId, int seqNo, string institutionDesignationId)
+    public InstitutionContactPersonViewModel(Guid contactId, Guid personId, int seqNo, string institutionDesignationId)
     {
         ContactId = contactId;
         PersonId = personId;
@@ -16,7 +16,7 @@ public class DirtyInstitutionContactPersonViewModel
     {
         public Mapping()
         {
-            CreateMap<DirtyInstitutionContactPerson, DirtyInstitutionContactPersonViewModel>();
+            CreateMap<DirtyInstitutionContactPerson, InstitutionContactPersonViewModel>();
         }
     }
 }
