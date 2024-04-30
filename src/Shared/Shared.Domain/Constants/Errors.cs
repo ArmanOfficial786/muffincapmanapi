@@ -12,6 +12,6 @@ public class Errors
 
     public static ErrorDTO RoleExists = new("2000", "Role Already Exists");
 
-    public static ErrorDTO Exception(Exception ex) => new("9998", ex.Message);
+    public static ErrorDTO Exception(Exception ex) => new("9998", ex.InnerException?.Message ?? ex.Message);
     public static ErrorDTO Custom(string message) => new("9995", message);
 }

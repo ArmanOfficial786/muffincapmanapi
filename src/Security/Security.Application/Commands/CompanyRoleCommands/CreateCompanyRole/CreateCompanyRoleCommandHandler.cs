@@ -22,37 +22,35 @@ public class CreateCompanyRoleCommandHandler : IRequestHandler<CreateCompanyRole
         try
         {
             int? companyId = _currentUserService.CompanyId;
-            if (companyId != null)
+
+            if (companyId == null)
+                throw new UnauthorizedAccessException();
+
+            var companyRepo = _unitOfWork.Repository<Company>();
+            Company? company = companyRepo
+                .GetAll(x => x.Id == companyId, null, x => x.RolesForAgent)
+                .FirstOrDefault();
+
+            if (company == null)
+                throw new UnauthorizedAccessException();
+
+            Role role = new(request.Name, request.Desc);
+            if (request.RoleModulePermissions.Count > 0)
             {
-                var companyRepo = _unitOfWork.Repository<Company>();
-                Company? company = companyRepo.GetAll(x => x.Id == companyId, null, x => x.RolesForAgent).FirstOrDefault();
-
-                if (company != null)
+                var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
+                IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
+                    .GetAll(e => request.RoleModulePermissions.Contains(e.Id));
+                foreach (ModulePermission permission in modulePermissions)
                 {
-                    Role role = new(request.Name, request.Desc);
-                    if (request.RoleModulePermissions.Count > 0)
-                    {
-                        var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
-                        IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
-                            .GetAll(e => request.RoleModulePermissions.Contains(e.Id));
-                        foreach (ModulePermission permission in modulePermissions)
-                        {
-                            role.AddRoleModulePermission(permission);
-                        }
-                    }
-                    CompanyRole companyRole = new(role);
-
-                    var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
-                    companyRoleRepo.Insert(companyRole);
-
-                    company.AddCompanyRole(companyRole);
-                    companyRepo.Update(company);
-                    await _unitOfWork.SaveChangesAsync(cancellationToken);
-
-                    return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(companyRole));
+                    role.AddRoleModulePermission(permission);
                 }
             }
-            return Response<RoleViewModel>.FailureResponse(Errors.NotFound);
+            CompanyRole companyRole = new(role);
+
+            company.AddCompanyRole(companyRole);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(companyRole));
         }
         catch (Exception ex)
         {

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using FluentValidation.Results;
-using Shared.Domain.DTOs;
+﻿using FluentValidation.Results;
 
 namespace Security.Application.Common.Exceptions;
 public class ValidationException : Exception
