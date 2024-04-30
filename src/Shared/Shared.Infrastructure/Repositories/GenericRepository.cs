@@ -11,12 +11,12 @@ public class GenericRepository<T> : IRepository<T> where T : class
     private bool _disposed;
     private readonly IConfigurationProvider _mapperConfig;
 
-    public GenericRepository(DbContext context, IMapper mapper)
+    public GenericRepository(DbContext context, IConfigurationProvider mapperConfig)
     {
 
         this.context = context;
         dbSet = context.Set<T>();
-        _mapperConfig = mapper.ConfigurationProvider;
+        _mapperConfig = mapperConfig;
     }
 
     public IQueryable<T> All => dbSet.AsQueryable();

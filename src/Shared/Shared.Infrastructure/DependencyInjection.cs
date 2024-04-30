@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using System.Reflection;
+using System.Text;
+using AutoMapper;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
@@ -46,14 +48,16 @@ public static class DependencyInjection
 
 
         services.AddScoped<ITokenClaimsService, IdentityTokenClaimService>();
+        services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
         services.AddScoped(typeof(IUnitOfWork), u =>
         {
             var context = u.GetService<MuffinsCapmanDbContext>();
-            if (context != null)
-                return new UnitOfWork(context);
+            var mapper = u.GetService<IMapper>();
+            if (context != null && mapper != null)
+                return new UnitOfWork(context, mapper);
             else
-                throw new Exception("DbContext not injected");
+                throw new Exception("DbContext or Mapper not injected");
         });
     }
 }
