@@ -30,6 +30,9 @@ public class User : IdentityUser<Guid>
     public Company Company { get; private set; }
     public bool IsAdmin { get; private set; }
 
+    private List<UserRole> _userRoles = [];
+    public IReadOnlyCollection<UserRole> UserRoles => _userRoles.AsReadOnly();
+
     public User(
         Company company,
         string userName,
@@ -55,4 +58,9 @@ public class User : IdentityUser<Guid>
 
 #pragma warning disable CS8618
     private User() { }
+
+    public void AddRole(Role role)
+    {
+        _userRoles.Add(new UserRole(role));
+    }
 }

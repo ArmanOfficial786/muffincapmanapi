@@ -3,16 +3,16 @@ public class CreateRoleCommand : IRequest<Response<RoleViewModel>>
 {
     public string Name { get; init; }
     public string Desc { get; init; }
-    public List<int> Branches { get; init; }
+    public List<Guid> Branches { get; init; }
     public List<Guid> Permissions { get; init; }
-    public List<int> Agents { get; init; }
+    public List<Guid> Agents { get; init; }
 
     public CreateRoleCommand(
         string name,
         string desc,
-        List<int> branches,
+        List<Guid> branches,
         List<Guid> permissions,
-        List<int> agents)
+        List<Guid> agents)
     {
         Name = name;
         Desc = desc;
