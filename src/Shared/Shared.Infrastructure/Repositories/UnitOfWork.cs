@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using AutoMapper;
 using Shared.Application.Interfaces;
 
 namespace Shared.Infrastructure.Repositories;
@@ -7,9 +8,11 @@ public class UnitOfWork : IUnitOfWork
     private IDbContext _context;
     private bool _disposed;
     private Hashtable _repositories = new Hashtable();
-    public UnitOfWork(IDbContext context)
+    private readonly IConfigurationProvider _mapperConfig;
+    public UnitOfWork(IDbContext context, IMapper mapper)
     {
         _context = context;
+        _mapperConfig = mapper.ConfigurationProvider;
     }
 
     public void BeginTransaction()
@@ -60,7 +63,7 @@ public class UnitOfWork : IUnitOfWork
         else
         {
             var repositoryType = typeof(GenericRepository<>);
-            _repositories.Add(type, Activator.CreateInstance(repositoryType.MakeGenericType(typeof(TEntity)), _context));
+            _repositories.Add(type, Activator.CreateInstance(repositoryType.MakeGenericType(typeof(TEntity)), _context, _mapperConfig));
             repo = _repositories[type];
             if (repo != null)
                 return (IRepository<TEntity>)repo;
