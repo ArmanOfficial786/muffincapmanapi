@@ -4,7 +4,7 @@ namespace OpenEnd.Domain.Entities.SIPEntities;
 public class CustomerSIP:BaseDatedEntity
 {
     public SchemeCustomer SchemeCustomer {  get; private set; }
-    public string SIPRegistrationNumber { get; private set; }
+    public string RegistrationNumber { get; private set; }
     public DateOnly StartDate { get; private set; }
     public DateOnly EndDate { get; private set; }
     
@@ -13,7 +13,7 @@ public class CustomerSIP:BaseDatedEntity
         
     {
         SchemeCustomer = schemeCustomer;
-        SIPRegistrationNumber = sipRegNo;
+        RegistrationNumber = sipRegNo;
         this.StartDate = StartDate;
         this.SIPType = SIPType;
         this.EndDate = EndDate;

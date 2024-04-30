@@ -9,7 +9,7 @@ internal class CustomerSIPParametersConfiguration : IEntityTypeConfiguration<Cus
 {
     public void Configure(EntityTypeBuilder<CustomerSIPParameters> builder)
     {
-        builder.ToTable("scheme_customers_sip_parameters", Schemas.OpenEnd);
+        builder.ToTable("scheme_customer_sip_parameters", Schemas.OpenEnd);
 
     }
 }

@@ -4,33 +4,44 @@ namespace Shared.Application.Interfaces;
 public interface IRepository<T> : IDisposable where T : class
 {
     IQueryable<T> SqlQuery(string sql, params object[] parameters);
-    // Task<List<T>> SqlQueryAsync(string query, List<SqlParameter> parameters);
-    int ExecuteSqlCommand(string sql, bool doNotEnsureTransaction = false, int? timeout = null, params object[] parameters);
+
+    Task<int> ExecuteSqlCommandAsync(string sql, bool doNotEnsureTransaction = false, int? timeout = null, params object[] parameters);
     IQueryable<T> All { get; }
 
-    public Task<TResult?> GetFirstOrDefault<TResult>(
+    public Task<T?> GetSingleOrDefaultAsync(
         Expression<Func<T, bool>> predicate,
-        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
-        // Func<IQueryable<T>, IIncludableQueryable<T, object>> include,
-        Expression<Func<T, TResult>> selector,
-        bool disableTracking = true
-    );
-    public Task<List<TResult>> GetList<TResult>(
-        Expression<Func<T, bool>> predicate,
-        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
-        // Func<IQueryable<T>, IIncludableQueryable<T, object>> include,
-        Expression<Func<T, TResult>> selector,
-        bool disableTracking = true
+        bool disableTracking = true,
+        CancellationToken cancellationToken = default
     );
 
-    IQueryable<T> GetAll
-        (
+    public Task<TResult?> GetSingleOrDefaultAsync<TResult>(
+        Expression<Func<T, bool>> predicate,
+        bool disableTracking = true,
+        CancellationToken cancellationToken = default
+    );
+
+    public Task<List<T>> GetListAsync(
+        Expression<Func<T, bool>> predicate,
+        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
+        bool disableTracking = true,
+        CancellationToken cancellationToken = default
+    );
+
+    public Task<List<TResult>> GetListAsync<TResult>(
+        Expression<Func<T, bool>> predicate,
+        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
+        bool disableTracking = true,
+        CancellationToken cancellationToken = default
+    );
+
+    IQueryable<T> GetAll(
         Expression<Func<T, bool>>? filter = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
         params Expression<Func<T, object>>[] includes
-        );
+    );
+
     T? GetById(object id);
-    Task<T?> GetByIdAsync(object id);
+    Task<T?> GetByIdAsync(object id, CancellationToken cancellationToken = default);
     void Insert(T entity);
     Task<T> InsertAsync(T entity);
     void Update(T entity);

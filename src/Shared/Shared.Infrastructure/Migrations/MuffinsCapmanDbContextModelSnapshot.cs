@@ -778,6 +778,379 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("user_tokens", "security");
                 });
 
+            modelBuilder.Entity("MutualFund.Domain.Entities.AgentEntities.SchemeAgent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("AgentId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("agent_id");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<Guid>("SchemeId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_agents");
+
+                    b.HasIndex("AgentId")
+                        .HasDatabaseName("ix_scheme_agents_agent_id");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_scheme_agents_entry_by_id");
+
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_scheme_agents_scheme_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_scheme_agents_updated_by_id");
+
+                    b.ToTable("scheme_agents", "mutual_fund");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.NavEntities.Nav", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<bool>("AllocationComplete")
+                        .HasColumnType("bit")
+                        .HasColumnName("allocation_complete");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<DateOnly>("NavDate")
+                        .HasColumnType("date")
+                        .HasColumnName("nav_date");
+
+                    b.Property<decimal>("NavValue")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("nav_value");
+
+                    b.Property<bool>("RedemptionComplete")
+                        .HasColumnType("bit")
+                        .HasColumnName("redemption_complete");
+
+                    b.Property<Guid?>("SchemeId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_navs");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_scheme_navs_entry_by_id");
+
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_scheme_navs_scheme_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_scheme_navs_updated_by_id");
+
+                    b.ToTable("scheme_navs", "mutual_fund");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.Scheme", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<string>("AddressEng1")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("address_eng1");
+
+                    b.Property<string>("AddressEng2")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("address_eng2");
+
+                    b.Property<string>("AddressNp1")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("address_np1");
+
+                    b.Property<string>("AddressNp2")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("address_np2");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("email");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<string>("Image")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("image");
+
+                    b.Property<string>("PhoneNumberEng")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("phone_number_eng");
+
+                    b.Property<string>("PhoneNumberNp")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("phone_number_np");
+
+                    b.Property<string>("SchemeNameEng")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("scheme_name_eng");
+
+                    b.Property<string>("SchemeNameNp")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("scheme_name_np");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_schemes");
+
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_schemes_company_id");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_schemes_entry_by_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_schemes_updated_by_id");
+
+                    b.ToTable("schemes", "mutual_fund");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.SchemeCharge", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<int>("CalculationMode")
+                        .HasColumnType("int")
+                        .HasColumnName("calculation_mode");
+
+                    b.Property<int>("ChargeType")
+                        .HasColumnType("int")
+                        .HasColumnName("charge_type");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<decimal>("RangeFrom")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("range_from");
+
+                    b.Property<decimal>("RangeTo")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("range_to");
+
+                    b.Property<decimal>("Rate")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("rate");
+
+                    b.Property<Guid?>("SchemeId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_charges");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_scheme_charges_entry_by_id");
+
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_scheme_charges_scheme_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_scheme_charges_updated_by_id");
+
+                    b.ToTable("scheme_charges", "mutual_fund");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.SchemeParameter", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<string>("ParameterName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("parameter_name");
+
+                    b.Property<string>("ParameterValue")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("parameter_value");
+
+                    b.Property<Guid>("SchemeId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_parameters");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_scheme_parameters_entry_by_id");
+
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_scheme_parameters_scheme_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_scheme_parameters_updated_by_id");
+
+                    b.ToTable("scheme_parameters", "mutual_fund");
+                });
+
             modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitution", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1435,6 +1808,360 @@ namespace Shared.Infrastructure.Migrations
                         .HasDatabaseName("ix_user_registrations_updated_by_id");
 
                     b.ToTable("user_registrations", "onboarding");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("BranchId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("branch_id");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<Guid?>("InstitutionId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("institution_id");
+
+                    b.Property<bool>("IsDERP")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_derp");
+
+                    b.Property<bool>("IsSIP")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_sip");
+
+                    b.Property<Guid?>("PersonId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("person_id");
+
+                    b.Property<Guid>("SchemeId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<decimal>("TotalUnits")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("total_units");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_customers");
+
+                    b.HasIndex("BranchId")
+                        .HasDatabaseName("ix_scheme_customers_branch_id");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_scheme_customers_entry_by_id");
+
+                    b.HasIndex("InstitutionId")
+                        .HasDatabaseName("ix_scheme_customers_institution_id");
+
+                    b.HasIndex("PersonId")
+                        .HasDatabaseName("ix_scheme_customers_person_id");
+
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_scheme_customers_scheme_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_scheme_customers_updated_by_id");
+
+                    b.ToTable("scheme_customers", "open_end");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomerUnits", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<decimal>("AvailableUnits")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("available_units");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<decimal>("PurchaseAmount")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("purchase_amount");
+
+                    b.Property<DateOnly>("PurchaseDate")
+                        .HasColumnType("date")
+                        .HasColumnName("purchase_date");
+
+                    b.Property<Guid>("SchemeCustomerId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_customer_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<decimal>("UnitsPurchased")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("units_purchased");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_customer_units");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_scheme_customer_units_entry_by_id");
+
+                    b.HasIndex("SchemeCustomerId")
+                        .HasDatabaseName("ix_scheme_customer_units_scheme_customer_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_scheme_customer_units_updated_by_id");
+
+                    b.ToTable("scheme_customer_units", "open_end");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date")
+                        .HasColumnName("end_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<string>("RegistrationNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)")
+                        .HasColumnName("registration_number");
+
+                    b.Property<int>("SIPType")
+                        .HasColumnType("int")
+                        .HasColumnName("sip_type");
+
+                    b.Property<Guid>("SchemeCustomerId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_customer_id");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date")
+                        .HasColumnName("start_date");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_customer_sips");
+
+                    b.HasIndex("RegistrationNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_scheme_customer_sips_registration_number");
+
+                    b.HasIndex("SchemeCustomerId")
+                        .HasDatabaseName("ix_scheme_customer_sips_scheme_customer_id");
+
+                    b.ToTable("scheme_customer_sips", "open_end");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPParameters", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("CustomerSIPId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("customer_sip_id");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<string>("value")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("value");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_customer_sip_parameters");
+
+                    b.HasIndex("CustomerSIPId")
+                        .HasDatabaseName("ix_scheme_customer_sip_parameters_customer_sip_id");
+
+                    b.ToTable("scheme_customer_sip_parameters", "open_end");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransaction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("SchemeCustomerId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_customer_id");
+
+                    b.Property<DateTime>("TransactionDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("transaction_date");
+
+                    b.Property<int>("TransactionSource")
+                        .HasColumnType("int")
+                        .HasColumnName("transaction_source");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_unit_transactions");
+
+                    b.HasIndex("SchemeCustomerId")
+                        .HasDatabaseName("ix_scheme_unit_transactions_scheme_customer_id");
+
+                    b.ToTable("scheme_unit_transactions", "open_end");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransactionDetail", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("amount");
+
+                    b.Property<int>("TransactionType")
+                        .HasColumnType("int")
+                        .HasColumnName("transaction_type");
+
+                    b.Property<decimal>("Unit")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("unit");
+
+                    b.Property<Guid>("UnitTransactionId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("unit_transaction_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_unit_transaction_details");
+
+                    b.HasIndex("UnitTransactionId")
+                        .HasDatabaseName("ix_scheme_unit_transaction_details_unit_transaction_id");
+
+                    b.ToTable("scheme_unit_transaction_details", "open_end");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransactionPayment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("amount");
+
+                    b.Property<DateTime>("ReconciliationDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("reconciliation_date");
+
+                    b.Property<string>("TXNID")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("txnid");
+
+                    b.Property<DateTime>("TransactionDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("transaction_date");
+
+                    b.Property<int>("TransactionGateway")
+                        .HasColumnType("int")
+                        .HasColumnName("transaction_gateway");
+
+                    b.Property<string>("TransactionReference")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("transaction_reference");
+
+                    b.Property<int>("TransactionStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("transaction_status");
+
+                    b.Property<Guid>("UnitTransactionId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("unit_transaction_id");
+
+                    b.Property<string>("VendorTXNID")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("vendor_txnid");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_unit_transaction_payment");
+
+                    b.HasIndex("UnitTransactionId")
+                        .HasDatabaseName("ix_scheme_unit_transaction_payment_unit_transaction_id");
+
+                    b.ToTable("scheme_unit_transaction_payment", "open_end");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Agent", b =>
@@ -4914,6 +5641,139 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_user_tokens_users_user_id");
                 });
 
+            modelBuilder.Entity("MutualFund.Domain.Entities.AgentEntities.SchemeAgent", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Agent", "Agent")
+                        .WithMany()
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_agents_agent_agent_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_scheme_agents_asp_net_users_entry_by_id");
+
+                    b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", "Scheme")
+                        .WithMany()
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_agents_scheme_scheme_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_scheme_agents_asp_net_users_updated_by_id");
+
+                    b.Navigation("Agent");
+
+                    b.Navigation("EntryBy");
+
+                    b.Navigation("Scheme");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.NavEntities.Nav", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_scheme_navs_asp_net_users_entry_by_id");
+
+                    b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", null)
+                        .WithMany("SchemeNAVs")
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_scheme_navs_schemes_scheme_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_scheme_navs_asp_net_users_updated_by_id");
+
+                    b.Navigation("EntryBy");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.Scheme", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_schemes_company_company_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_schemes_asp_net_users_entry_by_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_schemes_asp_net_users_updated_by_id");
+
+                    b.Navigation("Company");
+
+                    b.Navigation("EntryBy");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.SchemeCharge", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_scheme_charges_asp_net_users_entry_by_id");
+
+                    b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", null)
+                        .WithMany("SchemeCharges")
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_scheme_charges_schemes_scheme_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_scheme_charges_asp_net_users_updated_by_id");
+
+                    b.Navigation("EntryBy");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.SchemeParameter", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_scheme_parameters_asp_net_users_entry_by_id");
+
+                    b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", "Scheme")
+                        .WithMany("SchemeParameters")
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_parameters_schemes_scheme_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_scheme_parameters_asp_net_users_updated_by_id");
+
+                    b.Navigation("EntryBy");
+
+                    b.Navigation("Scheme");
+
+                    b.Navigation("UpdatedBy");
+                });
+
             modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitutionAddress", b =>
                 {
                     b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
@@ -5158,6 +6018,141 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Person");
 
                     b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Branch", "Branch")
+                        .WithMany()
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_customers_branch_branch_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_scheme_customers_asp_net_users_entry_by_id");
+
+                    b.HasOne("Common.Domain.Entities.InstitutionEntities.Institution", "Institution")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .HasConstraintName("fk_scheme_customers_institutions_institution_id");
+
+                    b.HasOne("Common.Domain.Entities.PersonEntities.Person", "Person")
+                        .WithMany()
+                        .HasForeignKey("PersonId")
+                        .HasConstraintName("fk_scheme_customers_persons_person_id");
+
+                    b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", "Scheme")
+                        .WithMany()
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_customers_schemes_scheme_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_scheme_customers_asp_net_users_updated_by_id");
+
+                    b.Navigation("Branch");
+
+                    b.Navigation("EntryBy");
+
+                    b.Navigation("Institution");
+
+                    b.Navigation("Person");
+
+                    b.Navigation("Scheme");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomerUnits", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_scheme_customer_units_asp_net_users_entry_by_id");
+
+                    b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", "SchemeCustomer")
+                        .WithMany()
+                        .HasForeignKey("SchemeCustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_customer_units_scheme_customers_scheme_customer_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_scheme_customer_units_asp_net_users_updated_by_id");
+
+                    b.Navigation("EntryBy");
+
+                    b.Navigation("SchemeCustomer");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", b =>
+                {
+                    b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", "SchemeCustomer")
+                        .WithMany()
+                        .HasForeignKey("SchemeCustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_customer_sips_scheme_customers_scheme_customer_id");
+
+                    b.Navigation("SchemeCustomer");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPParameters", b =>
+                {
+                    b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", "CustomerSIP")
+                        .WithMany()
+                        .HasForeignKey("CustomerSIPId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_customer_sip_parameters_scheme_customer_sips_customer_sip_id");
+
+                    b.Navigation("CustomerSIP");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransaction", b =>
+                {
+                    b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", "SchemeCustomer")
+                        .WithMany()
+                        .HasForeignKey("SchemeCustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_unit_transactions_scheme_customers_scheme_customer_id");
+
+                    b.Navigation("SchemeCustomer");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransactionDetail", b =>
+                {
+                    b.HasOne("OpenEnd.Domain.Entities.TransactionEntities.UnitTransaction", "UnitTransaction")
+                        .WithMany("UnitTransactionDetails")
+                        .HasForeignKey("UnitTransactionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_unit_transaction_details_scheme_unit_transactions_unit_transaction_id");
+
+                    b.Navigation("UnitTransaction");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransactionPayment", b =>
+                {
+                    b.HasOne("OpenEnd.Domain.Entities.TransactionEntities.UnitTransaction", "UnitTransaction")
+                        .WithMany()
+                        .HasForeignKey("UnitTransactionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_unit_transaction_payment_scheme_unit_transactions_unit_transaction_id");
+
+                    b.Navigation("UnitTransaction");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Agent", b =>
@@ -5583,6 +6578,15 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Relatives");
                 });
 
+            modelBuilder.Entity("MutualFund.Domain.Entities.SchemeEntities.Scheme", b =>
+                {
+                    b.Navigation("SchemeCharges");
+
+                    b.Navigation("SchemeNAVs");
+
+                    b.Navigation("SchemeParameters");
+                });
+
             modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitution", b =>
                 {
                     b.Navigation("InstitutionAddresses");
@@ -5605,6 +6609,11 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Occupations");
 
                     b.Navigation("Relatives");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransaction", b =>
+                {
+                    b.Navigation("UnitTransactionDetails");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Agent", b =>
