@@ -3,7 +3,7 @@ internal class SchemeCustomerConfiguration : IEntityTypeConfiguration<SchemeCust
 {
     public void Configure(EntityTypeBuilder<SchemeCustomer> builder)
     {
-        builder.ToTable("scheme_customers", Schemas.MutualFund);
+        builder.ToTable("scheme_customers", Schemas.OpenEnd);
 
     }
 }

@@ -6,7 +6,7 @@ internal class UnitTransactionPaymentConfiguration : IEntityTypeConfiguration<Un
 {
     public void Configure(EntityTypeBuilder<UnitTransactionPayment> builder)
     {
-        builder.ToTable("scheme_unit_transaction_payment", Schemas.MutualFund);
+        builder.ToTable("scheme_unit_transaction_payment", Schemas.OpenEnd);
 
     }
 }

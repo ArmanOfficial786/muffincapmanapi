@@ -13,5 +13,6 @@ global using OpenEnd.Domain.Entities.TransactionEntities;
 global using Security.Domain.Entities;
 global using Shared.Domain.Entities.CommonEntities;
 global using Shared.Domain.Entities.LookupEntities;
+global using OpenEnd.Domain.Entities.SIPEntities;
 
 

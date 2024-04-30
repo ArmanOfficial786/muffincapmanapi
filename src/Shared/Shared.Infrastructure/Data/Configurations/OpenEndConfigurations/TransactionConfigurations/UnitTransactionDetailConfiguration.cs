@@ -3,6 +3,6 @@ internal class UnitTransactionDetailConfiguration : IEntityTypeConfiguration<Uni
 {
     public void Configure(EntityTypeBuilder<UnitTransactionDetail> builder)
     {
-        builder.ToTable("scheme_unit_transaction_details", Schemas.MutualFund);
+        builder.ToTable("scheme_unit_transaction_details", Schemas.OpenEnd);
     }
 }

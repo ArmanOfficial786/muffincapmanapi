@@ -4,6 +4,6 @@ internal class SchemeCustomerUnitsConfiguration : IEntityTypeConfiguration<Schem
 {
     public void Configure(EntityTypeBuilder<SchemeCustomerUnits> builder)
     {
-        builder.ToTable("scheme_customer_units", Schemas.MutualFund);
+        builder.ToTable("scheme_customer_units", Schemas.OpenEnd);
     }
 }
