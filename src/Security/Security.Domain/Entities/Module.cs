@@ -17,7 +17,6 @@ public class Module
     public IReadOnlyCollection<Role> Roles => _roles.AsReadOnly();
 
     private readonly List<ModulePermission> _ModulePermissions = new();
-    [NotMapped]
     public IReadOnlyCollection<ModulePermission> ModulePermissions => _ModulePermissions.AsReadOnly();
 
     private Module(Application application, string name, string description, DateTime fromDate)

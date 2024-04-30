@@ -1,22 +1,22 @@
-﻿using AutoMapper;
+﻿using System.Text.Json.Serialization;
+using AutoMapper;
 
 namespace Security.Application.ViewModels;
 public class ModulePermissionViewModel
 {
-    public string Module { get; init; }
+    public Guid Id { get; set; }
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public Permission Permission { get; init; }
-    public ModulePermissionViewModel(string module, Permission permission)
-    {
-        Module = module;
-        Permission = permission;
-    }
 
     public class Mapping : Profile
     {
         public Mapping()
         {
-            CreateMap<ModulePermission, ModulePermissionViewModel>()
-                .ForMember(x => x.Module, vm => vm.MapFrom(prop => prop.Module.Name));
+            CreateMap<RoleModulePermission, ModulePermissionViewModel>()
+                .ForMember(x => x.Id, vm => vm.MapFrom(prop => prop.ModulePermission.Id))
+                .ForMember(x => x.Permission, vm => vm.MapFrom(prop => prop.ModulePermission.Permission));
+
+            CreateMap<ModulePermission, ModulePermissionViewModel>();
         }
     }
 }

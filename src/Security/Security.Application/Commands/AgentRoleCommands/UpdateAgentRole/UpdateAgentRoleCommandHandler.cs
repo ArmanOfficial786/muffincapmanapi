@@ -16,19 +16,19 @@ public class UpdateAgentRoleCommandHandler : IRequestHandler<UpdateAgentRoleComm
         try
         {
             var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
-            AgentRole? entityToUpdate = agentRoleRepo
+            AgentRole? agentRole = agentRoleRepo
                 .GetAll(x => x.Id == request.Id, null, x => x.Role, x => x.Role.RoleModulePermissions)
                 .FirstOrDefault();
 
-            if (entityToUpdate == null)
+            if (agentRole == null)
             {
                 return Response<RoleViewModel>.FailureResponse(Errors.NotFound);
             }
 
-            if (request.RoleModulePermissions.Count > 0)
+            if (request.ModulePermissions.Count > 0)
             {
-                List<Guid> permissionsToAdd = request.RoleModulePermissions
-                    .Where(x => !entityToUpdate.Role.RoleModulePermissions.Select(x => x.ModulePermissionId).Contains(x))
+                List<Guid> permissionsToAdd = request.ModulePermissions
+                    .Where(x => !agentRole.Role.RoleModulePermissions.Select(x => x.ModulePermissionId).Contains(x))
                     .ToList();
 
                 if (permissionsToAdd.Count > 0)
@@ -40,16 +40,16 @@ public class UpdateAgentRoleCommandHandler : IRequestHandler<UpdateAgentRoleComm
 
                     foreach (ModulePermission permission in permissions)
                     {
-                        entityToUpdate.Role.AddRoleModulePermission(permission);
+                        agentRole.Role.AddRoleModulePermission(permission);
                     }
                 }
             }
 
-            entityToUpdate.Role.Update( request.Name, request.Desc);
+            agentRole.Role.Update( request.Name, request.Desc);
 
-            agentRoleRepo.Update(entityToUpdate);
+            agentRoleRepo.Update(agentRole);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(entityToUpdate));
+            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(agentRole));
         }
         catch (Exception ex)
         {

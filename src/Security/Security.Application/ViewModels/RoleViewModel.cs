@@ -6,7 +6,7 @@ public class RoleViewModel
     public Guid Id { get; init; }
     public string? Name { get; init; }
     public string? Desc { get; init; }
-    public List<Guid>? ModulePermissions { get; init; }
+    public List<ModulePermissionViewModel>? ModulePermissions { get; init; }
 
     public RoleViewModel() { }
 
@@ -18,15 +18,15 @@ public class RoleViewModel
             CreateMap<CompanyRole, RoleViewModel>()
                 .ForMember(x => x.Name, vm => vm.MapFrom(prop => prop.Role.Name))
                 .ForMember(x => x.Desc, vm => vm.MapFrom(prop => prop.Role.Desc))
-                .ForMember(x => x.ModulePermissions, vm => vm.MapFrom(props => props.Role.RoleModulePermissions.Select(p => p.ModulePermission.Id).ToList()));
+                .ForMember(x => x.ModulePermissions, vm => vm.MapFrom(props => props.Role.RoleModulePermissions));
             CreateMap<AgentRole, RoleViewModel>()
                 .ForMember(x => x.Name, vm => vm.MapFrom(prop => prop.Role.Name))
                 .ForMember(x => x.Desc, vm => vm.MapFrom(prop => prop.Role.Desc))
-                .ForMember(x => x.ModulePermissions, vm => vm.MapFrom(props => props.Role.RoleModulePermissions.Select(p => p.ModulePermission.Id).ToList()));
+                .ForMember(x => x.ModulePermissions, vm => vm.MapFrom(props => props.Role.RoleModulePermissions));
             CreateMap<BranchRole, RoleViewModel>()
                 .ForMember(x => x.Name, vm => vm.MapFrom(prop => prop.Role.Name))
                 .ForMember(x => x.Desc, vm => vm.MapFrom(prop => prop.Role.Desc))
-                .ForMember(x => x.ModulePermissions, vm => vm.MapFrom(props => props.Role.RoleModulePermissions.Select(p => p.ModulePermission.Id).ToList()));
+                .ForMember(x => x.ModulePermissions, vm => vm.MapFrom(props => props.Role.RoleModulePermissions));
         }
     }
 }

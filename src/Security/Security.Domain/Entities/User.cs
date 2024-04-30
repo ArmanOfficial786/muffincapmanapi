@@ -69,4 +69,23 @@ public class User : IdentityUser<Guid>
         });
         _branchUsers.Add(new BranchUser(this, branch));
     }
+
+    public void Update(
+        string userName,
+        string firstName,
+        string? middleName,
+        string lastName,
+        string email,
+        string? contact,
+        User? entryBy
+    )
+    {
+        UserName = userName;
+        FirstName = firstName;
+        MiddleName = middleName;
+        LastName = lastName;
+        Email = email;
+        Contact = contact;
+        EntryBy = entryBy;
+    }
 }

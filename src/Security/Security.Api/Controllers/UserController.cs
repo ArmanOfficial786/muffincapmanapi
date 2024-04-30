@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Security.Application.Commands.UserCommands.CreateUser;
+using Security.Application.Commands.UserCommands.UpdateUser;
 using Security.Application.ViewModels;
 using Shared.Domain.DTOs;
 
@@ -28,9 +29,9 @@ public class UserController : ControllerBase
     }
 
     [HttpPut]
-    public IActionResult Update()
+    public async Task<ActionResult<Response<UserViewModel>>> Update([FromBody] UpdateUserCommand command)
     {
-        return Ok();
+        return await _sender.Send(command);
     }
     [HttpDelete]
     public IActionResult Delete()
