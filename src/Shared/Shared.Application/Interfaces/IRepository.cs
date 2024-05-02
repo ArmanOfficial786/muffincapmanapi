@@ -22,14 +22,14 @@ public interface IRepository<T> : IDisposable where T : class
 
     public Task<List<T>> GetListAsync(
         Expression<Func<T, bool>> predicate,
-        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
+        Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
         bool disableTracking = true,
         CancellationToken cancellationToken = default
     );
 
     public Task<List<TResult>> GetListAsync<TResult>(
         Expression<Func<T, bool>> predicate,
-        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
+        Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
         bool disableTracking = true,
         CancellationToken cancellationToken = default
     );
