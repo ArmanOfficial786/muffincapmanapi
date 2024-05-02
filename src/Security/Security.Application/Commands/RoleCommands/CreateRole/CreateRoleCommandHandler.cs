@@ -1,10 +1,5 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Identity;
-using Security.Application.ViewModels;
-using Security.Domain.Entities;
-using Shared.Application.Interfaces;
-using Shared.Domain.Constants;
-using Shared.Domain.DTOs;
 
 namespace Security.Application.Commands.RoleCommands.CreateRole;
 public class CreateRoleCommandHandler : IRequestHandler<CreateRoleCommand, Response<RoleViewModel>>
@@ -39,7 +34,7 @@ public class CreateRoleCommandHandler : IRequestHandler<CreateRoleCommand, Respo
 
         var permissionRepo = _unitOfWork.Repository<ModulePermission>();
         var permissions = permissionRepo.GetAll(e => request.Permissions.Contains(e.Id)).ToList();
-        foreach(ModulePermission per in permissions)
+        foreach (ModulePermission per in permissions)
         {
             entity.AddRoleModulePermission(per);
         }

@@ -3,7 +3,7 @@ internal class PersonAddressConfiguration : IEntityTypeConfiguration<PersonAddre
 {
     public void Configure(EntityTypeBuilder<PersonAddress> builder)
     {
-        builder.ToTable("person_addresses", Schemas.Common); 
+        builder.ToTable("person_addresses", Schemas.Common);
 
         builder.HasOne(x => x.Country)
            .WithMany()
@@ -12,11 +12,11 @@ internal class PersonAddressConfiguration : IEntityTypeConfiguration<PersonAddre
 
         builder.HasOne(x => x.Municipality)
             .WithMany()
-            .HasForeignKey(x => x.MunicipalityId); 
-        
+            .HasForeignKey(x => x.MunicipalityId);
+
         builder.HasOne(x => x.Province)
             .WithMany()
-            .HasForeignKey(x => x.ProvinceId); 
+            .HasForeignKey(x => x.ProvinceId);
 
     }
 }

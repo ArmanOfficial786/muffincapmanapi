@@ -1,6 +1,4 @@
-﻿using Security.Domain.Entities;
-
-namespace Shared.Domain.Entities.BaseEntities;
+﻿namespace Security.Domain.Entities.BaseEntities;
 
 public abstract class AuditableEntity : BaseDatedEntity
 {
@@ -13,12 +11,12 @@ public abstract class AuditableEntity : BaseDatedEntity
     public void SetEntry(User? entryBy)
     {
         EntryBy = entryBy;
-        this.UpdatedDate = DateTime.UtcNow;
+        UpdatedDate = DateTime.UtcNow;
     }
 
     public void SetUpdate(User? updatedBy)
     {
         UpdatedBy = updatedBy;
-        this.UpdatedDate = DateTime.UtcNow;
+        UpdatedDate = DateTime.UtcNow;
     }
 }

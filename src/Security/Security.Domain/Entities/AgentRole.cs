@@ -1,4 +1,6 @@
-﻿namespace Security.Domain.Entities;
+﻿using Security.Domain.Entities.BaseEntities;
+
+namespace Security.Domain.Entities;
 public class AgentRole : AuditableEntity
 {
     public Role Role { get; private set; }

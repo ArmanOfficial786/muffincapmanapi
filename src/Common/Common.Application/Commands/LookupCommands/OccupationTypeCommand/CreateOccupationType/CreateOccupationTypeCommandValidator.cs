@@ -1,5 +1,5 @@
 ﻿namespace Common.Application.Commands.LookupCommands.OccupationTypeCommand.CreateOccupationType;
-public class CreateOccupationTypeCommandValidator:AbstractValidator<CreateOccupationTypeCommand>
+public class CreateOccupationTypeCommandValidator : AbstractValidator<CreateOccupationTypeCommand>
 {
     public CreateOccupationTypeCommandValidator()
     {

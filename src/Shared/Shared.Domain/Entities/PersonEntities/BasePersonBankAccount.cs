@@ -1,7 +1,9 @@
-﻿namespace Shared.Domain.Entities.PersonEntities;
+﻿using Security.Domain.Entities.BaseEntities;
 
-public abstract class BasePersonBankAccount:BaseDatedEntity
-{ 
+namespace Shared.Domain.Entities.PersonEntities;
+
+public abstract class BasePersonBankAccount : BaseDatedEntity
+{
 
     public Guid PersonId { get; set; }
 

@@ -1,7 +1,5 @@
-﻿using Common.Application.Commands.LookupCommands.OccupationTypeCommand.CreateOccupationType;
-
-namespace Common.Application.Commands.LookupCommands.RelationTypeCommand.CreateRelationType;
-public class CreateRelationTypeCommandHandler:IRequestHandler<CreateRelationTypeCommand, Response<LookupViewModel>>
+﻿namespace Common.Application.Commands.LookupCommands.RelationTypeCommand.CreateRelationType;
+public class CreateRelationTypeCommandHandler : IRequestHandler<CreateRelationTypeCommand, Response<LookupViewModel>>
 {
 
     private readonly IUnitOfWork _unitOfWork;
@@ -20,7 +18,7 @@ public class CreateRelationTypeCommandHandler:IRequestHandler<CreateRelationType
             await repo.InsertAsync(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<LookupViewModel>(entity);
-            return Response<LookupViewModel>.SuccessResponse(resp,Messages.SavedSuccessfully);
+            return Response<LookupViewModel>.SuccessResponse(resp, Messages.SavedSuccessfully);
         }
         catch (Exception ex)
         {

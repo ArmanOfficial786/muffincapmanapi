@@ -4,8 +4,8 @@ public class PersonRelative : BaseRelative
 {
     public virtual Person Relative { get; set; }
 
-    public PersonRelative( bool? nominee, Person relative, RelationType relationType)
-        : base( nominee, relationType)
+    public PersonRelative(bool? nominee, Person relative, RelationType relationType)
+        : base(nominee, relationType)
     {
         Relative = relative;
     }

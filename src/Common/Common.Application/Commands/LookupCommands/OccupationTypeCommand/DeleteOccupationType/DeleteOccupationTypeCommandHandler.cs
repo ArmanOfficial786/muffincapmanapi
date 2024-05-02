@@ -1,5 +1,5 @@
 ﻿namespace Common.Application.Commands.LookupCommands.OccupationTypeCommand.DeleteOccupationType;
-public class DeleteOccupationTypeCommandHandler:IRequestHandler<DeleteOccupationTypeCommand, Response<string>>
+public class DeleteOccupationTypeCommandHandler : IRequestHandler<DeleteOccupationTypeCommand, Response<string>>
 {
 
     private readonly IUnitOfWork _unitOfWork;

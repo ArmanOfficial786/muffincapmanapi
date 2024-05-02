@@ -16,9 +16,9 @@ public class DirtyInstitution : BaseInstitution
     private readonly List<DirtyInstitutionContactPerson> _institutionContactPersons = new();
 
     [NotMapped]
-    public IReadOnlyCollection<DirtyInstitutionContactPerson> InstitutionContactPersons=> _institutionContactPersons.AsReadOnly();
+    public IReadOnlyCollection<DirtyInstitutionContactPerson> InstitutionContactPersons => _institutionContactPersons.AsReadOnly();
 
-    private readonly List<DirtyInstitutionDocument> _institutionDocuments= new();
+    private readonly List<DirtyInstitutionDocument> _institutionDocuments = new();
 
     [NotMapped]
     public IReadOnlyCollection<DirtyInstitutionDocument> InstitutionDocuments => _institutionDocuments.AsReadOnly();

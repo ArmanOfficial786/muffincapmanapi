@@ -1,8 +1,4 @@
 ﻿using AutoMapper;
-using Security.Application.ViewModels;
-using Security.Domain.Entities;
-using Shared.Application.Interfaces;
-using Shared.Domain.DTOs;
 
 namespace Security.Application.Queries.AgentQueries.GetAgentById;
 public class GetAgentByIdQueryHandler : IRequestHandler<GetAgentByIdQuery, Response<AgentViewModel>>

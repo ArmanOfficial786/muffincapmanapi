@@ -1,6 +1,4 @@
-﻿using Shared.Domain.Enums;
-
-namespace Onboarding.Domain.Entities.InstitutionEntities;
+﻿namespace Onboarding.Domain.Entities.InstitutionEntities;
 
 public class DirtyInstitutionContact : BaseContact
 {

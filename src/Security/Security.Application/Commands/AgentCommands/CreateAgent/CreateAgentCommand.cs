@@ -9,15 +9,15 @@ public class CreateAgentCommand : IRequest<Response<AgentViewModel>>
     public string Pan { get; private set; }
     public string RegNo { get; private set; }
     public bool IsParent { get; private set; }
-    public Guid RoleId {  get; private set; }
+    public Guid RoleId { get; private set; }
 
     public CreateAgentCommand(
-        string engname, 
-        string nepname, 
-        string engaddress, 
-        string nepaddress, 
-        string pan, 
-        string regno, 
+        string engname,
+        string nepname,
+        string engaddress,
+        string nepaddress,
+        string pan,
+        string regno,
         bool isparent,
         Guid roleId)
     {

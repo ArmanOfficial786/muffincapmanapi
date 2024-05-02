@@ -1,4 +1,6 @@
-﻿namespace Shared.Domain.Entities.PersonEntities;
+﻿using Security.Domain.Entities.BaseEntities;
+
+namespace Shared.Domain.Entities.PersonEntities;
 
 public abstract class BaseRelative : BaseEntity
 {

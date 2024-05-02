@@ -17,8 +17,8 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
         try
         {
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
-            CompanyRole? role = (await companyRoleRepo.GetByIdAsync(request.RoleId));
-            if(role == null)
+            CompanyRole? role = await companyRoleRepo.GetByIdAsync(request.RoleId);
+            if (role == null)
             {
                 return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
             }
@@ -29,7 +29,7 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
             AgentViewModel createdAgent = _mapper.Map<AgentViewModel>(entity);
             return Response<AgentViewModel>.SuccessResponse(createdAgent);
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
             return Response<AgentViewModel>.FailureResponse(Errors.Exception(ex));
         }

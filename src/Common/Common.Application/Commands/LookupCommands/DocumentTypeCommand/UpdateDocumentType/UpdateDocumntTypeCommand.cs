@@ -1,5 +1,5 @@
 ﻿namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
-public class UpdateDocumntTypeCommand:IRequest<Response<LookupViewModel>>
+public class UpdateDocumntTypeCommand : IRequest<Response<LookupViewModel>>
 {
     public Guid Id { get; init; }
     public string NameEng { get; init; }
@@ -9,7 +9,7 @@ public class UpdateDocumntTypeCommand:IRequest<Response<LookupViewModel>>
     {
         Id = id;
         NameEng = nameeng;
-        NameAlt = namealt; 
+        NameAlt = namealt;
     }
 
 }

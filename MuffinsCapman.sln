@@ -93,6 +93,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		.dockerignore = .dockerignore
 		.editorconfig = .editorconfig
+		azure-pipeline.yml = azure-pipeline.yml
 		Directory.Build.props = Directory.Build.props
 	EndProjectSection
 EndProject
@@ -104,15 +105,21 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shared.Infrastructure", "sr
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shared.Domain", "src\Shared\Shared.Domain\Shared.Domain.csproj", "{3F983E1A-BB2B-4602-9383-90BF6636127C}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Scheme", "Scheme", "{E1325BBF-1214-4621-88C1-E812163F320D}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MutualFund", "MutualFund", "{E1325BBF-1214-4621-88C1-E812163F320D}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Scheme.Api", "src\Scheme\Scheme.Api\Scheme.Api.csproj", "{328A1902-5E59-4534-B773-FFD32D13E308}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MutualFund.Api", "src\Scheme\Scheme.Api\MutualFund.Api.csproj", "{328A1902-5E59-4534-B773-FFD32D13E308}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Scheme.Application", "src\Scheme\Scheme.Application\Scheme.Application.csproj", "{C5CE68E4-BDE7-4C0A-8237-7A7C99C5FFB7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MutualFund.Application", "src\Scheme\Scheme.Application\MutualFund.Application.csproj", "{C5CE68E4-BDE7-4C0A-8237-7A7C99C5FFB7}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Scheme.Domain", "src\Scheme\Scheme.Domain\Scheme.Domain.csproj", "{E12082D6-D59D-48E7-8552-A3770907F901}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MutualFund.Domain", "src\Scheme\Scheme.Domain\MutualFund.Domain.csproj", "{E12082D6-D59D-48E7-8552-A3770907F901}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Scheme.Infrastructure", "src\Scheme\Scheme.Infrastructure\Scheme.Infrastructure.csproj", "{2277613A-8457-47C0-B642-A82F0E9CA805}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MutualFund.Infrastructure", "src\Scheme\Scheme.Infrastructure\MutualFund.Infrastructure.csproj", "{2277613A-8457-47C0-B642-A82F0E9CA805}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "OpenEnd", "OpenEnd", "{9E9A7FC3-FFA9-4660-A2D5-9A9238ABAC09}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenEnd.Domain", "src\OpenEnd\OpenEnd.Domain\OpenEnd.Domain.csproj", "{C3A0FFDA-7123-403F-85D3-A30AD9F9C72B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenEnd.Application", "src\OpenEnd\OpenEnd.Application\OpenEnd.Application.csproj", "{37D24047-4E39-4430-8345-BDB88C7E66A0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -284,6 +291,14 @@ Global
 		{2277613A-8457-47C0-B642-A82F0E9CA805}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2277613A-8457-47C0-B642-A82F0E9CA805}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2277613A-8457-47C0-B642-A82F0E9CA805}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C3A0FFDA-7123-403F-85D3-A30AD9F9C72B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3A0FFDA-7123-403F-85D3-A30AD9F9C72B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3A0FFDA-7123-403F-85D3-A30AD9F9C72B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3A0FFDA-7123-403F-85D3-A30AD9F9C72B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{37D24047-4E39-4430-8345-BDB88C7E66A0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{37D24047-4E39-4430-8345-BDB88C7E66A0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{37D24047-4E39-4430-8345-BDB88C7E66A0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{37D24047-4E39-4430-8345-BDB88C7E66A0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -340,6 +355,9 @@ Global
 		{C5CE68E4-BDE7-4C0A-8237-7A7C99C5FFB7} = {E1325BBF-1214-4621-88C1-E812163F320D}
 		{E12082D6-D59D-48E7-8552-A3770907F901} = {E1325BBF-1214-4621-88C1-E812163F320D}
 		{2277613A-8457-47C0-B642-A82F0E9CA805} = {E1325BBF-1214-4621-88C1-E812163F320D}
+		{9E9A7FC3-FFA9-4660-A2D5-9A9238ABAC09} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
+		{C3A0FFDA-7123-403F-85D3-A30AD9F9C72B} = {9E9A7FC3-FFA9-4660-A2D5-9A9238ABAC09}
+		{37D24047-4E39-4430-8345-BDB88C7E66A0} = {9E9A7FC3-FFA9-4660-A2D5-9A9238ABAC09}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A4BFFB3E-5DB7-481F-AA65-D2D28B130C44}

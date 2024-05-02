@@ -1,6 +1,5 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using Security.Application.Queries.AgentRoleQueries.GetAllRoles;
 
 namespace Security.Application.Queries.AgentRoleQueries.GetAllAgentRoles;
 public class GetAllAgentRolesQueryHandler : IRequestHandler<GetAllAgentRolesQuery, Response<List<RoleViewModel>>>

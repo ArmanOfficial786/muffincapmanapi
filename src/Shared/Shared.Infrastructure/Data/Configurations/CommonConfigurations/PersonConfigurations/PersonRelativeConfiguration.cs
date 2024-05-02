@@ -3,11 +3,11 @@ internal class PersonRelativeConfiguration : IEntityTypeConfiguration<PersonRela
 {
     public void Configure(EntityTypeBuilder<PersonRelative> builder)
     {
-        builder.ToTable("person_relatives", Schemas.Common); 
-        builder.HasOne(x=>x.RelationType)
+        builder.ToTable("person_relatives", Schemas.Common);
+        builder.HasOne(x => x.RelationType)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
-        builder.HasOne(x=>x.Relative)
+        builder.HasOne(x => x.Relative)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
 

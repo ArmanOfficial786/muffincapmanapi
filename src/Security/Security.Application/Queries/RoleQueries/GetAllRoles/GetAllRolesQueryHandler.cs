@@ -1,9 +1,5 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Identity;
-using Security.Application.ViewModels;
-using Security.Domain.Entities;
-using Shared.Domain.Constants;
-using Shared.Domain.DTOs;
 
 namespace Security.Application.Queries.RoleQueries.GetAllRoles;
 public class GetAllRolesQueryHandler : IRequestHandler<GetAllRolesQuery, Response<List<RoleViewModel>>>
