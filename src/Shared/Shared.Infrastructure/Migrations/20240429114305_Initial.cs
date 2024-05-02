@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace Shared.Infrastructure.Migrations;
 
 /// <inheritdoc />
@@ -87,7 +89,7 @@ public partial class Initial : Migration
                 cd2 = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: true),
                 cd3 = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: true),
                 dial_code = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                country_name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false)
+                name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false)
             },
             constraints: table =>
             {
@@ -475,45 +477,6 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "institution_contact_persons",
-            schema: "onboarding",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                person_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                seq_no = table.Column<int>(type: "int", nullable: false),
-                institution_designation_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_institution_contact_persons", x => x.id);
-                table.ForeignKey(
-                    name: "fk_institution_contact_persons_institution_designations_institution_designation_id",
-                    column: x => x.institution_designation_id,
-                    principalSchema: "lookup",
-                    principalTable: "institution_designations",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_institution_contact_persons_institutions_institution_id",
-                    column: x => x.institution_id,
-                    principalSchema: "onboarding",
-                    principalTable: "institutions",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_institution_contact_persons_persons_person_id",
-                    column: x => x.person_id,
-                    principalSchema: "common",
-                    principalTable: "persons",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-            });
-
-        migrationBuilder.CreateTable(
             name: "person_bank_accounts",
             schema: "common",
             columns: table => new
@@ -638,6 +601,45 @@ public partial class Initial : Migration
                     column: x => x.person_id,
                     principalSchema: "common",
                     principalTable: "persons",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "institution_contact_persons",
+            schema: "onboarding",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                person_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                seq_no = table.Column<int>(type: "int", nullable: false),
+                institution_designation_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_institution_contact_persons", x => x.id);
+                table.ForeignKey(
+                    name: "fk_institution_contact_persons_dirty_persons_person_id",
+                    column: x => x.person_id,
+                    principalSchema: "onboarding",
+                    principalTable: "persons",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_institution_contact_persons_institution_designations_institution_designation_id",
+                    column: x => x.institution_designation_id,
+                    principalSchema: "lookup",
+                    principalTable: "institution_designations",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_institution_contact_persons_institutions_institution_id",
+                    column: x => x.institution_id,
+                    principalSchema: "onboarding",
+                    principalTable: "institutions",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
             });
@@ -1030,6 +1032,32 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "AspNetUserRoles",
+            columns: table => new
+            {
+                user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_asp_net_user_roles", x => new { x.user_id, x.role_id });
+                table.ForeignKey(
+                    name: "fk_asp_net_user_roles_asp_net_roles_role_id",
+                    column: x => x.role_id,
+                    principalSchema: "security",
+                    principalTable: "roles",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_asp_net_user_roles_asp_net_users_user_id",
+                    column: x => x.user_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
             name: "company_roles",
             schema: "security",
             columns: table => new
@@ -1104,12 +1132,20 @@ public partial class Initial : Migration
             schema: "security",
             columns: table => new
             {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                verification_status = table.Column<int>(type: "int", nullable: false)
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_user_roles", x => new { x.user_id, x.role_id });
+                table.PrimaryKey("pk_user_roles", x => x.id);
                 table.ForeignKey(
                     name: "fk_user_roles_roles_role_id",
                     column: x => x.role_id,
@@ -1117,6 +1153,26 @@ public partial class Initial : Migration
                     principalTable: "roles",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_user_roles_roles_user_id",
+                    column: x => x.user_id,
+                    principalSchema: "security",
+                    principalTable: "roles",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Restrict);
+                table.ForeignKey(
+                    name: "fk_user_roles_users_entry_by_id",
+                    column: x => x.entry_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Restrict);
+                table.ForeignKey(
+                    name: "fk_user_roles_users_updated_by_id",
+                    column: x => x.updated_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
                 table.ForeignKey(
                     name: "fk_user_roles_users_user_id",
                     column: x => x.user_id,
@@ -1331,8 +1387,7 @@ public partial class Initial : Migration
             schema: "security",
             columns: table => new
             {
-                id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("SqlServer:Identity", "1, 1"),
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 eng_name = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
                 nep_name = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
                 eng_address = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
@@ -1341,11 +1396,30 @@ public partial class Initial : Migration
                 reg_no = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                 is_parent = table.Column<bool>(type: "bit", nullable: false),
                 role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                company_id = table.Column<int>(type: "int", nullable: true)
+                company_id = table.Column<int>(type: "int", nullable: true),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                verification_status = table.Column<int>(type: "int", nullable: false)
             },
             constraints: table =>
             {
                 table.PrimaryKey("pk_agents", x => x.id);
+                table.ForeignKey(
+                    name: "fk_agents_asp_net_users_entry_by_id",
+                    column: x => x.entry_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_agents_asp_net_users_updated_by_id",
+                    column: x => x.updated_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
                 table.ForeignKey(
                     name: "fk_agents_company_company_id",
                     column: x => x.company_id,
@@ -1369,7 +1443,7 @@ public partial class Initial : Migration
             {
                 id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                agent_id = table.Column<int>(type: "int", nullable: true),
+                agent_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                 to_date = table.Column<DateOnly>(type: "date", nullable: true),
                 entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
@@ -1414,15 +1488,21 @@ public partial class Initial : Migration
             schema: "security",
             columns: table => new
             {
-                id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("SqlServer:Identity", "1, 1"),
-                eng_name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                nep_name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                eng_address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                nep_address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                agent_id = table.Column<int>(type: "int", nullable: false),
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                eng_name = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
+                nep_name = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
+                eng_address = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                nep_address = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                agent_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 is_parent = table.Column<bool>(type: "bit", nullable: false),
-                role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                verification_status = table.Column<int>(type: "int", nullable: false)
             },
             constraints: table =>
             {
@@ -1441,6 +1521,18 @@ public partial class Initial : Migration
                     principalTable: "agents",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_branches_asp_net_users_entry_by_id",
+                    column: x => x.entry_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_branches_asp_net_users_updated_by_id",
+                    column: x => x.updated_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
             });
 
         migrationBuilder.CreateTable(
@@ -1450,7 +1542,7 @@ public partial class Initial : Migration
             {
                 id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                branch_id = table.Column<int>(type: "int", nullable: true),
+                branch_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                 to_date = table.Column<DateOnly>(type: "date", nullable: true),
                 entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
@@ -1498,7 +1590,7 @@ public partial class Initial : Migration
                 id = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
                 user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                branch_id = table.Column<int>(type: "int", nullable: false),
+                branch_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                 to_date = table.Column<DateTime>(type: "datetime2", nullable: true)
             },
@@ -1664,6 +1756,254 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
+        migrationBuilder.InsertData(
+            schema: "common",
+            table: "countries",
+            columns: new[] { "id", "cd2", "cd3", "dial_code", "name" },
+            values: new object[,]
+            {
+                { 1, "AF", "AFG", "93", "Afghanistan" },
+                { 2, "AL", "ALB", "355", "Albania" },
+                { 3, "DZ", "DZA", "213", "Algeria" },
+                { 4, "AS", "ASM", "1-684", "American Samoa" },
+                { 5, "AD", "AND", "376", "Andorra" },
+                { 6, "AO", "AGO", "244", "Angola" },
+                { 7, "AI", "AIA", "1-264", "Anguilla" },
+                { 8, "AQ", "ATA", "672", "Antarctica" },
+                { 9, "AG", "ATG", "1-268", "Antigua and Barbuda" },
+                { 10, "AR", "ARG", "54", "Argentina" },
+                { 11, "AM", "ARM", "374", "Armenia" },
+                { 12, "AW", "ABW", "297", "Aruba" },
+                { 13, "AU", "AUS", "61", "Australia" },
+                { 14, "AT", "AUT", "43", "Austria" },
+                { 15, "AZ", "AZE", "994", "Azerbaijan" },
+                { 16, "BS", "BHS", "1-242", "Bahamas" },
+                { 17, "BH", "BHR", "973", "Bahrain" },
+                { 18, "BD", "BGD", "880", "Bangladesh" },
+                { 19, "BB", "BRB", "1-246", "Barbados" },
+                { 20, "BY", "BLR", "375", "Belarus" },
+                { 21, "BE", "BEL", "32", "Belgium" },
+                { 22, "BZ", "BLZ", "501", "Belize" },
+                { 23, "BJ", "BEN", "229", "Benin" },
+                { 24, "BM", "BMU", "1-441", "Bermuda" },
+                { 25, "BT", "BTN", "975", "Bhutan" },
+                { 26, "BO", "BOL", "591", "Bolivia" },
+                { 27, "BA", "BIH", "387", "Bosnia and Herzegovina" },
+                { 28, "BW", "BWA", "267", "Botswana" },
+                { 29, "BR", "BRA", "55", "Brazil" },
+                { 30, "IO", "IOT", "246", "British Indian Ocean Territory" },
+                { 31, "VG", "VGB", "1-284", "British Virgin Islands" },
+                { 32, "BN", "BRN", "673", "Brunei" },
+                { 33, "BG", "BGR", "359", "Bulgaria" },
+                { 34, "BF", "BFA", "226", "Burkina Faso" },
+                { 35, "BI", "BDI", "257", "Burundi" },
+                { 36, "KH", "KHM", "855", "Cambodia" },
+                { 37, "CM", "CMR", "237", "Cameroon" },
+                { 38, "CA", "CAN", "1", "Canada" },
+                { 39, "CV", "CPV", "238", "Cape Verde" },
+                { 40, "KY", "CYM", "1-345", "Cayman Islands" },
+                { 41, "CF", "CAF", "236", "Central African Republic" },
+                { 42, "TD", "TCD", "235", "Chad" },
+                { 43, "CL", "CHL", "56", "Chile" },
+                { 44, "CN", "CHN", "86", "China" },
+                { 45, "CX", "CXR", "61", "Christmas Island" },
+                { 46, "CC", "CCK", "61", "Cocos Islands" },
+                { 47, "CO", "COL", "57", "Colombia" },
+                { 48, "KM", "COM", "269", "Comoros" },
+                { 49, "CK", "COK", "682", "Cook Islands" },
+                { 50, "CR", "CRI", "506", "Costa Rica" },
+                { 51, "HR", "HRV", "385", "Croatia" },
+                { 52, "CU", "CUB", "53", "Cuba" },
+                { 53, "CW", "CUW", "599", "Curacao" },
+                { 54, "CY", "CYP", "357", "Cyprus" },
+                { 55, "CZ", "CZE", "420", "Czech Republic" },
+                { 56, "CD", "COD", "243", "Democratic Republic of the Congo" },
+                { 57, "DK", "DNK", "45", "Denmark" },
+                { 58, "DJ", "DJI", "253", "Djibouti" },
+                { 59, "DM", "DMA", "1-767", "Dominica" },
+                { 60, "DO", "DOM", "1-809, 1-829, 1-849", "Dominican Republic" },
+                { 61, "TL", "TLS", "670", "East Timor" },
+                { 62, "EC", "ECU", "593", "Ecuador" },
+                { 63, "EG", "EGY", "20", "Egypt" },
+                { 64, "SV", "SLV", "503", "El Salvador" },
+                { 65, "GQ", "GNQ", "240", "Equatorial Guinea" },
+                { 66, "ER", "ERI", "291", "Eritrea" },
+                { 67, "EE", "EST", "372", "Estonia" },
+                { 68, "ET", "ETH", "251", "Ethiopia" },
+                { 69, "FK", "FLK", "500", "Falkland Islands" },
+                { 70, "FO", "FRO", "298", "Faroe Islands" },
+                { 71, "FJ", "FJI", "679", "Fiji" },
+                { 72, "FI", "FIN", "358", "Finland" },
+                { 73, "FR", "FRA", "33", "France" },
+                { 74, "PF", "PYF", "689", "French Polynesia" },
+                { 75, "GA", "GAB", "241", "Gabon" },
+                { 76, "GM", "GMB", "220", "Gambia" },
+                { 77, "GE", "GEO", "995", "Georgia" },
+                { 78, "DE", "DEU", "49", "Germany" },
+                { 79, "GH", "GHA", "233", "Ghana" },
+                { 80, "GI", "GIB", "350", "Gibraltar" },
+                { 81, "GR", "GRC", "30", "Greece" },
+                { 82, "GL", "GRL", "299", "Greenland" },
+                { 83, "GD", "GRD", "1-473", "Grenada" },
+                { 84, "GU", "GUM", "1-671", "Guam" },
+                { 85, "GT", "GTM", "502", "Guatemala" },
+                { 86, "GG", "GGY", "44-1481", "Guernsey" },
+                { 87, "GN", "GIN", "224", "Guinea" },
+                { 88, "GW", "GNB", "245", "Guinea-Bissau" },
+                { 89, "GY", "GUY", "592", "Guyana" },
+                { 90, "HT", "HTI", "509", "Haiti" },
+                { 91, "HN", "HND", "504", "Honduras" },
+                { 92, "HK", "HKG", "852", "Hong Kong" },
+                { 93, "HU", "HUN", "36", "Hungary" },
+                { 94, "IS", "ISL", "354", "Iceland" },
+                { 95, "IN", "IND", "91", "India" },
+                { 96, "ID", "IDN", "62", "Indonesia" },
+                { 97, "IR", "IRN", "98", "Iran" },
+                { 98, "IQ", "IRQ", "964", "Iraq" },
+                { 99, "IE", "IRL", "353", "Ireland" },
+                { 100, "IM", "IMN", "44-1624", "Isle of Man" },
+                { 101, "IL", "ISR", "972", "Israel" },
+                { 102, "IT", "ITA", "39", "Italy" },
+                { 103, "CI", "CIV", "225", "Ivory Coast" },
+                { 104, "JM", "JAM", "1-876", "Jamaica" },
+                { 105, "JP", "JPN", "81", "Japan" },
+                { 106, "JE", "JEY", "44-1534", "Jersey" },
+                { 107, "JO", "JOR", "962", "Jordan" },
+                { 108, "KZ", "KAZ", "7", "Kazakhstan" },
+                { 109, "KE", "KEN", "254", "Kenya" },
+                { 110, "KI", "KIR", "686", "Kiribati" },
+                { 111, "XK", "XKX", "383", "Kosovo" },
+                { 112, "KW", "KWT", "965", "Kuwait" },
+                { 113, "KG", "KGZ", "996", "Kyrgyzstan" },
+                { 114, "LA", "LAO", "856", "Laos" },
+                { 115, "LV", "LVA", "371", "Latvia" },
+                { 116, "LB", "LBN", "961", "Lebanon" },
+                { 117, "LS", "LSO", "266", "Lesotho" },
+                { 118, "LR", "LBR", "231", "Liberia" },
+                { 119, "LY", "LBY", "218", "Libya" },
+                { 120, "LI", "LIE", "423", "Liechtenstein" },
+                { 121, "LT", "LTU", "370", "Lithuania" },
+                { 122, "LU", "LUX", "352", "Luxembourg" },
+                { 123, "MO", "MAC", "853", "Macau" },
+                { 124, "MK", "MKD", "389", "Macedonia" },
+                { 125, "MG", "MDG", "261", "Madagascar" },
+                { 126, "MW", "MWI", "265", "Malawi" },
+                { 127, "MY", "MYS", "60", "Malaysia" },
+                { 128, "MV", "MDV", "960", "Maldives" },
+                { 129, "ML", "MLI", "223", "Mali" },
+                { 130, "MT", "MLT", "356", "Malta" },
+                { 131, "MH", "MHL", "692", "Marshall Islands" },
+                { 132, "MR", "MRT", "222", "Mauritania" },
+                { 133, "MU", "MUS", "230", "Mauritius" },
+                { 134, "YT", "MYT", "262", "Mayotte" },
+                { 135, "MX", "MEX", "52", "Mexico" },
+                { 136, "FM", "FSM", "691", "Micronesia" },
+                { 137, "MD", "MDA", "373", "Moldova" },
+                { 138, "MC", "MCO", "377", "Monaco" },
+                { 139, "MN", "MNG", "976", "Mongolia" },
+                { 140, "ME", "MNE", "382", "Montenegro" },
+                { 141, "MS", "MSR", "1-664", "Montserrat" },
+                { 142, "MA", "MAR", "212", "Morocco" },
+                { 143, "MZ", "MOZ", "258", "Mozambique" },
+                { 144, "MM", "MMR", "95", "Myanmar" },
+                { 145, "NA", "NAM", "264", "Namibia" },
+                { 146, "NR", "NRU", "674", "Nauru" },
+                { 147, "NP", "NPL", "977", "Nepal" },
+                { 148, "NL", "NLD", "31", "Netherlands" },
+                { 149, "AN", "ANT", "599", "Netherlands Antilles" },
+                { 150, "NC", "NCL", "687", "New Caledonia" },
+                { 151, "NZ", "NZL", "64", "New Zealand" },
+                { 152, "NI", "NIC", "505", "Nicaragua" },
+                { 153, "NE", "NER", "227", "Niger" },
+                { 154, "NG", "NGA", "234", "Nigeria" },
+                { 155, "NU", "NIU", "683", "Niue" },
+                { 156, "KP", "PRK", "850", "North Korea" },
+                { 157, "MP", "MNP", "1-670", "Northern Mariana Islands" },
+                { 158, "NO", "NOR", "47", "Norway" },
+                { 159, "OM", "OMN", "968", "Oman" },
+                { 160, "PK", "PAK", "92", "Pakistan" },
+                { 161, "PW", "PLW", "680", "Palau" },
+                { 162, "PS", "PSE", "970", "Palestine" },
+                { 163, "PA", "PAN", "507", "Panama" },
+                { 164, "PG", "PNG", "675", "Papua New Guinea" },
+                { 165, "PY", "PRY", "595", "Paraguay" },
+                { 166, "PE", "PER", "51", "Peru" },
+                { 167, "PH", "PHL", "63", "Philippines" },
+                { 168, "PN", "PCN", "64", "Pitcairn" },
+                { 169, "PL", "POL", "48", "Poland" },
+                { 170, "PT", "PRT", "351", "Portugal" },
+                { 171, "PR", "PRI", "1-787, 1-939", "Puerto Rico" },
+                { 172, "QA", "QAT", "974", "Qatar" },
+                { 173, "CG", "COG", "242", "Republic of the Congo" },
+                { 174, "RE", "REU", "262", "Reunion" },
+                { 175, "RO", "ROU", "40", "Romania" },
+                { 176, "RU", "RUS", "7", "Russia" },
+                { 177, "RW", "RWA", "250", "Rwanda" },
+                { 178, "BL", "BLM", "590", "Saint Barthelemy" },
+                { 179, "SH", "SHN", "290", "Saint Helena" },
+                { 180, "KN", "KNA", "1-869", "Saint Kitts and Nevis" },
+                { 181, "LC", "LCA", "1-758", "Saint Lucia" },
+                { 182, "MF", "MAF", "590", "Saint Martin" },
+                { 183, "PM", "SPM", "508", "Saint Pierre and Miquelon" },
+                { 184, "VC", "VCT", "1-784", "Saint Vincent and the Grenadines" },
+                { 185, "WS", "WSM", "685", "Samoa" },
+                { 186, "SM", "SMR", "378", "San Marino" },
+                { 187, "ST", "STP", "239", "Sao Tome and Principe" },
+                { 188, "SA", "SAU", "966", "Saudi Arabia" },
+                { 189, "SN", "SEN", "221", "Senegal" },
+                { 190, "RS", "SRB", "381", "Serbia" },
+                { 191, "SC", "SYC", "248", "Seychelles" },
+                { 192, "SL", "SLE", "232", "Sierra Leone" },
+                { 193, "SG", "SGP", "65", "Singapore" },
+                { 194, "SX", "SXM", "1-721", "Sint Maarten" },
+                { 195, "SK", "SVK", "421", "Slovakia" },
+                { 196, "SI", "SVN", "386", "Slovenia" },
+                { 197, "SB", "SLB", "677", "Solomon Islands" },
+                { 198, "SO", "SOM", "252", "Somalia" },
+                { 199, "ZA", "ZAF", "27", "South Africa" },
+                { 200, "KR", "KOR", "82", "South Korea" },
+                { 201, "SS", "SSD", "211", "South Sudan" },
+                { 202, "ES", "ESP", "34", "Spain" },
+                { 203, "LK", "LKA", "94", "Sri Lanka" },
+                { 204, "SD", "SDN", "249", "Sudan" },
+                { 205, "SR", "SUR", "597", "Suriname" },
+                { 206, "SJ", "SJM", "47", "Svalbard and Jan Mayen" },
+                { 207, "SZ", "SWZ", "268", "Swaziland" },
+                { 208, "SE", "SWE", "46", "Sweden" },
+                { 209, "CH", "CHE", "41", "Switzerland" },
+                { 210, "SY", "SYR", "963", "Syria" },
+                { 211, "TW", "TWN", "886", "Taiwan" },
+                { 212, "TJ", "TJK", "992", "Tajikistan" },
+                { 213, "TZ", "TZA", "255", "Tanzania" },
+                { 214, "TH", "THA", "66", "Thailand" },
+                { 215, "TG", "TGO", "228", "Togo" },
+                { 216, "TK", "TKL", "690", "Tokelau" },
+                { 217, "TO", "TON", "676", "Tonga" },
+                { 218, "TT", "TTO", "1-868", "Trinidad and Tobago" },
+                { 219, "TN", "TUN", "216", "Tunisia" },
+                { 220, "TR", "TUR", "90", "Turkey" },
+                { 221, "TM", "TKM", "993", "Turkmenistan" },
+                { 222, "TC", "TCA", "1-649", "Turks and Caicos Islands" },
+                { 223, "TV", "TUV", "688", "Tuvalu" },
+                { 224, "VI", "VIR", "1-340", "U.S. Virgin Islands" },
+                { 225, "UG", "UGA", "256", "Uganda" },
+                { 226, "UA", "UKR", "380", "Ukraine" },
+                { 227, "AE", "ARE", "971", "United Arab Emirates" },
+                { 228, "GB", "GBR", "44", "United Kingdom" },
+                { 229, "US", "USA", "1", "United States" },
+                { 230, "UY", "URY", "598", "Uruguay" },
+                { 231, "UZ", "UZB", "998", "Uzbekistan" },
+                { 232, "VU", "VUT", "678", "Vanuatu" },
+                { 233, "VA", "VAT", "379", "Vatican" },
+                { 234, "VE", "VEN", "58", "Venezuela" },
+                { 235, "VN", "VNM", "84", "Vietnam" },
+                { 236, "WF", "WLF", "681", "Wallis and Futuna" },
+                { 237, "EH", "ESH", "212", "Western Sahara" },
+                { 238, "YE", "YEM", "967", "Yemen" },
+                { 239, "ZM", "ZMB", "260", "Zambia" },
+                { 240, "ZW", "ZWE", "263", "Zimbabwe" }
+            });
+
         migrationBuilder.CreateIndex(
             name: "ix_agent_roles_agent_id",
             schema: "security",
@@ -1695,10 +2035,22 @@ public partial class Initial : Migration
             column: "company_id");
 
         migrationBuilder.CreateIndex(
+            name: "ix_agents_entry_by_id",
+            schema: "security",
+            table: "agents",
+            column: "entry_by_id");
+
+        migrationBuilder.CreateIndex(
             name: "ix_agents_role_id",
             schema: "security",
             table: "agents",
             column: "role_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_agents_updated_by_id",
+            schema: "security",
+            table: "agents",
+            column: "updated_by_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_applications_name",
@@ -1706,6 +2058,11 @@ public partial class Initial : Migration
             table: "applications",
             column: "name",
             unique: true);
+
+        migrationBuilder.CreateIndex(
+            name: "ix_asp_net_user_roles_role_id",
+            table: "AspNetUserRoles",
+            column: "role_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_branch_roles_branch_id",
@@ -1750,10 +2107,22 @@ public partial class Initial : Migration
             column: "agent_id");
 
         migrationBuilder.CreateIndex(
+            name: "ix_branches_entry_by_id",
+            schema: "security",
+            table: "branches",
+            column: "entry_by_id");
+
+        migrationBuilder.CreateIndex(
             name: "ix_branches_role_id",
             schema: "security",
             table: "branches",
             column: "role_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_branches_updated_by_id",
+            schema: "security",
+            table: "branches",
+            column: "updated_by_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_company_roles_company_id",
@@ -2231,10 +2600,28 @@ public partial class Initial : Migration
             column: "updated_by_id");
 
         migrationBuilder.CreateIndex(
+            name: "ix_user_roles_entry_by_id",
+            schema: "security",
+            table: "user_roles",
+            column: "entry_by_id");
+
+        migrationBuilder.CreateIndex(
             name: "ix_user_roles_role_id",
             schema: "security",
             table: "user_roles",
             column: "role_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_user_roles_updated_by_id",
+            schema: "security",
+            table: "user_roles",
+            column: "updated_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_user_roles_user_id",
+            schema: "security",
+            table: "user_roles",
+            column: "user_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_user_statuses_user_id",
@@ -2286,6 +2673,9 @@ public partial class Initial : Migration
             name: "fk_menus_modules_menu_id",
             schema: "security",
             table: "menus");
+
+        migrationBuilder.DropTable(
+            name: "AspNetUserRoles");
 
         migrationBuilder.DropTable(
             name: "branch_roles",

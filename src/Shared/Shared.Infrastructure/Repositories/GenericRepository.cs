@@ -1,4 +1,6 @@
 ﻿using System.Linq.Expressions;
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using Shared.Application.Interfaces;
 
 namespace Shared.Infrastructure.Repositories;
@@ -7,15 +9,22 @@ public class GenericRepository<T> : IRepository<T> where T : class
     private DbContext context;
     internal DbSet<T> dbSet;
     private bool _disposed;
+    private readonly IConfigurationProvider _mapperConfig;
 
-    public GenericRepository(DbContext context)
+    public GenericRepository(DbContext context, IConfigurationProvider mapperConfig)
     {
+
         this.context = context;
         dbSet = context.Set<T>();
+        _mapperConfig = mapperConfig;
     }
 
     public IQueryable<T> All => dbSet.AsQueryable();
-    public async Task<bool> AllAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default) => await dbSet.AllAsync(predicate, cancellationToken);
+    public async Task<bool> AllAsync(
+        Expression<Func<T, bool>> predicate,
+        CancellationToken cancellationToken = default
+    )
+        => await dbSet.AllAsync(predicate, cancellationToken);
 
 
     public void Delete(T entity) => context.Remove(entity);
@@ -35,27 +44,24 @@ public class GenericRepository<T> : IRepository<T> where T : class
         _disposed = true;
     }
 
-    public int ExecuteSqlCommand(string sql, bool doNotEnsureTransaction = false, int? timeout = null, params object[] parameters)
+    public async Task<int> ExecuteSqlCommandAsync(string sql, bool doNotEnsureTransaction = false, int? timeout = null, params object[] parameters)
     {
+        await Task.Delay(0);
         throw new NotImplementedException();
     }
 
     /// <summary>
     /// Gets the first or default entity based on a predicate, orderby delegate and include delegate. This method default no-tracking query.
     /// </summary>
-    /// <param name="selector">The selector for projection.</param>
     /// <param name="predicate">A function to test each element for a condition.</param>
-    /// <param name="orderBy">A function to order elements.</param>
-    /// <param name="include">A function to include navigation properties</param>
     /// <param name="disableTracking"><c>True</c> to disable changing tracking; otherwise, <c>false</c>. Default to <c>true</c>.</param>
+    /// <param name="cancellationToken">Cancellation Token to cancel the task</param>
     /// <returns>An <see cref="IPagedList{T}"/> that contains elements that satisfy the condition specified by <paramref name="predicate"/>.</returns>
     /// <remarks>This method default no-tracking query.</remarks>
-    public async Task<TResult?> GetFirstOrDefault<TResult>(
+    public async Task<TResult?> GetSingleOrDefaultAsync<TResult>(
         Expression<Func<T, bool>> predicate,
-        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
-        // Func<IQueryable<T>, IIncludableQueryable<T, object>> include,
-        Expression<Func<T, TResult>> selector,
-        bool disableTracking = true
+        bool disableTracking = true,
+        CancellationToken cancellationToken = default
     )
     {
         IQueryable<T> query = dbSet;
@@ -64,35 +70,27 @@ public class GenericRepository<T> : IRepository<T> where T : class
             query = query.AsNoTracking();
         }
 
-        /*
-        if (include != null)
-        {
-            query = include(query);
-        }
-        */
-
         if (predicate != null)
         {
             query = query.Where(predicate);
         }
 
-        if (orderBy != null)
-        {
-            return await orderBy(query).Select(selector).FirstOrDefaultAsync();
-        }
-        else
-        {
-            return await query.Select(selector).FirstOrDefaultAsync();
-        }
+        return await query.ProjectTo<TResult>(_mapperConfig).FirstOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<List<TResult>> GetList<TResult>(
-    Expression<Func<T, bool>> predicate,
-    Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
-    // Func<IQueryable<T>, IIncludableQueryable<T, object>> include,
-    Expression<Func<T, TResult>> selector,
-    bool disableTracking = true
-)
+    /// <summary>
+    /// Gets the first or default entity based on a predicate, orderby delegate and include delegate. This method default no-tracking query.
+    /// </summary>
+    /// <param name="predicate">A function to test each element for a condition.</param>
+    /// <param name="disableTracking"><c>True</c> to disable changing tracking; otherwise, <c>false</c>. Default to <c>true</c>.</param>
+    /// <param name="cancellationToken">Cancellation Token to cancel the task</param>
+    /// <returns>An <see cref="IPagedList{T}"/> that contains elements that satisfy the condition specified by <paramref name="predicate"/>.</returns>
+    /// <remarks>This method defaults to no-tracking query.</remarks>
+    public async Task<T?> GetSingleOrDefaultAsync(
+        Expression<Func<T, bool>> predicate,
+        bool disableTracking = true,
+        CancellationToken cancellationToken = default
+    )
     {
         IQueryable<T> query = dbSet;
         if (disableTracking)
@@ -100,12 +98,35 @@ public class GenericRepository<T> : IRepository<T> where T : class
             query = query.AsNoTracking();
         }
 
-        /*
-        if (include != null)
+        if (predicate != null)
         {
-            query = include(query);
+            query = query.Where(predicate);
         }
-        */
+
+        return await query.FirstOrDefaultAsync(cancellationToken);
+    }
+
+    /// <summary>
+    /// Gets the first or default entity based on a predicate, orderby delegate and include delegate. This method default no-tracking query.
+    /// </summary>
+    /// <param name="selector">The selector for projection.</param>
+    /// <param name="predicate">A function to test each element for a condition.</param>
+    /// <param name="orderBy">A function to order elements.</param>
+    /// <param name="disableTracking"><c>True</c> to disable changing tracking; otherwise, <c>false</c>. Default to <c>true</c>.</param>
+    /// <returns>An <see cref="IPagedList{T}"/> that contains elements that satisfy the condition specified by <paramref name="predicate"/>.</returns>
+    /// <remarks>This method default no-tracking query.</remarks>
+    public async Task<List<TResult>> GetListAsync<TResult>(
+        Expression<Func<T, bool>> predicate,
+        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
+        bool disableTracking = true,
+        CancellationToken cancellationToken = default
+    )
+    {
+        IQueryable<T> query = dbSet;
+        if (disableTracking)
+        {
+            query = query.AsNoTracking();
+        }
 
         if (predicate != null)
         {
@@ -114,13 +135,42 @@ public class GenericRepository<T> : IRepository<T> where T : class
 
         if (orderBy != null)
         {
-            return await orderBy(query).Select(selector).ToListAsync();
+            return await orderBy(query).ProjectTo<TResult>(_mapperConfig).ToListAsync(cancellationToken);
         }
         else
         {
-            return await query.Select(selector).ToListAsync();
+            return await query.ProjectTo<TResult>(_mapperConfig).ToListAsync(cancellationToken);
         }
     }
+
+    public async Task<List<T>> GetListAsync(
+        Expression<Func<T, bool>> predicate,
+        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
+        bool disableTracking = true,
+        CancellationToken cancellationToken = default
+    )
+    {
+        IQueryable<T> query = dbSet;
+        if (disableTracking)
+        {
+            query = query.AsNoTracking();
+        }
+
+        if (predicate != null)
+        {
+            query = query.Where(predicate);
+        }
+
+        if (orderBy != null)
+        {
+            return await orderBy(query).ToListAsync(cancellationToken);
+        }
+        else
+        {
+            return await query.ToListAsync(cancellationToken);
+        }
+    }
+
     public IQueryable<T> GetAll(
         Expression<Func<T, bool>>? filter = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
@@ -144,7 +194,8 @@ public class GenericRepository<T> : IRepository<T> where T : class
 
     public T? GetById(object id) => dbSet.Find(id);
 
-    public async Task<T?> GetByIdAsync(object id) => await dbSet.FindAsync(id).AsTask();
+    public async Task<T?> GetByIdAsync(object id, CancellationToken cancellationToken = default)
+        => await dbSet.FindAsync(id, cancellationToken);
 
     public void Insert(T entity) => dbSet.Add(entity);
 
@@ -155,6 +206,7 @@ public class GenericRepository<T> : IRepository<T> where T : class
     }
 
     public IQueryable<T> SqlQuery(string sql, params object[] parameters) => dbSet.FromSqlRaw(sql, parameters);
+
     public void Update(T entity) => dbSet.Update(entity);
 
     /*

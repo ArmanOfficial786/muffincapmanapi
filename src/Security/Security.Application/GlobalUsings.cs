@@ -6,3 +6,4 @@ global using Shared.Application.Interfaces;
 global using Shared.Domain.Constants;
 global using Shared.Domain.DTOs;
 global using Security.Domain.Enums;
+global using System.Collections;
