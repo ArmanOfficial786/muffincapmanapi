@@ -1,11 +1,11 @@
 ﻿namespace Common.Api.Controllers.Common;
 [ApiController]
 [Route("common/[controller]")]
-public class ProvinceController:ControllerBase
+public class ProvinceController : ControllerBase
 {
 
-    private readonly ISender _sender; 
-    public ProvinceController(ISender sender) 
+    private readonly ISender _sender;
+    public ProvinceController(ISender sender)
     {
         _sender = sender;
     }

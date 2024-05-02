@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Security.Domain.Entities;
 
 namespace Security.Application.ViewModels;
 public record AgentViewModel

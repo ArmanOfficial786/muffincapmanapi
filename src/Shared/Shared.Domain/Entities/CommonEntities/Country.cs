@@ -1,6 +1,4 @@
-﻿using System.Text.Json;
-
-namespace Shared.Domain.Entities.CommonEntities;
+﻿namespace Shared.Domain.Entities.CommonEntities;
 
 public class Country
 {

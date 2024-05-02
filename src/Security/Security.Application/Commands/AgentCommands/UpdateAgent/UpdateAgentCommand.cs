@@ -12,13 +12,13 @@ public class UpdateAgentCommand : IRequest<Response<AgentViewModel>>
     public Guid RoleId { get; private set; }
 
     public UpdateAgentCommand(
-        int id, 
-        string engname, 
-        string nepname, 
-        string engaddress, 
-        string nepaddress, 
-        string pan, 
-        string regno, 
+        int id,
+        string engname,
+        string nepname,
+        string engaddress,
+        string nepaddress,
+        string pan,
+        string regno,
         bool isparent,
         Guid roleid
     )

@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Domain.Entities;
+﻿using Security.Domain.Entities.BaseEntities;
+
+namespace Onboarding.Domain.Entities;
 
 public class UserRegistration : AuditableEntity
 {
@@ -7,7 +9,7 @@ public class UserRegistration : AuditableEntity
     [MaxLength(16)]
     public string Boid { get; set; } = null!;
 
-    public OtpType OtpType { get; set; } 
+    public OtpType OtpType { get; set; }
 
     [MaxLength(320)]
     public string? OtpContact { get; set; }

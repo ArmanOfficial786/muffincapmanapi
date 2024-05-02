@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Security.Domain.Entities.BaseEntities;
 
 namespace Shared.Domain.Entities.InstitutionEntities;
 

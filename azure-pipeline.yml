@@ -1,0 +1,43 @@
+# ASP.NET Core (.NET Framework)
+# Build and test ASP.NET Core projects targeting the full .NET Framework.
+# Add steps that publish symbols, save build artifacts, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/dotnet-core
+
+trigger:
+- feature/scheme-schema
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  solution: 'MuffinsCapman.sln'
+  officeSolution: 'src/Api.Office/Api.Office.csproj'
+  clientSolution: 'src/Api.Client/Api.Client.csproj'
+  buildPlatform: 'x64'
+  buildConfiguration: 'Release'
+  PublishPath: '$(build.artifactStagingDirectory)\PublishFiles' 
+
+steps:
+- task: DotNetCoreCLI@2
+  displayName: 'restore nuget packages all for solution'
+  inputs:
+    command: 'restore'
+    projects:  '$(solution)'
+    feedsToUse: 'select'
+
+- task: DotNetCoreCLI@2
+  displayName: 'publish office api '
+  inputs:
+    command: 'publish'
+    publishWebProjects: true
+    projects: '$(solution)'
+    arguments: '-o $(PublishPath)'
+    zipAfterPublish: false
+    modifyOutputPath: true
+
+    
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(PublishPath)'
+    ArtifactName: 'PublishFiles'
+    publishLocation: 'Container'

@@ -3,6 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
+    <SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>839df932-32fd-4cbb-b4a3-8aa82329d494</UserSecretsId>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>

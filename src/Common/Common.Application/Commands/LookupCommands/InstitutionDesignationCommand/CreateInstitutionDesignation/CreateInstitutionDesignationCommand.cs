@@ -1,5 +1,5 @@
 ﻿namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
-public class CreateInstitutionDesignationCommand : IRequest<Response<InstitutionDesignationViewModel>> 
+public class CreateInstitutionDesignationCommand : IRequest<Response<InstitutionDesignationViewModel>>
 {
     public string NameEng { get; private set; }
     public string NameAlt { get; private set; }

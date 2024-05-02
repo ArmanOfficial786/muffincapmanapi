@@ -1,11 +1,11 @@
 ﻿namespace Common.Api.Controllers.Lookup;
 
 [ApiController]
-[Route("lookup/[controller]")] 
+[Route("lookup/[controller]")]
 public class OccupationTypeController : ControllerBase
 {
     private readonly ISender _sender;
-   
+
 
     public OccupationTypeController(ISender sender)
     {

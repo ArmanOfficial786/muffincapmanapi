@@ -1,7 +1,4 @@
-﻿using Security.Application.ViewModels;
-using Shared.Domain.DTOs;
-
-namespace Security.Application.Commands.RoleCommands.CreateRole;
+﻿namespace Security.Application.Commands.RoleCommands.CreateRole;
 public class CreateRoleCommand : IRequest<Response<RoleViewModel>>
 {
     public string Name { get; init; }

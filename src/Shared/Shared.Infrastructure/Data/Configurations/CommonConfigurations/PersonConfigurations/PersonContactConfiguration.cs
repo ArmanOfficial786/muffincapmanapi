@@ -3,7 +3,7 @@ internal class PersonContactConfiguration : IEntityTypeConfiguration<PersonConta
 {
     public void Configure(EntityTypeBuilder<PersonContact> builder)
     {
-        builder.ToTable("person_contacts", Schemas.Common); 
+        builder.ToTable("person_contacts", Schemas.Common);
         //builder.HasKey(x => x.PersonContactId);
         builder.HasOne(x => x.Country)
          .WithMany()

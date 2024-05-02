@@ -1,5 +1,5 @@
 ﻿namespace Shared.Infrastructure.Data.Configurations.SecurityConfigurations;
-internal class CompanRoleConfiguration: IEntityTypeConfiguration<CompanyRole>
+internal class CompanRoleConfiguration : IEntityTypeConfiguration<CompanyRole>
 {
     public void Configure(EntityTypeBuilder<CompanyRole> builder)
     {

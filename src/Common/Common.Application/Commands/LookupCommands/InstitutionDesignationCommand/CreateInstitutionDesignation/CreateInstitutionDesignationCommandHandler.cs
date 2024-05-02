@@ -1,7 +1,5 @@
-﻿using Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
-
-namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
-public class CreateInstitutionDesignationCommandHandler:IRequestHandler<CreateInstitutionDesignationCommand, Response<InstitutionDesignationViewModel>>
+﻿namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
+public class CreateInstitutionDesignationCommandHandler : IRequestHandler<CreateInstitutionDesignationCommand, Response<InstitutionDesignationViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
