@@ -7,6 +7,7 @@ using Shared.Domain.DTOs;
 namespace Security.Api.Controllers;
 [ApiController]
 [Route("security/[controller]")]
+[Authorize]
 public class UserController : ControllerBase
 {
     private readonly ISender _sender;

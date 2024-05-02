@@ -20,12 +20,12 @@ public class CreateBranchCommandHandler : IRequestHandler<CreateBranchCommand, R
             var agentRepo = _unitOfWork.Repository<Agent>();
             var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
 
-            Agent? agent = await agentRepo.GetSingleOrDefaultAsync(x => x.Id == request.AgentId, true, cancellationToken);
+            Agent? agent = await agentRepo.GetSingleOrDefaultAsync(x => x.Id == request.AgentId, false, cancellationToken);
             if (agent == null)
             {
                 return Response<BranchViewModel>.FailureResponse(Errors.AgentNotFoundForBranch);
             }
-            AgentRole? agentRole = await agentRoleRepo.GetSingleOrDefaultAsync(x => x.Id == request.RoleId, true, cancellationToken);
+            AgentRole? agentRole = await agentRoleRepo.GetSingleOrDefaultAsync(x => x.Id == request.RoleId, false, cancellationToken);
             if (agentRole == null)
             {
                 return Response<BranchViewModel>.FailureResponse(Errors.RoleIsRequired);

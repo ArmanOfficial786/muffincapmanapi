@@ -23,7 +23,7 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
             Company company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, true, cancellationToken))!;
 
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
-            CompanyRole? role = await companyRoleRepo.GetByIdAsync(request.RoleId);
+            CompanyRole? role = await companyRoleRepo.GetByIdAsync(request.RoleId!);
             if (role == null)
             {
                 return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
@@ -31,6 +31,7 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
 
             Agent agent = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, false, role);
             company.AddAgent(agent);
+            companyRepo.Update(company);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             AgentViewModel createdAgent = _mapper.Map<AgentViewModel>(agent);
             return Response<AgentViewModel>.SuccessResponse(createdAgent);

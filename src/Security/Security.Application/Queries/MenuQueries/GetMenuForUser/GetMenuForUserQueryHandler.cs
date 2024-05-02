@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using System.Linq;
+using AutoMapper;
 
 namespace Security.Application.Queries.MenuQueries.GetMenuForUser;
 public class GetMenuForUserQueryHandler : IRequestHandler<GetMenuForUserQuery, Response<List<MenuViewModel>>>
@@ -27,7 +28,17 @@ public class GetMenuForUserQueryHandler : IRequestHandler<GetMenuForUserQuery, R
 
             var userRepo = _unitOfWork.Repository<User>();
 
-            var userRoles = userRepo.GetListAsync<UserWithRoleViewModel>(x => x.Id == userId);
+            UserWithRoleViewModel? userWithRoles = await userRepo.GetSingleOrDefaultAsync<UserWithRoleViewModel>(x => x.Id == userId, true, cancellationToken);
+
+            if (userWithRoles == null)
+            {
+                return Response<List<MenuViewModel>>.FailureResponse(Errors.NotFound);                
+            }
+            List<MenuViewModel> result = [];
+            foreach (UserRoleViewModel role in userWithRoles.Roles)
+            {
+                var gg = role.ModulePermissions.GroupBy(x => x.RoleModule.Name);
+            }
 
             return Response<List<MenuViewModel>>.SuccessResponse(new List<MenuViewModel>());
         }

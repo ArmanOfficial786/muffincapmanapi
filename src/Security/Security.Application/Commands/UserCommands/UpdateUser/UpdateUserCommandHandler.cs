@@ -7,18 +7,15 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
-    private readonly UserManager<User> _userManager;
     public UpdateUserCommandHandler(
         IUnitOfWork unitOfWork,
         IMapper mapper,
-        ICurrentUserService currentUserService,
-        UserManager<User> userManager
+        ICurrentUserService currentUserService
     )
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _currentUserService = currentUserService;
-        _userManager = userManager;
     }
     public async Task<Response<UserViewModel>> Handle(UpdateUserCommand request, CancellationToken cancellationToken)
     {
@@ -27,21 +24,42 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
             var userRepo = _unitOfWork.Repository<User>();
             var companyRepo = _unitOfWork.Repository<Company>();
             var branchRepo = _unitOfWork.Repository<Branch>();
+            var branchUserRepo = _unitOfWork.Repository<BranchUser>();
+            var userRoleRepo = _unitOfWork.Repository<UserRole>();
+            var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
 
             var loggedInUser = _currentUserService.UserInfo ?? throw new UnauthorizedAccessException();
-            User? entryBy = userRepo.GetById(loggedInUser.Id) ?? throw new UnauthorizedAccessException();
+            User entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedInUser.Id, false, cancellationToken)
+                            ?? throw new UnauthorizedAccessException();
 
-            User? user = userRepo
-                .GetAll(x => x.Id == request.Id, null, x => x.BranchUsers)
-                .SingleOrDefault();
-            if(user == null)
+            User? user = userRepo.GetAll(x => x.Id == request.Id, null, x => x.BranchUsers, x => x.UserRoles).Single();
+            if (user == null)
             {
                 return Response<UserViewModel>.FailureResponse(Errors.NotFound);
             }
-            if (user.BranchUsers.First().Branch.Id != request.Branch)
+
+            var bbbb = branchUserRepo.GetAll(x => x.User.Id == request.Id, null, x => x.Branch).Single();
+            if (bbbb.Branch.Id != request.Branch)
             {
-                Branch branch = branchRepo.GetById(request.Branch)!; 
+                Branch branch = branchRepo.GetById(request.Branch)!;
                 user.AddToBranch(branch);
+            }
+
+            List<UserRole> existingRoles = userRoleRepo.GetAll(x => user.UserRoles.Select(x => x.Id).Contains(x.Id), null, x => x.Role).ToList();
+            List<BranchRole> newRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
+
+            List<Guid> existingRoleIds = existingRoles.Select(x => x.Role.Id).ToList();
+            List<Guid> newRoleIds = newRoles.Select(x => x.Role.Id).ToList();
+            List<Guid> rolesToAdd = newRoleIds.Except(existingRoleIds).ToList();
+            List<Guid> rolesToRemove = existingRoleIds.Except(newRoleIds).ToList();
+
+            foreach (Guid id in rolesToRemove)
+            {
+                user.RemoveRole(id);
+            }
+            foreach (Guid id in rolesToAdd)
+            {
+                user.AddRole(newRoles.Single(x => x.Role.Id == id).Role);
             }
 
             user.Update(request.UserName, request.FirstName, request.MiddleName, request.LastName, request.Email, request.Contact, entryBy);

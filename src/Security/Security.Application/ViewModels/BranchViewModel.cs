@@ -37,7 +37,7 @@ public class BranchViewModel
 
 public class BranchListViewModel
 {
-    public int Id { get; private set; }
+    public Guid Id { get; private set; }
     public string? EngName { get; private set; }
     public string? NepName { get; private set; }
     public string? EngAddress { get; private set; }

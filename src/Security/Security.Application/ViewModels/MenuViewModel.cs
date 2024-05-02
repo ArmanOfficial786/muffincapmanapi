@@ -4,7 +4,7 @@ namespace Security.Application.ViewModels;
 public class MenuViewModel
 {
     public Guid Id { get; private set; }
-    public Guid ParentId { get; private set; }
+    public Guid? ParentId { get; private set; }
     public string? MenuText { get; private set; }
     public string? ToolTip { get; private set; }
     public int OrderNo { get; private set; }
@@ -20,7 +20,17 @@ public class MenuViewModel
     {
         public Mapping()
         {
-            CreateMap<Menu, MenuViewModel>();
+            CreateMap<Menu, MenuViewModel>()
+                .ForMember(x => x.ParentId, options => options.MapFrom(MapParentId));
+        }
+
+        private Guid? MapParentId(Menu menu, MenuViewModel vm)
+        {
+            if (menu == null || menu.Parent == null)
+            {
+                return null;
+            }
+            return menu.Parent.Id;
         }
     }
 }
@@ -28,18 +38,40 @@ public class MenuViewModel
 public class UserWithRoleViewModel
 {
     public Guid Id { get; private set; }
-    public List<UserRoleViewModel> UserRoles { get; private set; } = [];
+    public List<UserRoleViewModel> Roles { get; private set; } = [];
+
+    public UserWithRoleViewModel() { }
+
+    public class Mapping : Profile
+    {
+        public Mapping()
+        {
+            CreateMap<User, UserWithRoleViewModel>()
+                .ForMember(x => x.Roles, options => options.MapFrom(prop => prop.UserRoles));
+        }
+    }
 }
 
 public class UserRoleViewModel
 {
-    public List<ModulePermissionForUserRoleViewModel>? ModulePermissions { get; private set; } = [];
+    public List<ModulePermissionForUserRoleViewModel> ModulePermissions { get; private set; } = [];
+
+    public UserRoleViewModel() { }
+
+    public class Mapping : Profile
+    {
+        public Mapping()
+        {
+            CreateMap<UserRole, UserRoleViewModel>()
+                .ForMember(x => x.ModulePermissions, options => options.MapFrom(prop => prop.Role.RoleModulePermissions));
+        }
+    }
 }
 
 public class ModulePermissionForUserRoleViewModel
 {
     public Permission Permission { get; private set; }
-    public List<ModuleForUserRoleViewModel> zz { get; private set; } = [];
+    public ModuleForUserRoleViewModel RoleModule { get; private set; } = default!;
 
     public ModulePermissionForUserRoleViewModel() { }
 
@@ -48,15 +80,17 @@ public class ModulePermissionForUserRoleViewModel
         public Mapping()
         {
             CreateMap<RoleModulePermission, ModulePermissionForUserRoleViewModel>()
-                .ForMember(x => x.Permission, options => options.MapFrom(prop => prop.ModulePermission.Permission));
+                .ForMember(x => x.Permission, options => options.MapFrom(prop => prop.ModulePermission.Permission))
+                .ForMember(x => x.RoleModule, options => options.MapFrom(prop => prop.ModulePermission.Module));
         }
     }
 }
 
 public class ModuleForUserRoleViewModel
 {
-    public string? ApplicationName { get; set; }
-    public string? Name { get; set; }
+    public string? ApplicationName { get; private set; }
+    public string? Name { get; private set; }
+    public MenuViewModel MenuDetail { get; private set; } = default!;
 
     public ModuleForUserRoleViewModel() { }
 
@@ -65,7 +99,8 @@ public class ModuleForUserRoleViewModel
         public Mapping()
         {
             CreateMap<Module, ModuleForUserRoleViewModel>()
-                .ForMember(x => x.ApplicationName, options => options.MapFrom(prop => prop.Application.Name));
+                .ForMember(x => x.ApplicationName, options => options.MapFrom(prop => prop.Application.Name))
+                .ForMember(x => x.MenuDetail, options => options.MapFrom(prop => prop.Menu));
         }
     }
 }

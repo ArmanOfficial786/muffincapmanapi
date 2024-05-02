@@ -70,6 +70,16 @@ public class User : IdentityUser<Guid>
         _branchUsers.Add(new BranchUser(this, branch));
     }
 
+    public void AddRole(Role role)
+    {
+        _userRoles.Add(new UserRole(role));
+    }
+
+    public void RemoveRole(Guid roleId)
+    {
+        _userRoles.Single(x => x.Id == roleId && x.ToDate == null).Terminate();
+    }
+
     public void Update(
         string userName,
         string firstName,
