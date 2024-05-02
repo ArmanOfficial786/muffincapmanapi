@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using AutoMapper.QueryableExtensions;
 
 namespace Security.Application.Queries.BranchRoleQueries.GetBranchRoleById;
 public class GetBranchRoleByIdQueryHandler : IRequestHandler<GetBranchRoleByIdQuery, Response<RoleViewModel>>
@@ -15,13 +14,10 @@ public class GetBranchRoleByIdQueryHandler : IRequestHandler<GetBranchRoleByIdQu
     {
         try
         {
-            await Task.Delay(0, cancellationToken);
             var branchRolesRepo = _unitOfWork.Repository<BranchRole>();
 
-            RoleViewModel? branchRole = branchRolesRepo
-                .GetAll(x => x.Id == request.id && x.ToDate == null, null, x => x.Role)
-                .ProjectTo<RoleViewModel>(_mapper.ConfigurationProvider)
-                .FirstOrDefault();
+            RoleViewModel? branchRole = await branchRolesRepo
+                .GetSingleOrDefaultAsync<RoleViewModel>(x => x.Id == request.id && x.ToDate == null, true, cancellationToken);
 
             if (branchRole == null)
             {

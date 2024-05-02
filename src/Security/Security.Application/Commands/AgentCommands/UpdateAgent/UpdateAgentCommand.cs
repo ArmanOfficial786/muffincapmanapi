@@ -1,6 +1,6 @@
 ﻿namespace Security.Application.Commands.AgentCommands.UpdateAgent;
 public record UpdateAgentCommand(
-    int Id,
+    Guid Id,
     string EngName,
     string NepName,
     string EngAddress,

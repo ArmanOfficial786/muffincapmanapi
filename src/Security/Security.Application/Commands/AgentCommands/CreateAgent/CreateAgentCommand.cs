@@ -7,5 +7,5 @@ public record CreateAgentCommand(
     string NepAddress,
     string Pan,
     string RegNo,
-    Guid? RoleId
+    Guid RoleId
 ) : IRequest<Response<AgentViewModel>>;

@@ -18,8 +18,7 @@ internal class GetAllAgentsQueryHandler : IRequestHandler<GetAllAgentsQuery, Res
         try
         {
             var repo = _unitOfWork.Repository<Agent>();
-            List<AgentViewModel> agents = repo.GetAll(x => x.ToDate == null).ProjectTo<AgentViewModel>(_mapper.ConfigurationProvider).ToList();
-            await Task.Delay(0, cancellationToken);
+            List<AgentViewModel> agents = await repo.GetListAsync<AgentViewModel>(x => x.ToDate == null, null, true, cancellationToken);
             return Response<List<AgentViewModel>>.SuccessResponse(agents);
         }
         catch (Exception ex)

@@ -48,9 +48,9 @@ public class BranchController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    public async Task<ActionResult<Response<string>>> DeleteBranch(int id)
+    public async Task<ActionResult<Response<string>>> DeleteBranch(Guid Id)
     {
-        DeleteBranchCommand command = new(id);
+        DeleteBranchCommand command = new(Id);
         return await _sender.Send(command);
     }
 }

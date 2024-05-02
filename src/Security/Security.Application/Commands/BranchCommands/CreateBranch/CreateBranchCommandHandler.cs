@@ -20,27 +20,20 @@ public class CreateBranchCommandHandler : IRequestHandler<CreateBranchCommand, R
             var agentRepo = _unitOfWork.Repository<Agent>();
             var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
 
-            Agent? agent = agentRepo.GetById(request.AgentId);
-            if (agent != null)
-            {
-                AgentRole? agentRole = default;
-                if (request.RoleId != null)
-                {
-                    agentRole = agentRoleRepo.GetById(request.RoleId);
-                    if (agentRole == null)
-                    {
-                        return Response<BranchViewModel>.FailureResponse(Errors.AgentRoleNotFoundForBranch);
-                    }
-                }
-                Branch branch = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, agent, false, agentRole);
-                branchRepo.Insert(branch);
-                await _unitOfWork.SaveChangesAsync(cancellationToken);
-                return Response<BranchViewModel>.SuccessResponse(_mapper.Map<BranchViewModel>(branch));
-            }
-            else
+            Agent? agent = await agentRepo.GetSingleOrDefaultAsync(x => x.Id == request.AgentId, true, cancellationToken);
+            if (agent == null)
             {
                 return Response<BranchViewModel>.FailureResponse(Errors.AgentNotFoundForBranch);
             }
+            AgentRole? agentRole = await agentRoleRepo.GetSingleOrDefaultAsync(x => x.Id == request.RoleId, true, cancellationToken);
+            if (agentRole == null)
+            {
+                return Response<BranchViewModel>.FailureResponse(Errors.RoleIsRequired);
+            }
+            Branch branch = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, agent, false, agentRole);
+            branchRepo.Insert(branch);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            return Response<BranchViewModel>.SuccessResponse(_mapper.Map<BranchViewModel>(branch));
         }
         catch (Exception ex)
         {

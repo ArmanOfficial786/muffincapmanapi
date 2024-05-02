@@ -25,3 +25,19 @@ public class CompanyViewModel
         }
     }
 }
+
+public class CompanyWithRolesViewModel
+{
+    public int Id { get; private set; }
+    public List<RoleListViewModel> RolesForAgent { get; private set; } = [];
+
+    public CompanyWithRolesViewModel() { }
+
+    public class Mapping : Profile
+    {
+        public Mapping()
+        {
+            CreateMap<Company, CompanyWithRolesViewModel>();
+        }
+    }
+}

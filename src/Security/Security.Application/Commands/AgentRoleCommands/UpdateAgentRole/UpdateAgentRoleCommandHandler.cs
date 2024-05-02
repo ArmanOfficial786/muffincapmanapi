@@ -45,7 +45,7 @@ public class UpdateAgentRoleCommandHandler : IRequestHandler<UpdateAgentRoleComm
                 }
             }
 
-            agentRole.Role.Update( request.Name, request.Desc);
+            agentRole.Role.Update(request.Name, request.Desc);
 
             agentRoleRepo.Update(agentRole);
             await _unitOfWork.SaveChangesAsync(cancellationToken);

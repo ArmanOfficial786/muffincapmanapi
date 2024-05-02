@@ -40,17 +40,17 @@ public class CompanyRoleController : ControllerBase
         return await _sender.Send(query);
     }
 
-    [HttpGet("{id}")]
-    public async Task<ActionResult<Response<RoleViewModel>>> GetCompanyRole(Guid id)
+    [HttpGet("{Id}")]
+    public async Task<ActionResult<Response<RoleViewModel>>> GetCompanyRole(Guid Id)
     {
-        GetCompanyRoleByIdQuery query = new(id);
+        GetCompanyRoleByIdQuery query = new(Id);
         return await _sender.Send(query);
     }
 
-    [HttpDelete("{id}")]
-    public async Task<ActionResult<Response<string>>> DeleteCompanyRole(Guid id)
+    [HttpDelete("{Id}")]
+    public async Task<ActionResult<Response<string>>> DeleteCompanyRole(Guid Id)
     {
-        DeleteCompanyRoleCommand query = new(id);
+        DeleteCompanyRoleCommand query = new(Id);
         return await _sender.Send(query);
     }
 }

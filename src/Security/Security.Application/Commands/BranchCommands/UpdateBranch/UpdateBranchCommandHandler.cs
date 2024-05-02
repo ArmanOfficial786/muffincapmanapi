@@ -19,31 +19,27 @@ public class UpdateBranchCommandHandler : IRequestHandler<UpdateBranchCommand, R
             var agentRepo = _unitOfWork.Repository<Agent>();
             var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
 
-            Branch? branch = await branchRepo.GetByIdAsync(request.Id);
+            Branch? branch = await branchRepo.GetSingleOrDefaultAsync(x => x.Id == request.Id, true, cancellationToken);
             if (branch == null)
             {
                 return Response<BranchViewModel>.FailureResponse(Errors.NotFound);
             }
-            Agent? agent = agentRepo.GetById(request.Agent);
-            if (agent != null)
-            {
-                AgentRole? agentRole = agentRoleRepo.GetById(request.AgentRole);
-                if (agentRole != null)
-                {
-                    branch.Update(request.EngName, request.NepName, request.EngAddress, request.NepAddress, agent, agentRole);
-
-                    await _unitOfWork.SaveChangesAsync(cancellationToken);
-                    return Response<BranchViewModel>.SuccessResponse(_mapper.Map<BranchViewModel>(branch));
-                }
-                else
-                {
-                    return Response<BranchViewModel>.FailureResponse(Errors.AgentRoleNotFoundForBranch);
-                }
-            }
-            else
+            Agent? agent = await agentRepo.GetSingleOrDefaultAsync(x => x.Id == request.Agent, true, cancellationToken);
+            if (agent == null)
             {
                 return Response<BranchViewModel>.FailureResponse(Errors.AgentNotFoundForBranch);
             }
+
+            AgentRole? agentRole = await agentRoleRepo.GetSingleOrDefaultAsync(x => x.Id == request.AgentRole, true, cancellationToken);
+            if (agentRole == null)
+            {
+                return Response<BranchViewModel>.FailureResponse(Errors.AgentRoleNotFoundForBranch);
+            }
+            branch.Update(request.EngName, request.NepName, request.EngAddress, request.NepAddress, agent, agentRole);
+
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            return Response<BranchViewModel>.SuccessResponse(_mapper.Map<BranchViewModel>(branch));
+
         }
         catch (Exception ex)
         {

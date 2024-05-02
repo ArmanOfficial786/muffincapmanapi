@@ -24,12 +24,10 @@ public class CreateCompanyRoleCommandHandler : IRequestHandler<CreateCompanyRole
             int? companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
 
             var companyRepo = _unitOfWork.Repository<Company>();
-            Company? company = companyRepo
+            Company company = companyRepo
                 .GetAll(x => x.Id == companyId, null, x => x.RolesForAgent)
-                .FirstOrDefault();
-
-            if (company == null)
-                throw new UnauthorizedAccessException();
+                .FirstOrDefault()
+                ?? throw new UnauthorizedAccessException();
 
             Role role = new(request.Name, request.Desc);
             if (request.RoleModulePermissions.Count > 0)

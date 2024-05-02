@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using System.Text.Json.Serialization;
+using AutoMapper;
 
 namespace Security.Application.ViewModels;
 public class RoleViewModel
@@ -16,17 +17,17 @@ public class RoleViewModel
         {
             CreateMap<Role, RoleViewModel>();
             CreateMap<CompanyRole, RoleViewModel>()
-                .ForMember(x => x.Name, vm => vm.MapFrom(prop => prop.Role.Name))
-                .ForMember(x => x.Desc, vm => vm.MapFrom(prop => prop.Role.Desc))
-                .ForMember(x => x.ModulePermissions, vm => vm.MapFrom(props => props.Role.RoleModulePermissions));
+                .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
+                .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc))
+                .ForMember(x => x.ModulePermissions, options => options.MapFrom(props => props.Role.RoleModulePermissions));
             CreateMap<AgentRole, RoleViewModel>()
-                .ForMember(x => x.Name, vm => vm.MapFrom(prop => prop.Role.Name))
-                .ForMember(x => x.Desc, vm => vm.MapFrom(prop => prop.Role.Desc))
-                .ForMember(x => x.ModulePermissions, vm => vm.MapFrom(props => props.Role.RoleModulePermissions));
+                .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
+                .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc))
+                .ForMember(x => x.ModulePermissions, options => options.MapFrom(props => props.Role.RoleModulePermissions));
             CreateMap<BranchRole, RoleViewModel>()
-                .ForMember(x => x.Name, vm => vm.MapFrom(prop => prop.Role.Name))
-                .ForMember(x => x.Desc, vm => vm.MapFrom(prop => prop.Role.Desc))
-                .ForMember(x => x.ModulePermissions, vm => vm.MapFrom(props => props.Role.RoleModulePermissions));
+                .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
+                .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc))
+                .ForMember(x => x.ModulePermissions, options => options.MapFrom(props => props.Role.RoleModulePermissions));
         }
     }
 }
@@ -36,6 +37,8 @@ public class RoleListViewModel
     public Guid Id { get; private set; }
     public string? Name { get; private set; }
     public string? Desc { get; private set; }
+    [JsonIgnore]
+    public DateOnly? ToDate { get; private set; }
 
     public class Mapping : Profile
     {
@@ -43,14 +46,14 @@ public class RoleListViewModel
         {
             CreateMap<Role, RoleListViewModel>();
             CreateMap<CompanyRole, RoleListViewModel>()
-                .ForMember(x => x.Name, vm => vm.MapFrom(prop => prop.Role.Name))
-                .ForMember(x => x.Desc, vm => vm.MapFrom(prop => prop.Role.Desc));
+                .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
+                .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc));
             CreateMap<AgentRole, RoleListViewModel>()
-                .ForMember(x => x.Name, vm => vm.MapFrom(prop => prop.Role.Name))
-                .ForMember(x => x.Desc, vm => vm.MapFrom(prop => prop.Role.Desc));
+                .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
+                .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc));
             CreateMap<BranchRole, RoleListViewModel>()
-                .ForMember(x => x.Name, vm => vm.MapFrom(prop => prop.Role.Name))
-                .ForMember(x => x.Desc, vm => vm.MapFrom(prop => prop.Role.Desc));
+                .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
+                .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc));
         }
     }
 }

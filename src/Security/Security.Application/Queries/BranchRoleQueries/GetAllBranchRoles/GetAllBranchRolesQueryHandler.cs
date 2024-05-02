@@ -22,17 +22,11 @@ public class GetAllBranchRolesQueryHandler : IRequestHandler<GetAllBranchRolesQu
             var branchRepo = _unitOfWork.Repository<Branch>();
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
 
-            Branch branch = branchRepo
+            BranchWithRolesViewModel branch = branchRepo
                 .GetAll(x => x.Id == branchId, null, x => x.RolesForUser)
+                .ProjectTo<BranchWithRolesViewModel>(_mapper.ConfigurationProvider)
                 .Single();
-
-            var roles = branch.RolesForUser.ToList();
-
-            for (int i = 0; i < roles.Count; i++)
-            {
-                roles[i] = branchRoleRepo.GetAll(x => x.Id == roles[i].Id && x.ToDate == null, null, x => x.Role).Single();
-            }
-            return Response<List<RoleListViewModel>>.SuccessResponse(_mapper.Map<List<RoleListViewModel>>(roles));
+            return Response<List<RoleListViewModel>>.SuccessResponse(branch.RolesForUser.Where(x => x.ToDate == null).ToList());
         }
         catch (Exception ex)
         {

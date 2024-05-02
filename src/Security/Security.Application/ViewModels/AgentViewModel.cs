@@ -22,3 +22,19 @@ public class AgentViewModel
         }
     }
 }
+
+public class AgentWithRolesViewModel
+{
+    public Guid Id { get; private set; }
+    public List<RoleListViewModel> RolesForBranch { get; private set; } = [];
+
+    public AgentWithRolesViewModel() { }
+
+    public class Mapping : Profile
+    {
+        public Mapping()
+        {
+            CreateMap<Agent, AgentWithRolesViewModel>();
+        }
+    }
+}

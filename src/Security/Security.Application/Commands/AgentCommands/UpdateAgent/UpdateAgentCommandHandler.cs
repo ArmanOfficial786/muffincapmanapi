@@ -18,7 +18,7 @@ public class UpdateAgentCommandHandler : IRequestHandler<UpdateAgentCommand, Res
         {
             var repo = _unitOfWork.Repository<Agent>();
 
-            Agent? agent = await repo.GetByIdAsync(request.Id);
+            Agent? agent = await repo.GetSingleOrDefaultAsync(x => x.Id == request.Id, true, cancellationToken);
 
             if (agent == null)
             {

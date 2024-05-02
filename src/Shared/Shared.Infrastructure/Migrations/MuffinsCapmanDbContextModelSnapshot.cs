@@ -1499,7 +1499,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(20)")
                         .HasColumnName("reg_no");
 
-                    b.Property<Guid?>("RoleId")
+                    b.Property<Guid>("RoleId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("role_id");
 
@@ -1828,26 +1828,22 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("EngAddress")
                         .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)")
+                        .HasColumnType("nvarchar(max)")
                         .HasColumnName("eng_address");
 
                     b.Property<string>("EngName")
                         .IsRequired()
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)")
+                        .HasColumnType("nvarchar(max)")
                         .HasColumnName("eng_name");
 
                     b.Property<string>("NepAddress")
                         .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)")
+                        .HasColumnType("nvarchar(max)")
                         .HasColumnName("nep_address");
 
                     b.Property<string>("NepName")
                         .IsRequired()
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)")
+                        .HasColumnType("nvarchar(max)")
                         .HasColumnName("nep_name");
 
                     b.Property<string>("Pan")
@@ -1857,20 +1853,17 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Phone1")
                         .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)")
+                        .HasColumnType("nvarchar(max)")
                         .HasColumnName("phone1");
 
                     b.Property<string>("Phone2")
                         .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)")
+                        .HasColumnType("nvarchar(max)")
                         .HasColumnName("phone2");
 
                     b.Property<string>("RegNo")
                         .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)")
+                        .HasColumnType("nvarchar(max)")
                         .HasColumnName("reg_no");
 
                     b.Property<string>("Url")
@@ -5184,6 +5177,7 @@ namespace Shared.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
                         .HasConstraintName("fk_agents_company_role_role_id");
 
                     b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
@@ -5306,7 +5300,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_branch_users_branches_branch_id");
 
                     b.HasOne("Security.Domain.Entities.User", "User")
-                        .WithMany("BranchUsers")
+                        .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -5380,7 +5374,7 @@ namespace Shared.Infrastructure.Migrations
             modelBuilder.Entity("Security.Domain.Entities.Module", b =>
                 {
                     b.HasOne("Security.Domain.Entities.Application", "Application")
-                        .WithMany("Modules")
+                        .WithMany()
                         .HasForeignKey("ApplicationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -5620,11 +5614,6 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("RolesForBranch");
                 });
 
-            modelBuilder.Entity("Security.Domain.Entities.Application", b =>
-                {
-                    b.Navigation("Modules");
-                });
-
             modelBuilder.Entity("Security.Domain.Entities.Branch", b =>
                 {
                     b.Navigation("RolesForUser");
@@ -5654,8 +5643,6 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Security.Domain.Entities.User", b =>
                 {
-                    b.Navigation("BranchUsers");
-
                     b.Navigation("UserModulePermissions");
 
                     b.Navigation("UserRoles");

@@ -12,14 +12,14 @@ public class DeleteBranchRoleCommandHandler : IRequestHandler<DeleteBranchRoleCo
         try
         {
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
-            BranchRole? role = await branchRoleRepo.GetByIdAsync(request.id);
-            if (role != null)
+            BranchRole? role = await branchRoleRepo.GetSingleOrDefaultAsync(x => x.Id == request.id, true, cancellationToken);
+            if (role == null)
             {
-                role.Terminate();
-                await _unitOfWork.SaveChangesAsync(cancellationToken);
-                return Response<string>.SuccessResponse("Successfully Deleted");
+                return Response<string>.FailureResponse(Errors.NotFound);
             }
-            return Response<string>.FailureResponse(Errors.NotFound);
+            role.Terminate();
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            return Response<string>.SuccessResponse("Successfully Deleted");
         }
         catch (Exception ex)
         {

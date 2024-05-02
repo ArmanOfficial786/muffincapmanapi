@@ -23,34 +23,11 @@ public class GetAllAgentRolesQueryHandler : IRequestHandler<GetAllAgentRolesQuer
             var agentRepo = _unitOfWork.Repository<Agent>();
             var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
 
-            Agent agent = agentRepo
+            AgentWithRolesViewModel agent = agentRepo
                 .GetAll(x => x.Id == agentId, null, x => x.RolesForBranch)
+                .ProjectTo<AgentWithRolesViewModel>(_mapper.ConfigurationProvider)
                 .Single();
-
-            var roles = agent.RolesForBranch.ToList();
-
-            for (int i = 0; i < roles.Count; i++)
-            {
-                roles[i] = agentRoleRepo.GetAll(x => x.Id == roles[i].Id && x.ToDate == null, null, x => x.Role).Single();
-            }
-
-            //var gg = agent.RolesForBranch.AsQueryable();
-            //var hh = gg.ProjectTo<RoleListViewModel>(_mapper.ConfigurationProvider);
-            //var ii = hh.ToList();
-
-            //List<RoleListViewModel> agentRoles = agentRepo
-            //    .GetAll(x => x.Id == agentId, null, x => x.RolesForBranch)
-            //    .Single()
-            //    .RolesForBranch
-            //    .AsQueryable()
-            //    .ProjectTo<RoleListViewModel>(_mapper.ConfigurationProvider)
-            //    .ToList();
-
-            //agentRolesRepo
-            //.GetAll()
-            //.ProjectTo<RoleListViewModel>(_mapper.ConfigurationProvider)
-            //.ToList();
-            return Response<List<RoleListViewModel>>.SuccessResponse(_mapper.Map<List<RoleListViewModel>>(roles));
+            return Response<List<RoleListViewModel>>.SuccessResponse(agent.RolesForBranch.Where(x => x.ToDate == null).ToList());
         }
         catch (Exception ex)
         {

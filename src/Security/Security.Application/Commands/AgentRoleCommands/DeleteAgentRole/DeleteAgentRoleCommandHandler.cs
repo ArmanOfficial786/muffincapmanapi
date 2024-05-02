@@ -18,7 +18,7 @@ public class DeleteAgentRoleCommandHandler : IRequestHandler<DeleteAgentRoleComm
             }
 
             agentRole.Terminate();
-            agentRoleRepo.Update(agentRole);
+
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<string>.SuccessResponse("Successfully Deleted");
         }

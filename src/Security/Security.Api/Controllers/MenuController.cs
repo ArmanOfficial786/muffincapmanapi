@@ -1,40 +1,25 @@
-﻿namespace Security.Api.Controllers;
+﻿using MediatR;
+using Security.Application.Queries.MenuQueries.GetMenuForUser;
+using Security.Application.ViewModels;
+using Shared.Domain.DTOs;
+
+namespace Security.Api.Controllers;
 [ApiController]
 [Route("security/[controller]")]
 [Authorize]
 public class MenuController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-    };
-
-
-    public MenuController()
+    private readonly ISender _sender;
+    public MenuController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpGet]
-    public IEnumerable<string> Get()
+    public async Task<ActionResult<Response<List<MenuViewModel>>>> GetMenus()
     {
-        return s;
-    }
-
-    [HttpPost]
-    public IEnumerable<string> save()
-    {
-        return s;
-    }
-
-    [HttpPut]
-    public IEnumerable<string> Update()
-    {
-        return s;
-    }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
-    {
-        return s;
+        GetMenuForUserQuery query = new();
+        return await _sender.Send(query);
     }
 }
 

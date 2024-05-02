@@ -21,38 +21,32 @@ public class CreateBranchRoleCommandHandler : IRequestHandler<CreateBranchRoleCo
     {
         try
         {
-            Guid? branchId = _currentUserService.BranchId;
-            if (branchId != null)
+            Guid? branchId = _currentUserService.BranchId ?? throw new UnauthorizedAccessException();
+            var branchRepo = _unitOfWork.Repository<Branch>();
+            Branch branch = branchRepo
+                .GetAll(x => x.Id == branchId, null, x => x.RolesForUser)
+                .FirstOrDefault()
+                ?? throw new UnauthorizedAccessException();
+
+            Role role = new(request.Name, request.Desc);
+            if (request.RoleModulePermissions.Count > 0)
             {
-                var branchRepo = _unitOfWork.Repository<Branch>();
-                Branch? branch = branchRepo.GetAll(x => x.Id == branchId, null, x => x.RolesForUser).FirstOrDefault();
-
-                if (branch != null)
+                var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
+                IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
+                    .GetAll(e => request.RoleModulePermissions.Contains(e.Id));
+                foreach (ModulePermission permission in modulePermissions)
                 {
-                    Role role = new(request.Name, request.Desc);
-                    if (request.RoleModulePermissions.Count > 0)
-                    {
-                        var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
-                        IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
-                            .GetAll(e => request.RoleModulePermissions.Contains(e.Id));
-                        foreach (ModulePermission permission in modulePermissions)
-                        {
-                            role.AddRoleModulePermission(permission);
-                        }
-                    }
-                    BranchRole branchRole = new(role);
-
-                    var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
-                    branchRoleRepo.Insert(branchRole);
-
-                    branch.AddBranchRole(branchRole);
-                    branchRepo.Update(branch);
-                    await _unitOfWork.SaveChangesAsync(cancellationToken);
-
-                    return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(branchRole));
+                    role.AddRoleModulePermission(permission);
                 }
             }
-            return Response<RoleViewModel>.FailureResponse(Errors.NotFound);
+            BranchRole branchRole = new(role);
+
+            var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
+
+            branch.AddBranchRole(branchRole);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(branchRole));
         }
         catch (Exception ex)
         {

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
 
 namespace Security.Application.Queries.CompanyRoleQueries.GetAllCompanyRoles;
 public class GetAllCompanyRolesQueryHandler : IRequestHandler<GetAllCompanyRolesQuery, Response<List<RoleListViewModel>>>
@@ -21,17 +22,11 @@ public class GetAllCompanyRolesQueryHandler : IRequestHandler<GetAllCompanyRoles
             var companyRepo = _unitOfWork.Repository<Company>();
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
 
-            Company company = companyRepo
+            CompanyWithRolesViewModel company = companyRepo
                 .GetAll(x => x.Id == companyId, null, x => x.RolesForAgent)
+                .ProjectTo<CompanyWithRolesViewModel>(_mapper.ConfigurationProvider)
                 .Single();
-
-            var roles = company.RolesForAgent.ToList();
-
-            for (int i = 0; i < roles.Count; i++)
-            {
-                roles[i] = companyRoleRepo.GetAll(x => x.Id == roles[i].Id && x.ToDate == null, null, x => x.Role).Single();
-            }
-            return Response<List<RoleListViewModel>>.SuccessResponse(_mapper.Map<List<RoleListViewModel>>(roles));
+            return Response<List<RoleListViewModel>>.SuccessResponse(company.RolesForAgent.Where(x => x.ToDate == null).ToList());
         }
         catch (Exception ex)
         {

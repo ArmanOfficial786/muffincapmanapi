@@ -9,5 +9,6 @@ public class CreateAgentCommandValidator : AbstractValidator<CreateAgentCommand>
         RuleFor(x => x.EngAddress).NotEmpty().MaximumLength(500);
         RuleFor(x => x.Pan).NotEmpty().Length(9, 9);
         RuleFor(x => x.RegNo).NotEmpty().MaximumLength(20);
+        RuleFor(x => x.RoleId).NotEmpty();
     }
 }

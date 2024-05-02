@@ -18,19 +18,19 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
     {
         try
         {
+            int companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
+            var companyRepo = _unitOfWork.Repository<Company>();
+            Company company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, true, cancellationToken))!;
+
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
-            CompanyRole? role = default;
-            if (request.RoleId != null)
+            CompanyRole? role = await companyRoleRepo.GetByIdAsync(request.RoleId);
+            if (role == null)
             {
-                role = (await companyRoleRepo.GetByIdAsync(request.RoleId));
-                if (role == null)
-                {
-                    return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
-                }
+                return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
             }
+
             Agent agent = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, false, role);
-            var repo = _unitOfWork.Repository<Agent>();
-            repo.Insert(agent);
+            company.AddAgent(agent);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             AgentViewModel createdAgent = _mapper.Map<AgentViewModel>(agent);
             return Response<AgentViewModel>.SuccessResponse(createdAgent);

@@ -7,6 +7,7 @@ public class CreateBranchCommandValidator : AbstractValidator<CreateBranchComman
         RuleFor(x => x.NepName).NotEmpty().MaximumLength(256);
         RuleFor(x => x.EngAddress).NotEmpty().MaximumLength(500);
         RuleFor(x => x.NepAddress).NotEmpty().MaximumLength(500);
-        RuleFor(x => x.AgentId).NotNull();
+        RuleFor(x => x.AgentId).NotEmpty();
+        RuleFor(x => x.RoleId).NotEmpty();
     }
 }

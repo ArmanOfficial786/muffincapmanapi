@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using AutoMapper.QueryableExtensions;
 
 namespace Security.Application.Queries.CompanyRoleQueries.GetCompanyRoleById;
 public class GetCompanyRoleByIdQueryHandler : IRequestHandler<GetCompanyRoleByIdQuery, Response<RoleViewModel>>
@@ -15,13 +14,10 @@ public class GetCompanyRoleByIdQueryHandler : IRequestHandler<GetCompanyRoleById
     {
         try
         {
-            await Task.Delay(0, cancellationToken);
             var companyRolesRepo = _unitOfWork.Repository<CompanyRole>();
 
-            RoleViewModel? companyRole = companyRolesRepo
-                .GetAll(x => x.Id == request.id && x.ToDate == null, null, x => x.Role)
-                .ProjectTo<RoleViewModel>(_mapper.ConfigurationProvider)
-                .FirstOrDefault();
+            RoleViewModel? companyRole = await companyRolesRepo
+                .GetSingleOrDefaultAsync<RoleViewModel>(x => x.Id == request.id && x.ToDate == null, true, cancellationToken);
 
             if (companyRole == null)
             {

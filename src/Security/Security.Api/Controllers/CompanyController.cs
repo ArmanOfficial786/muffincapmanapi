@@ -21,7 +21,5 @@ public class CompanyController : ControllerBase
     {
         return await _sender.Send(command);
     }
-
-
 }
 

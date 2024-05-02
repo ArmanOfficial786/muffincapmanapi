@@ -13,13 +13,13 @@ public class DeleteCompanyRoleCommandHandler : IRequestHandler<DeleteCompanyRole
         {
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
             CompanyRole? role = await companyRoleRepo.GetByIdAsync(request.id);
-            if (role != null)
+            if (role == null)
             {
-                role.Terminate();
-                await _unitOfWork.SaveChangesAsync(cancellationToken);
-                return Response<string>.SuccessResponse("Successfully Deleted");
+                return Response<string>.FailureResponse(Errors.NotFound);
             }
-            return Response<string>.FailureResponse(Errors.NotFound);
+            role.Terminate();
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            return Response<string>.SuccessResponse("Successfully Deleted");
         }
         catch (Exception ex)
         {

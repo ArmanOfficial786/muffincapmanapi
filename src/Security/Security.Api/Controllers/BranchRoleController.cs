@@ -35,10 +35,10 @@ public class BranchRoleController : ControllerBase
         return await _sender.Send(query);
     }
 
-    [HttpGet("{id}")]
-    public async Task<ActionResult<Response<RoleViewModel>>> GetBranchRole([FromRoute] Guid id)
+    [HttpGet("{Id}")]
+    public async Task<ActionResult<Response<RoleViewModel>>> GetBranchRole([FromRoute] Guid Id)
     {
-        GetBranchRoleByIdQuery query = new(id);
+        GetBranchRoleByIdQuery query = new(Id);
         return await _sender.Send(query);
     }
 
@@ -48,10 +48,10 @@ public class BranchRoleController : ControllerBase
         return await _sender.Send(command);
     }
 
-    [HttpDelete("{id}")]
-    public async Task<ActionResult<Response<string>>> DeleteBranchRole([FromRoute] Guid id)
+    [HttpDelete("{Id}")]
+    public async Task<ActionResult<Response<string>>> DeleteBranchRole([FromRoute] Guid Id)
     {
-        DeleteBranchRoleCommand query = new(id);
+        DeleteBranchRoleCommand query = new(Id);
         return await _sender.Send(query);
     }
 }
