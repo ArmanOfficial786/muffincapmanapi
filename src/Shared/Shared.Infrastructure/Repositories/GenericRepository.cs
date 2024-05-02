@@ -117,7 +117,7 @@ public class GenericRepository<T> : IRepository<T> where T : class
     /// <remarks>This method default no-tracking query.</remarks>
     public async Task<List<TResult>> GetListAsync<TResult>(
         Expression<Func<T, bool>> predicate,
-        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
+        Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
         bool disableTracking = true,
         CancellationToken cancellationToken = default
     )
@@ -145,7 +145,7 @@ public class GenericRepository<T> : IRepository<T> where T : class
 
     public async Task<List<T>> GetListAsync(
         Expression<Func<T, bool>> predicate,
-        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy,
+        Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
         bool disableTracking = true,
         CancellationToken cancellationToken = default
     )
