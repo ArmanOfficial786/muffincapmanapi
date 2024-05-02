@@ -1,5 +1,7 @@
-﻿namespace Onboarding.Application.Queries.Institution.GetInstitutionContact;
-public class GetDirtyInstitutionContactQueryHandler:IRequestHandler<GetDirtyInstitutionContactQuery, Response<List<InstitutionContactViewModel>>>
+﻿using Shared.Application.ViewModel.CommandViewModels;
+
+namespace Onboarding.Application.Queries.Institution.GetInstitutionContact;
+public class GetDirtyInstitutionContactQueryHandler:IRequestHandler<GetDirtyInstitutionContactQuery, Response<List<ContactViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -8,18 +10,18 @@ public class GetDirtyInstitutionContactQueryHandler:IRequestHandler<GetDirtyInst
         _unitOfWork = unitOfWork;
         _mapper = mapper;
     }
-    public async Task<Response<List<InstitutionContactViewModel>>> Handle(GetDirtyInstitutionContactQuery request, CancellationToken cancellationToken)
+    public async Task<Response<List<ContactViewModel>>> Handle(GetDirtyInstitutionContactQuery request, CancellationToken cancellationToken)
     {
         try
         {
             var repo = _unitOfWork.Repository<DirtyInstitutionContact>();
-            var resp = repo.GetAll().ProjectTo<InstitutionContactViewModel>(_mapper.ConfigurationProvider).ToList();
+            var resp = repo.GetAll().ProjectTo<ContactViewModel>(_mapper.ConfigurationProvider).ToList();
             await Task.Delay(0, cancellationToken);
-            return Response<List<InstitutionContactViewModel>>.SuccessResponse(resp);
+            return Response<List<ContactViewModel>>.SuccessResponse(resp);
         }
         catch (Exception ex)
         {
-            return Response<List<InstitutionContactViewModel>>.FailureResponse(Errors.Exception(ex));
+            return Response<List<ContactViewModel>>.FailureResponse(Errors.Exception(ex));
         }
 
 

@@ -12,8 +12,9 @@ public class GetOccupationTypeQueryHandler : IRequestHandler<GetOccupationTypeQu
     public async Task<Response<List<LookupViewModel>>> Handle(GetOccupationTypeQuery request, CancellationToken cancellation)
     {
         var repo = _unitOfWork.Repository<OccupationType>();
-        var relationTypes = await repo.GetAll()
-            .ProjectTo<LookupViewModel>(_mapper.ConfigurationProvider).ToListAsync();
+        var relationTypes =repo.GetAll()
+            .ProjectTo<LookupViewModel>(_mapper.ConfigurationProvider).ToList();
+        await Task.Delay(0, cancellation);
         if (relationTypes.Count == 0)
             return Response<List<LookupViewModel>>.FailureResponse(Errors.NotFound);
         else

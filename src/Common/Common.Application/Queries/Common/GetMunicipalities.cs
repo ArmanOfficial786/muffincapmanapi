@@ -14,7 +14,7 @@ public class GetMunicipalitiesHandler : IRequestHandler<GetMunicipalityQuery, Li
     public async Task<List<MunicipalityViewModel>> Handle(GetMunicipalityQuery request, CancellationToken cancellationToken)
     {
         var repo = _unitOfWork.Repository<Municipality>();
-        return await repo.GetAll().ProjectTo<MunicipalityViewModel>(_mapper.ConfigurationProvider).ToListAsync();
-
+        await Task.Delay(0, cancellationToken);
+        return repo.GetAll().ProjectTo<MunicipalityViewModel>(_mapper.ConfigurationProvider).ToList();
     }
 }

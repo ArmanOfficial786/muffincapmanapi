@@ -36,13 +36,7 @@ public class DirtyPerson : BasePerson
         string? boid
     ) : base(firstName, middleName, lastName, gender, dob, photo, boid)
     {
-    }
-
-    public void AddContact(DirtyPersonContact contact)
-    {
-        _contacts.Add(contact);
-    }
-
+    }      
     public void AddAddress(
         AddressType addressType,
         Country country,
@@ -59,13 +53,25 @@ public class DirtyPerson : BasePerson
         _addresses.Add(address);
     }
 
-    public void AddOccupation(DirtyPersonOccupation Occupations)
+    public void AddOccupation(DirtyPersonOccupation Occupation)
     {
-        _occupation.Add(Occupations);
+        _occupation.Add(Occupation);
     }
 
-    public void RemoveOccupation(DirtyPersonOccupation Occupations)
+    public void RemoveOccupation(DirtyPersonOccupation Occupation)
     {
-        _occupation.Remove(Occupations);
+        _occupation.Remove(Occupation);
+    }
+    public void AddContact(DirtyPersonContact contact)
+    {
+        _contacts.Add(contact);
+    }
+    public void AddDocument(DirtyPersonDocument document)
+    {
+        _document.Add(document);
+    }
+    public void AddAddresses(DirtyPersonAddress address)
+    {
+        _addresses.Add(address);
     }
 }

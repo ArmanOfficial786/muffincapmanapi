@@ -1,18 +1,18 @@
-﻿namespace Shared.Application.ViewModel.PersonViewModels;
+﻿namespace Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
 public record PersonViewModel
-{ 
-    public string FirstName { get; init; } 
-    public string MiddleName { get; init; } 
+{
+    public string FirstName { get; init; }
+    public string MiddleName { get; init; }
     public string LastName { get; init; }
     public Gender Gender { get; init; }
     public DateOnly Dob { get; init; }
-    public string Photo { get; init; } 
+    public string Photo { get; init; }
     public string Boid { get; init; }
 
-    public List<PersonAddressViewModel> Addresses { get; init; }=new List<PersonAddressViewModel>();
-    public List<PersonContactViewModel> ContactInfos { get; init; }=new List<PersonContactViewModel>();
-    public List<PersonDocumentViewModel> Documents { get; init; }=new List<PersonDocumentViewModel>();
-    public List<PersonRelativeViewModel> Relatives { get; init; } = new List<PersonRelativeViewModel>();
+    public List<AddressViewModel> Addresses { get; init; } = new List<AddressViewModel>();
+    public List<ContactViewModel> ContactInfos { get; init; } = new List<ContactViewModel>();
+    public List<PersonDocumentViewModel> Documents { get; init; } = new List<PersonDocumentViewModel>();
+    public List<RelativePersonViewModel> Relatives { get; init; } = new List<RelativePersonViewModel>();
     public List<PersonOccupationViewModel> Occupations { get; init; } = new List<PersonOccupationViewModel>();
 
     public PersonViewModel(string firstName,
@@ -23,7 +23,7 @@ public record PersonViewModel
         string photo,
         string boid)
     {
-           
+
         FirstName = firstName;
         MiddleName = middleName;
         LastName = lastName;

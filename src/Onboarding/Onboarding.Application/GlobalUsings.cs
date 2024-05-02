@@ -7,12 +7,11 @@ global using Onboarding.Domain.Entities.InstitutionEntities;
 global using FluentValidation;
 global using Shared.Domain.Constants;
 global using Shared.Domain.Enums;
-global using System.Text.Json.Serialization; 
-global using Shared.Application.ViewModel.InstitutionViewModels;
-global using Onboarding.Domain.Entities.PersonEntities;
-global using Shared.Application.ViewModel;
-global using Shared.Application.ViewModel.PersonViewModels;
-
+global using System.Text.Json.Serialization;  
+global using Onboarding.Domain.Entities.PersonEntities; 
+global using Shared.Application.ViewModel.CommandViewModels;
+global using Shared.Application.ViewModel.CommandViewModels.InstitutionViewModels;
+global using Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
 
 
 

@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentType;
+﻿using System.Threading;
+
+namespace Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentType;
 
 
 public class GetDocumentTypesQueryHandler : IRequestHandler<GetDocumentTypesQuery, Response<List<LookupViewModel>>>
@@ -14,12 +16,11 @@ public class GetDocumentTypesQueryHandler : IRequestHandler<GetDocumentTypesQuer
     public async Task<Response<List<LookupViewModel>>> Handle(GetDocumentTypesQuery request, CancellationToken cancellationToken)
     {
         var repo = _unitOfWork.Repository<DocumentType>();
-        var documentTypes = await repo.GetAll()
-            .ProjectTo<LookupViewModel>(_mapper.ConfigurationProvider).ToListAsync();
-
+        var documentTypes =  repo.GetAll().ProjectTo<LookupViewModel>(_mapper.ConfigurationProvider).ToList();
+        await Task.Delay(0, cancellationToken);
         if (documentTypes.Count == 0)
             return Response<List<LookupViewModel>>.FailureResponse(Errors.NotFound);
         else
             return Response<List<LookupViewModel>>.SuccessResponse(documentTypes);
     }
-}
+} 

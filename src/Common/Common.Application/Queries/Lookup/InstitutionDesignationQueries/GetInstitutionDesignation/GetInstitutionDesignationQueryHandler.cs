@@ -12,8 +12,9 @@ public class GetInstitutionDesignationQueryHandler : IRequestHandler<GetInstitut
     public async Task<Response<List<InstitutionDesignationViewModel>>> Handle(GetInstitutionDesignationQuery request, CancellationToken cancellation)
     {
         var repo = _unitOfWork.Repository<InstitutionDesignation>();
-        var resp = await repo.GetAll()
-            .ProjectTo<InstitutionDesignationViewModel>(_mapper.ConfigurationProvider).ToListAsync();
+        var resp =  repo.GetAll()
+            .ProjectTo<InstitutionDesignationViewModel>(_mapper.ConfigurationProvider).ToList();
+        await Task.Delay(0, cancellation);
 
         if (resp.Count == 0)
             return Response<List<InstitutionDesignationViewModel>>.FailureResponse(Errors.NotFound);

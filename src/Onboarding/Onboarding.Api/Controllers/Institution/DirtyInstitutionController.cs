@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Api.Controllers.Institution;
+﻿using Shared.Application.ViewModel.CommandViewModels.InstitutionViewModels;
+
+namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
 [Route("onboarding/[controller]")] 

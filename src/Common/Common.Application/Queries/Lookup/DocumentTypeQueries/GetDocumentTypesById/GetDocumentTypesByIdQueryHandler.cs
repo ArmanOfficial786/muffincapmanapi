@@ -13,8 +13,7 @@ public class GetDocumentTypesByIdQueryHandler : IRequestHandler<GetDocumentTypes
     public async Task<Response<List<LookupViewModel>>> Handle(GetDocumentTypesByIdQuery request, CancellationToken cancellation)
     {
         var repo = _unitOfWork.Repository<DocumentType>();
-        var documentTypes = await repo.GetAll(x => x.Id == request.id)
-            .ProjectTo<LookupViewModel>(_mapper.ConfigurationProvider).ToListAsync();
+        var documentTypes = await repo.GetListAsync<LookupViewModel>(x => x.Id == request.id);
         if (documentTypes.Count == 0)
             return Response<List<LookupViewModel>>.FailureResponse(Errors.NotFound);
         else

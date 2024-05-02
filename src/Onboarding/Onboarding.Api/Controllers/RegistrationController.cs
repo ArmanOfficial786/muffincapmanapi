@@ -1,5 +1,5 @@
 ﻿using Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
-using Shared.Application.ViewModel;
+using Shared.Application.ViewModel.CommandViewModels;
 
 namespace Onboarding.Api.Controllers;
 

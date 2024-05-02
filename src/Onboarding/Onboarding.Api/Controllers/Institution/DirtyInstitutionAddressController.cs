@@ -1,9 +1,4 @@
-﻿using MediatR;
-using Onboarding.Application.Commands.Institution.DirtyInstitutionAddressCommands.CreateDirtyInstitution;
-using Shared.Application.ViewModel.InstitutionViewModels;
-using Shared.Domain.DTOs;
-
-namespace Onboarding.Api.Controllers.Institution;
+﻿namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
 [Route("onboarding/[controller]")] 
@@ -27,11 +22,6 @@ public class DirtyInstitutionAddressController : ControllerBase
         return s;
     }
 
-    [HttpPost]
-    public async  Task<ActionResult<Response<InstitutionAddressViewModel>>> save([FromBody] CreateDirtyInstitutionAddressCommand request)
-    {
-        return await _sender.Send(request);
-    }
 
     [HttpPut]
     public IEnumerable<string> Update()

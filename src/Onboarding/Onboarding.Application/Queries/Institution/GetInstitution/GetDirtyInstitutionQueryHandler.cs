@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application.Queries.Institution.GetInstitution;
+﻿using Shared.Application.ViewModel.CommandViewModels.InstitutionViewModels;
+
+namespace Onboarding.Application.Queries.Institution.GetInstitution;
 public class GetDirtyInstitutionQueryHandler:IRequestHandler<GetDirtyInstitutionQuery, Response<List<InstitutionViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;

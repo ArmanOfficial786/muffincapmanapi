@@ -1,4 +1,5 @@
 ﻿using Onboarding.Domain.Entities;
+using Shared.Application.ViewModel.CommandViewModels;
 
 namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
 public class CreateUserRegistrationCommandHandler:IRequestHandler<CreateUserRegistrationCommand, Response<UserRegistrationViewModel>>
@@ -17,7 +18,7 @@ public class CreateUserRegistrationCommandHandler:IRequestHandler<CreateUserRegi
         try
         {
             var userRepo = _unitOfWork.Repository<UserRegistration>();
-            var existingUser =userRepo.GetById(request.Boid);
+            var existingUser =userRepo.GetById(request.Boid ?? "");
             if (existingUser != null)
             {
                 //check verification status
