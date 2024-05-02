@@ -1,7 +1,7 @@
 ﻿
 
 namespace OpenEnd.Domain.Entities.SIPEntities;
-public class CustomerSIP:BaseDatedEntity
+public class CustomerSIP:AuditableEntity
 {
     public SchemeCustomer SchemeCustomer {  get; private set; }
     public string RegistrationNumber { get; private set; }
