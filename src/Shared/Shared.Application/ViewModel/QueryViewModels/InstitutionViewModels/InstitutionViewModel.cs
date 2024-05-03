@@ -6,8 +6,8 @@ public record InstitutionViewModel
     public string Boid { get; init; }
     public string TelNo { get; init; }
     public string Pan { get; init; }
-    public List<AddressViewModel> institutionAddresses { get; init; } = new List<AddressViewModel>();
-    public List<ContactViewModel> InstitutionContacts { get; init; } = new List<ContactViewModel>();
+    public List<AddressQueryViewModel> institutionAddresses { get; init; } = new List<AddressQueryViewModel>();
+    public List<ContactQueryViewModel> InstitutionContacts { get; init; } = new List<ContactQueryViewModel>();
     public List<InstitutionContactPersonViewModel> InstitutionContactPersons { get; init; } = new List<InstitutionContactPersonViewModel>();
     public List<InstitutionDocumentViewModel> InstitutionDocuments { get; init; } = new List<InstitutionDocumentViewModel>();
 

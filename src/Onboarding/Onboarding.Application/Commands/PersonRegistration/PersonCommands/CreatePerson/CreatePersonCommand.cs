@@ -1,19 +1,19 @@
-﻿namespace Onboarding.Application.Commands.PersonRegistration.CreatePerson;
-public record CreatePersonCommand:IRequest<Response<PersonViewModel>>
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonCommands.CreatePerson;
+public record CreatePersonCommand : IRequest<Response<PersonViewModel>>
 {
     public string FirstName { get; set; }
     public string MiddleName { get; set; }
     public string LastName { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public Gender Gender { get; set; }
-   public DateOnly Dob { get; set; }
+    public DateOnly Dob { get; set; }
     public string Photo { get; set; }
     public string Boid { get; set; }
 
     public CreatePersonCommand(string firstName,
         string middleName,
         string lastName,
-        Gender gender, 
+        Gender gender,
         DateOnly dob,
         string photo,
         string boid)

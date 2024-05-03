@@ -1,5 +1,5 @@
 ﻿namespace Shared.Application.ViewModel.QueryViewModels;
-public record UserRegistrationViewModel
+public record UserRegistrationQueryViewModel
 {
     public Guid Id { get; init; }
     public long SubmissionNo { get; init; } 
@@ -15,7 +15,7 @@ public record UserRegistrationViewModel
 
     public  PersonViewModel? Person { get; init; }
 
-    public UserRegistrationViewModel(Guid id, long submissionNo, string boid, OtpType otpType, string otpContact, 
+    public UserRegistrationQueryViewModel(Guid id, long submissionNo, string boid, OtpType otpType, string otpContact, 
         int referrerTypeId, Status status, InstitutionViewModel? institution, PersonViewModel? person)
     {
         Id = id;
@@ -33,7 +33,7 @@ public record UserRegistrationViewModel
     {
         public Mapping()
         {
-            CreateMap<UserRegistration, UserRegistrationViewModel>();
+            CreateMap<UserRegistration, UserRegistrationQueryViewModel>();
              
         }
     }

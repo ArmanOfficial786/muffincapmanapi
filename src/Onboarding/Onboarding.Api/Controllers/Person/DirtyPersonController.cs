@@ -1,4 +1,4 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.CreatePerson;
+﻿using Onboarding.Application.Commands.PersonRegistration.PersonCommands.CreatePerson;
 using Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
 
 namespace Onboarding.Api.Controllers.Person;

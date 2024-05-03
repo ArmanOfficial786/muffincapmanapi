@@ -20,5 +20,16 @@ public class UserRegistration : AuditableEntity
     public virtual DirtyInstitution? Institution { get; set; }
 
     public virtual DirtyPerson? Person { get; set; }
+
+
+    public UserRegistration(long submissionNo, string boid, OtpType otpType, string? otpContact, int? referrerTypeId, Status status)
+    {
+        SubmissionNo = submissionNo;
+        Boid = boid;
+        OtpType = otpType;
+        OtpContact = otpContact;
+        ReferrerTypeId = referrerTypeId;
+        Status = status;
+    }
 }
 

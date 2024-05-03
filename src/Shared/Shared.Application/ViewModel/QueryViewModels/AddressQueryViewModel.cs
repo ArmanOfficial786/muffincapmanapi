@@ -1,5 +1,5 @@
 ﻿namespace Shared.Application.ViewModel.QueryViewModels;
-public record AddressViewModel
+public record AddressQueryViewModel
 {
     public Guid Id { get; init; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
@@ -12,7 +12,7 @@ public record AddressViewModel
     public int WardNo { get; init; }
     public string AddressLine1 { get; init; }
     public string AddressLine2 { get; init; }
-    public AddressViewModel(Guid id, AddressType addressType, int countryId,
+    public AddressQueryViewModel(Guid id, AddressType addressType, int countryId,
                                 int provinceId, string stateName,
                                 string city, int municipalityId,
                                 int wardNo, string addressLine1, string addressLine2)
@@ -33,8 +33,8 @@ public record AddressViewModel
     {
         public Mapping()
         {
-            CreateMap<DirtyInstitutionAddress, AddressViewModel>();
-            CreateMap<DirtyPersonAddress, AddressViewModel>();
+            CreateMap<DirtyInstitutionAddress, AddressQueryViewModel>();
+            CreateMap<DirtyPersonAddress, AddressQueryViewModel>();
 
         }
     }

@@ -12,6 +12,5 @@ global using Onboarding.Domain.Entities.PersonEntities;
 global using Shared.Application.ViewModel.CommandViewModels;
 global using Shared.Application.ViewModel.CommandViewModels.InstitutionViewModels;
 global using Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
-
-
-
+global using Shared.Application.ViewModel.QueryViewModels;
+global using Shared.Domain.Entities.CommonEntities;

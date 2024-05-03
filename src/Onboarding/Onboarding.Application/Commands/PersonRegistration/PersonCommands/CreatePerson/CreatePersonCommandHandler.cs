@@ -1,5 +1,5 @@
-﻿namespace Onboarding.Application.Commands.PersonRegistration.CreatePerson;
-public class CreatePersonCommandHandler:IRequestHandler<CreatePersonCommand, Response<PersonViewModel>>
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonCommands.CreatePerson;
+public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, Response<PersonViewModel>>
 {
 
     private readonly IUnitOfWork _unitOfWork;
@@ -14,10 +14,10 @@ public class CreatePersonCommandHandler:IRequestHandler<CreatePersonCommand, Res
     {
         try
         {
-            var userRepo = _unitOfWork.Repository<DirtyPerson>(); 
-            DirtyPerson? entity= new(request.FirstName,request.MiddleName, request.LastName, request.Gender, request.Dob,request.Photo,
+            var userRepo = _unitOfWork.Repository<DirtyPerson>();
+            DirtyPerson? entity = new(request.FirstName, request.MiddleName, request.LastName, request.Gender, request.Dob, request.Photo,
                 request.Boid);
-            await userRepo.InsertAsync(entity);   
+            await userRepo.InsertAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonViewModel>(entity);
             return Response<PersonViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);

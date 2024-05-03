@@ -10,8 +10,8 @@ public record PersonViewModel
     public string Photo { get; init; } 
     public string Boid { get; init; }
 
-    public List<AddressViewModel> Addresses { get; init; }=new List<AddressViewModel>();
-    public List<ContactViewModel> ContactInfos { get; init; }=new List<ContactViewModel>();
+    public List<AddressQueryViewModel> Addresses { get; init; }=new List<AddressQueryViewModel>();
+    public List<ContactQueryViewModel> ContactInfos { get; init; }=new List<ContactQueryViewModel>();
     public List<PersonDocumentViewModel> Documents { get; init; }=new List<PersonDocumentViewModel>();
     public List<RelativeViewModel> Relatives { get; init; } = new List<RelativeViewModel>();
     public List<PersonOccupationViewModel> Occupations { get; init; } = new List<PersonOccupationViewModel>();

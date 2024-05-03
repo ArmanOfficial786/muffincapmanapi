@@ -18,19 +18,11 @@ public class CreateUserRegistrationCommandHandler:IRequestHandler<CreateUserRegi
         try
         {
             var userRepo = _unitOfWork.Repository<UserRegistration>();
-            var existingUser =userRepo.GetById(request.Boid ?? "");
-            if (existingUser != null)
-            {
-                //check verification status
-            }
-            else
-            { 
-            }
-            var personRepo = _unitOfWork.Repository<DirtyPerson>();
-            var institutionRepo = _unitOfWork.Repository<DirtyInstitution>();
+            UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, 0);
+            userRepo.Insert(entity);
+            _unitOfWork.SaveChanges();   
             await Task.Delay(0, cancellationToken);
-            var users = userRepo.GetAll();
-
+            var users = userRepo.GetAll().ProjectTo<UserRegistrationViewModel>(_mapper.ConfigurationProvider).ToList();
             return Response<UserRegistrationViewModel>.FailureResponse(Errors.NotFound);
 
         }
