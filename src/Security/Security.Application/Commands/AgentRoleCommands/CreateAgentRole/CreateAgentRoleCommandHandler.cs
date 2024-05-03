@@ -20,7 +20,7 @@ public class CreateAgentRoleCommandHandler : IRequestHandler<CreateAgentRoleComm
             var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
             IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
                 .GetAll(e => request.RoleModulePermissions.Contains(e.Id));
-            foreach(ModulePermission permission in modulePermissions)
+            foreach (ModulePermission permission in modulePermissions)
             {
                 roleEntity.AddRoleModulePermission(permission);
             }

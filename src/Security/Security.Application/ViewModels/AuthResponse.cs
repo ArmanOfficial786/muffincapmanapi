@@ -1,6 +1,4 @@
-﻿using Shared.Domain.Constants;
-
-namespace Security.Application.ViewModels;
+﻿namespace Security.Application.ViewModels;
 public record AuthResponse
 {
     public AuthUser? User { get; init; }

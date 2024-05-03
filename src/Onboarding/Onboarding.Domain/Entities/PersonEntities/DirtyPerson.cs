@@ -1,4 +1,4 @@
-﻿﻿namespace Onboarding.Domain.Entities.PersonEntities;
+﻿namespace Onboarding.Domain.Entities.PersonEntities;
 
 public class DirtyPerson : BasePerson
 {
@@ -9,7 +9,7 @@ public class DirtyPerson : BasePerson
     [NotMapped]
     public IReadOnlyCollection<DirtyPersonContact> Contacts => _contacts.AsReadOnly();
 
-       private readonly List<DirtyPersonAddress> _addresses = new();
+    private readonly List<DirtyPersonAddress> _addresses = new();
 
     [NotMapped]
     public IReadOnlyCollection<DirtyPersonAddress> Addresses => _addresses.AsReadOnly();

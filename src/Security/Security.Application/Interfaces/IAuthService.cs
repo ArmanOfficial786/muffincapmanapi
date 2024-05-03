@@ -1,6 +1,4 @@
-﻿using Security.Application.ViewModels;
-
-namespace Security.Application.Interfaces;
+﻿namespace Security.Application.Interfaces;
 
 public interface IAuthService
 {

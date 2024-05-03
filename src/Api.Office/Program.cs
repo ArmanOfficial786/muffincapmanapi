@@ -1,10 +1,11 @@
 ﻿using Api.Office.Configuration;
+using Common.Application;
 using Security.Application;
-using Shared.Infrastructure;
 using Security.Infrastructure;
 using Common.Application;
 using Onboarding.Application;
 using Shared.Application.Configuration;
+using Shared.Infrastructure;
 namespace Api.Office;
 
 public static class Program

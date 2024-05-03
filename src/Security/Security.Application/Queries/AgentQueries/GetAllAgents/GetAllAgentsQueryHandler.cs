@@ -1,9 +1,5 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using Security.Application.ViewModels;
-using Security.Domain.Entities;
-using Shared.Application.Interfaces;
-using Shared.Domain.DTOs;
 
 namespace Security.Application.Queries.AgentQueries.GetAllAgents;
 internal class GetAllAgentsQueryHandler : IRequestHandler<GetAllAgentsQuery, Response<List<AgentViewModel>>>

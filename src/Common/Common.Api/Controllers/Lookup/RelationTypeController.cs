@@ -22,13 +22,13 @@ public class RelationTypeController : ControllerBase
     [HttpGet("{id}")]
     public async Task<Response<List<LookupViewModel>>> GetById(Guid id)
     {
-        return await _sender.Send(new GetRelationTypeByIdQuery(id)); 
+        return await _sender.Send(new GetRelationTypeByIdQuery(id));
     }
 
     [HttpPost]
     public async Task<Response<LookupViewModel>> save([FromBody] CreateRelationTypeCommand request)
     {
-        return await _sender.Send(request); 
+        return await _sender.Send(request);
     }
 
     [HttpPut]
