@@ -1,6 +1,6 @@
 ﻿namespace Onboarding.Api.Controllers.Person;
 [ApiController]
-[Route("onboarding/[controller]")]
+[Route("onboarding/Registration/[controller]")]
 [Authorize]
 public class DirtyPersonAddressController : ControllerBase
 {

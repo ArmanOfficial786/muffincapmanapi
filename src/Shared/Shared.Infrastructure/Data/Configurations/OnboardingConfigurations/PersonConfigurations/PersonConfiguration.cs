@@ -7,11 +7,7 @@ internal class PersonConfiguration : IEntityTypeConfiguration<DirtyPerson>
         builder.HasKey(x => x.Id);
         //builder.HasIndex(x=>x.Boid)
         //    .IsUnique();
-        builder.HasMany(e => e.ContactInfos)
-            .WithOne()
-            .HasForeignKey("PersonId")
-            .OnDelete(DeleteBehavior.Cascade)
-            .IsRequired();
+       
         builder.HasMany(x => x.Relatives)
             .WithOne()
             .HasForeignKey("PersonId")

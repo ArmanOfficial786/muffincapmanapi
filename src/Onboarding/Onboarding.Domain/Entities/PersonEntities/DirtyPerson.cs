@@ -2,7 +2,6 @@
 
 public class DirtyPerson : BasePerson
 {
-    public virtual ICollection<DirtyPersonContact> ContactInfos { get; set; } = new List<DirtyPersonContact>();
 
     private readonly List<DirtyPersonContact> _contacts = new();
 

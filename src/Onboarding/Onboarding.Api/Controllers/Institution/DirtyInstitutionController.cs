@@ -3,7 +3,7 @@
 namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
-[Route("onboarding/[controller]")] 
+[Route("onboarding/Registration/[controller]")] 
 
 public class DirtyInstitutionController : ControllerBase
 {

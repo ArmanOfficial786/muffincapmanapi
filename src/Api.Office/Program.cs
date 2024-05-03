@@ -1,8 +1,7 @@
 ﻿using Api.Office.Configuration;
 using Common.Application;
 using Security.Application;
-using Security.Infrastructure;
-using Common.Application;
+using Security.Infrastructure; 
 using Onboarding.Application;
 using Shared.Application.Configuration;
 using Shared.Infrastructure;

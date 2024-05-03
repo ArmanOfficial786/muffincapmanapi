@@ -1,17 +1,20 @@
-﻿namespace Onboarding.Api.Controllers.Person;
+﻿using Onboarding.Application.Commands.PersonRegistration.CreatePerson;
+using Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
+
+namespace Onboarding.Api.Controllers.Person;
 [ApiController]
-[Route("onboarding/[controller]")]
-[Authorize]
+[Route("onboarding/Registration/[controller]")] 
 public class DirtyPersonController : ControllerBase
 {
+    private ISender _sender;
 
     private static readonly string[] Summaries = new[]
    {
         "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
     };
-    public DirtyPersonController()
+    public DirtyPersonController(ISender sender)
     {
-
+        _sender = sender;
     }
     [HttpGet]
     public IEnumerable<string> GetPerson()
@@ -20,9 +23,9 @@ public class DirtyPersonController : ControllerBase
     }
 
     [HttpPost]
-    public IEnumerable<string> SavePerson()
+    public async Task<Response<PersonViewModel>> SavePerson([FromBody]CreatePersonCommand request)
     {
-        return Summaries;
+        return await _sender.Send(request); //CreatePersonCommand
     }
 
     [HttpDelete]

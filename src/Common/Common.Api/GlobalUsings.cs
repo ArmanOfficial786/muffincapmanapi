@@ -23,12 +23,7 @@ global using Common.Application.Commands.LookupCommands.DocumentTypeCommand.Crea
 global using Common.Application.Commands.LookupCommands.DocumentTypeCommand.DeleteDocumentType;
 global using Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
 global using Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentTypesById;
-global using Shared.Application.ViewModel.CommonViewModel;
-global using Common.Application.ViewModel;
-global using MediatR;
-global using Microsoft.AspNetCore.Authorization;
-global using Microsoft.AspNetCore.Mvc;
-global using Shared.Domain.DTOs;
+global using Shared.Application.ViewModel.CommonViewModel; 
 
 
 
