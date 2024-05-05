@@ -34,7 +34,7 @@ public class RoleViewModel
 
 public class RoleListViewModel
 {
-    public Guid Id { get; private set; }
+    public Guid Id { get; set; }
     public string? Name { get; private set; }
     public string? Desc { get; private set; }
     [JsonIgnore]
@@ -52,6 +52,10 @@ public class RoleListViewModel
                 .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
                 .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc));
             CreateMap<BranchRole, RoleListViewModel>()
+                .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
+                .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc));
+            CreateMap<UserRole, RoleListViewModel>()
+                .ForMember(x => x.Id, options => options.MapFrom(prop => prop.Role.Id))
                 .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
                 .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc));
         }

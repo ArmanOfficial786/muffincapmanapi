@@ -11,6 +11,8 @@ public class AgentViewModel
     public string? Pan { get; private set; }
     public string? RegNo { get; private set; }
     public bool IsParent { get; private set; }
+    public Guid? RoleId { get; private set; }
+    public string? RoleName { get; private set; }
 
     public AgentViewModel() { }
 
@@ -18,7 +20,18 @@ public class AgentViewModel
     {
         public Mapping()
         {
-            CreateMap<Agent, AgentViewModel>();
+            CreateMap<Agent, AgentViewModel>()
+                .ForMember(x => x.RoleId, options => options.MapFrom(MapRoleId))
+                .ForMember(x => x.RoleName, options => options.MapFrom(prop => prop.Role!.Role.Name));
+        }
+
+        private Guid? MapRoleId(Agent agent, AgentViewModel vm)
+        {
+            if(agent.Role == null)
+            {
+                return null;
+            }
+            return agent.Role.Id;
         }
     }
 }

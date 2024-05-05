@@ -29,11 +29,11 @@ public class CreateBranchRoleCommandHandler : IRequestHandler<CreateBranchRoleCo
                 ?? throw new UnauthorizedAccessException();
 
             Role role = new(request.Name, request.Desc);
-            if (request.RoleModulePermissions.Count > 0)
+            if (request.ModulePermissions.Count > 0)
             {
                 var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
                 IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
-                    .GetAll(e => request.RoleModulePermissions.Contains(e.Id));
+                    .GetAll(e => request.ModulePermissions.Contains(e.Id));
                 foreach (ModulePermission permission in modulePermissions)
                 {
                     role.AddRoleModulePermission(permission);

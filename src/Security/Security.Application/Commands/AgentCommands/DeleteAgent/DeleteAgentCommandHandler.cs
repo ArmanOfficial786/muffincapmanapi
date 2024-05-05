@@ -11,7 +11,7 @@ public class DeleteAgentCommandHandler : IRequestHandler<DeleteAgentCommand, Res
         try
         {
             var repo = _unitOfWork.Repository<Agent>();
-            Agent? agent = await repo.GetByIdAsync(request.Id);
+            Agent? agent = await repo.GetSingleOrDefaultAsync(x => x.Id == request.Id, false, cancellationToken);
 
             if (agent == null)
             {

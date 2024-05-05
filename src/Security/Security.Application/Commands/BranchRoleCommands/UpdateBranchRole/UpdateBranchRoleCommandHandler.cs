@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Security.Domain.Entities;
 
 namespace Security.Application.Commands.BranchRoleCommands.UpdateBranchRole;
 public class UpdateBranchRoleCommandHandler : IRequestHandler<UpdateBranchRoleCommand, Response<RoleViewModel>>
@@ -15,6 +16,7 @@ public class UpdateBranchRoleCommandHandler : IRequestHandler<UpdateBranchRoleCo
         try
         {
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
+            var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
             BranchRole? branchRole = branchRoleRepo
                 .GetAll(x => x.Id == request.Id, null, x => x.Role, x => x.Role.RoleModulePermissions)
                 .FirstOrDefault();
@@ -24,24 +26,20 @@ public class UpdateBranchRoleCommandHandler : IRequestHandler<UpdateBranchRoleCo
                 return Response<RoleViewModel>.FailureResponse(Errors.NotFound);
             }
 
-            if (request.RoleModulePermissions.Count > 0)
-            {
-                List<Guid> permissionsToAdd = request.RoleModulePermissions
-                    .Where(x => !branchRole.Role.RoleModulePermissions.Select(x => x.ModulePermissionId).Contains(x))
-                    .ToList();
+            List<Guid> existingPermissionIds = branchRole.Role.RoleModulePermissions.Select(x => x.ModulePermissionId).ToList();
+            List<Guid> permssionIdsToAdd = request.ModulePermissions.Except(existingPermissionIds).ToList();
+            List<Guid> permissionIdsToRemove = existingPermissionIds.Except(request.ModulePermissions).ToList();
 
-                if (permissionsToAdd.Count > 0)
-                {
-                    var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
-                    List<ModulePermission> permissions = modulePermissionRepo
-                        .GetAll(e => permissionsToAdd.Contains(e.Id))
+            List<ModulePermission> permissionsToAdd = modulePermissionRepo
+                        .GetAll(e => permssionIdsToAdd.Contains(e.Id))
                         .ToList();
-
-                    foreach (ModulePermission permission in permissions)
-                    {
-                        branchRole.Role.AddRoleModulePermission(permission);
-                    }
-                }
+            foreach (ModulePermission permission in permissionsToAdd)
+            {
+                branchRole.Role.AddRoleModulePermission(permission);
+            }
+            foreach (Guid id in permissionIdsToRemove)
+            {
+                branchRole.Role.RemoveRoleModulePermission(id);
             }
 
             branchRole.Role.Update(request.Name, request.Desc);

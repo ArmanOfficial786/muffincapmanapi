@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Identity;
+using Security.Domain.Entities;
 
 namespace Security.Application.Commands.UserCommands.CreateUser;
 public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserCommand, Response<UserViewModel>>
@@ -38,7 +39,7 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
             Company company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
 
             Branch? branch = (await branchRepo.GetSingleOrDefaultAsync(x => x.Id == request.Branch, false, cancellationToken));
-            if(branch == null)
+            if (branch == null)
             {
                 return Response<UserViewModel>.FailureResponse(Errors.BranchIsRequired);
             }
@@ -49,14 +50,14 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
             {
                 return Response<UserViewModel>.FailureResponse(Errors.RoleIsRequired);
             }
-            foreach (Guid role in request.Roles)
+            List<BranchRole> branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
+            if (branchRoles == null || branchRoles.Count < 1)
             {
-                BranchRole? bRole = branchRoleRepo.GetAll(x => x.Id == role, null, x => x.Role).SingleOrDefault();
-                if (bRole == null)
-                {
-                    return Response<UserViewModel>.FailureResponse(Errors.RoleIsRequired);
-                }
-                user.AddRole(bRole.Role);
+                return Response<UserViewModel>.FailureResponse(Errors.RoleIsRequired);
+            }
+            foreach (BranchRole branchRole in branchRoles)
+            {
+                user.AddRole(branchRole.Role);
             }
 
             var result = await _userManager.CreateAsync(user);
@@ -64,9 +65,13 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
             {
                 return Response<UserViewModel>.FailureResponse(result.Errors.Select(err => Errors.Custom(err.Code + ": " + err.Description)).ToArray());
             }
-
-            var userVM = _mapper.Map<UserViewModel>(user);
             await _unitOfWork.SaveChangesAsync();
+
+            UserViewModel userVM = _mapper.Map<UserViewModel>(user);
+            foreach (var role in userVM.RoleList)
+            {
+                role.Id = branchRoles.Single(x => x.Role.Id == role.Id).Id;
+            }
             return Response<UserViewModel>.SuccessResponse(userVM);
         }
         catch (Exception ex)

@@ -13,10 +13,14 @@ public class ModulePermissionViewModel
         public Mapping()
         {
             CreateMap<RoleModulePermission, ModulePermissionViewModel>()
-                .ForMember(x => x.Id, options => options.MapFrom(prop => prop.ModulePermission.Id))
+                .ForMember(x => x.Id, options => options.MapFrom(prop => prop.ModulePermissionId))
                 .ForMember(x => x.Permission, options => options.MapFrom(prop => prop.ModulePermission.Permission));
 
             CreateMap<ModulePermission, ModulePermissionViewModel>();
+
+            CreateMap<UserModulePermission, ModulePermissionViewModel>()
+                .ForMember(x => x.Id, options => options.MapFrom(prop => prop.ModulePermissionId))
+                .ForMember(x => x.Permission, options => options.MapFrom(prop => prop.ModulePermission.Permission));
         }
     }
 }

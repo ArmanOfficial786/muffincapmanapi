@@ -20,10 +20,10 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
         {
             int companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
             var companyRepo = _unitOfWork.Repository<Company>();
-            Company company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, true, cancellationToken))!;
+            Company company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
 
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
-            CompanyRole? role = await companyRoleRepo.GetByIdAsync(request.RoleId!);
+            CompanyRole? role = companyRoleRepo.GetAll(x => x.Id == request.RoleId!, null, x => x.Role).SingleOrDefault();
             if (role == null)
             {
                 return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);

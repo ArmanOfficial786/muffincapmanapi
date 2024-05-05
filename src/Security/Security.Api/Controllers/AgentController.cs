@@ -15,11 +15,6 @@ namespace Security.Api.Controllers;
 public class AgentController : ControllerBase
 {
     private readonly ISender _sender;
-
-    //private static readonly string[] s = new[]
-    //{
-    //    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    //};
     public AgentController(ISender sender)
     {
         _sender = sender;
@@ -38,10 +33,10 @@ public class AgentController : ControllerBase
         return await _sender.Send(new GetAllAgentsQuery());
     }
 
-    [HttpGet("{id}")]
-    public async Task<ActionResult<Response<AgentViewModel>>> GetAgent(Guid id)
+    [HttpGet("{Id}")]
+    public async Task<ActionResult<Response<AgentViewModel>>> GetAgent(Guid Id)
     {
-        GetAgentByIdQuery query = new(id);
+        GetAgentByIdQuery query = new(Id);
         return await _sender.Send(query);
     }
 
@@ -52,10 +47,10 @@ public class AgentController : ControllerBase
         return await _sender.Send(request);
     }
 
-    [HttpDelete("{id}")]
-    public async Task<ActionResult<Response<string>>> Delete(Guid id)
+    [HttpDelete("{Id}")]
+    public async Task<ActionResult<Response<string>>> Delete(Guid Id)
     {
-        DeleteAgentCommand command = new(id);
+        DeleteAgentCommand command = new(Id);
         return await _sender.Send(command);
     }
 

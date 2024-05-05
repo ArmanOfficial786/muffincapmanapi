@@ -18,7 +18,7 @@ public class UpdateAgentCommandHandler : IRequestHandler<UpdateAgentCommand, Res
         {
             var repo = _unitOfWork.Repository<Agent>();
 
-            Agent? agent = await repo.GetSingleOrDefaultAsync(x => x.Id == request.Id, true, cancellationToken);
+            Agent? agent = await repo.GetSingleOrDefaultAsync(x => x.Id == request.Id, false, cancellationToken);
 
             if (agent == null)
             {
@@ -26,7 +26,7 @@ public class UpdateAgentCommandHandler : IRequestHandler<UpdateAgentCommand, Res
             }
 
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
-            CompanyRole? role = (await companyRoleRepo.GetByIdAsync(request.RoleId));
+            CompanyRole? role = companyRoleRepo.GetAll(x => x.Id == request.RoleId, null, x => x.Role).SingleOrDefault();
             if (role == null)
             {
                 return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);

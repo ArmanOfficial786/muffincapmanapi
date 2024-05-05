@@ -16,10 +16,14 @@ public class GetAgentByIdQueryHandler : IRequestHandler<GetAgentByIdQuery, Respo
     {
         try
         {
-            await Task.Delay(0, cancellationToken);
             var repo = _unitOfWork.Repository<Agent>();
-            Agent? agent = await repo.GetSingleOrDefaultAsync(x => x.Id == request.Id && x.ToDate == null, true, cancellationToken);
-            return Response<AgentViewModel>.SuccessResponse(_mapper.Map<AgentViewModel>(agent));
+            AgentViewModel? agent = await repo
+                .GetSingleOrDefaultAsync<AgentViewModel>(x => x.Id == request.Id && x.ToDate == null, true, cancellationToken);
+            if(agent == null)
+            {
+                return Response<AgentViewModel>.FailureResponse(Errors.NotFound);
+            }
+            return Response<AgentViewModel>.SuccessResponse(agent);
         }
         catch (Exception ex)
         {

@@ -38,7 +38,7 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
                 return Response<UserViewModel>.FailureResponse(Errors.NotFound);
             }
 
-            var bbbb = branchUserRepo.GetAll(x => x.User.Id == request.Id, null, x => x.Branch).Single();
+            var bbbb = branchUserRepo.GetAll(x => x.User.Id == request.Id && x.ToDate == null, null, x => x.Branch).Single();
             if (bbbb.Branch.Id != request.Branch)
             {
                 Branch branch = branchRepo.GetById(request.Branch)!;
@@ -46,10 +46,10 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
             }
 
             List<UserRole> existingRoles = userRoleRepo.GetAll(x => user.UserRoles.Select(x => x.Id).Contains(x.Id), null, x => x.Role).ToList();
-            List<BranchRole> newRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
+            List<BranchRole> branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
 
             List<Guid> existingRoleIds = existingRoles.Select(x => x.Role.Id).ToList();
-            List<Guid> newRoleIds = newRoles.Select(x => x.Role.Id).ToList();
+            List<Guid> newRoleIds = branchRoles.Select(x => x.Role.Id).ToList();
             List<Guid> rolesToAdd = newRoleIds.Except(existingRoleIds).ToList();
             List<Guid> rolesToRemove = existingRoleIds.Except(newRoleIds).ToList();
 
@@ -59,13 +59,17 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
             }
             foreach (Guid id in rolesToAdd)
             {
-                user.AddRole(newRoles.Single(x => x.Role.Id == id).Role);
+                user.AddRole(branchRoles.Single(x => x.Role.Id == id).Role);
             }
 
             user.Update(request.UserName, request.FirstName, request.MiddleName, request.LastName, request.Email, request.Contact, entryBy);
 
-            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
             var userVM = _mapper.Map<UserViewModel>(user);
+            foreach(var role in userVM.RoleList)
+            {
+                role.Id = branchRoles.Single(x => x.Role.Id == role.Id).Id;
+            }
             return Response<UserViewModel>.SuccessResponse(userVM);
         }
         catch (Exception ex)
