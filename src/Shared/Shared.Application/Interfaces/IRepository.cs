@@ -1,4 +1,5 @@
 ﻿using System.Linq.Expressions;
+using Shared.Domain.DTOs;
 
 namespace Shared.Application.Interfaces;
 public interface IRepository<T> : IDisposable where T : class
@@ -31,6 +32,18 @@ public interface IRepository<T> : IDisposable where T : class
         Expression<Func<T, bool>> predicate,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
         bool disableTracking = true,
+        CancellationToken cancellationToken = default
+    );
+
+    public Task<PaginatedData<T>> GetPaginatedListAsync(
+        Filter filter,
+        Expression<Func<T, bool>>? predicate = null,
+        CancellationToken cancellationToken = default
+    );
+
+    public Task<PaginatedData<TResult>> GetPaginatedListAsync<TResult>(
+        Filter filter,
+        Expression<Func<T, bool>>? predicate = null,
         CancellationToken cancellationToken = default
     );
 

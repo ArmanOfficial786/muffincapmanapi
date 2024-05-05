@@ -1,5 +1,5 @@
 ﻿namespace Common.Application.Commands.LookupCommands.RelationTypeCommand.DeleteRelationType;
-public class DeleteRelationTypeCommandHandler:IRequestHandler<DeleteRelationTypeCommand, Response<string>>
+public class DeleteRelationTypeCommandHandler : IRequestHandler<DeleteRelationTypeCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
     public DeleteRelationTypeCommandHandler(IUnitOfWork unitOfWork)

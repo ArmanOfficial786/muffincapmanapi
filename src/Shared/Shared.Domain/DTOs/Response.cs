@@ -1,6 +1,4 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
-
-namespace Shared.Domain.DTOs;
+﻿namespace Shared.Domain.DTOs;
 
 public class Response<T> where T : class
 {

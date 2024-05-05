@@ -1,6 +1,4 @@
-﻿using Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
-
-namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
+﻿namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
 public class UpdateInstitutionDesignationCommandHandler : IRequestHandler<UpdateInstitutionDesignationCommand, Response<InstitutionDesignationViewModel>>
 {
 
@@ -22,8 +20,8 @@ public class UpdateInstitutionDesignationCommandHandler : IRequestHandler<Update
             if (entityToUpdate == null)
             {
                 return Response<InstitutionDesignationViewModel>.FailureResponse(Errors.NotFound);
-            } 
-            entityToUpdate.updateInstitutionDes(request.NameEng, request.NameAlt,request.Description);
+            }
+            entityToUpdate.updateInstitutionDes(request.NameEng, request.NameAlt, request.Description);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             var resp = _mapper.Map<InstitutionDesignationViewModel>(entityToUpdate);

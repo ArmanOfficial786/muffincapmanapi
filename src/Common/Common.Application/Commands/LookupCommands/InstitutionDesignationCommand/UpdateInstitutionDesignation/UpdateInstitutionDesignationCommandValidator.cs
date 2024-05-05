@@ -1,5 +1,5 @@
 ﻿namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
-public class UpdateInstitutionDesignationCommandValidator:AbstractValidator<UpdateInstitutionDesignationCommand>
+public class UpdateInstitutionDesignationCommandValidator : AbstractValidator<UpdateInstitutionDesignationCommand>
 {
     public UpdateInstitutionDesignationCommandValidator()
     {

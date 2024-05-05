@@ -4,7 +4,7 @@ public class InstitutionContactConfiguration : IEntityTypeConfiguration<Institut
     public void Configure(EntityTypeBuilder<InstitutionContact> builder)
     {
         builder.ToTable("institution_contacts", Schemas.Common);
-       
+
         builder.HasOne(x => x.Country)
             .WithMany()
             .HasForeignKey("CountryId");

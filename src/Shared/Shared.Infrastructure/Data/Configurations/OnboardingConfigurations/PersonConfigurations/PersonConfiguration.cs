@@ -3,7 +3,7 @@ internal class PersonConfiguration : IEntityTypeConfiguration<DirtyPerson>
 {
     public void Configure(EntityTypeBuilder<DirtyPerson> builder)
     {
-        builder.ToTable("persons", Schemas.Onboarding); 
+        builder.ToTable("persons", Schemas.Onboarding);
         builder.HasKey(x => x.Id);
         //builder.HasIndex(x=>x.Boid)
         //    .IsUnique();
@@ -11,7 +11,7 @@ internal class PersonConfiguration : IEntityTypeConfiguration<DirtyPerson>
             .WithOne()
             .HasForeignKey("PersonId")
             .OnDelete(DeleteBehavior.Cascade)
-            .IsRequired();       
+            .IsRequired();
         builder.HasMany(x => x.Relatives)
             .WithOne()
             .HasForeignKey("PersonId")

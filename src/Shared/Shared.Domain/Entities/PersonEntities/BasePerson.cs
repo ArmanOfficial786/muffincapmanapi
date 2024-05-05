@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Security.Domain.Entities.BaseEntities;
 using Shared.Domain.Enums;
 
 namespace Shared.Domain.Entities.PersonEntities;

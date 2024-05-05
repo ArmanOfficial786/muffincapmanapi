@@ -1,8 +1,8 @@
 ﻿namespace Common.Domain.Entities.PersonEntities;
 
 public class PersonBankAccount : BasePersonBankAccount
-{  
-    public PersonBankAccount( Bank bank, string accountNumber) 
+{
+    public PersonBankAccount(Bank bank, string accountNumber)
         : base(bank, accountNumber)
     {
 

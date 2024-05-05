@@ -9,4 +9,3 @@ public record UpdateAgentCommand(
     string RegNo,
     Guid RoleId
 ) : IRequest<Response<AgentViewModel>>;
-

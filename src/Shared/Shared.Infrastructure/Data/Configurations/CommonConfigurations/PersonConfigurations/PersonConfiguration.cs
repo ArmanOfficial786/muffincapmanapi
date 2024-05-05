@@ -3,7 +3,7 @@ internal class PersonConfiguration : IEntityTypeConfiguration<Person>
 {
     public void Configure(EntityTypeBuilder<Person> builder)
     {
-        builder.ToTable("persons", Schemas.Common); 
+        builder.ToTable("persons", Schemas.Common);
         builder.HasKey(x => x.Id);
         //builder.HasIndex(x=>x.Boid)
         //    .IsUnique();

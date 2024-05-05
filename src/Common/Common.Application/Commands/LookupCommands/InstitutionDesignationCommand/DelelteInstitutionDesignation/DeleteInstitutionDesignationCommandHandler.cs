@@ -1,6 +1,4 @@
-﻿using Common.Application.Commands.LookupCommands.DocumentTypeCommand.DeleteDocumentType;
-
-namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.DelelteInstitutionDesignation;
+﻿namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.DelelteInstitutionDesignation;
 public class DeleteInstitutionDesignationCommandHandler : IRequestHandler<DeleteInstitutionDesignationCommand, Response<String>>
 {
     private readonly IUnitOfWork _unitOfWork;
