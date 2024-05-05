@@ -8,4 +8,6 @@ public interface ICurrentUserService
     string? UserName { get; }
     UserInfo? UserInfo { get; }
     int? CompanyId { get; }
+    Guid? AgentId { get; }
+    Guid? BranchId { get; }
 }

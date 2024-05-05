@@ -34,23 +34,23 @@ public class AgentRoleController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<Response<List<RoleViewModel>>>> GetAgentRole()
+    public async Task<ActionResult<Response<List<RoleListViewModel>>>> GetAgentRole()
     {
         GetAllAgentRolesQuery query = new();
         return await _sender.Send(query);
     }
 
-    [HttpGet("{id}")]
-    public async Task<ActionResult<Response<RoleViewModel>>> GetAgentRole(Guid id)
+    [HttpGet("{Id}")]
+    public async Task<ActionResult<Response<RoleViewModel>>> GetAgentRole(Guid Id)
     {
-        GetAgentRoleByIdQuery query = new(id);
+        GetAgentRoleByIdQuery query = new(Id);
         return await _sender.Send(query);
     }
 
-    [HttpDelete("{id}")]
-    public async Task<ActionResult<Response<string>>> DeleteAgentRole(Guid id)
+    [HttpDelete("{Id}")]
+    public async Task<ActionResult<Response<string>>> DeleteAgentRole(Guid Id)
     {
-        DeleteAgentRoleCommand query = new(id);
+        DeleteAgentRoleCommand query = new(Id);
         return await _sender.Send(query);
     }
 }

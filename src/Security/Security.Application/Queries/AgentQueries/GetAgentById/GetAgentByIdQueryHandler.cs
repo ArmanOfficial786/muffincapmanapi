@@ -14,8 +14,20 @@ public class GetAgentByIdQueryHandler : IRequestHandler<GetAgentByIdQuery, Respo
 
     public async Task<Response<AgentViewModel>> Handle(GetAgentByIdQuery request, CancellationToken cancellationToken)
     {
-        var repo = _unitOfWork.Repository<Agent>();
-        Agent? agent = await repo.GetByIdAsync(request.Id);
-        return Response<AgentViewModel>.SuccessResponse(_mapper.Map<AgentViewModel>(agent));
+        try
+        {
+            var repo = _unitOfWork.Repository<Agent>();
+            AgentViewModel? agent = await repo
+                .GetSingleOrDefaultAsync<AgentViewModel>(x => x.Id == request.Id && x.ToDate == null, true, cancellationToken);
+            if(agent == null)
+            {
+                return Response<AgentViewModel>.FailureResponse(Errors.NotFound);
+            }
+            return Response<AgentViewModel>.SuccessResponse(agent);
+        }
+        catch (Exception ex)
+        {
+            return Response<AgentViewModel>.FailureResponse(Errors.Exception(ex));
+        }
     }
 }

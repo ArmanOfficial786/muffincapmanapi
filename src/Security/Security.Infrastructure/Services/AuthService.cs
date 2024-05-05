@@ -37,6 +37,7 @@ public class AuthService : IAuthService
             }
 
             var user = await _userManager.Users.Include(user => user.Company)
+                .Include(user => user.BranchUsers).ThenInclude(bu => bu.Branch).ThenInclude(b => b.Agent)
                 .SingleOrDefaultAsync(user => user.UserName == username);
 
             var token = await _tokenClaimService.GetTokenAsync(user!);

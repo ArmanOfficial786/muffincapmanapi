@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using AutoMapper.QueryableExtensions;
 
 namespace Security.Application.Queries.AgentQueries.GetAllAgents;
 internal class GetAllAgentsQueryHandler : IRequestHandler<GetAllAgentsQuery, Response<List<AgentViewModel>>>
@@ -15,9 +14,16 @@ internal class GetAllAgentsQueryHandler : IRequestHandler<GetAllAgentsQuery, Res
 
     public async Task<Response<List<AgentViewModel>>> Handle(GetAllAgentsQuery request, CancellationToken cancellationToken)
     {
-        var repo = _unitOfWork.Repository<Agent>();
-        List<AgentViewModel> agents = repo.GetAll().ProjectTo<AgentViewModel>(_mapper.ConfigurationProvider).ToList();
-        await Task.Delay(0, cancellationToken);
-        return Response<List<AgentViewModel>>.SuccessResponse(agents);
+        try
+        {
+            var repo = _unitOfWork.Repository<Agent>();
+            List<AgentViewModel> agents = await repo
+                .GetListAsync<AgentViewModel>(x => x.ToDate == null, null, true, cancellationToken);
+            return Response<List<AgentViewModel>>.SuccessResponse(agents);
+        }
+        catch (Exception ex)
+        {
+            return Response<List<AgentViewModel>>.FailureResponse(Errors.Exception(ex));
+        }
     }
 }

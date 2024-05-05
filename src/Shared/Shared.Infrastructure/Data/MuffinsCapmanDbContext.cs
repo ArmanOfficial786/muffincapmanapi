@@ -146,7 +146,7 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
                     entry.Entity.SetEntry(currentUser);
                     break;
                 case EntityState.Modified:
-                    var zz = entry.Entity;
+                    // var zz = entry.Entity;
                     //entry.Property(nameof(entry.Entity.EntryBy)).IsModified =
                     //false;
                     entry.Property(nameof(entry.Entity.EntryDate)).IsModified =

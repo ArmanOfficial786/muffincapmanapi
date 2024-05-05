@@ -1,4 +1,8 @@
-﻿
+﻿using MediatR;
+using Security.Application.Queries.ApplicationQueries.GetAllApplications;
+using Security.Application.ViewModels;
+using Shared.Domain.DTOs;
+
 namespace Security.Api.Controllers;
 
 [ApiController]
@@ -6,21 +10,16 @@ namespace Security.Api.Controllers;
 [Authorize]
 public class ApplicationController : ControllerBase
 {
-
-    private static readonly string[] s = new[]
+    private readonly ISender _sender;
+    public ApplicationController(ISender sender)
     {
-        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    };
-    public ApplicationController()
-    {
-
+        _sender = sender;
     }
     [HttpGet]
-    public IEnumerable<string> Get()
+    public async Task<ActionResult<Response<List<ApplicationViewModel>>>> Get()
     {
-        return s;
+        GetAllApplicationsQuery query = new();
+        return await _sender.Send(query);
     }
-
-
 }
 

@@ -5,33 +5,42 @@ public class CreateAgentRoleCommandHandler : IRequestHandler<CreateAgentRoleComm
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    public CreateAgentRoleCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    private readonly ICurrentUserService _currentUserService;
+    public CreateAgentRoleCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _currentUserService = currentUserService;
     }
 
     public async Task<Response<RoleViewModel>> Handle(CreateAgentRoleCommand request, CancellationToken cancellationToken)
     {
         try
         {
-            Role roleEntity = new(request.Name, request.Desc);
+            Guid agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
+            var agentRepo = _unitOfWork.Repository<Agent>();
+            Agent agent = agentRepo.GetAll(x => x.Id == agentId, null, x => x.RolesForBranch).FirstOrDefault()
+                          ?? throw new UnauthorizedAccessException();
 
-            var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
-            IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
-                .GetAll(e => request.RoleModulePermissions.Contains(e.Id));
-            foreach (ModulePermission permission in modulePermissions)
+            Role role = new(request.Name, request.Desc);
+            if (request.ModulePermissions.Count > 0)
             {
-                roleEntity.AddRoleModulePermission(permission);
+                var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
+                IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
+                    .GetAll(e => request.ModulePermissions.Contains(e.Id));
+                foreach (ModulePermission permission in modulePermissions)
+                {
+                    role.AddRoleModulePermission(permission);
+                }
             }
+            AgentRole agentRole = new(role);
 
-            AgentRole entity = new(roleEntity);
+            agent.AddAgentRole(agentRole);
 
-            var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
-            agentRoleRepo.Insert(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(entity));
+            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(agentRole));
+
         }
         catch (Exception ex)
         {

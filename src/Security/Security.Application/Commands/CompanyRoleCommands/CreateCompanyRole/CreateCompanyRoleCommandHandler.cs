@@ -5,24 +5,47 @@ public class CreateCompanyRoleCommandHandler : IRequestHandler<CreateCompanyRole
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    public CreateCompanyRoleCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    private readonly ICurrentUserService _currentUserService;
+    public CreateCompanyRoleCommandHandler(
+        IUnitOfWork unitOfWork,
+        IMapper mapper,
+        ICurrentUserService currentUserService
+    )
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _currentUserService = currentUserService;
     }
 
     public async Task<Response<RoleViewModel>> Handle(CreateCompanyRoleCommand request, CancellationToken cancellationToken)
     {
         try
         {
-            Role roleEntity = new(request.Name, request.Desc);
-            CompanyRole entity = new(roleEntity);
+            int? companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
 
-            var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
-            companyRoleRepo.Insert(entity);
+            var companyRepo = _unitOfWork.Repository<Company>();
+            Company company = companyRepo
+                .GetAll(x => x.Id == companyId, null, x => x.RolesForAgent)
+                .FirstOrDefault()
+                ?? throw new UnauthorizedAccessException();
+
+            Role role = new(request.Name, request.Desc);
+            if (request.ModulePermissions.Count > 0)
+            {
+                var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
+                IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
+                    .GetAll(e => request.ModulePermissions.Contains(e.Id));
+                foreach (ModulePermission permission in modulePermissions)
+                {
+                    role.AddRoleModulePermission(permission);
+                }
+            }
+            CompanyRole companyRole = new(role);
+
+            company.AddCompanyRole(companyRole);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(entity));
+            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(companyRole));
         }
         catch (Exception ex)
         {

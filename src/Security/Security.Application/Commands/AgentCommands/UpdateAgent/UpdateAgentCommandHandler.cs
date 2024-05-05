@@ -18,32 +18,25 @@ public class UpdateAgentCommandHandler : IRequestHandler<UpdateAgentCommand, Res
         {
             var repo = _unitOfWork.Repository<Agent>();
 
-            Agent? entityToUpdate = await repo.GetByIdAsync(request.Id);
+            Agent? agent = await repo.GetSingleOrDefaultAsync(x => x.Id == request.Id, false, cancellationToken);
 
-            if (entityToUpdate == null)
+            if (agent == null)
             {
                 return Response<AgentViewModel>.FailureResponse(Errors.NotFound);
             }
 
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
-            CompanyRole? role = await companyRoleRepo.GetByIdAsync(request.RoleId);
+            CompanyRole? role = companyRoleRepo.GetAll(x => x.Id == request.RoleId, null, x => x.Role).SingleOrDefault();
             if (role == null)
             {
                 return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
             }
 
-            entityToUpdate.EngName = request.EngName;
-            entityToUpdate.NepName = request.NepName;
-            entityToUpdate.EngAddress = request.EngAddress;
-            entityToUpdate.NepAddress = request.NepAddress;
-            entityToUpdate.Pan = request.Pan;
-            entityToUpdate.RegNo = request.RegNo;
-            entityToUpdate.IsParent = request.IsParent;
-            entityToUpdate.Role = role;
+            agent.Update(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, role);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return Response<AgentViewModel>.SuccessResponse(_mapper.Map<AgentViewModel>(entityToUpdate));
+            return Response<AgentViewModel>.SuccessResponse(_mapper.Map<AgentViewModel>(agent));
         }
         catch (Exception ex)
         {

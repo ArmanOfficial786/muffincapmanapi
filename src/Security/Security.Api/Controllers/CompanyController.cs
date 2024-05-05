@@ -1,26 +1,25 @@
-﻿
+﻿using MediatR;
+using Security.Application.Commands.CompanyCommands.CreateCompany;
+using Security.Application.ViewModels;
+using Shared.Domain.DTOs;
+
 namespace Security.Api.Controllers;
 
 [ApiController]
 [Route("security/[controller]")]
-[Authorize]
+//[Authorize]
 public class CompanyController : ControllerBase
 {
-
-    private static readonly string[] s = new[]
+    private readonly ISender _sender;
+    public CompanyController(ISender sender)
     {
-        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    };
-    public CompanyController()
-    {
-
-    }
-    [HttpGet]
-    public IEnumerable<string> Get()
-    {
-        return s;
+        _sender = sender;
     }
 
-
+    [HttpPost]
+    public async Task<Response<CompanyViewModel>> CreateCompany([FromBody] CreateCompanyCommand command)
+    {
+        return await _sender.Send(command);
+    }
 }
 

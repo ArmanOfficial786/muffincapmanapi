@@ -1,11 +1,16 @@
 ﻿using MediatR;
 using Security.Application.Commands.UserCommands.CreateUser;
+using Security.Application.Commands.UserCommands.DeleteUser;
+using Security.Application.Commands.UserCommands.UpdateUser;
+using Security.Application.Queries.UserQueries.GetAllUsers;
+using Security.Application.Queries.UserQueries.GetUserById;
 using Security.Application.ViewModels;
 using Shared.Domain.DTOs;
 
 namespace Security.Api.Controllers;
 [ApiController]
 [Route("security/[controller]")]
+[Authorize]
 public class UserController : ControllerBase
 {
     private readonly ISender _sender;
@@ -16,9 +21,17 @@ public class UserController : ControllerBase
     }
 
     [HttpGet]
-    public IActionResult Get()
+    public async Task<ActionResult<Response<List<UserListViewModel>>>> Get()
     {
-        return Ok();
+        GetAllUsersQuery query = new();
+        return await _sender.Send(query);
+    }
+
+    [HttpGet("{Id}")]
+    public async Task<ActionResult<Response<UserViewModel>>> Get(Guid Id)
+    {
+        GetUserByIdQuery query = new(Id);
+        return await _sender.Send(query);
     }
 
     [HttpPost]
@@ -28,19 +41,14 @@ public class UserController : ControllerBase
     }
 
     [HttpPut]
-    public IActionResult Update()
+    public async Task<ActionResult<Response<UserViewModel>>> Update([FromBody] UpdateUserCommand command)
     {
-        return Ok();
+        return await _sender.Send(command);
     }
-    [HttpDelete]
-    public IActionResult Delete()
+    [HttpDelete("{Id}")]
+    public async Task<ActionResult<Response<string>>> Delete(Guid Id)
     {
-        return Ok();
+        DeleteUserCommand command = new(Id);
+        return await _sender.Send(command);
     }
 }
-
-
-
-
-
-
