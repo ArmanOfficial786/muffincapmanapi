@@ -50,7 +50,7 @@ public interface IRepository<T> : IDisposable where T : class
     IQueryable<T> GetAll(
         Expression<Func<T, bool>>? filter = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        params Expression<Func<T, object>>[] includes
+        params Expression<Func<T, object?>>[] includes
     );
 
     T? GetById(object id);

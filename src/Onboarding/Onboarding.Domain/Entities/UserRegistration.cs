@@ -31,5 +31,10 @@ public class UserRegistration : AuditableEntity
         ReferrerTypeId = referrerTypeId;
         Status = status;
     }
+
+    public void SetPerson(DirtyPerson person)
+    {
+        Person = person;
+    }
 }
 

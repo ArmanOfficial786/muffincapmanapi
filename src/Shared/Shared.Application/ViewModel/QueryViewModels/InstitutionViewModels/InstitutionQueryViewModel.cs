@@ -1,5 +1,5 @@
 ﻿namespace Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
-public record InstitutionViewModel
+public record InstitutionQueryViewModel
 {
     public Guid Id { get; init; }
     public string Name { get; init; }
@@ -9,9 +9,9 @@ public record InstitutionViewModel
     public List<AddressQueryViewModel> institutionAddresses { get; init; } = new List<AddressQueryViewModel>();
     public List<ContactQueryViewModel> InstitutionContacts { get; init; } = new List<ContactQueryViewModel>();
     public List<InstitutionContactPersonViewModel> InstitutionContactPersons { get; init; } = new List<InstitutionContactPersonViewModel>();
-    public List<InstitutionDocumentViewModel> InstitutionDocuments { get; init; } = new List<InstitutionDocumentViewModel>();
+    public List<InstitutionDocumentQueryViewModel> InstitutionDocuments { get; init; } = new List<InstitutionDocumentQueryViewModel>();
 
-    public InstitutionViewModel(Guid id, string name, string boid, string telNo, string pan)
+    public InstitutionQueryViewModel(Guid id, string name, string boid, string telNo, string pan)
     {
         Id = id;
         Name = name;
@@ -25,7 +25,7 @@ public record InstitutionViewModel
 
         public Mapping()
         {
-            CreateMap<DirtyInstitution, InstitutionViewModel>();
+            CreateMap<DirtyInstitution, InstitutionQueryViewModel>();
         }
     }
 

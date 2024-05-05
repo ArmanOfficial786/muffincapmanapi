@@ -1,7 +1,7 @@
 ﻿using Shared.Application.ViewModel.CommonViewModel;
  
 namespace Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
-public record InstitutionDocumentViewModel
+public record InstitutionDocumentQueryViewModel
 {
     public Guid Id { get; init; }
     public int SeqNo { get; init; } 
@@ -9,7 +9,7 @@ public record InstitutionDocumentViewModel
     public string File { get; init; }
     public Guid DocumentTypeId { get; init; } 
 
-    public InstitutionDocumentViewModel(Guid id, int seqNo, string documentNo , string file, Guid documentTypeId)
+    public InstitutionDocumentQueryViewModel(Guid id, int seqNo, string documentNo , string file, Guid documentTypeId)
     {
         Id = id;
         SeqNo = seqNo;
@@ -22,7 +22,7 @@ public record InstitutionDocumentViewModel
     {
         public Mapping()
         {
-            CreateMap<DirtyInstitutionDocument, InstitutionDocumentViewModel>();
+            CreateMap<DirtyInstitutionDocument, InstitutionDocumentQueryViewModel>();
         }
     }
 

@@ -11,12 +11,12 @@ public record UserRegistrationQueryViewModel
     public int ReferrerTypeId { get; init; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public Status Status { get; init; }
-    public  InstitutionViewModel? Institution { get; init; }
+    public  InstitutionQueryViewModel? Institution { get; init; }
 
-    public  PersonViewModel? Person { get; init; }
+    public  PersonQueryViewModel? Person { get; init; }
 
     public UserRegistrationQueryViewModel(Guid id, long submissionNo, string boid, OtpType otpType, string otpContact, 
-        int referrerTypeId, Status status, InstitutionViewModel? institution, PersonViewModel? person)
+        int referrerTypeId, Status status, InstitutionQueryViewModel? institution, PersonQueryViewModel? person)
     {
         Id = id;
         SubmissionNo = submissionNo;

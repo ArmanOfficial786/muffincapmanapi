@@ -5,6 +5,7 @@ using Security.Infrastructure;
 using Onboarding.Application;
 using Shared.Application.Configuration;
 using Shared.Infrastructure;
+using Shared.Application;
 namespace Api.Office;
 
 public static class Program
@@ -25,7 +26,7 @@ public static class Program
         builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddInfrastructure(builder.Configuration);
         builder.Services.AddOnboarding();
-
+        builder.Services.AddSharedApplicationService();
         builder.Services.AddCommonApplicationService();
 
         var app = builder.Build();

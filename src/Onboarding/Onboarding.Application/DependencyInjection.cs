@@ -1,5 +1,5 @@
 ﻿using System.Reflection;
-using Common.Application.Common.Behaviors;
+
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Onboarding.Application;

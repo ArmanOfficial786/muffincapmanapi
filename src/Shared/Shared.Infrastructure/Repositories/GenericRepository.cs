@@ -312,7 +312,7 @@ public class GenericRepository<T> : IRepository<T> where T : class
     public IQueryable<T> GetAll(
         Expression<Func<T, bool>>? filter = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        params Expression<Func<T, object>>[] includes
+        params Expression<Func<T, object?>>[] includes
     )
     {
         IQueryable<T> query = dbSet;

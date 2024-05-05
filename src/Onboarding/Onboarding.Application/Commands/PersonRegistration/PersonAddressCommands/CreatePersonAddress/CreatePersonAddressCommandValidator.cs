@@ -3,10 +3,6 @@ public class CreatePersonAddressCommandValidator : AbstractValidator<CreatePerso
 {
     public CreatePersonAddressCommandValidator()
     {
-        RuleFor(x => x.CountryId).NotEmpty();
-        RuleFor(x => x.StateName).MaximumLength(30);
-        RuleFor(x => x.City).MaximumLength(30);
-        RuleFor(x => x.AddressLine1).MaximumLength(250);
-        RuleFor(x => x.AddressLine2).MaximumLength(250);
+        RuleFor(x => x.SubmissionNo).NotEmpty();
     }
 }

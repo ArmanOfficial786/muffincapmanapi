@@ -1,16 +1,19 @@
-﻿namespace Onboarding.Api.Controllers.Person;
+﻿using Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.CreatePersonDocument;
+
+namespace Onboarding.Api.Controllers.Person;
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
 [Authorize]
 public class DirtyPersonDocumentController : ControllerBase
 {
+    private readonly ISender _sender;
     private static readonly string[] s = new[]{
         "3","j","h","g",
     };
 
-    public DirtyPersonDocumentController()
+    public DirtyPersonDocumentController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpGet]
@@ -21,9 +24,9 @@ public class DirtyPersonDocumentController : ControllerBase
 
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<ActionResult<Response<PersonDocumentQueryViewModel>>> save([FromBody]CreatePersonDocumentCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
 
     [HttpPut]

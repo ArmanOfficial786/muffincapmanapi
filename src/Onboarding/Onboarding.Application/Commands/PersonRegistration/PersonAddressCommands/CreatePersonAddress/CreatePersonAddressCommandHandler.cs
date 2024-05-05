@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
+﻿using Onboarding.Domain.Entities;
+
+namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
 public class CreatePersonAddressCommandHandler : IRequestHandler<CreatePersonAddressCommand, Response<AddressQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -17,24 +19,40 @@ public class CreatePersonAddressCommandHandler : IRequestHandler<CreatePersonAdd
             var countryRepo = _unitOfWork.Repository<Country>();
             var provinceRepo = _unitOfWork.Repository<Province>();
             var municipalityRepo = _unitOfWork.Repository<Municipality>();
+            var userRepo = _unitOfWork.Repository<UserRegistration>();
+#pragma warning disable CS8602
+            UserRegistration? userReg = userRepo
+                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Addresses)
+                .FirstOrDefault();
 
-            var country = countryRepo.GetById(request.CountryId);
-            if (country == null)
-            {
+            if (userReg == null)
                 return Response<AddressQueryViewModel>.FailureResponse(Errors.NotFound);
-            }
-            var province = provinceRepo.GetById(request.ProvinceId);
-            var municipality = municipalityRepo.GetById(request.MunicipalityId);
+            else if (userReg.Person == null)
+                return Response<AddressQueryViewModel>.FailureResponse(Errors.NotFound);
+            if (request.Address.Count > 0)
+            {
+                foreach (var address in request.Address)
+                {
 
-            DirtyPersonAddress? entity = new(request.AddressType, country,
-                                province, request.StateName,
-                                request.City, municipality,
-                                request.WardNo, request.AddressLine1, request.AddressLine2);
-            await addressRepo.InsertAsync(entity);
-            await _unitOfWork.SaveChangesAsync();
-            var view = _mapper.Map<AddressQueryViewModel>(entity);
-            return Response<AddressQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
+                    var country = countryRepo.GetById(address.CountryId);
+                    if (country == null)
+                    {
+                        return Response<AddressQueryViewModel>.FailureResponse(Errors.NotFound);
+                    }
+                    var province = provinceRepo.GetById(address.ProvinceId);
+                    var municipality = municipalityRepo.GetById(address.MunicipalityId);
 
+                    DirtyPersonAddress? entity = new(address.AddressType, country,
+                                        province, address.StateName,
+                                        address.City, municipality,
+                                        address.WardNo, address.AddressLine1, address.AddressLine2);
+                    await _unitOfWork.SaveChangesAsync();
+                    var view = _mapper.Map<AddressQueryViewModel>(entity);
+                    return Response<AddressQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
+                }
+
+            } 
+                return Response<AddressQueryViewModel>.FailureResponse(Errors.NotFound); 
         }
         catch (Exception ex)
         {

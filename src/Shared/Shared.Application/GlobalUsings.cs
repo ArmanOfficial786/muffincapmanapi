@@ -8,3 +8,5 @@ global using Onboarding.Domain.Entities.PersonEntities;
 global using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
 global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 
+global using Microsoft.Extensions.DependencyInjection;
+

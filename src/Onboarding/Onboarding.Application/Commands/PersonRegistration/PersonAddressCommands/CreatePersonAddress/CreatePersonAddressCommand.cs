@@ -1,6 +1,18 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
 public class CreatePersonAddressCommand : IRequest<Response<AddressQueryViewModel>>
 {
+    public long SubmissionNo {  get; set; }
+    public List<PersonAddressModel> Address { get; set; }
+  
+    public CreatePersonAddressCommand(long submissionNo, List<PersonAddressModel> address)
+    {
+        SubmissionNo = submissionNo;
+        Address = address;
+    }
+}
+
+public class PersonAddressModel
+{
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public AddressType AddressType { get; init; }
     public int CountryId { get; init; }
@@ -11,11 +23,12 @@ public class CreatePersonAddressCommand : IRequest<Response<AddressQueryViewMode
     public int WardNo { get; init; }
     public string AddressLine1 { get; init; }
     public string AddressLine2 { get; init; }
-    public CreatePersonAddressCommand(AddressType addressType, int countryId,
-                                int provinceId, string stateName,
-                                string city, int municipalityId,
-                                int wardNo, string addressLine1, string addressLine2)
-    {
+
+    public PersonAddressModel( AddressType addressType, int countryId,
+                              int provinceId, string stateName,
+                              string city, int municipalityId,
+                              int wardNo, string addressLine1, string addressLine2)
+    {       
         AddressType = addressType;
         CountryId = countryId;
         ProvinceId = provinceId;

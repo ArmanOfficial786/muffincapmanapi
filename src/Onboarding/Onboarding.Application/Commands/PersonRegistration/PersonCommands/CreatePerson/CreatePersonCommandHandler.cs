@@ -1,5 +1,7 @@
-﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonCommands.CreatePerson;
-public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, Response<PersonViewModel>>
+﻿using Onboarding.Domain.Entities;
+
+namespace Onboarding.Application.Commands.PersonRegistration.PersonCommands.CreatePerson;
+public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, Response<PersonQueryViewModel>>
 {
 
     private readonly IUnitOfWork _unitOfWork;
@@ -10,22 +12,29 @@ public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, R
         _mapper = mapper;
     }
 
-    public async Task<Response<PersonViewModel>> Handle(CreatePersonCommand request, CancellationToken cancellationToken)
+    public async Task<Response<PersonQueryViewModel>> Handle(CreatePersonCommand request, CancellationToken cancellationToken)
     {
         try
         {
-            var userRepo = _unitOfWork.Repository<DirtyPerson>();
-            DirtyPerson? entity = new(request.FirstName, request.MiddleName, request.LastName, request.Gender, request.Dob, request.Photo,
+            var personRepo = _unitOfWork.Repository<DirtyPerson>();
+            var userRepo = _unitOfWork.Repository<UserRegistration>();
+
+            UserRegistration? userReg = userRepo
+                .GetAll(x=>x.SubmissionNo == request.SubmissionNo, null, x => x.Person)
+                .FirstOrDefault();
+            if (userReg == null)
+                return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+            DirtyPerson? person = new(request.FirstName, request.MiddleName, request.LastName, request.Gender, request.Dob, request.Photo,
                 request.Boid);
-            await userRepo.InsertAsync(entity);
+            userReg.SetPerson(person);
             await _unitOfWork.SaveChangesAsync();
-            var view = _mapper.Map<PersonViewModel>(entity);
-            return Response<PersonViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
+            var view = _mapper.Map<PersonQueryViewModel>(person);
+            return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 
         }
         catch (Exception ex)
         {
-            return Response<PersonViewModel>.FailureResponse(Errors.Exception(ex));
+            return Response<PersonQueryViewModel>.FailureResponse(Errors.Exception(ex));
         }
     }
 }

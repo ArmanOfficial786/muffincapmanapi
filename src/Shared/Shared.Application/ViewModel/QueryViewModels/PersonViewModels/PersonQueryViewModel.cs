@@ -1,5 +1,5 @@
 ﻿namespace Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
-public record PersonViewModel
+public record PersonQueryViewModel
 { 
     public Guid Id { get; set; }
     public string FirstName { get; init; } 
@@ -12,11 +12,11 @@ public record PersonViewModel
 
     public List<AddressQueryViewModel> Addresses { get; init; }=new List<AddressQueryViewModel>();
     public List<ContactQueryViewModel> ContactInfos { get; init; }=new List<ContactQueryViewModel>();
-    public List<PersonDocumentViewModel> Documents { get; init; }=new List<PersonDocumentViewModel>();
+    public List<PersonDocumentQueryViewModel> Documents { get; init; }=new List<PersonDocumentQueryViewModel>();
     public List<RelativeViewModel> Relatives { get; init; } = new List<RelativeViewModel>();
-    public List<PersonOccupationViewModel> Occupations { get; init; } = new List<PersonOccupationViewModel>();
+    public List<PersonOccupationQueryViewModel> Occupations { get; init; } = new List<PersonOccupationQueryViewModel>();
 
-    public PersonViewModel(Guid id,
+    public PersonQueryViewModel(Guid id,
         string firstName,
         string middleName,
         string lastName,
@@ -38,7 +38,7 @@ public record PersonViewModel
     {
         public Mapping()
         {
-            CreateMap<DirtyPerson, PersonViewModel>();
+            CreateMap<DirtyPerson, PersonQueryViewModel>();
         }
     }
 }

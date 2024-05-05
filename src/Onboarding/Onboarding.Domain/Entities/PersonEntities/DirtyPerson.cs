@@ -5,7 +5,6 @@ public class DirtyPerson : BasePerson
 
     private readonly List<DirtyPersonContact> _contacts = new();
 
-    [NotMapped]
     public IReadOnlyCollection<DirtyPersonContact> Contacts => _contacts.AsReadOnly();
 
     private readonly List<DirtyPersonAddress> _addresses = new();
@@ -13,7 +12,9 @@ public class DirtyPerson : BasePerson
     [NotMapped]
     public IReadOnlyCollection<DirtyPersonAddress> Addresses => _addresses.AsReadOnly();
 
-    public virtual ICollection<DirtyPersonRelative> Relatives { get; set; } = new List<DirtyPersonRelative>();
+    public readonly List<DirtyPersonRelative> _relatives = new();
+    [NotMapped]
+    public IReadOnlyCollection<DirtyPersonRelative> Relatives => _relatives.AsReadOnly();
 
     private readonly List<DirtyPersonOccupation> _occupation = new();
 
@@ -35,8 +36,10 @@ public class DirtyPerson : BasePerson
         string? boid
     ) : base(firstName, middleName, lastName, gender, dob, photo, boid)
     {
-    }      
-    public void AddAddress(
+    }
+#pragma warning disable CS8618
+    public DirtyPerson() { } 
+public void AddAddress(
         AddressType addressType,
         Country country,
         Province? province,
@@ -72,5 +75,11 @@ public class DirtyPerson : BasePerson
     public void AddAddresses(DirtyPersonAddress address)
     {
         _addresses.Add(address);
+    } 
+    
+    public void AddRelative(DirtyPersonRelative relative)
+    {
+        _relatives.Add(relative);
     }
+
 }

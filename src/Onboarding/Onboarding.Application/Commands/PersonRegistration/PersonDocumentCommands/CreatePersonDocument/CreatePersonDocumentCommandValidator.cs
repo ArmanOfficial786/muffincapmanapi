@@ -1,0 +1,4 @@
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.CreatePersonDocument;
+internal class CreatePersonDocumentCommandValidator
+{
+}

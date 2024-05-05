@@ -1,5 +1,4 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonCommands.CreatePerson;
-using Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
+﻿using Onboarding.Application.Commands.PersonRegistration.PersonCommands.CreatePerson; 
 
 namespace Onboarding.Api.Controllers.Person;
 [ApiController]
@@ -23,7 +22,7 @@ public class DirtyPersonController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<Response<PersonViewModel>> SavePerson([FromBody]CreatePersonCommand request)
+    public async Task<Response<PersonQueryViewModel>> SavePerson([FromBody]CreatePersonCommand request)
     {
         return await _sender.Send(request); //CreatePersonCommand
     }

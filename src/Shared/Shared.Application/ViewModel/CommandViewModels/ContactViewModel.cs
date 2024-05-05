@@ -20,6 +20,7 @@ public record ContactViewModel
         {
             CreateMap<DirtyInstitutionContact, ContactViewModel>();
             CreateMap<DirtyPersonContact, ContactViewModel>();
+            CreateMap<ContactViewModel, DirtyPersonContact>();
         }
     }
 }

@@ -14,3 +14,7 @@ global using Shared.Application.ViewModel.CommandViewModels.InstitutionViewModel
 global using Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
 global using Shared.Application.ViewModel.QueryViewModels;
 global using Shared.Domain.Entities.CommonEntities;
+global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
+global using Shared.Domain.Entities.LookupEntities;
+
+

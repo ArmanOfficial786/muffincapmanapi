@@ -20,8 +20,8 @@ public record ContactQueryViewModel
     {
         public Mapping()
         {
-            CreateMap<DirtyInstitutionContact, ContactQueryViewModel>();
-            CreateMap<DirtyPersonContact, ContactQueryViewModel>();
+            CreateMap<DirtyPersonContact, ContactQueryViewModel>().ReverseMap();
+      
         }
     }
 }
