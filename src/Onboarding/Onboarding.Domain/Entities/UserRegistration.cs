@@ -35,6 +35,10 @@ public class UserRegistration : AuditableEntity
     public void SetPerson(DirtyPerson person)
     {
         Person = person;
+    } 
+    public void SetInstitution(DirtyInstitution institution)
+    {
+       Institution = institution;
     }
 }
 

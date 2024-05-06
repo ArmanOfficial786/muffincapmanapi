@@ -3,7 +3,7 @@
 namespace Onboarding.Api.Controllers.Person;
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
-[Authorize]
+//[Authorize]
 public class DirtyPersonDocumentController : ControllerBase
 {
     private readonly ISender _sender;
@@ -24,7 +24,7 @@ public class DirtyPersonDocumentController : ControllerBase
 
 
     [HttpPost]
-    public async Task<ActionResult<Response<PersonDocumentQueryViewModel>>> save([FromBody]CreatePersonDocumentCommand request)
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> save([FromBody]CreatePersonDocumentCommand request)
     {
         return await _sender.Send(request);
     }

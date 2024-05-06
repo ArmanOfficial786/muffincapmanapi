@@ -6,3 +6,4 @@ global using Onboarding.Application.Queries.Institution.GetInstitution;
 global using Shared.Domain.DTOs;
 //global using Onboarding.Application.Commands.PersonDocumentCommands.CreatePersonDocument;
 global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
+global using Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;

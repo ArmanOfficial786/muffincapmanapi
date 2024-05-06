@@ -1,10 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonOccupationCommands.CreatePersonOccupation;
 
-namespace Onboarding.Application.Commands.PersonRegistration.PersonOccupationCommands.CreatePersonOccupation;
-internal class CreatePersonOccupationCommandValidator
+public class CreatePersonOccupationCommandValidator : AbstractValidator<CreatePersonOccupationCommand>
 {
+    public CreatePersonOccupationCommandValidator()
+    {
+        RuleFor(x => x.SubmissionNo).NotNull();
+    }
+}
+public class PersonOccupationModelValidator: AbstractValidator<PersonOccupationModel>
+{
+    public PersonOccupationModelValidator()
+    {
+        RuleFor(x => x.OccupationTypeId).NotEmpty(); 
+    }
 }

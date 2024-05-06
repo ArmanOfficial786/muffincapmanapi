@@ -1,4 +1,19 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.CreatePersonDocument;
-internal class CreatePersonDocumentCommandValidator
+public class CreatePersonDocumentCommandValidator : AbstractValidator<CreatePersonDocumentCommand>
 {
+    public CreatePersonDocumentCommandValidator()
+        {
+        RuleFor(x => x.SubmissionNo)
+            .NotNull()
+            .NotEmpty();  
+        }
+}
+
+public class DocumentModelValidator:AbstractValidator<PersonDocumentModel>
+{
+    public DocumentModelValidator()
+    {
+        RuleFor(x=>x.DocumentNo)
+            .NotNull();
+    }
 }

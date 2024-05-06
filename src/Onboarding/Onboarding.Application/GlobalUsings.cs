@@ -10,11 +10,11 @@ global using Shared.Domain.Enums;
 global using System.Text.Json.Serialization;  
 global using Onboarding.Domain.Entities.PersonEntities; 
 global using Shared.Application.ViewModel.CommandViewModels;
-global using Shared.Application.ViewModel.CommandViewModels.InstitutionViewModels;
-global using Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
-global using Shared.Application.ViewModel.QueryViewModels;
+global using Shared.Application.ViewModel.CommandViewModels.InstitutionViewModels; 
 global using Shared.Domain.Entities.CommonEntities;
 global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 global using Shared.Domain.Entities.LookupEntities;
-
+global using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
+global using Onboarding.Domain.Entities; 
+global using Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
 

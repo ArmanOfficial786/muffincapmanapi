@@ -1,23 +1,25 @@
-﻿namespace Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
+﻿using Shared.Application.ViewModel.CommonViewModel;
+
+namespace Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 public record PersonOccupationQueryViewModel
 {
-    public Guid Id { get; init; }
-    public int SeqNo { get; init; }
-    public decimal AnnualIncome { get; init; }
-    public Guid OccupationTypeId { get; init; }
+    public Guid Id { get; set; }
+    public int SeqNo { get; set; }
+    public decimal AnnualIncome { get; set; }
+    public LookupViewModel OccupationType { get; set; }
 
-    public PersonOccupationQueryViewModel(Guid id, int seqNo, decimal annualIncome, Guid occupationTypeId)
+    public PersonOccupationQueryViewModel(Guid id, int seqNo, decimal annualIncome, LookupViewModel occupationType)
     {
         Id = id;
         SeqNo = seqNo;
         AnnualIncome = annualIncome;
-        OccupationTypeId = occupationTypeId;
+        OccupationType = occupationType;
     }
     public class Mapping : Profile
     {
         public Mapping()
         {
-            CreateMap<DirtyPersonOccupation, PersonDocumentQueryViewModel>();
+            CreateMap<DirtyPersonOccupation, PersonOccupationQueryViewModel>();
         }
     }
 }

@@ -1,5 +1,5 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.CreatePersonDocument;
-public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDocumentCommand, Response<PersonDocumentQueryViewModel>>
+public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDocumentCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -9,29 +9,49 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
         _mapper = mapper;
     }
 
-    public async Task<Response<PersonDocumentQueryViewModel>> Handle(CreatePersonDocumentCommand request, CancellationToken cancellationToken)
+    public async Task<Response<PersonQueryViewModel>> Handle(CreatePersonDocumentCommand request, CancellationToken cancellationToken)
     {
         try
         {
             var addressRepo = _unitOfWork.Repository<DirtyPersonDocument>();
             var documentRepo = _unitOfWork.Repository<DocumentType>();
+            var userRepo = _unitOfWork.Repository<UserRegistration>();
+#pragma warning disable CS8602
+            UserRegistration? userReg = userRepo
+                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Documents)
+                .FirstOrDefault();
 
-            var documentType = documentRepo.GetById(request.DocumentTypeId);
-            if (documentType == null)
+            if (userReg == null)
+                return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+            else if (userReg.Person == null)
+                return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+            DirtyPerson person = userReg.Person;
+
+            if (request.Documents.Count == 0)
             {
-                return Response<PersonDocumentQueryViewModel>.FailureResponse(Errors.NotFound);
+                return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             }
-            DirtyPersonDocument? entity = new(request.DocumentNo,
-                                "user", null, request.File, documentType);
-            await addressRepo.InsertAsync(entity);
+
+            foreach (var document in request.Documents)
+            {
+
+                var documentType = documentRepo.GetById(document.DocumentTypeId);
+                if (documentType == null)
+                {
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                }
+                DirtyPersonDocument? documentDetail = new(document.DocumentNo,
+                                    "user", null, document.File, documentType);
+                person.AddDocument(documentDetail);
+            }
             await _unitOfWork.SaveChangesAsync();
-            var view = _mapper.Map<PersonDocumentQueryViewModel>(entity);
-            return Response<PersonDocumentQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
+            var view = _mapper.Map<PersonQueryViewModel>(person);
+            return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 
         }
         catch (Exception ex)
         {
-            return Response<PersonDocumentQueryViewModel>.FailureResponse(Errors.Exception(ex));
+            return Response<PersonQueryViewModel>.FailureResponse(Errors.Exception(ex));
         }
     }
 }

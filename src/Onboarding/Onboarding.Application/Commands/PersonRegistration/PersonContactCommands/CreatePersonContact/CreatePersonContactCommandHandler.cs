@@ -1,7 +1,5 @@
-﻿using Onboarding.Domain.Entities;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
-public class CreatePersonContactCommandHandler : IRequestHandler<CreatePersonContactCommand, Response<ContactQueryViewModel>>
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
+public class CreatePersonContactCommandHandler : IRequestHandler<CreatePersonContactCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -11,7 +9,7 @@ public class CreatePersonContactCommandHandler : IRequestHandler<CreatePersonCon
         _mapper = mapper;
     }
 
-    public async Task<Response<ContactQueryViewModel>> Handle(CreatePersonContactCommand request, CancellationToken cancellationToken)
+    public async Task<Response<PersonQueryViewModel>> Handle(CreatePersonContactCommand request, CancellationToken cancellationToken)
     {
         try
         {
@@ -21,40 +19,40 @@ public class CreatePersonContactCommandHandler : IRequestHandler<CreatePersonCon
             var personRepo = _unitOfWork.Repository<DirtyPerson>();
             var userRega = userRegRepo.GetAll().ToList();
 
-            #pragma warning disable CS8602
+#pragma warning disable CS8602
             UserRegistration? userReg = userRegRepo
                 .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Contacts)
                 .FirstOrDefault();
             if (userReg == null)
-                return Response<ContactQueryViewModel>.FailureResponse(Errors.NotFound);
+                return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             else if (userReg.Person == null)
-                return Response<ContactQueryViewModel>.FailureResponse(Errors.NotFound);
+                return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
 
             DirtyPerson person = userReg.Person;
 
-            if (request.Contacts.Count > 0)
+            if (request.Contacts.Count == 0)
             {
-                foreach (var contact in request.Contacts)
-                {
-                    var country = countryRepo.GetById(contact.CountryId);
-                    if (country == null)
-                    {
-                        return Response<ContactQueryViewModel>.FailureResponse(Errors.NotFound);
-                    }
-                    DirtyPersonContact? entity = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
-                    person.AddContact(entity);
-                    // await contactRepo.InsertAsync(entity);
-                    await _unitOfWork.SaveChangesAsync();
-                    ContactQueryViewModel view = _mapper.Map<ContactQueryViewModel>(entity);
-                    return Response<ContactQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
-                }
+                return Response<PersonQueryViewModel>.FailureResponse();
+
             }
-            return Response<ContactQueryViewModel>.FailureResponse();
+            foreach (var contact in request.Contacts)
+            {
+                var country = countryRepo.GetById(contact.CountryId);
+                if (country == null)
+                {
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                }
+                DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
+                person.AddContact(contactDetail);
+            }
+            await _unitOfWork.SaveChangesAsync();
+            PersonQueryViewModel view = _mapper.Map<PersonQueryViewModel>(person);
+            return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 
         }
         catch (Exception ex)
         {
-            return Response<ContactQueryViewModel>.FailureResponse(Errors.Exception(ex));
+            return Response<PersonQueryViewModel>.FailureResponse(Errors.Exception(ex));
         }
     }
 

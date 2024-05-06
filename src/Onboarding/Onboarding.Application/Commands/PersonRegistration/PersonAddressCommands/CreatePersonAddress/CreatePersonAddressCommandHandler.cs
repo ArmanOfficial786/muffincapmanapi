@@ -1,7 +1,5 @@
-﻿using Onboarding.Domain.Entities;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
-public class CreatePersonAddressCommandHandler : IRequestHandler<CreatePersonAddressCommand, Response<AddressQueryViewModel>>
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
+public class CreatePersonAddressCommandHandler : IRequestHandler<CreatePersonAddressCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -11,7 +9,7 @@ public class CreatePersonAddressCommandHandler : IRequestHandler<CreatePersonAdd
         _mapper = mapper;
     }
 
-    public async Task<Response<AddressQueryViewModel>> Handle(CreatePersonAddressCommand request, CancellationToken cancellationToken)
+    public async Task<Response<PersonQueryViewModel>> Handle(CreatePersonAddressCommand request, CancellationToken cancellationToken)
     {
         try
         {
@@ -26,37 +24,40 @@ public class CreatePersonAddressCommandHandler : IRequestHandler<CreatePersonAdd
                 .FirstOrDefault();
 
             if (userReg == null)
-                return Response<AddressQueryViewModel>.FailureResponse(Errors.NotFound);
+                return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             else if (userReg.Person == null)
-                return Response<AddressQueryViewModel>.FailureResponse(Errors.NotFound);
-            if (request.Address.Count > 0)
+                return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+            DirtyPerson person = userReg.Person;
+            if (request.Address.Count == 0)
             {
-                foreach (var address in request.Address)
+                return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+
+            }
+            foreach (var address in request.Address)
+            {
+
+                var country = countryRepo.GetById(address.CountryId);
+                if (country == null)
                 {
-
-                    var country = countryRepo.GetById(address.CountryId);
-                    if (country == null)
-                    {
-                        return Response<AddressQueryViewModel>.FailureResponse(Errors.NotFound);
-                    }
-                    var province = provinceRepo.GetById(address.ProvinceId);
-                    var municipality = municipalityRepo.GetById(address.MunicipalityId);
-
-                    DirtyPersonAddress? entity = new(address.AddressType, country,
-                                        province, address.StateName,
-                                        address.City, municipality,
-                                        address.WardNo, address.AddressLine1, address.AddressLine2);
-                    await _unitOfWork.SaveChangesAsync();
-                    var view = _mapper.Map<AddressQueryViewModel>(entity);
-                    return Response<AddressQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
                 }
+                var province = provinceRepo.GetById(address.ProvinceId);
+                var municipality = municipalityRepo.GetById(address.MunicipalityId);
 
-            } 
-                return Response<AddressQueryViewModel>.FailureResponse(Errors.NotFound); 
+                DirtyPersonAddress? addressDetail = new(address.AddressType, country,
+                                    province, address.StateName,
+                                    address.City, municipality,
+                                    address.WardNo, address.AddressLine1, address.AddressLine2);
+                person.AddAddresses(addressDetail);
+            }
+            await _unitOfWork.SaveChangesAsync();
+            var view = _mapper.Map<PersonQueryViewModel>(person);
+            return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
+
         }
         catch (Exception ex)
         {
-            return Response<AddressQueryViewModel>.FailureResponse(Errors.Exception(ex));
+            return Response<PersonQueryViewModel>.FailureResponse(Errors.Exception(ex));
         }
     }
 }

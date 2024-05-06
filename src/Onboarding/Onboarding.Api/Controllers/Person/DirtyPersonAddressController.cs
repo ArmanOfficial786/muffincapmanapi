@@ -1,5 +1,6 @@
 ﻿using Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
 using Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
+using Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
 using Shared.Application.ViewModel.QueryViewModels;
 
 namespace Onboarding.Api.Controllers.Person;
@@ -22,7 +23,7 @@ public class DirtyPersonAddressController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Response<AddressQueryViewModel>>> SavePersonAddress([FromBody] CreatePersonAddressCommand request)
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> SavePersonAddress([FromBody] CreatePersonAddressCommand request)
     {
         return await _sender.Send(request);
     }

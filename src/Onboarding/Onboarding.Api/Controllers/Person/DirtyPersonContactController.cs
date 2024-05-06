@@ -1,7 +1,4 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
-using Shared.Application.ViewModel.QueryViewModels;
-
-namespace Onboarding.Api.Controllers.Person;
+﻿namespace Onboarding.Api.Controllers.Person;
 
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
@@ -21,7 +18,7 @@ public class PersonContactController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Response<ContactQueryViewModel>>> SavePersonContact([FromBody]CreatePersonContactCommand request)
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> SavePersonContact([FromBody]CreatePersonContactCommand request)
     {
         return await _sender.Send(request);
     }

@@ -1,11 +1,9 @@
-﻿using Shared.Domain.Entities.CommonEntities;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
-public class CreatePersonContactCommand:IRequest<Response<ContactQueryViewModel>>
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
+public class CreatePersonContactCommand:IRequest<Response<PersonQueryViewModel>>
 { 
-    public int SubmissionNo { get; set; }
+    public long SubmissionNo { get; set; }
     public List<PersonContactModel> Contacts { get; set; }
-    public CreatePersonContactCommand(int submissionNo,List<PersonContactModel> contacts)
+    public CreatePersonContactCommand(long submissionNo,List<PersonContactModel> contacts)
     {
         SubmissionNo = submissionNo;
         Contacts = contacts;

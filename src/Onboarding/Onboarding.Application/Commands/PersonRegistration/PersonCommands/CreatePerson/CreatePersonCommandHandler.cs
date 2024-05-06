@@ -1,6 +1,4 @@
-﻿using Onboarding.Domain.Entities;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonCommands.CreatePerson;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonCommands.CreatePerson;
 public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, Response<PersonQueryViewModel>>
 {
 

@@ -1,18 +1,21 @@
-﻿namespace Onboarding.Api.Controllers.Person;
+﻿using Onboarding.Application.Commands.PersonRegistration.PersonOccupationCommands.CreatePersonOccupation;
+
+namespace Onboarding.Api.Controllers.Person;
 
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
-[Authorize]
+//[Authorize]
 public class DirtyPersonOccupationController : ControllerBase
 {
+    private readonly ISender _sender;
     private static readonly string[] s = new[]{
     "3","j","h","g",
 };
 
 
-    public DirtyPersonOccupationController()
+    public DirtyPersonOccupationController(ISender sender)
     {
-
+        _sender = sender;
     }
 
 
@@ -24,9 +27,9 @@ public class DirtyPersonOccupationController : ControllerBase
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> save([FromBody] CreatePersonOccupationCommand request) //CreatePersonOccupationCommand
     {
-        return s;
+        return await _sender.Send(request);
     }
 
     [HttpPut]

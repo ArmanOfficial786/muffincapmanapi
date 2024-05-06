@@ -1,5 +1,5 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
-public class CreatePersonAddressCommand : IRequest<Response<AddressQueryViewModel>>
+public class CreatePersonAddressCommand : IRequest<Response<PersonQueryViewModel>>
 {
     public long SubmissionNo {  get; set; }
     public List<PersonAddressModel> Address { get; set; }
