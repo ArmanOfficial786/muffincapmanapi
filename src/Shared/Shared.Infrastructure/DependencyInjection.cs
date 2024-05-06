@@ -30,8 +30,8 @@ public static class DependencyInjection
             ValidateAudience = true,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
-            ValidIssuer = configuration["AppConfig:Issuer"],
-            ValidAudience = configuration["AppConfig:Audience"],
+            ValidIssuer = configuration["AppConfig:ApiURL"],
+            ValidAudience = configuration["AppConfig:WebURL"],
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["AppConfig:ApiKey"]!))
         };
         //builder.Services.AddSingleton(tokenValidationParameters);
