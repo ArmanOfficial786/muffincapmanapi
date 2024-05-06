@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Security.Domain.Entities;
 
 namespace Security.Application.Queries.UserQueries.GetUserById;
 public class GetUserByIdQueryHandler : IRequestHandler<GetUserByIdQuery, Response<UserViewModel>>

@@ -1,6 +1,4 @@
 ﻿using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using AutoMapper;
 
 namespace Security.Application.Queries.MenuQueries.GetMenuForUser;
 public class GetMenuForUserQueryHandler : IRequestHandler<GetMenuForUserQuery, Response<List<MenuViewModel>>>

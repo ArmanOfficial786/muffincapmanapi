@@ -14,6 +14,11 @@ public class UserStatus
         Remarks = remarks;
     }
 
+    public void Terminate()
+    {
+        ToDate = DateTime.UtcNow;
+    }
+
 #pragma warning disable CS8618
     private UserStatus() { }
 }

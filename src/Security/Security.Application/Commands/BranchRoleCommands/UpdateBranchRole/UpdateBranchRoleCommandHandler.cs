@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Security.Domain.Entities;
 
 namespace Security.Application.Commands.BranchRoleCommands.UpdateBranchRole;
 public class UpdateBranchRoleCommandHandler : IRequestHandler<UpdateBranchRoleCommand, Response<RoleViewModel>>
