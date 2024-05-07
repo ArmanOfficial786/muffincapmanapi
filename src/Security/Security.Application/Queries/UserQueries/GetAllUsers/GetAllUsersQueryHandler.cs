@@ -19,11 +19,11 @@ public class GetAllUsersQueryHandler : IRequestHandler<GetAllUsersQuery, Respons
     {
         try
         {
-            Guid branchId = _currentUserService.BranchId ?? throw new UnauthorizedAccessException();
-            int companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
+            var branchId = _currentUserService.BranchId ?? throw new UnauthorizedAccessException();
+            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
             var userRepo = _unitOfWork.Repository<User>();
 
-            List<UserListViewModel> users = await userRepo.GetListAsync<UserListViewModel>(x => x.Company.Id == companyId);
+            var users = await userRepo.GetListAsync<UserListViewModel>(x => x.Company.Id == companyId);
             return Response<List<UserListViewModel>>.SuccessResponse(users);
         }
         catch (Exception ex)

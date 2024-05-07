@@ -1,6 +1,6 @@
 ﻿namespace Shared.Application.ViewModel.CommandViewModels.InstitutionViewModels;
 public record InstitutionViewModel
-{ 
+{
     public string Name { get; init; }
     public string Boid { get; init; }
     public string TelNo { get; init; }
@@ -10,8 +10,8 @@ public record InstitutionViewModel
     //public List<InstitutionContactPersonViewModel> InstitutionContactPersons { get; init; } = new List<InstitutionContactPersonViewModel>();
     //public List<InstitutionDocumentViewModel> InstitutionDocuments { get; init; } = new List<InstitutionDocumentViewModel>();
 
-    public InstitutionViewModel( string name, string boid, string telNo, string pan)
-    { 
+    public InstitutionViewModel(string name, string boid, string telNo, string pan)
+    {
         Name = name;
         Boid = boid;
         TelNo = telNo;

@@ -17,14 +17,14 @@ public class CreatePersonOccupationCommandHandler : IRequestHandler<CreatePerson
             var occupationRepo = _unitOfWork.Repository<OccupationType>();
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
-            UserRegistration? userReg = userRepo
+            var userReg = userRepo
                 .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Occupations).FirstOrDefault();
 
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             else if (userReg.Person == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
-            DirtyPerson person = userReg.Person;
+            var person = userReg.Person;
 
             if (request.Occupations.Count == 0)
             {

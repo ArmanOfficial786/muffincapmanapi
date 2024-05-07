@@ -1,13 +1,13 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
-public class CreatePersonContactCommand:IRequest<Response<PersonQueryViewModel>>
-{ 
+public record CreatePersonContactCommand : IRequest<Response<PersonQueryViewModel>>
+{
     public long SubmissionNo { get; set; }
     public List<PersonContactModel> Contacts { get; set; }
-    public CreatePersonContactCommand(long submissionNo,List<PersonContactModel> contacts)
+    public CreatePersonContactCommand(long submissionNo, List<PersonContactModel> contacts)
     {
         SubmissionNo = submissionNo;
         Contacts = contacts;
-        
+
     }
 }
 
@@ -21,7 +21,7 @@ public class PersonContactModel
     public int CountryId { get; set; }
 
     public PersonContactModel(int seqNo, ContactType contactType, string contactValue, int countryId)
-    { 
+    {
         SeqNo = seqNo;
         ContactType = contactType;
         ContactValue = contactValue;

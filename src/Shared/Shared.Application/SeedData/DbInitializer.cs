@@ -1,6 +1,5 @@
 ﻿using System.Text.Json;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.DependencyInjection;
 using Shared.Application.Interfaces;
 using Shared.Domain.Entities.CommonEntities;
 using Appl = Security.Domain.Entities.Application;
@@ -47,12 +46,12 @@ public class DbInitializer
     public async Task SeedCountries()
     {
         var countryRepo = _unitOfWork.Repository<Country>();
-        using FileStream fs = File.OpenRead("../Shared/Shared.Application/SeedData/Data/countries.json");
-        List<Country>? countries = await JsonSerializer.DeserializeAsync<List<Country>>(
+        using var fs = File.OpenRead("../Shared/Shared.Application/SeedData/Data/countries.json");
+        var countries = await JsonSerializer.DeserializeAsync<List<Country>>(
             fs,
             new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase }
         );
-        Country country = countries!.First();
+        var country = countries!.First();
     }
 }
 
@@ -60,12 +59,12 @@ public static class TestInitializer
 {
     public static void TestSeed()
     {
-        using FileStream fs = File.OpenRead("../Shared/Shared.Application/SeedData/Data/security/applications.json");
-        List<Appl>? countries = JsonSerializer.Deserialize<List<Appl>>(
+        using var fs = File.OpenRead("../Shared/Shared.Application/SeedData/Data/security/applications.json");
+        var countries = JsonSerializer.Deserialize<List<Appl>>(
             fs,
             new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, IncludeFields = true }
         );
-        Appl country = countries!.First();
+        var country = countries!.First();
     }
 }
 

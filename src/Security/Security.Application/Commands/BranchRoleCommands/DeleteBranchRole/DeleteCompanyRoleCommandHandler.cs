@@ -12,7 +12,7 @@ public class DeleteBranchRoleCommandHandler : IRequestHandler<DeleteBranchRoleCo
         try
         {
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
-            BranchRole? role = await branchRoleRepo.GetSingleOrDefaultAsync(x => x.Id == request.id, true, cancellationToken);
+            var role = await branchRoleRepo.GetSingleOrDefaultAsync(x => x.Id == request.id, true, cancellationToken);
             if (role == null)
             {
                 return Response<string>.FailureResponse(Errors.NotFound);

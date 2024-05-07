@@ -1,16 +1,16 @@
 ﻿
 
 namespace OpenEnd.Domain.Entities.SIPEntities;
-public class CustomerSIP:AuditableEntity
+public class CustomerSIP : AuditableEntity
 {
-    public SchemeCustomer SchemeCustomer {  get; private set; }
+    public SchemeCustomer SchemeCustomer { get; private set; }
     public string RegistrationNumber { get; private set; }
     public DateOnly StartDate { get; private set; }
     public DateOnly EndDate { get; private set; }
-    
+
     public SIPType SIPType { get; private set; }
-    public CustomerSIP(SchemeCustomer schemeCustomer,string sipRegNo,DateOnly StartDate, DateOnly EndDate,SIPType SIPType)
-        
+    public CustomerSIP(SchemeCustomer schemeCustomer, string sipRegNo, DateOnly StartDate, DateOnly EndDate, SIPType SIPType)
+
     {
         SchemeCustomer = schemeCustomer;
         RegistrationNumber = sipRegNo;

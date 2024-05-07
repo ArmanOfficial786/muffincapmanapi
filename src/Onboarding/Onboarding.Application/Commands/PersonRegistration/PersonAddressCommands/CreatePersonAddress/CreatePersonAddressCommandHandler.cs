@@ -19,7 +19,7 @@ public class CreatePersonAddressCommandHandler : IRequestHandler<CreatePersonAdd
             var municipalityRepo = _unitOfWork.Repository<Municipality>();
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
-            UserRegistration? userReg = userRepo
+            var userReg = userRepo
                 .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Addresses)
                 .FirstOrDefault();
 
@@ -27,7 +27,7 @@ public class CreatePersonAddressCommandHandler : IRequestHandler<CreatePersonAdd
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             else if (userReg.Person == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
-            DirtyPerson person = userReg.Person;
+            var person = userReg.Person;
             if (request.Address.Count == 0)
             {
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -41,8 +41,8 @@ public class CreatePersonAddressCommandHandler : IRequestHandler<CreatePersonAdd
                 {
                     return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
                 }
-                var province = provinceRepo.GetById(address.ProvinceId);
-                var municipality = municipalityRepo.GetById(address.MunicipalityId);
+                var province = provinceRepo.GetById(address.ProvinceId??0);
+                var municipality = municipalityRepo.GetById(address.MunicipalityId??0);
 
                 DirtyPersonAddress? addressDetail = new(address.AddressType, country,
                                     province, address.StateName,

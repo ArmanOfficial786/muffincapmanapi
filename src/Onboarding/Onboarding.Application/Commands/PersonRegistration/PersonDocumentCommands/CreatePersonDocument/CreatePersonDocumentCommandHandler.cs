@@ -17,7 +17,7 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
             var documentRepo = _unitOfWork.Repository<DocumentType>();
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
-            UserRegistration? userReg = userRepo
+            var userReg = userRepo
                 .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Documents)
                 .FirstOrDefault();
 
@@ -25,7 +25,7 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             else if (userReg.Person == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
-            DirtyPerson person = userReg.Person;
+            var person = userReg.Person;
 
             if (request.Documents.Count == 0)
             {

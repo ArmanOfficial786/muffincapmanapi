@@ -1,13 +1,13 @@
 ﻿using Api.Office.Configuration;
 using Common.Application;
-using Security.Application;
-using Security.Infrastructure; 
+using Microsoft.OpenApi.Any;
+using Microsoft.OpenApi.Models;
 using Onboarding.Application;
+using Security.Application;
+using Security.Infrastructure;
+using Shared.Application;
 using Shared.Application.Configuration;
 using Shared.Infrastructure;
-using Shared.Application;
-using Microsoft.OpenApi.Models;
-using Microsoft.OpenApi.Any;
 namespace Api.Office;
 
 public static class Program

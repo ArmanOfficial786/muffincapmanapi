@@ -18,7 +18,7 @@ public class PersonContactController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Response<PersonQueryViewModel>>> SavePersonContact([FromBody]CreatePersonContactCommand request)
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> SavePersonContact([FromBody] CreatePersonContactCommand request)
     {
         return await _sender.Send(request);
     }

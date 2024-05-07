@@ -1,6 +1,6 @@
 ﻿namespace Shared.Application.ViewModel.CommandViewModels;
 public record AddressViewModel
-{ 
+{
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public AddressType AddressType { get; init; }
     public int CountryId { get; init; }
@@ -11,11 +11,11 @@ public record AddressViewModel
     public int WardNo { get; init; }
     public string AddressLine1 { get; init; }
     public string AddressLine2 { get; init; }
-    public AddressViewModel( AddressType addressType, int countryId,
+    public AddressViewModel(AddressType addressType, int countryId,
                                 int provinceId, string stateName,
                                 string city, int municipalityId,
                                 int wardNo, string addressLine1, string addressLine2)
-    { 
+    {
         AddressType = addressType;
         CountryId = countryId;
         ProvinceId = provinceId;

@@ -7,11 +7,11 @@ public record RelativePersonQueryViewModel
     public string LastName { get; init; }
     public Gender Gender { get; init; }
     public DateOnly Dob { get; init; }
-    public string Photo { get; init; } 
+    public string Photo { get; init; }
 
     public List<AddressQueryViewModel> Addresses { get; init; } = new List<AddressQueryViewModel>();
     public List<ContactQueryViewModel> ContactInfos { get; init; } = new List<ContactQueryViewModel>();
-    public List<PersonDocumentQueryViewModel> Documents { get; init; } = new List<PersonDocumentQueryViewModel>(); 
+    public List<PersonDocumentQueryViewModel> Documents { get; init; } = new List<PersonDocumentQueryViewModel>();
     public List<PersonOccupationQueryViewModel> Occupations { get; init; } = new List<PersonOccupationQueryViewModel>();
 
     public RelativePersonQueryViewModel(string firstName,
@@ -27,7 +27,7 @@ public record RelativePersonQueryViewModel
         LastName = lastName;
         Gender = gender;
         Dob = dob;
-        Photo = photo; 
+        Photo = photo;
     }
     public class Mapping : Profile
     {

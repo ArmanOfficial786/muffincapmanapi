@@ -1,6 +1,5 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Identity;
-using Security.Domain.Entities;
 
 namespace Security.Application.Commands.UserCommands.CreateUser;
 public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserCommand, Response<UserViewModel>>
@@ -32,13 +31,13 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
 
             var loggedInUserId = _currentUserService.UserInfo?.Id ?? throw new UnauthorizedAccessException();
-            User entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedInUserId, false, cancellationToken)
+            var entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedInUserId, false, cancellationToken)
                                 ?? throw new UnauthorizedAccessException();
-            int companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
+            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
 
-            Company company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
+            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
 
-            Branch? branch = (await branchRepo.GetSingleOrDefaultAsync(x => x.Id == request.Branch, false, cancellationToken));
+            var branch = (await branchRepo.GetSingleOrDefaultAsync(x => x.Id == request.Branch, false, cancellationToken));
             if (branch == null)
             {
                 return Response<UserViewModel>.FailureResponse(Errors.BranchIsRequired);
@@ -50,12 +49,12 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
             {
                 return Response<UserViewModel>.FailureResponse(Errors.RoleIsRequired);
             }
-            List<BranchRole> branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
+            var branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
             if (branchRoles == null || branchRoles.Count < 1)
             {
                 return Response<UserViewModel>.FailureResponse(Errors.RoleIsRequired);
             }
-            foreach (BranchRole branchRole in branchRoles)
+            foreach (var branchRole in branchRoles)
             {
                 user.AddRole(branchRole.Role);
             }
@@ -67,7 +66,7 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
             }
             await _unitOfWork.SaveChangesAsync();
 
-            UserViewModel userVM = _mapper.Map<UserViewModel>(user);
+            var userVM = _mapper.Map<UserViewModel>(user);
             foreach (var role in userVM.RoleList)
             {
                 role.Id = branchRoles.Single(x => x.Role.Id == role.Id).Id;

@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
 public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateDocumentTypeCommand, Response<LookupViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;

@@ -1,20 +1,10 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
-using Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
-using Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
-using Shared.Application.ViewModel.QueryViewModels;
-
-namespace Onboarding.Api.Controllers.Person;
+﻿namespace Onboarding.Api.Controllers.Person;
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
 //[Authorize]
 public class DirtyPersonAddressController : ControllerBase
 {
     private ISender _sender;
-
-    private static readonly string[] s = new[]
-    {
-        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    }; 
 
     public DirtyPersonAddressController(ISender sender)
     {
@@ -27,20 +17,21 @@ public class DirtyPersonAddressController : ControllerBase
     {
         return await _sender.Send(request);
     }
+
     [HttpPut]
-    public IEnumerable<string> UpdatePersonAddress()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> UpdatePersonAddress(long submissionNo, [FromBody] UpdatePersonAddressCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-    [HttpGet]
-    public IEnumerable<string> GetPersonAddress()
+    [HttpGet("{submissionNo}")]
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> GetPersonAddress(long submissionNo)
     {
-        return s;
+        return await _sender.Send(new GetPersonAddressByIdQuery(submissionNo));
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<Response<String>>> Delete(Guid id)
     {
-        return s;
+        return await _sender.Send(new DeletePersonAddressCommand(id));
     }
 
 

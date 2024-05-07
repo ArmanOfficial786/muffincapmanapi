@@ -12,7 +12,7 @@ public class DeleteCompanyRoleCommandHandler : IRequestHandler<DeleteCompanyRole
         try
         {
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
-            CompanyRole? role = await companyRoleRepo.GetByIdAsync(request.id);
+            var role = await companyRoleRepo.GetByIdAsync(request.id);
             if (role == null)
             {
                 return Response<string>.FailureResponse(Errors.NotFound);

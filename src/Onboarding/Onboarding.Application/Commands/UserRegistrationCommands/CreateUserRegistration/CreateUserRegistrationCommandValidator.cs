@@ -1,5 +1,5 @@
 ﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
-public class CreateUserRegistrationCommandValidator:AbstractValidator<CreateUserRegistrationCommand>
+public class CreateUserRegistrationCommandValidator : AbstractValidator<CreateUserRegistrationCommand>
 {
 
     public CreateUserRegistrationCommandValidator()

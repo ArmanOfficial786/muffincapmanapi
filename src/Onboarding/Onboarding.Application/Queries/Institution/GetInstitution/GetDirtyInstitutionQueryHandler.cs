@@ -1,13 +1,11 @@
-﻿using Shared.Application.ViewModel.CommandViewModels.InstitutionViewModels;
-
-namespace Onboarding.Application.Queries.Institution.GetInstitution;
-public class GetDirtyInstitutionQueryHandler:IRequestHandler<GetDirtyInstitutionQuery, Response<List<InstitutionViewModel>>>
+﻿namespace Onboarding.Application.Queries.Institution.GetInstitution;
+public class GetDirtyInstitutionQueryHandler : IRequestHandler<GetDirtyInstitutionQuery, Response<List<InstitutionViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
     public GetDirtyInstitutionQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
-        _unitOfWork = unitOfWork;   
+        _unitOfWork = unitOfWork;
         _mapper = mapper;
     }
     public async Task<Response<List<InstitutionViewModel>>> Handle(GetDirtyInstitutionQuery request, CancellationToken cancellationToken)

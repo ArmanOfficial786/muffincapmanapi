@@ -22,7 +22,7 @@ public class AgentController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Response<AgentViewModel>>> SaveAgent(CreateAgentCommand request)
     {
-        Response<AgentViewModel> response = await _sender.Send(request);
+        var response = await _sender.Send(request);
         return response.Success ? Created("", response) : response;
     }
 

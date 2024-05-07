@@ -1,6 +1,7 @@
 ﻿using Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
 using Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.DelelteInstitutionDesignation;
 using Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
+using Shared.Application.ViewModel.CommonViewModels;
 
 namespace Common.Api.Controllers.Lookup;
 [ApiController]

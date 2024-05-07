@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Queries.Lookup.OccupationTypeQueries.GetOccupationType;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Queries.Lookup.OccupationTypeQueries.GetOccupationType;
 public class GetOccupationTypeQueryHandler : IRequestHandler<GetOccupationTypeQuery, Response<List<LookupViewModel>>>
 {
     private IUnitOfWork _unitOfWork;
@@ -12,7 +14,7 @@ public class GetOccupationTypeQueryHandler : IRequestHandler<GetOccupationTypeQu
     public async Task<Response<List<LookupViewModel>>> Handle(GetOccupationTypeQuery request, CancellationToken cancellation)
     {
         var repo = _unitOfWork.Repository<OccupationType>();
-        var relationTypes =repo.GetAll()
+        var relationTypes = repo.GetAll()
             .ProjectTo<LookupViewModel>(_mapper.ConfigurationProvider).ToList();
         await Task.Delay(0, cancellation);
         if (relationTypes.Count == 0)

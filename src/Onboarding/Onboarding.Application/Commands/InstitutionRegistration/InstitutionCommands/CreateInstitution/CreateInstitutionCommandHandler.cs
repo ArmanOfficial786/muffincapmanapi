@@ -1,5 +1,5 @@
 ﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionCommands.CreateInstitution;
-public class CreateInstitutionCommandHandler:IRequestHandler<CreateInstitutionCommand, Response<InstitutionQueryViewModel>>
+public class CreateInstitutionCommandHandler : IRequestHandler<CreateInstitutionCommand, Response<InstitutionQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -17,7 +17,7 @@ public class CreateInstitutionCommandHandler:IRequestHandler<CreateInstitutionCo
             var institutionRepo = _unitOfWork.Repository<DirtyInstitution>();
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 
-            UserRegistration? userReg = userRepo
+            var userReg = userRepo
                 .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution)
                 .FirstOrDefault();
             if (userReg == null)

@@ -1,7 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Identity;
-
-namespace Security.Application.Commands.UserCommands.DeleteUser;
+﻿namespace Security.Application.Commands.UserCommands.DeleteUser;
 public class DeleteUserCommandHandler : IRequestHandler<DeleteUserCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -14,7 +11,7 @@ public class DeleteUserCommandHandler : IRequestHandler<DeleteUserCommand, Respo
         try
         {
             var userRepo = _unitOfWork.Repository<User>();
-            User? user = await userRepo.GetSingleOrDefaultAsync(x => x.Id == request.Id, false, cancellationToken);
+            var user = await userRepo.GetSingleOrDefaultAsync(x => x.Id == request.Id, false, cancellationToken);
             if (user == null)
             {
                 return Response<string>.FailureResponse(Errors.NotFound);

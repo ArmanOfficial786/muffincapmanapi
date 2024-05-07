@@ -2,18 +2,18 @@
 public class CreatePersonDocumentCommandValidator : AbstractValidator<CreatePersonDocumentCommand>
 {
     public CreatePersonDocumentCommandValidator()
-        {
+    {
         RuleFor(x => x.SubmissionNo)
             .NotNull()
-            .NotEmpty();  
-        }
+            .NotEmpty();
+    }
 }
 
-public class DocumentModelValidator:AbstractValidator<PersonDocumentModel>
+public class DocumentModelValidator : AbstractValidator<PersonDocumentModel>
 {
     public DocumentModelValidator()
     {
-        RuleFor(x=>x.DocumentNo)
+        RuleFor(x => x.DocumentNo)
             .NotNull();
     }
 }

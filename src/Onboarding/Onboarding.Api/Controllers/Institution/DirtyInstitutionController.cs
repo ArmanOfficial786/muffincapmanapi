@@ -3,7 +3,7 @@
 namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
-[Route("onboarding/Registration/[controller]")] 
+[Route("onboarding/Registration/[controller]")]
 
 public class DirtyInstitutionController : ControllerBase
 {
@@ -23,7 +23,7 @@ public class DirtyInstitutionController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<Response<List<InstitutionViewModel>>>> Get()
     {
-        return await  _sender.Send(new GetDirtyInstitutionQuery());
+        return await _sender.Send(new GetDirtyInstitutionQuery());
     }
 
     [HttpGet("{id}")]

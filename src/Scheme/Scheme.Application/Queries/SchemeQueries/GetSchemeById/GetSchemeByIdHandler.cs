@@ -17,7 +17,7 @@ public class GetSchemeByIdHandler : IRequestHandler<GetSchemeByIdQuery, Response
     public async Task<Response<SchemeViewModal>> Handle(GetSchemeByIdQuery request, CancellationToken cancellationToken)
     {
         var repo = _unitOfWork.Repository<Scheme>();
-        Scheme? agent = await repo.GetByIdAsync(request.Id);
+        var agent = await repo.GetByIdAsync(request.Id);
         return Response<SchemeViewModal>.SuccessResponse(_mapper.Map<SchemeViewModal>(agent));
     }
 }

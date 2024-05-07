@@ -10,7 +10,7 @@ internal class CountryConfiguration : IEntityTypeConfiguration<Country>
     {
         builder.ToTable("countries", Schemas.Common);
 
-        List<Country>? countriesToSeed = JsonFileReader<Country>.Read("../Shared/Shared.Application/SeedData/Data/countries.json");
+        var countriesToSeed = JsonFileReader<Country>.Read("../Shared/Shared.Application/SeedData/Data/countries.json");
 
         if (countriesToSeed != null)
         {

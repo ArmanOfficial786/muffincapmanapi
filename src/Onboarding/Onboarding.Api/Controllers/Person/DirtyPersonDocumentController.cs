@@ -24,7 +24,7 @@ public class DirtyPersonDocumentController : ControllerBase
 
 
     [HttpPost]
-    public async Task<ActionResult<Response<PersonQueryViewModel>>> save([FromBody]CreatePersonDocumentCommand request)
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> save([FromBody] CreatePersonDocumentCommand request)
     {
         return await _sender.Send(request);
     }

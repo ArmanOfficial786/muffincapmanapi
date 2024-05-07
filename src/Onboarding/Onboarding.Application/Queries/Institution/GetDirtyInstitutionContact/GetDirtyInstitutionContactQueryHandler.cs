@@ -1,7 +1,5 @@
-﻿using Shared.Application.ViewModel.CommandViewModels;
-
-namespace Onboarding.Application.Queries.Institution.GetInstitutionContact;
-public class GetDirtyInstitutionContactQueryHandler:IRequestHandler<GetDirtyInstitutionContactQuery, Response<List<ContactViewModel>>>
+﻿namespace Onboarding.Application.Queries.Institution.GetDirtyInstitutionContact;
+public class GetDirtyInstitutionContactQueryHandler : IRequestHandler<GetDirtyInstitutionContactQuery, Response<List<ContactViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;

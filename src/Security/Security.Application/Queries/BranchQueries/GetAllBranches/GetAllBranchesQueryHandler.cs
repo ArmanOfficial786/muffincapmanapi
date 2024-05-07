@@ -20,7 +20,7 @@ public class GetAllBranchesQueryHandler : IRequestHandler<GetAllBranchesQuery, R
             await Task.Delay(0, cancellationToken);
             var branchRepo = _unitOfWork.Repository<Branch>();
 
-            List<BranchListViewModel> branches = branchRepo
+            var branches = branchRepo
                 .GetAll(x => x.ToDate == null)
                 .ProjectTo<BranchListViewModel>(_mapper.ConfigurationProvider)
                 .ToList();

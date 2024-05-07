@@ -1,6 +1,5 @@
 ﻿
 using AutoMapper;
-using Security.Domain.Entities;
 
 namespace Security.Application.Commands.CompanyRoleCommands.UpdateCompanyRole;
 public class UpdateCompanyRoleCommandHandler : IRequestHandler<UpdateCompanyRoleCommand, Response<RoleViewModel>>
@@ -18,7 +17,7 @@ public class UpdateCompanyRoleCommandHandler : IRequestHandler<UpdateCompanyRole
         {
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
             var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
-            CompanyRole? companyRole = companyRoleRepo
+            var companyRole = companyRoleRepo
                 .GetAll(x => x.Id == request.Id, null, x => x.Role, x => x.Role.RoleModulePermissions)
                 .FirstOrDefault();
 
@@ -27,18 +26,18 @@ public class UpdateCompanyRoleCommandHandler : IRequestHandler<UpdateCompanyRole
                 return Response<RoleViewModel>.FailureResponse(Errors.NotFound);
             }
 
-            List<Guid> existingPermissionIds = companyRole.Role.RoleModulePermissions.Select(x => x.ModulePermissionId).ToList();
-            List<Guid> permssionIdsToAdd = request.ModulePermissions.Except(existingPermissionIds).ToList();
-            List<Guid> permissionIdsToRemove = existingPermissionIds.Except(request.ModulePermissions).ToList();
+            var existingPermissionIds = companyRole.Role.RoleModulePermissions.Select(x => x.ModulePermissionId).ToList();
+            var permssionIdsToAdd = request.ModulePermissions.Except(existingPermissionIds).ToList();
+            var permissionIdsToRemove = existingPermissionIds.Except(request.ModulePermissions).ToList();
 
-            List<ModulePermission> permissionsToAdd = modulePermissionRepo
+            var permissionsToAdd = modulePermissionRepo
                         .GetAll(e => permssionIdsToAdd.Contains(e.Id))
                         .ToList();
-            foreach (ModulePermission permission in permissionsToAdd)
+            foreach (var permission in permissionsToAdd)
             {
                 companyRole.Role.AddRoleModulePermission(permission);
             }
-            foreach (Guid id in permissionIdsToRemove)
+            foreach (var id in permissionIdsToRemove)
             {
                 companyRole.Role.RemoveRoleModulePermission(id);
             }

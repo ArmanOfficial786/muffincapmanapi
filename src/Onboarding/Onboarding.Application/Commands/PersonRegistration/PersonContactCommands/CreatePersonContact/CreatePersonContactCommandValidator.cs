@@ -1,5 +1,5 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
-public class CreatePersonContactCommandValidator:AbstractValidator<CreatePersonContactCommand>
+public class CreatePersonContactCommandValidator : AbstractValidator<CreatePersonContactCommand>
 {
     public CreatePersonContactCommandValidator()
     {

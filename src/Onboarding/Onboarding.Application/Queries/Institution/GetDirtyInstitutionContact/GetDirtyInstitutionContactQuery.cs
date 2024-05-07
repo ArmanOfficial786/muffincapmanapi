@@ -1,4 +1,2 @@
-﻿using Shared.Application.ViewModel.CommandViewModels;
-
-namespace Onboarding.Application.Queries.Institution.GetInstitutionContact;
-public class GetDirtyInstitutionContactQuery:IRequest<Response<List<ContactViewModel>>>;
+﻿namespace Onboarding.Application.Queries.Institution.GetDirtyInstitutionContact;
+public class GetDirtyInstitutionContactQuery : IRequest<Response<List<ContactViewModel>>>;

@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
 public class UpdateInstitutionDesignationCommand : IRequest<Response<InstitutionDesignationViewModel>>
 {
     public Guid Id { get; init; }

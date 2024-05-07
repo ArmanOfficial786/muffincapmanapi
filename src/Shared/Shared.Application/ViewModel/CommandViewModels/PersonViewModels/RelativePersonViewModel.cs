@@ -1,6 +1,6 @@
 ﻿namespace Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
 public record RelativePersonViewModel
-{ 
+{
     public string FirstName { get; init; }
     public string MiddleName { get; init; }
     public string LastName { get; init; }

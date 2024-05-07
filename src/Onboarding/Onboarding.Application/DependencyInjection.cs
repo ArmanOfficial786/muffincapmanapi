@@ -3,7 +3,7 @@
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Onboarding.Application;
-public static  class DependencyInjection
+public static class DependencyInjection
 {
 
     public static void AddOnboarding(this IServiceCollection services)

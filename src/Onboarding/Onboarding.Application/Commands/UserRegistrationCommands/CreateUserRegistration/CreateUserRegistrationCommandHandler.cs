@@ -1,8 +1,5 @@
-﻿using Onboarding.Domain.Entities;
-using Shared.Application.ViewModel.CommandViewModels;
-
-namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
-public class CreateUserRegistrationCommandHandler:IRequestHandler<CreateUserRegistrationCommand, Response<UserRegistrationViewModel>>
+﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
+public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRegistrationCommand, Response<UserRegistrationViewModel>>
 {
 
     private readonly IUnitOfWork _unitOfWork;
@@ -20,7 +17,7 @@ public class CreateUserRegistrationCommandHandler:IRequestHandler<CreateUserRegi
             var userRepo = _unitOfWork.Repository<UserRegistration>();
             UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, 0);
             userRepo.Insert(entity);
-            _unitOfWork.SaveChanges();   
+            _unitOfWork.SaveChanges();
             await Task.Delay(0, cancellationToken);
             var users = userRepo.GetAll().ProjectTo<UserRegistrationViewModel>(_mapper.ConfigurationProvider).ToList();
             return Response<UserRegistrationViewModel>.FailureResponse(Errors.NotFound);

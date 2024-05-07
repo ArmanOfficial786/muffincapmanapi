@@ -1,7 +1,4 @@
-﻿using FluentValidation.Results;
-using ValidationResult = FluentValidation.Results.ValidationResult;
-
-namespace Security.Application.Common.Behaviors;
+﻿namespace Security.Application.Common.Behaviors;
 public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse> where TRequest : notnull
 {
     private readonly IEnumerable<IValidator<TRequest>> _validators;
@@ -16,10 +13,10 @@ public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TReques
         {
             var context = new ValidationContext<TRequest>(request);
 
-            ValidationResult[] validationResult = await Task.
+            var validationResult = await Task.
                 WhenAll(_validators.Select(v => v.ValidateAsync(context, cancellationToken)));
 
-            List<ValidationFailure> failures = validationResult
+            var failures = validationResult
                 .Where(r => r.Errors.Any())
                 .SelectMany(r => r.Errors)
                 .ToList();

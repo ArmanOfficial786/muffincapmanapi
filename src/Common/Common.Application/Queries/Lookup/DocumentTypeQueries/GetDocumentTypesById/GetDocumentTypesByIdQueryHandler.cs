@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentTypesById;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentTypesById;
 public class GetDocumentTypesByIdQueryHandler : IRequestHandler<GetDocumentTypesByIdQuery, Response<List<LookupViewModel>>>
 {
 

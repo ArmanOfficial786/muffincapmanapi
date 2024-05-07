@@ -6,8 +6,8 @@ public record ContactViewModel
     public ContactType ContactType { get; init; }
     public string? ContactValue { get; init; }
     public int CountryId { get; init; }
-    public ContactViewModel( int seqNo, ContactType contactType, string? contactValue, int countryId)
-    { 
+    public ContactViewModel(int seqNo, ContactType contactType, string? contactValue, int countryId)
+    {
         SeqNo = seqNo;
         ContactType = contactType;
         ContactValue = contactValue;

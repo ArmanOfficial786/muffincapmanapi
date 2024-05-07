@@ -235,7 +235,7 @@ public class GenericRepository<T> : IRepository<T> where T : class
             query = query.Where(predicate);
         }
 
-        uint count = (uint)await query.CountAsync(cancellationToken);
+        var count = (uint)await query.CountAsync(cancellationToken);
 
         if (filter.PageSize == 0 || count < (filter.PageNumber - 1) * filter.PageSize)
         {
@@ -255,7 +255,7 @@ public class GenericRepository<T> : IRepository<T> where T : class
             }
         }
 
-        List<TResult> rows = await fetcher(query
+        var rows = await fetcher(query
              .Skip((int)((filter.PageNumber - 1) * filter.PageSize))
              .Take((int)filter.PageSize));
 

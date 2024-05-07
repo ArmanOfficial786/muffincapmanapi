@@ -1,4 +1,4 @@
-﻿namespace Common.Application.Common.Behaviors;
+﻿namespace Onboarding.Application.Common.Behaviors;
 public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse> where TRequest : notnull
 {
     private readonly IEnumerable<IValidator<TResponse>> _validators;

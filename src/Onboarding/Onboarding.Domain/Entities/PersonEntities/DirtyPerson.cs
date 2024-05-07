@@ -18,17 +18,17 @@ public class DirtyPerson : BasePerson
 
     private readonly List<DirtyPersonOccupation> _occupations = new();
 
-    
+
     public IReadOnlyCollection<DirtyPersonOccupation> Occupations => _occupations.AsReadOnly();
 
     private readonly List<DirtyPersonDocument> _documents = new();
 
-    
+
     public IReadOnlyCollection<DirtyPersonDocument> Documents => _documents.AsReadOnly();
 
     public DirtyPerson(
         string firstName,
-        string middleName,
+        string? middleName,
         string lastName,
         Gender gender,
         DateOnly? dob,
@@ -38,7 +38,26 @@ public class DirtyPerson : BasePerson
     {
     }
 #pragma warning disable CS8618
-    public DirtyPerson() { } 
+    public DirtyPerson() { }
+
+    public void UpdatePerson(
+        string firstName,
+        string? middleName,
+        string lastName,
+        Gender gender,
+        DateOnly? dob,
+        string? photo,
+        string? boid
+    )
+    {
+        FirstName = firstName;
+        MiddleName = middleName;
+        LastName = lastName;
+        Gender = gender;
+        Dob = dob;
+        Photo = photo;
+        Boid = boid;
+    }
 
     public void AddOccupation(DirtyPersonOccupation Occupation)
     {
@@ -60,8 +79,8 @@ public class DirtyPerson : BasePerson
     public void AddAddresses(DirtyPersonAddress address)
     {
         _addresses.Add(address);
-    } 
-    
+    }
+
     public void AddRelative(DirtyPersonRelative relative)
     {
         _relatives.Add(relative);

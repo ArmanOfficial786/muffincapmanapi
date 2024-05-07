@@ -20,7 +20,7 @@ public class GetBranchByIdQueryHandler : IRequestHandler<GetBranchByIdQuery, Res
             var branchRepo = _unitOfWork.Repository<Branch>();
 
 #pragma warning disable CS8603
-            Branch branch = branchRepo
+            var branch = branchRepo
                 .GetAll(x => x.Id == request.Id && x.ToDate == null, null, x => x.Agent, x => x.Role)
                 .First();
 

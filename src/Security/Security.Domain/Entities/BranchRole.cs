@@ -1,6 +1,4 @@
-﻿using Security.Domain.Entities.BaseEntities;
-
-namespace Security.Domain.Entities;
+﻿namespace Security.Domain.Entities;
 public class BranchRole : AuditableEntity
 {
     public Role Role { get; private set; }

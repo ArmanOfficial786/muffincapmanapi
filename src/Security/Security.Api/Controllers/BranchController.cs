@@ -37,7 +37,7 @@ public class BranchController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Response<BranchViewModel>>> CreateBranch([FromBody] CreateBranchCommand command)
     {
-        Response<BranchViewModel> response = await _sender.Send(command);
+        var response = await _sender.Send(command);
         return response.Success ? Created("", response) : response;
     }
 

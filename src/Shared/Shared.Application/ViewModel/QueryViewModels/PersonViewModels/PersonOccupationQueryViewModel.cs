@@ -1,4 +1,4 @@
-﻿using Shared.Application.ViewModel.CommonViewModel;
+﻿using Shared.Application.ViewModel.CommonViewModels;
 
 namespace Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 public record PersonOccupationQueryViewModel

@@ -19,7 +19,7 @@ public abstract class BasePerson : BaseEntity
 
     public BasePerson(
         string firstName,
-        string middleName,
+        string? middleName,
         string lastName,
         Gender gender,
         DateOnly? dob,

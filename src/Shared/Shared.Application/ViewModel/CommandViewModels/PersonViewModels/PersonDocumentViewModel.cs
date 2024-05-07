@@ -1,6 +1,4 @@
-﻿using Shared.Application.ViewModel.CommonViewModel;
-
-namespace Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
+﻿namespace Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
 public record PersonDocumentViewModel
 {
     public string DocumentNo { get; init; }

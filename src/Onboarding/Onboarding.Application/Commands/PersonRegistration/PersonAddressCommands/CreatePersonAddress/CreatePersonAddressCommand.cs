@@ -1,9 +1,9 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
 public class CreatePersonAddressCommand : IRequest<Response<PersonQueryViewModel>>
 {
-    public long SubmissionNo {  get; set; }
+    public long SubmissionNo { get; set; }
     public List<PersonAddressModel> Address { get; set; }
-  
+
     public CreatePersonAddressCommand(long submissionNo, List<PersonAddressModel> address)
     {
         SubmissionNo = submissionNo;
@@ -14,21 +14,21 @@ public class CreatePersonAddressCommand : IRequest<Response<PersonQueryViewModel
 public class PersonAddressModel
 {
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public AddressType AddressType { get; init; }
-    public int CountryId { get; init; }
-    public int ProvinceId { get; init; }
-    public string StateName { get; init; }
-    public string City { get; init; }
-    public int MunicipalityId { get; init; }
-    public int WardNo { get; init; }
-    public string AddressLine1 { get; init; }
-    public string AddressLine2 { get; init; }
+    public AddressType AddressType { get; set; }
+    public int CountryId { get; set; }
+    public int? ProvinceId { get; set; }
+    public string? StateName { get; set; }
+    public string? City { get; set; }
+    public int? MunicipalityId { get; set; }
+    public int? WardNo { get; set; }
+    public string AddressLine1 { get; set; }
+    public string? AddressLine2 { get; set; }
 
-    public PersonAddressModel( AddressType addressType, int countryId,
-                              int provinceId, string stateName,
-                              string city, int municipalityId,
-                              int wardNo, string addressLine1, string addressLine2)
-    {       
+    public PersonAddressModel(AddressType addressType, int countryId,
+                              int? provinceId, string? stateName,
+                              string? city, int? municipalityId,
+                              int? wardNo, string addressLine1, string? addressLine2)
+    {
         AddressType = addressType;
         CountryId = countryId;
         ProvinceId = provinceId;

@@ -1,4 +1,4 @@
-﻿using System.Threading;
+﻿using Shared.Application.ViewModel.CommonViewModels;
 
 namespace Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationType;
 public class GetOccupationTypeQueryHandler : IRequestHandler<GetRelationTypeQuery, Response<List<LookupViewModel>>>
@@ -22,4 +22,4 @@ public class GetOccupationTypeQueryHandler : IRequestHandler<GetRelationTypeQuer
         else
             return Response<List<LookupViewModel>>.SuccessResponse(relationTypes);
     }
-} 
+}

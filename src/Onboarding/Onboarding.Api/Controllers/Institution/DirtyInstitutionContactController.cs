@@ -1,7 +1,7 @@
 ﻿namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
-[Route("onboarding/Registration/[controller]")] 
+[Route("onboarding/Registration/[controller]")]
 public class DirtyInstitutionContactController : ControllerBase
 {
     private static readonly string[] s = new[]{
@@ -13,8 +13,8 @@ public class DirtyInstitutionContactController : ControllerBase
     public DirtyInstitutionContactController(ISender sender)
     {
         _sender = sender;
-    }      
-      
+    }
+
     [HttpGet]
     public IEnumerable<string> Get()
     {

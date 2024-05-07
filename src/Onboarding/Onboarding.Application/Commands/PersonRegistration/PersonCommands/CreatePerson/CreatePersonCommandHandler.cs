@@ -13,12 +13,11 @@ public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, R
     public async Task<Response<PersonQueryViewModel>> Handle(CreatePersonCommand request, CancellationToken cancellationToken)
     {
         try
-        {
-            var personRepo = _unitOfWork.Repository<DirtyPerson>();
+        { 
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 
-            UserRegistration? userReg = userRepo
-                .GetAll(x=>x.SubmissionNo == request.SubmissionNo, null, x => x.Person)
+            var userReg = userRepo
+                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);

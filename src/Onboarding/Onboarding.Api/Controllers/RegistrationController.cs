@@ -4,7 +4,7 @@ using Shared.Application.ViewModel.CommandViewModels;
 namespace Onboarding.Api.Controllers;
 
 [ApiController]
-[Route("onboarding/[controller]")] 
+[Route("onboarding/[controller]")]
 public class RegistrationController : ControllerBase
 {
     private static readonly string[] Summaries = new[]

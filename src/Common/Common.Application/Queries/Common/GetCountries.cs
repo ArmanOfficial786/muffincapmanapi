@@ -14,7 +14,7 @@ public class GetCountriesHandler : IRequestHandler<GetCountriesQuery, Response<L
     {
         var repo = _unitOfWork.Repository<Country>();
         await Task.Delay(0, cancellationToken);
-        var resp =  repo.GetAll().ProjectTo<CountryViewModel>(_mapper.ConfigurationProvider).ToList();
+        var resp = repo.GetAll().ProjectTo<CountryViewModel>(_mapper.ConfigurationProvider).ToList();
         if (resp.Count == 0)
             return Response<List<CountryViewModel>>.FailureResponse(Errors.NotFound);
         else

@@ -17,9 +17,9 @@ public class GetAgentByIdQueryHandler : IRequestHandler<GetAgentByIdQuery, Respo
         try
         {
             var repo = _unitOfWork.Repository<Agent>();
-            AgentViewModel? agent = await repo
+            var agent = await repo
                 .GetSingleOrDefaultAsync<AgentViewModel>(x => x.Id == request.Id && x.ToDate == null, true, cancellationToken);
-            if(agent == null)
+            if (agent == null)
             {
                 return Response<AgentViewModel>.FailureResponse(Errors.NotFound);
             }

@@ -24,7 +24,7 @@ public class CreateCompanyRoleCommandHandler : IRequestHandler<CreateCompanyRole
             int? companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
 
             var companyRepo = _unitOfWork.Repository<Company>();
-            Company company = companyRepo
+            var company = companyRepo
                 .GetAll(x => x.Id == companyId, null, x => x.RolesForAgent)
                 .FirstOrDefault()
                 ?? throw new UnauthorizedAccessException();
@@ -35,7 +35,7 @@ public class CreateCompanyRoleCommandHandler : IRequestHandler<CreateCompanyRole
                 var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
                 IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
                     .GetAll(e => request.ModulePermissions.Contains(e.Id));
-                foreach (ModulePermission permission in modulePermissions)
+                foreach (var permission in modulePermissions)
                 {
                     role.AddRoleModulePermission(permission);
                 }

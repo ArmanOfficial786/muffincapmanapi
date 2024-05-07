@@ -17,7 +17,7 @@ internal class GetAllAgentsQueryHandler : IRequestHandler<GetAllAgentsQuery, Res
         try
         {
             var repo = _unitOfWork.Repository<Agent>();
-            List<AgentViewModel> agents = await repo
+            var agents = await repo
                 .GetListAsync<AgentViewModel>(x => x.ToDate == null, null, true, cancellationToken);
             return Response<List<AgentViewModel>>.SuccessResponse(agents);
         }

@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Identity;
 
 namespace Security.Application.Commands.UserCommands.UpdateUser;
 public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Response<UserViewModel>>
@@ -29,10 +28,10 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
 
             var loggedInUser = _currentUserService.UserInfo ?? throw new UnauthorizedAccessException();
-            User entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedInUser.Id, false, cancellationToken)
+            var entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedInUser.Id, false, cancellationToken)
                             ?? throw new UnauthorizedAccessException();
 
-            User? user = userRepo.GetAll(x => x.Id == request.Id, null, x => x.BranchUsers, x => x.UserRoles).Single();
+            var user = userRepo.GetAll(x => x.Id == request.Id, null, x => x.BranchUsers, x => x.UserRoles).Single();
             if (user == null)
             {
                 return Response<UserViewModel>.FailureResponse(Errors.NotFound);
@@ -41,23 +40,23 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
             var bbbb = branchUserRepo.GetAll(x => x.User.Id == request.Id && x.ToDate == null, null, x => x.Branch).Single();
             if (bbbb.Branch.Id != request.Branch)
             {
-                Branch branch = branchRepo.GetById(request.Branch)!;
+                var branch = branchRepo.GetById(request.Branch)!;
                 user.AddToBranch(branch);
             }
 
-            List<UserRole> existingRoles = userRoleRepo.GetAll(x => user.UserRoles.Select(x => x.Id).Contains(x.Id), null, x => x.Role).ToList();
-            List<BranchRole> branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
+            var existingRoles = userRoleRepo.GetAll(x => user.UserRoles.Select(x => x.Id).Contains(x.Id), null, x => x.Role).ToList();
+            var branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
 
-            List<Guid> existingRoleIds = existingRoles.Select(x => x.Role.Id).ToList();
-            List<Guid> newRoleIds = branchRoles.Select(x => x.Role.Id).ToList();
-            List<Guid> rolesToAdd = newRoleIds.Except(existingRoleIds).ToList();
-            List<Guid> rolesToRemove = existingRoleIds.Except(newRoleIds).ToList();
+            var existingRoleIds = existingRoles.Select(x => x.Role.Id).ToList();
+            var newRoleIds = branchRoles.Select(x => x.Role.Id).ToList();
+            var rolesToAdd = newRoleIds.Except(existingRoleIds).ToList();
+            var rolesToRemove = existingRoleIds.Except(newRoleIds).ToList();
 
-            foreach (Guid id in rolesToRemove)
+            foreach (var id in rolesToRemove)
             {
                 user.RemoveRole(id);
             }
-            foreach (Guid id in rolesToAdd)
+            foreach (var id in rolesToAdd)
             {
                 user.AddRole(branchRoles.Single(x => x.Role.Id == id).Role);
             }
@@ -66,7 +65,7 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             var userVM = _mapper.Map<UserViewModel>(user);
-            foreach(var role in userVM.RoleList)
+            foreach (var role in userVM.RoleList)
             {
                 role.Id = branchRoles.Single(x => x.Role.Id == role.Id).Id;
             }
