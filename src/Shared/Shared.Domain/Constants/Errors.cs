@@ -9,9 +9,14 @@ public class Errors
     public static ErrorDTO InvalidLogin = new("1000", "Invalid Login");
     public static ErrorDTO UserExists = new("1001", "User Already Exists");
     public static ErrorDTO RoleIsRequired = new("1002", "Please Assign Valid Role");
+    public static ErrorDTO BranchIsRequired = new("1003", "Please Assign Valid Branch");
 
     public static ErrorDTO RoleExists = new("2000", "Role Already Exists");
 
-    public static ErrorDTO Exception(Exception ex) => new("9998", ex.Message);
+    public static ErrorDTO AgentNotFoundForBranch = new("3000", "Provided Agent Not Found");
+    public static ErrorDTO AgentRoleNotFoundForBranch = new("3001", "Provided Role(s) Not Found");
+    public static ErrorDTO AgentRoleInvalidForBranch = new("3002", "Provided Role(s) Not Available for This Branch");
+
+    public static ErrorDTO Exception(Exception ex) => new("9998", ex.InnerException?.Message ?? ex.Message);
     public static ErrorDTO Custom(string message) => new("9995", message);
 }

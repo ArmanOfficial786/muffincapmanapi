@@ -1,4 +1,6 @@
-﻿namespace Security.Domain.Entities;
+﻿using System.Data;
+
+namespace Security.Domain.Entities;
 
 public class Branch : AuditableEntity
 {
@@ -22,6 +24,28 @@ public class Branch : AuditableEntity
         string engAddress,
         string nepAddress,
         Agent agent,
+        bool isParent,
+        AgentRole? role
+    )
+    {
+        EngName = engName;
+        NepName = nepName;
+        EngAddress = engAddress;
+        NepAddress = nepAddress;
+        Agent = agent;
+        IsParent = isParent;
+        Role = role;
+    }
+
+#pragma warning disable CS8618
+    private Branch() { }
+
+    public void Update(
+        string engName,
+        string nepName,
+        string engAddress,
+        string nepAddress,
+        Agent agent,
         AgentRole role
     )
     {
@@ -33,6 +57,8 @@ public class Branch : AuditableEntity
         Role = role;
     }
 
-#pragma warning disable CS8618
-    private Branch() { }
+    public void AddBranchRole(BranchRole role)
+    {
+        _rolesForUser.Add(role);
+    }
 }

@@ -1,40 +1,56 @@
-﻿namespace Security.Api.Controllers;
+﻿using MediatR;
+using Security.Application.Commands.BranchCommands.CreateBranch;
+using Security.Application.Commands.BranchCommands.DeleteBranch;
+using Security.Application.Commands.BranchCommands.UpdateBranch;
+using Security.Application.Queries.BranchQueries.GetAllBranches;
+using Security.Application.Queries.BranchQueries.GetBranchById;
+using Security.Application.ViewModels;
+using Shared.Domain.DTOs;
+
+namespace Security.Api.Controllers;
 [ApiController]
 [Route("security/[controller]")]
 [Authorize]
 public class BranchController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-    };
+    private readonly ISender _sender;
 
-
-    public BranchController()
+    public BranchController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpGet]
-    public IEnumerable<string> Get()
+    public async Task<ActionResult<Response<List<BranchListViewModel>>>> GetBranch()
     {
-        return s;
+        GetAllBranchesQuery query = new();
+        return await _sender.Send(query);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Response<BranchViewModel>>> GetBranch(Guid id)
+    {
+        GetBranchByIdQuery query = new(id);
+        return await _sender.Send(query);
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<ActionResult<Response<BranchViewModel>>> CreateBranch([FromBody] CreateBranchCommand command)
     {
-        return s;
+        Response<BranchViewModel> response = await _sender.Send(command);
+        return response.Success ? Created("", response) : response;
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<BranchViewModel>>> UpdateBranch([FromBody] UpdateBranchCommand command)
     {
-        return s;
+        return await _sender.Send(command);
     }
 
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<Response<string>>> DeleteBranch(Guid Id)
     {
-        return s;
+        DeleteBranchCommand command = new(Id);
+        return await _sender.Send(command);
     }
 }

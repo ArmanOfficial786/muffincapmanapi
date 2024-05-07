@@ -11,17 +11,14 @@ public class DeleteAgentCommandHandler : IRequestHandler<DeleteAgentCommand, Res
         try
         {
             var repo = _unitOfWork.Repository<Agent>();
-            Agent? entityToDelete = await repo.GetByIdAsync(request.Id);
+            Agent? agent = await repo.GetSingleOrDefaultAsync(x => x.Id == request.Id, false, cancellationToken);
 
-            if (entityToDelete == null)
+            if (agent == null)
             {
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
 
-            repo.Delete(entityToDelete);
-
-            //entityToDelete.Terminate();
-            //repo.Update(entityToDelete);
+            agent.Terminate();
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<string>.SuccessResponse("Successfully Deleted");

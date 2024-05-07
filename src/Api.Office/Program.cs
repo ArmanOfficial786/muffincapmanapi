@@ -6,6 +6,8 @@ using Onboarding.Application;
 using Shared.Application.Configuration;
 using Shared.Infrastructure;
 using Shared.Application;
+using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi.Any;
 namespace Api.Office;
 
 public static class Program
@@ -20,7 +22,15 @@ public static class Program
         builder.Services.AddControllers();
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
-        builder.Services.AddSwaggerGen();
+
+        builder.Services.AddSwaggerGen(options =>
+            options.MapType<DateOnly>(() => new OpenApiSchema
+            {
+                Type = "string",
+                Format = "date",
+                Example = new OpenApiString("2022-01-01")
+            })
+        );
         builder.Services.AddSecurityApplication();
         builder.Services.AddSecurityInfrastructure();
         builder.Services.AddCoreServices(builder.Configuration);

@@ -1,41 +1,42 @@
 ﻿
+using MediatR;
+using Security.Application.Commands.UserModulePermissionCommands.AddUserModulePermission;
+using Security.Application.ViewModels;
+using Shared.Domain.DTOs;
+
 namespace Security.Api.Controllers;
 [ApiController]
 [Route("security/[controller]")]
 [Authorize]
 public class UserModulePermissionController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-    };
-
-
-    public UserModulePermissionController()
+    private readonly ISender _sender;
+    public UserModulePermissionController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpGet]
-    public IEnumerable<string> Get()
+    public IActionResult Get()
     {
-        return s;
+        return Ok(new List<string>());
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<ActionResult<Response<UserViewModel>>> save(AddUserModulePermissionCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public IActionResult Update()
     {
-        return s;
+        return Ok();
     }
     [HttpDelete]
-    public IEnumerable<string> Delete()
+    public IActionResult Delete()
     {
-        return s;
+        return NoContent();
     }
 }
 

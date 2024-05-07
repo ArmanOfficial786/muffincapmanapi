@@ -5,28 +5,35 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
+    private readonly ICurrentUserService _currentUserService;
 
-    public CreateAgentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public CreateAgentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _currentUserService = currentUserService;
     }
 
     public async Task<Response<AgentViewModel>> Handle(CreateAgentCommand request, CancellationToken cancellationToken)
     {
         try
         {
+            int companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
+            var companyRepo = _unitOfWork.Repository<Company>();
+            Company company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
+
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
-            CompanyRole? role = await companyRoleRepo.GetByIdAsync(request.RoleId);
+            CompanyRole? role = companyRoleRepo.GetAll(x => x.Id == request.RoleId!, null, x => x.Role).SingleOrDefault();
             if (role == null)
             {
                 return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
             }
-            Agent entity = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, request.IsParent, role);
-            var repo = _unitOfWork.Repository<Agent>();
-            repo.Insert(entity);
+
+            Agent agent = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, false, role);
+            company.AddAgent(agent);
+            companyRepo.Update(company);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-            AgentViewModel createdAgent = _mapper.Map<AgentViewModel>(entity);
+            AgentViewModel createdAgent = _mapper.Map<AgentViewModel>(agent);
             return Response<AgentViewModel>.SuccessResponse(createdAgent);
         }
         catch (Exception ex)

@@ -30,6 +30,11 @@ public class Role : IdentityRole<Guid>
         _roleModulePermissions.Add(new RoleModulePermission(this, permission));
     }
 
+    public void RemoveRoleModulePermission(Guid modelPermissionId)
+    {
+        _roleModulePermissions.Remove(_roleModulePermissions.Single(rmp => rmp.ModulePermissionId == modelPermissionId));
+    }
+
     public void Update(string name, string desc)
     {
         Name = name;

@@ -28,6 +28,8 @@ public class CurrentUserService : ICurrentUserService
         }
     }
     public int? CompanyId => null;
+    public Guid? AgentId => null;
+    public Guid? BranchId => null;
 
     public UserInfo? UserInfo
     {

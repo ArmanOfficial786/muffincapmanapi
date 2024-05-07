@@ -1,0 +1,49 @@
+﻿using AutoMapper;
+
+namespace Security.Application.Commands.BranchCommands.UpdateBranch;
+public class UpdateBranchCommandHandler : IRequestHandler<UpdateBranchCommand, Response<BranchViewModel>>
+{
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
+
+    public UpdateBranchCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    {
+        _unitOfWork = unitOfWork;
+        _mapper = mapper;
+    }
+    public async Task<Response<BranchViewModel>> Handle(UpdateBranchCommand request, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var branchRepo = _unitOfWork.Repository<Branch>();
+            var agentRepo = _unitOfWork.Repository<Agent>();
+            var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
+
+            Branch? branch = await branchRepo.GetSingleOrDefaultAsync(x => x.Id == request.Id, false, cancellationToken);
+            if (branch == null)
+            {
+                return Response<BranchViewModel>.FailureResponse(Errors.NotFound);
+            }
+            Agent? agent = await agentRepo.GetSingleOrDefaultAsync(x => x.Id == request.Agent, false, cancellationToken);
+            if (agent == null)
+            {
+                return Response<BranchViewModel>.FailureResponse(Errors.AgentNotFoundForBranch);
+            }
+
+            AgentRole? agentRole = await agentRoleRepo.GetSingleOrDefaultAsync(x => x.Id == request.AgentRole, false, cancellationToken);
+            if (agentRole == null)
+            {
+                return Response<BranchViewModel>.FailureResponse(Errors.AgentRoleNotFoundForBranch);
+            }
+            branch.Update(request.EngName, request.NepName, request.EngAddress, request.NepAddress, agent, agentRole);
+
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            return Response<BranchViewModel>.SuccessResponse(_mapper.Map<BranchViewModel>(branch));
+
+        }
+        catch (Exception ex)
+        {
+            return Response<BranchViewModel>.FailureResponse(Errors.Exception(ex));
+        }
+    }
+}

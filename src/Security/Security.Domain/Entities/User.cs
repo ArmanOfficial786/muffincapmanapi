@@ -26,9 +26,12 @@ public class User : IdentityUser<Guid>
     public DateTime EntryDate { get; private set; } = DateTime.UtcNow;
     [MaxLength(256)]
     public string? sessionId { get; private set; }
-    public List<UserModulePermission> UserModulePermissions { get; private set; } = [];
+    private List<UserModulePermission> _userModulePermissions = [];
+    public IReadOnlyCollection<UserModulePermission> UserModulePermissions => _userModulePermissions.AsReadOnly();
     public Company Company { get; private set; }
     public bool IsAdmin { get; private set; }
+    private List<BranchUser> _branchUsers = [];
+    public IReadOnlyCollection<BranchUser> BranchUsers => _branchUsers.AsReadOnly();
 
     private List<UserRole> _userRoles = [];
     public IReadOnlyCollection<UserRole> UserRoles => _userRoles.AsReadOnly();
@@ -59,8 +62,46 @@ public class User : IdentityUser<Guid>
 #pragma warning disable CS8618
     private User() { }
 
+    public void AddToBranch(Branch branch)
+    {
+        _branchUsers.ForEach(bu =>
+        {
+            bu.Terminate();
+        });
+        _branchUsers.Add(new BranchUser(this, branch));
+    }
+
     public void AddRole(Role role)
     {
         _userRoles.Add(new UserRole(role));
+    }
+
+    public void RemoveRole(Guid roleId)
+    {
+        _userRoles.Single(x => x.Id == roleId && x.ToDate == null).Terminate();
+    }
+
+    public void AddModulePermission(ModulePermission modulePermission)
+    {
+        _userModulePermissions.Add(new UserModulePermission(this, modulePermission));
+    }
+
+    public void Update(
+        string userName,
+        string firstName,
+        string? middleName,
+        string lastName,
+        string email,
+        string? contact,
+        User? entryBy
+    )
+    {
+        UserName = userName;
+        FirstName = firstName;
+        MiddleName = middleName;
+        LastName = lastName;
+        Email = email;
+        Contact = contact;
+        EntryBy = entryBy;
     }
 }

@@ -15,49 +15,40 @@ public class UpdateAgentRoleCommandHandler : IRequestHandler<UpdateAgentRoleComm
     {
         try
         {
-            var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
-            AgentRole? entityToUpdate = agentRoleRepo.GetAll(x => x.Id == request.Id, null, x => x.Role).FirstOrDefault();
+            var agentRoleRepo = _unitOfWork.Repository<AgentRole>(); 
+            var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
+            AgentRole? agentRole = agentRoleRepo
+                .GetAll(x => x.Id == request.Id, null, x => x.Role, x => x.Role.RoleModulePermissions)
+                .FirstOrDefault();
 
-            if (entityToUpdate == null)
+            if (agentRole == null)
             {
                 return Response<RoleViewModel>.FailureResponse(Errors.NotFound);
             }
 
-            var roleModulePermissionRepo = _unitOfWork.Repository<RoleModulePermission>();
-            List<RoleModulePermission> existingPermissions = roleModulePermissionRepo
-                .GetAll(x => x.RoleId == entityToUpdate.Role.Id, null, x => x.ModulePermission)
-                .ToList();
+            List<Guid> existingPermissionIds = agentRole.Role.RoleModulePermissions.Select(x => x.ModulePermissionId).ToList();
+            List<Guid> permssionIdsToAdd = request.ModulePermissions.Except(existingPermissionIds).ToList();
+            List<Guid> permissionIdsToRemove = existingPermissionIds.Except(request.ModulePermissions).ToList();
 
-            if (existingPermissions.Count > 0)
-            {
-                List<Guid> permissionsToAdd = request.RoleModulePermissions
-                    .Where(x => !existingPermissions.Select(x => x.ModulePermissionId).Contains(x))
-                    .ToList();
-
-                if (permissionsToAdd.Count > 0)
-                {
-                    var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
-                    List<ModulePermission> permissions = modulePermissionRepo
-                        .GetAll(e => permissionsToAdd.Contains(e.Id))
+            List<ModulePermission> permissionsToAdd = modulePermissionRepo
+                        .GetAll(e => permssionIdsToAdd.Contains(e.Id))
                         .ToList();
-
-                    foreach (ModulePermission permission in permissions)
-                    {
-                        entityToUpdate.Role.AddRoleModulePermission(permission);
-                    }
-                }
+            foreach (ModulePermission permission in permissionsToAdd)
+            {
+                agentRole.Role.AddRoleModulePermission(permission);
+            }
+            foreach(Guid id in permissionIdsToRemove)
+            {
+                agentRole.Role.RemoveRoleModulePermission(id);
             }
 
-            entityToUpdate.Role.Update( request.Name, request.Desc);
-
-            agentRoleRepo.Update(entityToUpdate);
+            agentRole.Role.Update(request.Name, request.Desc);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(entityToUpdate));
+            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(agentRole));
         }
         catch (Exception ex)
         {
             return Response<RoleViewModel>.FailureResponse(Errors.Exception(ex));
         }
-        throw new NotImplementedException();
     }
 }
