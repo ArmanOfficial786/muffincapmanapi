@@ -11,3 +11,11 @@ global using Onboarding.Application.Commands.PersonRegistration.PersonAddressCom
 global using Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.DeletePersonAddress;
 global using Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.UpdatePersonAddress;
 global  using Onboarding.Application.Queries.Person.PersonAddress.GetPersonAddressById;
+global using Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.UpdatePersonContact;
+global using Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.DeletePersonContact;
+global using Onboarding.Application.Commands.PersonRegistration.PersonOccupationCommands.CreatePersonOccupation;
+global using Onboarding.Application.Commands.PersonRegistration.PersonOccupationCommands.DeletePersonOccupation;
+global using Onboarding.Application.Commands.PersonRegistration.PersonOccupationCommands.UpdatePersonOccupation;
+global using Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.CreatePersonDocument;
+global using Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.DeletePersonDocument;
+global using Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.UpdatePersonDocument;

@@ -32,4 +32,18 @@ public abstract class BasePersonDocument : BaseDatedEntity
     }
 #pragma warning disable CS8618
     protected BasePersonDocument() { }
+
+    public void UpdatePersonDocument(
+        string? documentNo,
+        string? issuedBy,
+        DateOnly? issueDate,
+        string? file,
+        DocumentType documentType)
+    {
+        DocumentNo = documentNo;
+        IssuedBy = issuedBy;
+        IssueDate = issueDate;
+        File = file;
+        DocumentType = documentType;
+    }
 }

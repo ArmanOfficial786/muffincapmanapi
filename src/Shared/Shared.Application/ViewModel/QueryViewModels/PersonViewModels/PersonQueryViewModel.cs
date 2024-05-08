@@ -2,19 +2,19 @@
 public record PersonQueryViewModel
 {
     public Guid Id { get; set; }
-    public string FirstName { get; init; }
-    public string MiddleName { get; init; }
-    public string LastName { get; init; }
-    public Gender Gender { get; init; }
-    public DateOnly Dob { get; init; }
-    public string Photo { get; init; }
-    public string Boid { get; init; }
+    public string FirstName { get; set; }
+    public string MiddleName { get; set; }
+    public string LastName { get; set; }
+    public Gender Gender { get; set; }
+    public DateOnly Dob { get; set; }
+    public string Photo { get; set; }
+    public string Boid { get; set; }
 
-    public List<AddressQueryViewModel> Addresses { get; init; } = new List<AddressQueryViewModel>();
-    public List<ContactQueryViewModel> ContactInfos { get; init; } = new List<ContactQueryViewModel>();
-    public List<PersonDocumentQueryViewModel> Documents { get; init; } = new List<PersonDocumentQueryViewModel>();
-    public List<RelativeViewModel> Relatives { get; init; } = new List<RelativeViewModel>();
-    public List<PersonOccupationQueryViewModel> Occupations { get; init; } = new List<PersonOccupationQueryViewModel>();
+    public List<AddressQueryViewModel> Addresses { get; set; } = new List<AddressQueryViewModel>();
+    public List<ContactQueryViewModel> Contacts { get; set; } = new List<ContactQueryViewModel>();
+    public List<PersonDocumentQueryViewModel> Documents { get; set; } = new List<PersonDocumentQueryViewModel>();
+    public List<RelativeViewModel> Relatives { get; set; } = new List<RelativeViewModel>();
+    public List<PersonOccupationQueryViewModel> Occupations { get; set; } = new List<PersonOccupationQueryViewModel>();
 
     public PersonQueryViewModel(Guid id,
         string firstName,
@@ -38,7 +38,13 @@ public record PersonQueryViewModel
     {
         public Mapping()
         {
-            CreateMap<DirtyPerson, PersonQueryViewModel>();
+            CreateMap<DirtyPerson, PersonQueryViewModel>()
+                .ForMember(x => x.Addresses, options => options.MapFrom(prop => prop.Addresses.Where(p => p.ToDate == null)))
+                .ForMember(x => x.Contacts, options => options.MapFrom(prop => prop.Contacts.Where(p => p.ToDate == null)))
+                .ForMember(x => x.Documents, options => options.MapFrom(prop => prop.Documents.Where(p => p.ToDate == null)))
+                .ForMember(x => x.Occupations, options => options.MapFrom(prop => prop.Occupations.Where(p => p.ToDate == null)))
+                ;
+
         }
     }
 }

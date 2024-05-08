@@ -1,19 +1,19 @@
 ﻿namespace Shared.Application.ViewModel.QueryViewModels;
 public record UserRegistrationQueryViewModel
 {
-    public Guid Id { get; init; }
-    public long SubmissionNo { get; init; }
-    public string Boid { get; init; } = null!;
+    public Guid Id { get; set; }
+    public long SubmissionNo { get; set; }
+    public string Boid { get; set; } = null!;
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public OtpType OtpType { get; init; }
-    public string OtpContact { get; init; }
+    public OtpType OtpType { get; set; }
+    public string OtpContact { get; set; }
 
-    public int ReferrerTypeId { get; init; }
+    public int ReferrerTypeId { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public Status Status { get; init; }
-    public InstitutionQueryViewModel? Institution { get; init; }
+    public Status Status { get; set; }
+    public InstitutionQueryViewModel? Institution { get; set; }
 
-    public PersonQueryViewModel? Person { get; init; }
+    public PersonQueryViewModel? Person { get; set; }
 
     public UserRegistrationQueryViewModel(Guid id, long submissionNo, string boid, OtpType otpType, string otpContact,
         int referrerTypeId, Status status, InstitutionQueryViewModel? institution, PersonQueryViewModel? person)
@@ -34,6 +34,7 @@ public record UserRegistrationQueryViewModel
         public Mapping()
         {
             CreateMap<UserRegistration, UserRegistrationQueryViewModel>();
+
 
         }
     }

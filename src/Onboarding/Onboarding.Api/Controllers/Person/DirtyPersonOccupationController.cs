@@ -1,6 +1,4 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonOccupationCommands.CreatePersonOccupation;
-
-namespace Onboarding.Api.Controllers.Person;
+﻿namespace Onboarding.Api.Controllers.Person;
 
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
@@ -33,14 +31,14 @@ public class DirtyPersonOccupationController : ControllerBase
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> Update([FromBody] UpdatePersonOccupationCommand request)
     {
-        return s;
+        return await _sender.Send(request); ;
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{Id}")]
+    public async Task<Response<string>> Delete(Guid id)
     {
-        return s;
+        return await _sender.Send(new DeletePersonOccupationCommand(id));
     }
 
 

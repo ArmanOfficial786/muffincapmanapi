@@ -17,6 +17,8 @@ global using Shared.Domain.Entities.CommonEntities;
 global using Shared.Domain.Entities.LookupEntities;
 global using Shared.Domain.Enums; 
 global using Shared.Infrastructure.Repositories;
+global using Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.DeletePersonContact;
+
 
 
 

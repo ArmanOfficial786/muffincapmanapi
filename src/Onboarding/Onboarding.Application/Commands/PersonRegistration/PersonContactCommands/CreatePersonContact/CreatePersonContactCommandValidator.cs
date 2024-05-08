@@ -3,16 +3,15 @@ public class CreatePersonContactCommandValidator : AbstractValidator<CreatePerso
 {
     public CreatePersonContactCommandValidator()
     {
-        //RuleFor(x => x.SubmissionNo).NotNull();
+        RuleFor(x => x.SubmissionNo).NotNull();
     }
 }
 public class PersonContactModelValidator : AbstractValidator<PersonContactModel>
 {
     public PersonContactModelValidator()
     {
-        //RuleFor(x => x.CountryId).NotNull();
-        //RuleFor(x => x.SeqNo).NotNull();
-        //RuleFor(x => x.ContactType).NotEmpty();
+        RuleFor(x => x.CountryId).NotNull();
+        RuleFor(x => x.ContactValue).MaximumLength(50); 
     }
 }
 

@@ -8,7 +8,6 @@ public class DirtyPerson : BasePerson
     public IReadOnlyCollection<DirtyPersonContact> Contacts => _contacts.AsReadOnly();
 
     private readonly List<DirtyPersonAddress> _addresses = new();
-
     [NotMapped]
     public IReadOnlyCollection<DirtyPersonAddress> Addresses => _addresses.AsReadOnly();
 
@@ -18,12 +17,9 @@ public class DirtyPerson : BasePerson
 
     private readonly List<DirtyPersonOccupation> _occupations = new();
 
-
     public IReadOnlyCollection<DirtyPersonOccupation> Occupations => _occupations.AsReadOnly();
 
     private readonly List<DirtyPersonDocument> _documents = new();
-
-
     public IReadOnlyCollection<DirtyPersonDocument> Documents => _documents.AsReadOnly();
 
     public DirtyPerson(

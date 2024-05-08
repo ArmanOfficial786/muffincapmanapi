@@ -1,6 +1,4 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.UpdatePersonAddress;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.DeletePersonAddress;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.DeletePersonAddress;
 public class DeletePersonAddressCommandHandler : IRequestHandler<DeletePersonAddressCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;

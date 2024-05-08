@@ -22,4 +22,13 @@ public abstract class BasePersonOccupation : BaseDatedEntity
     }
 
     protected BasePersonOccupation() { }
+
+    public void UpdatePersonOccupation(int seqNo,
+        decimal annualIncome, 
+        OccupationType? occupation)
+    {
+        SeqNo = seqNo;
+        AnnualIncome = annualIncome;
+        Occupation = occupation;
+    }
 }

@@ -18,9 +18,4 @@
     <ProjectReference Include="..\Onboarding.Domain\Onboarding.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Queries\Institution\GetInstitutionContactPerson\" />
-    <Folder Include="Queries\Institution\GetInstitutionDocument\" />
-  </ItemGroup>
-
 </Project>

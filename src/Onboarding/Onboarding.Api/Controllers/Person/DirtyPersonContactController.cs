@@ -23,19 +23,19 @@ public class PersonContactController : ControllerBase
         return await _sender.Send(request);
     }
     [HttpPut]
-    public IEnumerable<string> UpdatePersonContact()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> UpdatePersonContact([FromBody] UpdatePersonContactCommand  request)
     {
-        return s;
+        return await _sender.Send(request);
     }
     [HttpGet]
     public IEnumerable<string> GetPersonContact()
     {
         return s;
     }
-    [HttpDelete]
-    public IEnumerable<string> DeletePersonContact()
+    [HttpDelete("{ContactId}")]
+    public async Task<Response<string>> DeletePersonContact(Guid contactId)
     {
-        return s;
+        return await _sender.Send(new DeletePersonContactCommand(contactId));
     }
 
 }

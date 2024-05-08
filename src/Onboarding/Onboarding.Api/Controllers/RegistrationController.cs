@@ -1,5 +1,7 @@
 ﻿using Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
+using Onboarding.Application.Queries.UserRegistrationQueries.GetAllUserRegistration;
 using Shared.Application.ViewModel.CommandViewModels;
+using Shared.Application.ViewModel.QueryViewModels;
 
 namespace Onboarding.Api.Controllers;
 
@@ -20,9 +22,9 @@ public class RegistrationController : ControllerBase
     }
     //get by id to check if it already exists!
     [HttpGet]
-    public IEnumerable<string> Get()
+    public async Task<Response<List<UserRegistrationQueryViewModel>>> Get()
     {
-        return Summaries;
+        return await _sender.Send(new GetAllUserRegistrationQuery());
     }
     [HttpPost]
     public async Task<Response<UserRegistrationViewModel>> Save([FromBody] CreateUserRegistrationCommand request)

@@ -14,6 +14,9 @@ public class DocumentModelValidator : AbstractValidator<PersonDocumentModel>
     public DocumentModelValidator()
     {
         RuleFor(x => x.DocumentNo)
-            .NotNull();
+            .NotNull()
+            .MaximumLength(50);
+        RuleFor(x => x.IssuedBy)
+            .MaximumLength(30);
     }
 }
