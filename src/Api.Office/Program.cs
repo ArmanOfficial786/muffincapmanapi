@@ -4,7 +4,6 @@ using Security.Application;
 using Security.Infrastructure;
 using Shared.Application.Configuration;
 using Shared.Infrastructure;
-using Shared.Application;
 using Microsoft.OpenApi.Models;
 using Microsoft.OpenApi.Any;
 namespace Api.Office;
@@ -18,6 +17,19 @@ public static class Program
         // Add services to the container.
 
         builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig"));
+
+        var WebURL = builder.Configuration["AppConfig:WebURL"] ?? "";
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy(name: "AllowMuffinsCapmanWeb",
+                  policy =>
+                  {
+                      policy
+                      .WithOrigins(WebURL)
+                      .WithHeaders("Authorization", "Content-Type");
+                  });
+        });
+
         builder.Services.AddControllers();
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
@@ -27,7 +39,7 @@ public static class Program
             {
                 Type = "string",
                 Format = "date",
-                Example = new OpenApiString("2022-01-01")
+                Example = new OpenApiString("2024-01-01")
             })
         );
         builder.Services.AddSecurityApplication();
@@ -49,7 +61,7 @@ public static class Program
         app.UseHttpsRedirection();
 
         app.UseExceptionHandler(options => { });
-
+        app.UseCors("AllowMuffinsCapmanWeb");
         app.UseAuthentication();
         app.UseAuthorization();
 
