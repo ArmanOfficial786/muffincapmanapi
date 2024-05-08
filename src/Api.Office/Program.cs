@@ -24,7 +24,9 @@ public static class Program
             options.AddPolicy(name: "AllowMuffinsCapmanWeb",
                   policy =>
                   {
-                      policy.WithOrigins(WebURL);
+                      policy
+                      .WithOrigins(WebURL)
+                      .WithHeaders("Authorization", "Content-Type");
                   });
         });
 
@@ -59,7 +61,7 @@ public static class Program
         app.UseHttpsRedirection();
 
         app.UseExceptionHandler(options => { });
-
+        app.UseCors("AllowMuffinsCapmanWeb");
         app.UseAuthentication();
         app.UseAuthorization();
 
