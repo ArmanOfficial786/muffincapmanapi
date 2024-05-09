@@ -4,16 +4,16 @@ public record PersonViewModel
     public string FirstName { get; set; }
     public string MiddleName { get; set; }
     public string LastName { get; set; }
-    //public Gender Gender { get; set; }
-    //public DateOnly Dob { get; set; }
+    public Gender Gender { get; set; }
+    public DateOnly Dob { get; set; }
     public string Photo { get; set; }
     public string Boid { get; set; }
 
-    //public List<AddressViewModel> Addresses { get; set; } = new List<AddressViewModel>();
-    //public List<ContactViewModel> ContactInfos { get; set; } = new List<ContactViewModel>();
-    //public List<PersonDocumentViewModel> Documents { get; set; } = new List<PersonDocumentViewModel>();
-    //public List<RelativePersonViewModel> Relatives { get; set; } = new List<RelativePersonViewModel>();
-    //public List<PersonOccupationViewModel> Occupations { get; set; } = new List<PersonOccupationViewModel>();
+    public List<AddressViewModel> Addresses { get; set; } = new List<AddressViewModel>();
+    public List<ContactViewModel> ContactInfos { get; set; } = new List<ContactViewModel>();
+    public List<PersonDocumentViewModel> Documents { get; set; } = new List<PersonDocumentViewModel>();
+    public List<RelativePersonViewModel> Relatives { get; set; } = new List<RelativePersonViewModel>();
+    public List<PersonOccupationViewModel> Occupations { get; set; } = new List<PersonOccupationViewModel>();
 
     public PersonViewModel(string firstName,
         string middleName,

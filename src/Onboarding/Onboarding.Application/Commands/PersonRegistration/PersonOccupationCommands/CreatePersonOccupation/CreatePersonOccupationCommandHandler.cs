@@ -31,8 +31,7 @@ public class CreatePersonOccupationCommandHandler : IRequestHandler<CreatePerson
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             }
             foreach (var occupation in request.Occupations)
-            {
-
+            { 
                 var occupationType = occupationRepo.GetById(occupation.OccupationTypeId);
                 if (occupationType == null)
                 {

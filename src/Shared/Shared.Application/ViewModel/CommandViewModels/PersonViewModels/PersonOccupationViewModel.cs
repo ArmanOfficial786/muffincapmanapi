@@ -2,8 +2,8 @@
 public record PersonOccupationViewModel
 {
 
-    public decimal AnnualIncome { get; init; }
-    public Guid OccupationTypeId { get; init; }
+    public decimal AnnualIncome { get; set; }
+    public Guid OccupationTypeId { get; set; }
     public PersonOccupationViewModel(decimal annualIncome, Guid occupationTypeId)
     {
         AnnualIncome = annualIncome;

@@ -1,12 +1,17 @@
-﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.UpdatePersonAddress;
+﻿using Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
+using Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.DeletePersonAddress;
+
+namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.UpdatePersonAddress;
 public class UpdatePersonAddressCommandHandler : IRequestHandler<UpdatePersonAddressCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    public UpdatePersonAddressCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    private readonly ISender _sender;
+    public UpdatePersonAddressCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ISender sender)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _sender = sender;
     }
 
     public async Task<Response<PersonQueryViewModel>> Handle(UpdatePersonAddressCommand request, CancellationToken cancellationToken)
@@ -30,21 +35,46 @@ public class UpdatePersonAddressCommandHandler : IRequestHandler<UpdatePersonAdd
             {
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             }
+            var personAddress = userReg.Person.Addresses;
+            var reqIds = request.Address.Select(x => x.Id);
+            var addressToDelete = personAddress.Where(x => !reqIds
+            .Contains(x.Id));
+            if (addressToDelete != null)
+            {
+                foreach (var address in addressToDelete)
+                {
+                    await _sender.Send(new DeletePersonAddressCommand(address.Id));
+                }
+            }
             foreach (var address in request.Address)
             {
-                var personAddress = userReg.Person.Addresses;
-                DirtyPersonAddress? personToUpdate = personAddress.FirstOrDefault(x => x.Id == address.Id);
-                var country = countryRepo.GetById(address.CountryId);
-                if (country == null)
+                if (address.Id == null)
                 {
-                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                    var addAddress = new List<PersonAddressModel>
+                    {
+                        new PersonAddressModel(address.AddressType, address.CountryId,
+                                     address.ProvinceId, address.StateName,
+                                     address.City, address.MunicipalityId,
+                                     address.WardNo, address.AddressLine1, address.AddressLine2)
+                    };
+                    await _sender.Send(new CreatePersonAddressCommand(request.SubmissionNo, addAddress));
                 }
-                var province = provinceRepo.GetById(address.ProvinceId ?? 0);
-                var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
-                personToUpdate.updatePersonAddress(address.AddressType, country,
-                                     province, address.StateName,
-                                     address.City, municipality,
-                                     address.WardNo, address.AddressLine1, address.AddressLine2);
+                else
+                {
+
+                    var country = countryRepo.GetById(address.CountryId);
+                    if (country == null)
+                    {
+                        return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                    }
+                    var province = provinceRepo.GetById(address.ProvinceId ?? 0);
+                    var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
+                    var personToUpdate = personAddress.FirstOrDefault(x => x.Id == address.Id);
+                    personToUpdate.updatePersonAddress(address.AddressType, country,
+                                         province, address.StateName,
+                                         address.City, municipality,
+                                         address.WardNo, address.AddressLine1, address.AddressLine2);
+                }
             }
             var person = userReg.Person;
             await _unitOfWork.SaveChangesAsync();

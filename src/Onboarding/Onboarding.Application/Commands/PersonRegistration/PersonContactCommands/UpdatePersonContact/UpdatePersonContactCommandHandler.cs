@@ -1,6 +1,4 @@
 ﻿using Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
-using Shared.Domain.Entities.CommonEntities;
-using Shared.Domain.Enums;
 
 namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.UpdatePersonContact;
 public class UpdatePersonContactCommandHandler : IRequestHandler<UpdatePersonContactCommand, Response<PersonQueryViewModel>>
@@ -41,14 +39,14 @@ public class UpdatePersonContactCommandHandler : IRequestHandler<UpdatePersonCon
             .ToArray();
             foreach (var deleteContact in RemoveData)
             {
-                Guid delId = deleteContact.Id;
+                var delId = deleteContact.Id;
                 await _sender.Send(new DeletePersonContactCommand(delId));
             }
 
             foreach (var contact in request.Contacts)
             {
                 if (contact.Id == null)
-                { 
+                {
                     var newContact = new List<PersonContactModel>
                     {
                         new PersonContactModel(contact.SeqNo, contact.ContactType, contact.ContactValue, contact.CountryId)
@@ -56,15 +54,18 @@ public class UpdatePersonContactCommandHandler : IRequestHandler<UpdatePersonCon
 
                     await _sender.Send(new CreatePersonContactCommand(request.SubmissionNo, newContact));
                 }
-
-                DirtyPersonContact? contactToUpdate = personContacts.FirstOrDefault(x => x.Id == contact.Id);
-                var country = countryRepo.GetById(contact.CountryId);
-                if (contactToUpdate == null || country == null)
+                else
                 {
-                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                    var contactToUpdate = personContacts.FirstOrDefault(x => x.Id == contact.Id);
+                    var country = countryRepo.GetById(contact.CountryId);
+                    if (contactToUpdate == null || country == null)
+                    {
+                        return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                    }
+
+                    contactToUpdate.UpdateContact(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                 }
 
-                contactToUpdate.UpdateContact(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
             }
             var person = userReg.Person;
             await _unitOfWork.SaveChangesAsync();

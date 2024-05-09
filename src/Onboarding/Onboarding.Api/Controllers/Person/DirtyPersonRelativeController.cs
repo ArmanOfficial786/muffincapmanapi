@@ -1,20 +1,21 @@
-﻿namespace Onboarding.Api.Controllers.Person;
+﻿using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand;
+
+namespace Onboarding.Api.Controllers.Person;
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
 [Authorize]
 public class DirtyPersonRelativeController : ControllerBase
 {
-
+    private readonly ISender _sender;
     private static readonly string[] s = new[]
    {
         "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
     };
-
-
-    public DirtyPersonRelativeController()
+    public DirtyPersonRelativeController(ISender sender)
     {
-
+        _sender = sender;
     }
+     
     [HttpGet]
     public IEnumerable<string> get()
     {
@@ -29,9 +30,9 @@ public class DirtyPersonRelativeController : ControllerBase
 
 
     [HttpPost]
-    public IEnumerable<string> Save()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> Save([FromBody]CreatePersonRelativeCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
 
     [HttpDelete]

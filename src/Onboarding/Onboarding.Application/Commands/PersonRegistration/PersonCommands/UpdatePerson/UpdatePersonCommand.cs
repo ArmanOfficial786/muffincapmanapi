@@ -8,17 +8,17 @@ public record UpdatePersonCommand : IRequest<Response<PersonQueryViewModel>>
     public string LastName { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public Gender Gender { get; set; }
-    public DateOnly Dob { get; set; }
-    public string Photo { get; set; }
-    public string Boid { get; set; }
+    public DateOnly? Dob { get; set; }
+    public string? Photo { get; set; }
+    public string? Boid { get; set; }
 
-    public UpdatePersonCommand(Guid id, int submissionNo, string firstName,
+    public UpdatePersonCommand(Guid id,int submissionNo, string firstName,
         string? middleName,
         string lastName,
         Gender gender,
-        DateOnly dob,
-        string photo,
-        string boid)
+        DateOnly? dob,
+        string? photo,
+        string? boid)
     {
         Id = id;
         SubmissionNo = submissionNo;

@@ -1,12 +1,17 @@
-﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.UpdatePersonDocument;
+﻿using Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.CreatePersonDocument;
+using Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.DeletePersonDocument;
+
+namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.UpdatePersonDocument;
 public class UpdatePersonDocumentCommandHandler : IRequestHandler<UpdatePersonDocumentCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    public UpdatePersonDocumentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    private readonly ISender _sender;
+    public UpdatePersonDocumentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ISender sender)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _sender = sender;
     }
 
     public async Task<Response<PersonQueryViewModel>> Handle(UpdatePersonDocumentCommand request, CancellationToken cancellationToken)
@@ -28,17 +33,37 @@ public class UpdatePersonDocumentCommandHandler : IRequestHandler<UpdatePersonDo
             {
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             }
-            var personDocuments= userReg.Person.Documents; 
+            var personDocuments = userReg.Person.Documents;
+            var reqIds = request.Documents.Select(x => x.Id);
+            var removeDocs = personDocuments.Where(x => !reqIds.Contains(x.Id));
+            if (removeDocs != null)
+            {
+                foreach (var doc in removeDocs)
+                {
+                    await _sender.Send(new DeletePersonDocumentCommand(doc.Id));
+                };
+            }
 
             foreach (var document in request.Documents)
             {
-                DirtyPersonDocument? documentToUpdate = personDocuments.FirstOrDefault(x => x.Id == document.Id);
-                var documentType = documentRepo.GetById(document.DocumentTypeId); 
-                if (documentToUpdate == null || documentType==null)
+                if (document.Id == null)
                 {
-                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
-                } 
-                documentToUpdate.UpdatePersonDocument(document.DocumentNo,document.IssuedBy, document.IssueDate, document.File, documentType);
+                    var addDoc = new List<PersonDocumentModel>
+                    {
+                        new PersonDocumentModel(document.DocumentNo,document.IssuedBy, document.IssueDate, document.File, document.DocumentTypeId)
+                    };
+                    await _sender.Send(new CreatePersonDocumentCommand(request.SubmissionNo, addDoc));
+                }
+                else
+                {
+                    var documentToUpdate = personDocuments.FirstOrDefault(x => x.Id == document.Id);
+                    var documentType = documentRepo.GetById(document.DocumentTypeId);
+                    if (documentToUpdate == null || documentType == null)
+                    {
+                        return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                    }
+                    documentToUpdate.UpdatePersonDocument(document.DocumentNo, document.IssuedBy, document.IssueDate, document.File, documentType);
+                }
             }
             var person = userReg.Person;
             await _unitOfWork.SaveChangesAsync();

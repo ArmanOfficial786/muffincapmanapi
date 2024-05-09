@@ -1,15 +1,17 @@
 ﻿namespace Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 public record PersonDocumentQueryViewModel
 {
-    public Guid Id { get; init; }
-    public string DocumentNo { get; init; }
-    public string File { get; init; }
-    public LookupViewModel DocumentType { get; init; }
+    public Guid Id { get; set; }
+    public string DocumentNo { get; set; }
+    public string IssuedBy { get; set; }
+    public string File { get; set; }
+    public LookupViewModel DocumentType { get; set; }
 
-    public PersonDocumentQueryViewModel(Guid id, string documentNo, string file, LookupViewModel documentType)
+    public PersonDocumentQueryViewModel(Guid id, string documentNo, string issuedBy, string file, LookupViewModel documentType)
     {
         Id = id;
         DocumentNo = documentNo;
+        IssuedBy = issuedBy;
         File = file;
         DocumentType = documentType;
     }

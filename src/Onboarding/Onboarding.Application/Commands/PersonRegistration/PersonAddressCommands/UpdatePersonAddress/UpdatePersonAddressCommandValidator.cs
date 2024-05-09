@@ -1,4 +1,4 @@
-﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.UpdatePersonAddress; 
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.UpdatePersonAddress;
 public class UpdatePersonAddressCommandValidator : AbstractValidator<UpdatePersonAddressCommand>
 {
     public UpdatePersonAddressCommandValidator()

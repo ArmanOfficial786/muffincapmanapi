@@ -2,11 +2,11 @@
 namespace Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
 public record InstitutionDocumentQueryViewModel
 {
-    public Guid Id { get; init; }
-    public int SeqNo { get; init; }
-    public string DocumentNo { get; init; }
-    public string File { get; init; }
-    public Guid DocumentTypeId { get; init; }
+    public Guid Id { get; set; }
+    public int SeqNo { get; set; }
+    public string DocumentNo { get; set; }
+    public string File { get; set; }
+    public Guid DocumentTypeId { get; set; }
 
     public InstitutionDocumentQueryViewModel(Guid id, int seqNo, string documentNo, string file, Guid documentTypeId)
     {

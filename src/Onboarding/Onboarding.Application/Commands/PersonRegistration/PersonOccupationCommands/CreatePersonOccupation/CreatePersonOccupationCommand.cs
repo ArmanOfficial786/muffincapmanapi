@@ -18,10 +18,12 @@ public record CreatePersonOccupationCommand : IRequest<Response<PersonQueryViewM
 public class PersonOccupationModel
 {
 
+    public int SeqNo { get; set; }
     public decimal AnnualIncome { get; set; }
     public Guid OccupationTypeId { get; set; }
-    public PersonOccupationModel(decimal annualIncome, Guid occupationTypeId)
+    public PersonOccupationModel(int seqNo, decimal annualIncome, Guid occupationTypeId)
     {
+        SeqNo = seqNo;
         AnnualIncome = annualIncome;
         OccupationTypeId = occupationTypeId;
     }

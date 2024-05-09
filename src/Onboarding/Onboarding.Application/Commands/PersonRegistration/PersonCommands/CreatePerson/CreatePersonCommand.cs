@@ -3,21 +3,21 @@ public record CreatePersonCommand : IRequest<Response<PersonQueryViewModel>>
 {
     public int SubmissionNo { get; set; }
     public string FirstName { get; set; }
-    public string MiddleName { get; set; }
+    public string? MiddleName { get; set; }
     public string LastName { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public Gender Gender { get; set; }
-    public DateOnly Dob { get; set; }
-    public string Photo { get; set; }
-    public string Boid { get; set; }
+    public DateOnly? Dob { get; set; }
+    public string? Photo { get; set; }
+    public string? Boid { get; set; }
 
     public CreatePersonCommand(int submissionNo, string firstName,
-        string middleName,
+        string? middleName,
         string lastName,
         Gender gender,
-        DateOnly dob,
-        string photo,
-        string boid)
+        DateOnly? dob,
+        string? photo,
+        string? boid)
     {
         SubmissionNo = submissionNo;
         FirstName = firstName;

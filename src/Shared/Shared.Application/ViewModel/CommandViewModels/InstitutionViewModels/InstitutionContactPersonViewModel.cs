@@ -1,8 +1,8 @@
 ﻿namespace Shared.Application.ViewModel.CommandViewModels.InstitutionViewModels;
 public class InstitutionContactPersonViewModel
 {
-    public Guid PersonId { get; init; }
-    public Guid InstitutionDesignationId { get; init; }
+    public Guid PersonId { get; set; }
+    public Guid InstitutionDesignationId { get; set; }
     public InstitutionContactPersonViewModel(Guid personId, Guid institutionDesignationId)
     {
         PersonId = personId;

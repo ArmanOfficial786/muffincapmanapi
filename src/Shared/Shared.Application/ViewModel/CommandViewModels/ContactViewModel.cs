@@ -1,11 +1,11 @@
 ﻿namespace Shared.Application.ViewModel.CommandViewModels;
 public record ContactViewModel
 {
-    public int SeqNo { get; init; }
+    public int SeqNo { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public ContactType ContactType { get; init; }
-    public string? ContactValue { get; init; }
-    public int CountryId { get; init; }
+    public ContactType ContactType { get; set; }
+    public string? ContactValue { get; set; }
+    public int CountryId { get; set; }
     public ContactViewModel(int seqNo, ContactType contactType, string? contactValue, int countryId)
     {
         SeqNo = seqNo;

@@ -15,7 +15,7 @@ public class DeletePersonAddressCommandHandler : IRequestHandler<DeletePersonAdd
         {
             var addressRepo = _unitOfWork.Repository<DirtyPersonAddress>();
 
-            var addressToDelete =await addressRepo.GetByIdAsync(request.id);
+            var addressToDelete = await addressRepo.GetByIdAsync(request.id);
             if (addressToDelete == null)
             {
 
@@ -23,7 +23,7 @@ public class DeletePersonAddressCommandHandler : IRequestHandler<DeletePersonAdd
             }
             addressToDelete.Terminate();
             await _unitOfWork.SaveChangesAsync();
-            return Response<string>.SuccessResponse("Successfully Deleted"); 
+            return Response<string>.SuccessResponse("Successfully Deleted");
 
         }
         catch (Exception ex)

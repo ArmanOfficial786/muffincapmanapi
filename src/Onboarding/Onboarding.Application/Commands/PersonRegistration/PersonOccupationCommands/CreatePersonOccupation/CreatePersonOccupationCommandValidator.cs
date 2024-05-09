@@ -11,6 +11,6 @@ public class PersonOccupationModelValidator : AbstractValidator<PersonOccupation
 {
     public PersonOccupationModelValidator()
     {
-        RuleFor(x => x.OccupationTypeId).NotEmpty();
+        RuleFor(x => x.AnnualIncome).NotNull();
     }
 }

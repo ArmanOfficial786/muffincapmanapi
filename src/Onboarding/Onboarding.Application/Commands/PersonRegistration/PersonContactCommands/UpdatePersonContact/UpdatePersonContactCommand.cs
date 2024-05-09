@@ -14,10 +14,10 @@ public class UpdatePersonContactModel
     public int SeqNo { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public ContactType ContactType { get; set; }
-    public string ContactValue { get; set; }
+    public string? ContactValue { get; set; }
     public int CountryId { get; set; }
 
-    public UpdatePersonContactModel(Guid? id,int seqNo, ContactType contactType, string contactValue, int countryId)
+    public UpdatePersonContactModel(Guid? id, int seqNo, ContactType contactType, string? contactValue, int countryId)
     {
         Id = id;
         SeqNo = seqNo;

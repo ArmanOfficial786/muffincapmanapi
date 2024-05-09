@@ -13,9 +13,9 @@ public class DeletePersonCommandHandler : IRequestHandler<DeletePersonCommand, R
     public async Task<Response<string>> Handle(DeletePersonCommand request, CancellationToken cancellation)
     {
         try
-        { 
+        {
             var personRepo = _unitOfWork.Repository<DirtyPerson>();
-            var personToDelete = await personRepo.GetByIdAsync(request.personId); 
+            var personToDelete = await personRepo.GetByIdAsync(request.personId);
             if (personToDelete == null)
             {
                 return Response<string>.FailureResponse(Errors.NotFound);

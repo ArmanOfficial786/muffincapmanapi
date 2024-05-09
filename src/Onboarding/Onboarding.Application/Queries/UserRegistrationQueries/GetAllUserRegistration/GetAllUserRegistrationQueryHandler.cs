@@ -1,5 +1,4 @@
-﻿using Security.Domain.Entities;
-using Shared.Application.ViewModel.QueryViewModels;
+﻿using Shared.Application.ViewModel.QueryViewModels;
 
 namespace Onboarding.Application.Queries.UserRegistrationQueries.GetAllUserRegistration;
 public class GetAllUserRegistrationQueryHandler : IRequestHandler<GetAllUserRegistrationQuery, Response<List<UserRegistrationQueryViewModel>>>
@@ -17,7 +16,7 @@ public class GetAllUserRegistrationQueryHandler : IRequestHandler<GetAllUserRegi
     {
         try
         {
-            var userRepo = _unitOfWork.Repository<UserRegistration>();  
+            var userRepo = _unitOfWork.Repository<UserRegistration>();
 
             var userReg = await userRepo
                .GetListAsync<UserRegistrationQueryViewModel>(x => x.ToDate == null, null, true, cancellationToken);

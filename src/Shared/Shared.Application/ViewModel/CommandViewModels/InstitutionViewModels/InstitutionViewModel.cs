@@ -1,14 +1,14 @@
 ﻿namespace Shared.Application.ViewModel.CommandViewModels.InstitutionViewModels;
 public record InstitutionViewModel
 {
-    public string Name { get; init; }
-    public string Boid { get; init; }
-    public string TelNo { get; init; }
-    public string Pan { get; init; }
-    //public List<AddressViewModel> institutionAddresses { get; init; } = new List<AddressViewModel>();
-    //public List<ContactViewModel> InstitutionContacts { get; init; } = new List<ContactViewModel>();
-    //public List<InstitutionContactPersonViewModel> InstitutionContactPersons { get; init; } = new List<InstitutionContactPersonViewModel>();
-    //public List<InstitutionDocumentViewModel> InstitutionDocuments { get; init; } = new List<InstitutionDocumentViewModel>();
+    public string Name { get; set; }
+    public string Boid { get; set; }
+    public string TelNo { get; set; }
+    public string Pan { get; set; }
+    //public List<AddressViewModel> institutionAddresses { get; set; } = new List<AddressViewModel>();
+    //public List<ContactViewModel> InstitutionContacts { get; set; } = new List<ContactViewModel>();
+    //public List<InstitutionContactPersonViewModel> InstitutionContactPersons { get; set; } = new List<InstitutionContactPersonViewModel>();
+    //public List<InstitutionDocumentViewModel> InstitutionDocuments { get; set; } = new List<InstitutionDocumentViewModel>();
 
     public InstitutionViewModel(string name, string boid, string telNo, string pan)
     {

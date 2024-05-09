@@ -13,14 +13,14 @@ public record UpdatePersonDocumentCommand : IRequest<Response<PersonQueryViewMod
 
 public class UpdatePersonDocumentModel
 {
-    public Guid Id { get; set; }
-    public string DocumentNo { get; set; }
+    public Guid? Id { get; set; }
+    public string? DocumentNo { get; set; }
     public string? IssuedBy { get; set; }
     public DateOnly? IssueDate { get; set; }
-    public string File { get; set; }
+    public string? File { get; set; }
     public Guid DocumentTypeId { get; set; }
 
-    public UpdatePersonDocumentModel(Guid id, string documentNo, string? issuedBy, DateOnly? issueDate, string file, Guid documentTypeId)
+    public UpdatePersonDocumentModel(Guid? id, string? documentNo, string? issuedBy, DateOnly? issueDate, string? file, Guid documentTypeId)
     {
         Id = id;
         DocumentNo = documentNo;

@@ -2,17 +2,17 @@
 public record RelativePersonQueryViewModel
 {
 
-    public string FirstName { get; init; }
-    public string MiddleName { get; init; }
-    public string LastName { get; init; }
-    public Gender Gender { get; init; }
-    public DateOnly Dob { get; init; }
-    public string Photo { get; init; }
+    public string FirstName { get; set; }
+    public string MiddleName { get; set; }
+    public string LastName { get; set; }
+    public Gender Gender { get; set; }
+    public DateOnly Dob { get; set; }
+    public string Photo { get; set; }
 
-    public List<AddressQueryViewModel> Addresses { get; init; } = new List<AddressQueryViewModel>();
-    public List<ContactQueryViewModel> ContactInfos { get; init; } = new List<ContactQueryViewModel>();
-    public List<PersonDocumentQueryViewModel> Documents { get; init; } = new List<PersonDocumentQueryViewModel>();
-    public List<PersonOccupationQueryViewModel> Occupations { get; init; } = new List<PersonOccupationQueryViewModel>();
+    public List<AddressQueryViewModel> Addresses { get; set; } = new List<AddressQueryViewModel>();
+    public List<ContactQueryViewModel> ContactInfos { get; set; } = new List<ContactQueryViewModel>();
+    public List<PersonDocumentQueryViewModel> Documents { get; set; } = new List<PersonDocumentQueryViewModel>();
+    public List<PersonOccupationQueryViewModel> Occupations { get; set; } = new List<PersonOccupationQueryViewModel>();
 
     public RelativePersonQueryViewModel(string firstName,
         string middleName,

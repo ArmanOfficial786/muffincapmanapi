@@ -13,7 +13,7 @@ public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, R
     public async Task<Response<PersonQueryViewModel>> Handle(CreatePersonCommand request, CancellationToken cancellationToken)
     {
         try
-        { 
+        {
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 
             var userReg = userRepo

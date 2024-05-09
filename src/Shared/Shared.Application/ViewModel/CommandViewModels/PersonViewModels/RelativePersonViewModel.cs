@@ -1,17 +1,18 @@
-﻿namespace Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
+﻿
+namespace Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
 public record RelativePersonViewModel
 {
-    public string FirstName { get; init; }
-    public string MiddleName { get; init; }
-    public string LastName { get; init; }
-    public Gender Gender { get; init; }
-    public DateOnly Dob { get; init; }
-    public string Photo { get; init; }
+    public string FirstName { get; set; }
+    public string MiddleName { get; set; }
+    public string LastName { get; set; }
+    public Gender Gender { get; set; }
+    public DateOnly Dob { get; set; }
+    public string Photo { get; set; }
 
-    public List<AddressViewModel> Addresses { get; init; } = new List<AddressViewModel>();
-    public List<ContactViewModel> ContactInfos { get; init; } = new List<ContactViewModel>();
-    public List<PersonDocumentViewModel> Documents { get; init; } = new List<PersonDocumentViewModel>();
-    public List<PersonOccupationViewModel> Occupations { get; init; } = new List<PersonOccupationViewModel>();
+    public List<AddressViewModel> Addresses { get; set; } = new List<AddressViewModel>();
+    public List<ContactViewModel> ContactInfos { get; set; } = new List<ContactViewModel>();
+    public List<PersonDocumentViewModel> Documents { get; set; } = new List<PersonDocumentViewModel>();
+    public List<PersonOccupationViewModel> Occupations { get; set; } = new List<PersonOccupationViewModel>();
 
     public RelativePersonViewModel(string firstName,
         string middleName,

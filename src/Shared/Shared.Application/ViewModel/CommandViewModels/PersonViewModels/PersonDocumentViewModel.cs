@@ -1,9 +1,9 @@
 ﻿namespace Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
 public record PersonDocumentViewModel
 {
-    public string DocumentNo { get; init; }
-    public string File { get; init; }
-    public Guid DocumentTypeId { get; init; }
+    public string DocumentNo { get; set; }
+    public string File { get; set; }
+    public Guid DocumentTypeId { get; set; }
 
     public PersonDocumentViewModel(string documentNo, string file, Guid documentTypeId)
     {

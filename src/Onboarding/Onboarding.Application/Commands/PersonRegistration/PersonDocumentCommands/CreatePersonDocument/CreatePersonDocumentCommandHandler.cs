@@ -41,7 +41,7 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
                     return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
                 }
                 DirtyPersonDocument? documentDetail = new(document.DocumentNo,
-                                    "user", null, document.File, documentType);
+                                    document.IssuedBy, null, document.File, documentType);
                 person.AddDocument(documentDetail);
             }
             await _unitOfWork.SaveChangesAsync();

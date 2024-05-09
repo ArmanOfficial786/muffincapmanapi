@@ -13,10 +13,10 @@ public record UpdatePersonOccupationCommand : IRequest<Response<PersonQueryViewM
 
 public class UpdatePersonOccupationModel
 {
-    public Guid Id { get; set; }
+    public Guid? Id { get; set; }
     public decimal AnnualIncome { get; set; }
     public Guid OccupationTypeId { get; set; }
-    public UpdatePersonOccupationModel(Guid id, decimal annualIncome, Guid occupationTypeId)
+    public UpdatePersonOccupationModel(Guid? id, decimal annualIncome, Guid occupationTypeId)
     {
         Id = id;
         AnnualIncome = annualIncome;

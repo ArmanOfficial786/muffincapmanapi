@@ -11,7 +11,7 @@ public class PersonContactModelValidator : AbstractValidator<PersonContactModel>
     public PersonContactModelValidator()
     {
         RuleFor(x => x.CountryId).NotNull();
-        RuleFor(x => x.ContactValue).MaximumLength(50); 
+        RuleFor(x => x.ContactValue).MaximumLength(50);
     }
 }
 

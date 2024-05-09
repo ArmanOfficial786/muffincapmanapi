@@ -1,6 +1,4 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.DeletePersonContact;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.DeletePersonDocument;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.DeletePersonDocument;
 internal class DeletePersonDocumentCommandHandler : IRequestHandler<DeletePersonDocumentCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;

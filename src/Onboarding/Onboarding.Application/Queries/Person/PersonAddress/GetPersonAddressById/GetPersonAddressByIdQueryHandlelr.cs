@@ -18,7 +18,7 @@ public class GetPersonAddressByIdQueryHandlelr : IRequestHandler<GetPersonAddres
             var addressRepo = _unitOfWork.Repository<DirtyPersonAddress>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.submissionNo && x.ToDate==null, null, x => x.Person , x => x.Person.Addresses)
+                .GetAll(x => x.SubmissionNo == request.submissionNo && x.ToDate == null, null, x => x.Person, x => x.Person.Addresses)
                 .FirstOrDefault();
             if (userReg == null || userReg.Person == null || userReg.Person.Addresses == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
