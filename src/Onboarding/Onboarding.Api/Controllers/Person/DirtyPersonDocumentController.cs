@@ -16,7 +16,7 @@ public class DirtyPersonDocumentController : ControllerBase
         return await _sender.Send(request);
     } 
     [HttpPut]
-    public async Task<ActionResult<Response<PersonQueryViewModel>>> Update([FromBody] UpdatePersonDocumentCommand request)
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> Update([FromBody] UpdatenstitutionDocumentCommand request)
     {
         return await _sender.Send(request); ;
     }

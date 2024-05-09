@@ -20,4 +20,6 @@ public class PersonOccupationQueryViewModel
             CreateMap<DirtyPersonOccupation, PersonOccupationQueryViewModel>();
         }
     }
-}
+#pragma warning disable CS8618
+    public PersonOccupationQueryViewModel() { }
+}          

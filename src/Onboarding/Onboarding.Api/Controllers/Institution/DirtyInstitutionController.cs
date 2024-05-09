@@ -1,4 +1,7 @@
-﻿namespace Onboarding.Api.Controllers.Institution;
+﻿using Onboarding.Application.Commands.InstitutionRegistration.InstitutionCommands.CreateInstitution;
+using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
+
+namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
@@ -17,9 +20,9 @@ public class DirtyInstitutionController : ControllerBase
         _sender = sender;
     }
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitution([FromBody] CreateInstitutionCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
 
     [HttpPut]

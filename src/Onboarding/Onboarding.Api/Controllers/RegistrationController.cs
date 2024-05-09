@@ -1,5 +1,6 @@
 ﻿using Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
 using Onboarding.Application.Queries.UserRegistrationQueries.GetAllUserRegistration;
+using Onboarding.Application.Queries.UserRegistrationQueries.GetUserRegistrationById;
 using Shared.Application.ViewModel.CommandViewModels;
 using Shared.Application.ViewModel.QueryViewModels;
 
@@ -25,6 +26,11 @@ public class RegistrationController : ControllerBase
     public async Task<Response<List<UserRegistrationQueryViewModel>>> Get()
     {
         return await _sender.Send(new GetAllUserRegistrationQuery());
+    }
+    [HttpGet("{SubmissionNo}")]
+    public async Task<Response<UserRegistrationQueryViewModel>> GetBySubmissionNo(long submissionNo)
+    {
+        return await _sender.Send(new GetUserRegistrationByIdQuery(submissionNo));
     }
     [HttpPost]
     public async Task<Response<UserRegistrationViewModel>> Save([FromBody] CreateUserRegistrationCommand request)

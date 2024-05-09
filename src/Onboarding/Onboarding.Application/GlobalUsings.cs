@@ -16,7 +16,9 @@ global using Shared.Domain.DTOs;
 global using Shared.Domain.Entities.CommonEntities;
 global using Shared.Domain.Entities.LookupEntities;
 global using Shared.Domain.Enums;
-
-
-
-
+global using Shared.Application.ViewModel.QueryViewModels; 
+global using Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
+global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionAddressCommands.DeleteInstitutionAddress;
+global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionAddressCommands.CreateInstitutionAddress;
+global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionContactCommands.CreateInstitutionContact;
+global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionContactCommands.DeleteInstitutionContact;

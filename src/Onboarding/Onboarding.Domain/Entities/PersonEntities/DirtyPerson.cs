@@ -78,7 +78,7 @@ public class DirtyPerson : BasePerson
     }
 
     public void AddRelative(DirtyPersonRelative relative)
-    {
+    { 
         _relatives.Add(relative);
     }
 

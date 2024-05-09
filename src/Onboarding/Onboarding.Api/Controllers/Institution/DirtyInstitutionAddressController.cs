@@ -16,21 +16,19 @@ public class DirtyInstitutionAddressController : ControllerBase
         _sender = sender;
     }
 
-    [HttpGet]
-    public IEnumerable<string> Get()
+    [HttpPost]
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitutionAddress([FromBody] CreateInstitutionAddressCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-
-
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> UpdateInstitutionAddress(long submissionNo, [FromBody] UpdateInstitutionAddressCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<Response<String>>> Delete(Guid id)
     {
-        return s;
+        return await _sender.Send(new DeleteInstitutionAddressCommand(id));
     }
 }

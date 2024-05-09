@@ -1,6 +1,4 @@
-﻿using Shared.Application.ViewModel.QueryViewModels;
-
-namespace Onboarding.Application.Queries.UserRegistrationQueries.GetAllUserRegistration;
+﻿namespace Onboarding.Application.Queries.UserRegistrationQueries.GetAllUserRegistration;
 public class GetAllUserRegistrationQueryHandler : IRequestHandler<GetAllUserRegistrationQuery, Response<List<UserRegistrationQueryViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;

@@ -3,7 +3,7 @@
 public class DirtyPersonRelative : BaseRelative
 {
     public virtual DirtyPerson Relative { get; set; }
-    public DirtyPersonRelative(bool? nominee, DirtyPerson relativePerson, RelationType relationType)
+    public DirtyPersonRelative(DirtyPerson relativePerson, RelationType relationType, bool? nominee)
         : base(nominee, relationType)
     {
         Relative = relativePerson;

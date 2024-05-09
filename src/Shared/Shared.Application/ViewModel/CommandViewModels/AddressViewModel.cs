@@ -1,20 +1,21 @@
 ﻿namespace Shared.Application.ViewModel.CommandViewModels;
 public record AddressViewModel
 {
-    [JsonConverter(typeof(JsonStringEnumConverter))]
+    [JsonConverter(typeof(JsonStringEnumConverter))] 
     public AddressType AddressType { get; set; }
     public int CountryId { get; set; }
-    public int ProvinceId { get; set; }
-    public string StateName { get; set; }
-    public string City { get; set; }
-    public int MunicipalityId { get; set; }
-    public int WardNo { get; set; }
+    public int? ProvinceId { get; set; }
+    public string? StateName { get; set; }
+    public string? City { get; set; }
+    public int? MunicipalityId { get; set; }
+    public int? WardNo { get; set; }
     public string AddressLine1 { get; set; }
-    public string AddressLine2 { get; set; }
+    public string? AddressLine2 { get; set; }
+
     public AddressViewModel(AddressType addressType, int countryId,
-                                int provinceId, string stateName,
-                                string city, int municipalityId,
-                                int wardNo, string addressLine1, string addressLine2)
+                              int? provinceId, string? stateName,
+                              string? city, int? municipalityId,
+                              int? wardNo, string addressLine1, string? addressLine2)
     {
         AddressType = addressType;
         CountryId = countryId;

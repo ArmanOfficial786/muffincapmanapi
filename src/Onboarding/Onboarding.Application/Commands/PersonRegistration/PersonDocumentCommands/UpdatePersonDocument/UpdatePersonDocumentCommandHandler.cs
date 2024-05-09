@@ -2,7 +2,7 @@
 using Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.DeletePersonDocument;
 
 namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.UpdatePersonDocument;
-public class UpdatePersonDocumentCommandHandler : IRequestHandler<UpdatePersonDocumentCommand, Response<PersonQueryViewModel>>
+public class UpdatePersonDocumentCommandHandler : IRequestHandler<UpdatenstitutionDocumentCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -14,7 +14,7 @@ public class UpdatePersonDocumentCommandHandler : IRequestHandler<UpdatePersonDo
         _sender = sender;
     }
 
-    public async Task<Response<PersonQueryViewModel>> Handle(UpdatePersonDocumentCommand request, CancellationToken cancellationToken)
+    public async Task<Response<PersonQueryViewModel>> Handle(UpdatenstitutionDocumentCommand request, CancellationToken cancellationToken)
     {
         try
         {
@@ -26,7 +26,7 @@ public class UpdatePersonDocumentCommandHandler : IRequestHandler<UpdatePersonDo
                 .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Documents)
                 .FirstOrDefault();
 
-            if (userReg == null || userReg.Person == null || userReg.Person.Contacts == null)
+            if (userReg == null || userReg.Person == null || userReg.Person.Documents == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
 
             if (request.Documents.Count == 0)

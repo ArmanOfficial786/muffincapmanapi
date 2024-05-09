@@ -1,4 +1,5 @@
-﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionCommands.CreateInstitution;
-internal class CreateInstitutionCommandValidator
-{
-}
+﻿using Onboarding.Application.Commands.InstitutionRegistration.InstitutionAddressCommands.CreateInstitutionAddress;
+
+namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionCommands.CreateInstitution;
+public class CreateInstitutionCommandValidator;
+
