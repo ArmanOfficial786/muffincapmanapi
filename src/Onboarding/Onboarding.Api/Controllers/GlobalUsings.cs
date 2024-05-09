@@ -2,8 +2,8 @@
 global using Microsoft.AspNetCore.Authorization;
 global using Microsoft.AspNetCore.Mvc;
 global using Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
-global using Onboarding.Application.Queries.Institution.GetDirtyInstitutionById;
-global using Onboarding.Application.Queries.Institution.GetInstitution;
+//global using Onboarding.Application.Queries.Institution.GetDirtyInstitutionById;
+//global using Onboarding.Application.Queries.Institution.GetInstitution;
 //global using Onboarding.Application.Commands.PersonDocumentCommands.CreatePersonDocument;
 global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 global using Shared.Domain.DTOs;

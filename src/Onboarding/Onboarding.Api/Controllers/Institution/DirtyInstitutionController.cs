@@ -18,19 +18,6 @@ public class DirtyInstitutionController : ControllerBase
     {
         _sender = sender;
     }
-
-
-    [HttpGet]
-    public async Task<ActionResult<Response<List<InstitutionViewModel>>>> Get()
-    {
-        return await _sender.Send(new GetDirtyInstitutionQuery());
-    }
-
-    [HttpGet("{id}")]
-    public async Task<Response<InstitutionViewModel>> GetByID(Guid id)
-    {
-        return await _sender.Send(new GetDirtyInstitutionByIdQuery(id));
-    }
     [HttpPost]
     public IEnumerable<string> save()
     {
