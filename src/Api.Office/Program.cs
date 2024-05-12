@@ -26,7 +26,8 @@ public static class Program
                   {
                       policy
                       .WithOrigins(WebURL)
-                      .WithHeaders("Authorization", "Content-Type");
+                      .WithHeaders("Authorization", "Content-Type")
+                      .AllowAnyMethod();
                   });
         });
 
