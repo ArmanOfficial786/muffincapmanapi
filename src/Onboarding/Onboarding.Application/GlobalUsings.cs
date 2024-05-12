@@ -22,3 +22,7 @@ global using Onboarding.Application.Commands.InstitutionRegistration.Institution
 global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionAddressCommands.CreateInstitutionAddress;
 global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionContactCommands.CreateInstitutionContact;
 global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionContactCommands.DeleteInstitutionContact;
+global using Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
+global using Security.Domain.Enums;
+global using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.CreateRelative;
+

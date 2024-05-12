@@ -77,9 +77,10 @@ public class DirtyPerson : BasePerson
         _addresses.Add(address);
     }
 
-    public void AddRelative(DirtyPersonRelative relative)
-    { 
-        _relatives.Add(relative);
+    public void AddRelative(DirtyPerson relative,RelationType relationType , bool? nominiee = false)
+    {
+       var _relative= new DirtyPersonRelative(relative, relationType, nominiee);
+        _relatives.Add(_relative);
     }
 
 }

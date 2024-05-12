@@ -1,9 +1,9 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand;
+﻿using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.CreateRelative;
 
 namespace Onboarding.Api.Controllers.Person;
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
-[Authorize]
+//[Authorize]
 public class DirtyPersonRelativeController : ControllerBase
 {
     private readonly ISender _sender;

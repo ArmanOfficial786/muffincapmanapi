@@ -7,3 +7,4 @@ global using Shared.Domain.Entities.InstitutionEntities;
 global using Shared.Domain.Entities.LookupEntities;
 global using Shared.Domain.Entities.PersonEntities;
 global using Shared.Domain.Enums;
+global using Security.Domain.Entities.BaseEntities;

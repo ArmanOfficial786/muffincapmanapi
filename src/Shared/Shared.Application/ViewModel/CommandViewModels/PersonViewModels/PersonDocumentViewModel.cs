@@ -2,12 +2,14 @@
 public record PersonDocumentViewModel
 {
     public string DocumentNo { get; set; }
+    public string IssuedBy { get; set; }
     public string File { get; set; }
     public Guid DocumentTypeId { get; set; }
 
-    public PersonDocumentViewModel(string documentNo, string file, Guid documentTypeId)
-    {
+    public PersonDocumentViewModel(string documentNo, string issuedBy, string file, Guid documentTypeId)
+    { 
         DocumentNo = documentNo;
+        IssuedBy = issuedBy;
         File = file;
         DocumentTypeId = documentTypeId;
     }

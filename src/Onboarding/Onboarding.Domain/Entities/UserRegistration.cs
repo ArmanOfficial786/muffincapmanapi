@@ -1,6 +1,4 @@
-﻿using Security.Domain.Entities.BaseEntities;
-
-namespace Onboarding.Domain.Entities;
+﻿namespace Onboarding.Domain.Entities;
 
 public class UserRegistration : AuditableEntity
 {
@@ -22,7 +20,7 @@ public class UserRegistration : AuditableEntity
     public virtual DirtyPerson? Person { get; set; }
 
 
-    public UserRegistration(long submissionNo, string boid, OtpType otpType, string? otpContact, int? referrerTypeId, Status status)
+    public UserRegistration(long submissionNo, string boid, OtpType otpType, string? otpContact, int? referrerTypeId, Status status)       
     {
         SubmissionNo = submissionNo;
         Boid = boid;

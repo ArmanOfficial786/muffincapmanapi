@@ -2,18 +2,18 @@
 
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
-[Authorize]
-public class DirtyInstitutionContactInstitutionInfoController : ControllerBase
+//[Authorize]
+public class DirtyInstitutionContactPersonInfoController : ControllerBase
 {
     private ISender _sender; 
 
-    public DirtyInstitutionContactInstitutionInfoController(ISender sender)
+    public DirtyInstitutionContactPersonInfoController(ISender sender)
     {
         _sender = sender;
     }
 
     [HttpPost]
-    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitutionContact([FromBody] CreateInstitutionContactCommand request)
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitutionContactPerson([FromBody] CreateInstitutionContactPersonInfoCommand request)
     {
         return await _sender.Send(request);
     }

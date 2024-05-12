@@ -6,7 +6,7 @@ public abstract class AuditableEntity : BaseDatedEntity
     public User? UpdatedBy { get; private set; }
     public DateTime EntryDate { get; private set; } = DateTime.UtcNow;
     public DateTime? UpdatedDate { get; private set; } = DateTime.UtcNow;
-    public VerificationStatus VerificationStatus { get; set; }
+    public VerificationStatus VerificationStatus { get; set; } 
 
     public void SetEntry(User? entryBy)
     {

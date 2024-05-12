@@ -38,15 +38,16 @@ public class DirtyInstitution : BaseInstitution
     public void AddContact(DirtyInstitutionContact contact)
     {
         _institutionContacts.Add(contact);
-    }
-    public void AddContactperson(DirtyInstitutionContactPerson contactPerson)
-    {
-        _institutionContactPersons.Add(contactPerson);
-    }
+    } 
     public void AddDocument(DirtyInstitutionDocument document)
     {
         _institutionDocuments.Add(document);
     }
 
+    public void AddContactPersonInfo(int seqNo, DirtyPerson person, InstitutionDesignation designation)
+    {
+        var contactPersonInfo = new DirtyInstitutionContactPerson(seqNo, person, designation);
+        _institutionContactPersons.Add(contactPersonInfo);
+    }
 
 }

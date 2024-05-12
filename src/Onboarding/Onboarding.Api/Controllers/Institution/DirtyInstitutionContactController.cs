@@ -4,32 +4,26 @@
 [Route("onboarding/Registration/[controller]")]
 public class DirtyInstitutionContactController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-    };
-    private readonly ISender _sender;
-
+    private ISender _sender;
 
     public DirtyInstitutionContactController(ISender sender)
     {
         _sender = sender;
     }
 
-    [HttpGet]
-    public IEnumerable<string> Get()
+    [HttpPost]
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitutionContact([FromBody] CreateInstitutionContactCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-
-
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> UpdateInstitutionContact([FromBody] UpdateInstitutionContactCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{ContactId}")]
+    public async Task<Response<string>> DeleteInstitutionContact(Guid contactId)
     {
-        return s;
+        return await _sender.Send(new DeleteInstitutionContactCommand(contactId));
     }
 }

@@ -4,6 +4,7 @@ public record PersonViewModel
     public string FirstName { get; set; }
     public string MiddleName { get; set; }
     public string LastName { get; set; }
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public Gender Gender { get; set; }
     public DateOnly Dob { get; set; }
     public string Photo { get; set; }
