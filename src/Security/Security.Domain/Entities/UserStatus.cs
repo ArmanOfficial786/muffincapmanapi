@@ -17,6 +17,7 @@ public class UserStatus
     public void Terminate()
     {
         ToDate = DateTime.UtcNow;
+        Remarks = "user deleted";
     }
 
 #pragma warning disable CS8618

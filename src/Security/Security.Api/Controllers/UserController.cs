@@ -20,7 +20,7 @@ public class UserController : ControllerBase
         _sender = sender;
     }
 
-    [HttpPost]
+    [HttpPost("GetList")]
     public async Task<ActionResult<Response<PaginatedData<UserListViewModel>>>> Get([FromBody] GetAllUsersQuery request)
     {
         return await _sender.Send(request);
@@ -33,7 +33,7 @@ public class UserController : ControllerBase
         return await _sender.Send(query);
     }
 
-    [HttpPost("Save")]
+    [HttpPost]
     public async Task<ActionResult<Response<UserViewModel>>> save([FromBody] CreateUserCommand request)
     {
         return await _sender.Send(request);

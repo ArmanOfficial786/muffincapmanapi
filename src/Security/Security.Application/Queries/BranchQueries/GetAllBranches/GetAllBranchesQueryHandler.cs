@@ -1,35 +1,35 @@
 ﻿using AutoMapper;
-using AutoMapper.QueryableExtensions;
 
 namespace Security.Application.Queries.BranchQueries.GetAllBranches;
-public class GetAllBranchesQueryHandler : IRequestHandler<GetAllBranchesQuery, Response<List<BranchListViewModel>>>
+public class GetAllBranchesQueryHandler : IRequestHandler<GetAllBranchesQuery, Response<PaginatedData<BranchListViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
+    private readonly ICurrentUserService _currentUserService;
 
-    public GetAllBranchesQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public GetAllBranchesQueryHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _currentUserService = currentUserService;
     }
 
-    public async Task<Response<List<BranchListViewModel>>> Handle(GetAllBranchesQuery request, CancellationToken cancellationToken)
+    public async Task<Response<PaginatedData<BranchListViewModel>>> Handle(GetAllBranchesQuery request, CancellationToken cancellationToken)
     {
         try
         {
-            await Task.Delay(0, cancellationToken);
+            Guid agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
             var branchRepo = _unitOfWork.Repository<Branch>();
 
-            List<BranchListViewModel> branches = branchRepo
-                .GetAll(x => x.ToDate == null)
-                .ProjectTo<BranchListViewModel>(_mapper.ConfigurationProvider)
-                .ToList();
+            Filter filter = _mapper.Map<Filter>(request);
+            PaginatedData<BranchListViewModel> branches = await branchRepo
+                .GetPaginatedListAsync<BranchListViewModel>(filter, x => x.Agent.Id == agentId && x.ToDate == null, cancellationToken);
 
-            return Response<List<BranchListViewModel>>.SuccessResponse(branches);
+            return Response<PaginatedData<BranchListViewModel>>.SuccessResponse(branches);
         }
         catch (Exception ex)
         {
-            return Response<List<BranchListViewModel>>.FailureResponse(Errors.Exception(ex));
+            return Response<PaginatedData<BranchListViewModel>>.FailureResponse(Errors.Exception(ex));
         }
     }
 }

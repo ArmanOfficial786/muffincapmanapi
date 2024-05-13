@@ -1,7 +1,2 @@
 ﻿namespace Security.Application.Queries.UserQueries.GetAllUsers;
-public record GetAllUsersQuery(
-    uint pageNumber,
-    uint pageSize,
-    List<FilterParam>? filters,
-    List<SortParam>? sortBy
-) : IRequest<Response<PaginatedData<UserListViewModel>>>;
+public class GetAllUsersQuery() : FilterDTO, IRequest<Response<PaginatedData<UserListViewModel>>>;

@@ -44,7 +44,7 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
                 user.AddToBranch(branch);
             }
 
-            List<UserRole> existingRoles = userRoleRepo.GetAll(x => user.UserRoles.Select(x => x.Id).Contains(x.Id), null, x => x.Role).ToList();
+            List<UserRole> existingRoles = userRoleRepo.GetAll(x => user.UserRoles.Select(x => x.Id).Contains(x.Id) && x.ToDate == null, null, x => x.Role).ToList();
             List<BranchRole> branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
 
             List<Guid> existingRoleIds = existingRoles.Select(x => x.Role.Id).ToList();

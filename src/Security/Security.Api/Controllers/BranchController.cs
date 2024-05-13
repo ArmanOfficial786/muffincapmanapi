@@ -20,11 +20,10 @@ public class BranchController : ControllerBase
         _sender = sender;
     }
 
-    [HttpGet]
-    public async Task<ActionResult<Response<List<BranchListViewModel>>>> GetBranch()
+    [HttpPost("GetList")]
+    public async Task<ActionResult<Response<PaginatedData<BranchListViewModel>>>> GetBranch([FromQuery] GetAllBranchesQuery request)
     {
-        GetAllBranchesQuery query = new();
-        return await _sender.Send(query);
+        return await _sender.Send(request);
     }
 
     [HttpGet("{id}")]

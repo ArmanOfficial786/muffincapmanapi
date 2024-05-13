@@ -23,18 +23,11 @@ public class GetAllUsersQueryHandler : IRequestHandler<GetAllUsersQuery, Respons
             int companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
             var userRepo = _unitOfWork.Repository<User>();
 
-            Filter filter = new() { 
-                PageNumber = request.pageNumber, 
-                PageSize = request.pageSize, 
-                Params = request.filters ?? new List<FilterParam>(), 
-                Sort = request.sortBy ?? new List<SortParam>() 
-            };
+            Filter filter = _mapper.Map<Filter>(request);
 
             PaginatedData<UserListViewModel> users = await userRepo
                 .GetPaginatedListAsync<UserListViewModel>(filter, x => x.Company.Id == companyId, cancellationToken);
 
-
-            //GetListAsync<UserListViewModel>(x => x.Company.Id == companyId);
             return Response<PaginatedData<UserListViewModel>>.SuccessResponse(users);
         }
         catch (Exception ex)
