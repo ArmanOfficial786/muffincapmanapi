@@ -69,15 +69,15 @@ public partial class Initial : Migration
             {
                 id = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
-                eng_name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                nep_name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                eng_address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                nep_address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                phone1 = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                phone2 = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                eng_name = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
+                nep_name = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
+                eng_address = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                nep_address = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                phone1 = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                phone2 = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                 email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 pan = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                reg_no = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                reg_no = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                 url = table.Column<string>(type: "nvarchar(max)", nullable: false)
             },
             constraints: table =>
@@ -1571,7 +1571,7 @@ public partial class Initial : Migration
                 pan = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 reg_no = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                 is_parent = table.Column<bool>(type: "bit", nullable: false),
-                role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 company_id = table.Column<int>(type: "int", nullable: true),
                 from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                 to_date = table.Column<DateOnly>(type: "date", nullable: true),
