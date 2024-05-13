@@ -1,6 +1,6 @@
-﻿using Onboarding.Application.Commands.InstitutionRegistration.InstitutionCommands.CreateInstitution;
-using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
-
+﻿using Azure.Core;
+using Onboarding.Application.Commands.InstitutionRegistration.InstitutionCommands.CreateInstitution;
+using Onboarding.Application.Commands.InstitutionRegistration.InstitutionCommands.UpdateInstitution;
 namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
@@ -26,9 +26,9 @@ public class DirtyInstitutionController : ControllerBase
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>>  Update([FromBody] UpdateInstitutionCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
     [HttpDelete]
     public IEnumerable<string> Delete()

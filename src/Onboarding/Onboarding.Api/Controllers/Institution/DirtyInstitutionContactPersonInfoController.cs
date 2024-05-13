@@ -15,7 +15,7 @@ public class DirtyInstitutionContactPersonInfoController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitutionContactPerson([FromBody] CreateInstitutionContactPersonInfoCommand request)
     {
-        return await _sender.Send(request);
+        return await _sender.Send(request); 
     }
     [HttpPut]
     public async Task<ActionResult<Response<InstitutionQueryViewModel>>> UpdateInstitutionContact([FromBody] UpdateInstitutionContactCommand request)

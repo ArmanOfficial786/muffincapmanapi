@@ -3,9 +3,10 @@ public record CreatePersonRelativeCommand : IRequest<Response<PersonQueryViewMod
 {
     public long SubmissionNo { get; set; }
     public List<personModel> Persons { get; set; } = new();
-    public CreatePersonRelativeCommand(long submissionNo)
+    public CreatePersonRelativeCommand(long submissionNo, List<personModel> persons)
     {
         SubmissionNo = submissionNo;
+        Persons = persons;
     }
 }
 public class personModel

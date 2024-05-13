@@ -31,6 +31,14 @@ public class DirtyInstitution : BaseInstitution
 #pragma warning disable CS8618
     public DirtyInstitution() { }
 
+    public void UpdateInstitution(string name, string boid, string? telNo, string? pan)
+    {
+        Name = name;
+        Boid = boid;
+        TelNo = telNo;
+        Pan = pan;
+    }
+
     public void AddAddress(DirtyInstitutionAddress address)
     {
         _institutionAddresses.Add(address);

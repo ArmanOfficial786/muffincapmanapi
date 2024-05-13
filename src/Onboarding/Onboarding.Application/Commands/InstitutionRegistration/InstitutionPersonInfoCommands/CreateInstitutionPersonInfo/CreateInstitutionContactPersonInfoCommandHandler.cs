@@ -38,10 +38,10 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                 DirtyPerson? AddPerson = new(personToadd.FirstName, personToadd.MiddleName, personToadd.LastName,
                     personToadd.Gender, personToadd.Dob, personToadd.Photo,
                     personToadd.Boid);
-                var InstitutinDesignation= institutionDesRepo.GetById(p.InstitutionDesignation);
+                var InstitutinDesignation = institutionDesRepo.GetById(p.InstitutionDesignation);
                 if (InstitutinDesignation == null || institution == null)
                     return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
-                institution.AddContactPersonInfo(p.SeqNo, AddPerson , InstitutinDesignation);
+                institution.AddContactPersonInfo(p.SeqNo, AddPerson, InstitutinDesignation);
                 //Address
                 foreach (var address in personToadd.Addresses)
                 {
@@ -95,6 +95,14 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                     AddPerson.AddOccupation(occupationDetail);
                 }
                 //relative of relative
+
+                foreach (var relative in personToadd.Relatives)
+                {
+                    //var relativePerson = new List<InstitutionPersonModel>
+                    //{
+                    //    new InstitutionPersonModel(relative.)
+                    //};
+                }
             }
             await _unitOfWork.SaveChangesAsync();
             var viewModel = _mapper.Map<InstitutionQueryViewModel>(institution);

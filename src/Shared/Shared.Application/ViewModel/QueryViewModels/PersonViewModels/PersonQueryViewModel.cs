@@ -13,7 +13,7 @@ public record PersonQueryViewModel
     public List<AddressQueryViewModel> Addresses { get; set; } = new List<AddressQueryViewModel>();
     public List<ContactQueryViewModel> Contacts { get; set; } = new List<ContactQueryViewModel>();
     public List<PersonDocumentQueryViewModel> Documents { get; set; } = new List<PersonDocumentQueryViewModel>();
-    public List<RelativeViewModel> Relatives { get; set; } = new List<RelativeViewModel>();
+    public List<RelativeQueryViewModel> Relatives { get; set; } = new List<RelativeQueryViewModel>();
     public List<PersonOccupationQueryViewModel> Occupations { get; set; } = new List<PersonOccupationQueryViewModel>();
 
     public PersonQueryViewModel(Guid id,

@@ -19,8 +19,8 @@ public record PersonViewModel
     public PersonViewModel(string firstName,
         string middleName,
         string lastName,
-        //Gender gender,
-        //DateOnly dob,
+        Gender gender,
+        DateOnly dob,
         string photo,
         string boid)
     {
@@ -28,8 +28,8 @@ public record PersonViewModel
         FirstName = firstName;
         MiddleName = middleName;
         LastName = lastName;
-        // Gender = gender;
-        // Dob = dob;
+         Gender = gender;
+         Dob = dob;
         Photo = photo;
         Boid = boid;
     }

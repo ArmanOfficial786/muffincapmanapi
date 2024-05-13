@@ -1,4 +1,6 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.CreateRelative;
+﻿using Onboarding.Application.Commands.PersonRegistration.PersonCommands.DeletePerson;
+using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.CreateRelative;
+using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.UpdateRelative;
 
 namespace Onboarding.Api.Controllers.Person;
 [ApiController]
@@ -23,10 +25,11 @@ public class DirtyPersonRelativeController : ControllerBase
     }
 
     [HttpPut]
-    public IEnumerable<string> update()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> Save([FromBody] UpdateRelativeCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
+
 
 
     [HttpPost]
@@ -35,10 +38,10 @@ public class DirtyPersonRelativeController : ControllerBase
         return await _sender.Send(request);
     }
 
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{personId}")]
+    public async Task<Response<string>> DeletePerson(Guid personId)
     {
-        return s;
+        return await _sender.Send(new DeletePersonCommand(personId));
     }
 
 

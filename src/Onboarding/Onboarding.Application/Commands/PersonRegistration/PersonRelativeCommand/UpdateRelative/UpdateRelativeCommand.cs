@@ -1,0 +1,24 @@
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.UpdateRelative;
+public class UpdateRelativeCommand : IRequest<Response<PersonQueryViewModel>>
+{
+    public long SubmissionNo { get; set; }
+    public List<UpdatepersonModel> Persons { get; set; } = new();
+    public UpdateRelativeCommand(long submissionNo)
+    {
+        SubmissionNo = submissionNo;
+    }
+}
+public class UpdatepersonModel
+{
+    public Guid? Id { get; set; }
+    public PersonViewModel Person { get; set; }
+    public Guid RelationTypeId { get; set; }
+    public bool? Nominee { get; set; }
+    public UpdatepersonModel(Guid? id, PersonViewModel person, Guid relationTypeId, bool? nominee)
+    {
+        Id = id;
+        Person = person;
+        RelationTypeId = relationTypeId;
+        Nominee = nominee;
+    }
+}

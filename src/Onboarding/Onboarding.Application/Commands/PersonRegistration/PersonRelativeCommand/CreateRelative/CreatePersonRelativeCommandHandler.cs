@@ -93,6 +93,13 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                     AddPerson.AddOccupation(occupationDetail);
                 }
                 //relative of relative
+                foreach (var relative in personToadd.Relatives)
+                {
+                    //var relativePerson = new List<InstitutionPersonModel>
+                    //{
+                    //    new InstitutionPersonModel(relative.)
+                    //};
+                }
             }
             await _unitOfWork.SaveChangesAsync();
             var viewModel = _mapper.Map<PersonQueryViewModel>(person);

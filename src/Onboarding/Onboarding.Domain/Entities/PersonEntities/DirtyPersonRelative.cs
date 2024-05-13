@@ -10,4 +10,11 @@ public class DirtyPersonRelative : BaseRelative
     }
 #pragma warning disable CS8618
     private DirtyPersonRelative() { }
+
+    public void UpdatePersonRelative(DirtyPerson relativePerson, RelationType relationType, bool? nominee)
+    {
+        Relative = relativePerson;
+        RelationType = relationType;
+        Nominee = nominee;
+    }
 }
