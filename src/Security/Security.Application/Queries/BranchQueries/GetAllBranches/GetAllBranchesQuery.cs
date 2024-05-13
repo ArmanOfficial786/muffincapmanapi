@@ -1,2 +1,2 @@
 ﻿namespace Security.Application.Queries.BranchQueries.GetAllBranches;
-public class GetAllBranchesQuery : FilterDTO, IRequest<Response<PaginatedData<BranchListViewModel>>>;
+public record GetAllBranchesQuery : IRequest<Response<List<BranchListViewModel>>>;

@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 
 namespace Security.Application.Queries.BranchQueries.GetAllBranches;
-public class GetAllBranchesQueryHandler : IRequestHandler<GetAllBranchesQuery, Response<PaginatedData<BranchListViewModel>>>
+public class GetAllBranchesQueryHandler : IRequestHandler<GetAllBranchesQuery, Response<List<BranchListViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -14,7 +14,7 @@ public class GetAllBranchesQueryHandler : IRequestHandler<GetAllBranchesQuery, R
         _currentUserService = currentUserService;
     }
 
-    public async Task<Response<PaginatedData<BranchListViewModel>>> Handle(GetAllBranchesQuery request, CancellationToken cancellationToken)
+    public async Task<Response<List<BranchListViewModel>>> Handle(GetAllBranchesQuery request, CancellationToken cancellationToken)
     {
         try
         {
@@ -22,14 +22,14 @@ public class GetAllBranchesQueryHandler : IRequestHandler<GetAllBranchesQuery, R
             var branchRepo = _unitOfWork.Repository<Branch>();
 
             Filter filter = _mapper.Map<Filter>(request);
-            PaginatedData<BranchListViewModel> branches = await branchRepo
-                .GetPaginatedListAsync<BranchListViewModel>(filter, x => x.Agent.Id == agentId && x.ToDate == null, cancellationToken);
+            List<BranchListViewModel> branches = await branchRepo
+                .GetListAsync<BranchListViewModel>(x => x.Agent.Id == agentId && x.ToDate == null, null, true, cancellationToken);
 
-            return Response<PaginatedData<BranchListViewModel>>.SuccessResponse(branches);
+            return Response<List<BranchListViewModel>>.SuccessResponse(branches);
         }
         catch (Exception ex)
         {
-            return Response<PaginatedData<BranchListViewModel>>.FailureResponse(Errors.Exception(ex));
+            return Response<List<BranchListViewModel>>.FailureResponse(Errors.Exception(ex));
         }
     }
 }
