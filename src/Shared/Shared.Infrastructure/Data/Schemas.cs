@@ -8,4 +8,5 @@ internal class Schemas
     internal const string MutualFund = "mutual_fund";
     internal const string OpenEnd = "open_end";
     internal const string ClosedEnd = "closed_end";
+    internal const string WorkFlow = "workflow";
 }
