@@ -7,9 +7,7 @@ using Security.Application;
 using Security.Infrastructure;
 using Shared.Application;
 using Shared.Application.Configuration;
-using Shared.Infrastructure;
-using Microsoft.OpenApi.Models;
-using Microsoft.OpenApi.Any;
+using Shared.Infrastructure; 
 namespace Api.Office;
 
 public static class Program
