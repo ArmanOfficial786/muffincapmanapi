@@ -1,6 +1,5 @@
 ﻿
 using AutoMapper;
-using Security.Domain.Entities;
 
 namespace Security.Application.Commands.CompanyRoleCommands.UpdateCompanyRole;
 public class UpdateCompanyRoleCommandHandler : IRequestHandler<UpdateCompanyRoleCommand, Response<RoleViewModel>>

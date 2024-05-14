@@ -27,10 +27,10 @@ public class AgentController : ControllerBase
         return response.Success ? Created("", response) : response;
     }
 
-    [HttpGet]
-    public async Task<ActionResult<Response<List<AgentViewModel>>>> GetAgent()
+    [HttpPost("GetList")]
+    public async Task<ActionResult<Response<PaginatedData<AgentViewModel>>>> GetAgent([FromBody] GetAllAgentsQuery request)
     {
-        return await _sender.Send(new GetAllAgentsQuery());
+        return await _sender.Send(request);
     }
 
     [HttpGet("{Id}")]
@@ -53,7 +53,5 @@ public class AgentController : ControllerBase
         DeleteAgentCommand command = new(Id);
         return await _sender.Send(command);
     }
-
-
 }
 

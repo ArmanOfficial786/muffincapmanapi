@@ -15,7 +15,7 @@ public class UpdateAgentRoleCommandHandler : IRequestHandler<UpdateAgentRoleComm
     {
         try
         {
-            var agentRoleRepo = _unitOfWork.Repository<AgentRole>(); 
+            var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
             var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
             AgentRole? agentRole = agentRoleRepo
                 .GetAll(x => x.Id == request.Id, null, x => x.Role, x => x.Role.RoleModulePermissions)
@@ -37,7 +37,7 @@ public class UpdateAgentRoleCommandHandler : IRequestHandler<UpdateAgentRoleComm
             {
                 agentRole.Role.AddRoleModulePermission(permission);
             }
-            foreach(Guid id in permissionIdsToRemove)
+            foreach (Guid id in permissionIdsToRemove)
             {
                 agentRole.Role.RemoveRoleModulePermission(id);
             }

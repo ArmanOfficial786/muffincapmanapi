@@ -2,7 +2,7 @@
 using AutoMapper;
 
 namespace Security.Application.Queries.UserQueries.GetAllUsers;
-public class GetAllUsersQueryHandler : IRequestHandler<GetAllUsersQuery, Response<List<UserListViewModel>>>
+public class GetAllUsersQueryHandler : IRequestHandler<GetAllUsersQuery, Response<PaginatedData<UserListViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -15,7 +15,7 @@ public class GetAllUsersQueryHandler : IRequestHandler<GetAllUsersQuery, Respons
         _currentUserService = currentUserService;
     }
 
-    public async Task<Response<List<UserListViewModel>>> Handle(GetAllUsersQuery request, CancellationToken cancellationToken)
+    public async Task<Response<PaginatedData<UserListViewModel>>> Handle(GetAllUsersQuery request, CancellationToken cancellationToken)
     {
         try
         {
@@ -23,12 +23,16 @@ public class GetAllUsersQueryHandler : IRequestHandler<GetAllUsersQuery, Respons
             int companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
             var userRepo = _unitOfWork.Repository<User>();
 
-            List<UserListViewModel> users = await userRepo.GetListAsync<UserListViewModel>(x => x.Company.Id == companyId);
-            return Response<List<UserListViewModel>>.SuccessResponse(users);
+            Filter filter = _mapper.Map<Filter>(request);
+
+            PaginatedData<UserListViewModel> users = await userRepo
+                .GetPaginatedListAsync<UserListViewModel>(filter, x => x.Company.Id == companyId, cancellationToken);
+
+            return Response<PaginatedData<UserListViewModel>>.SuccessResponse(users);
         }
         catch (Exception ex)
         {
-            return Response<List<UserListViewModel>>.FailureResponse(Errors.Exception(ex));
+            return Response<PaginatedData<UserListViewModel>>.FailureResponse(Errors.Exception(ex));
         }
     }
 }

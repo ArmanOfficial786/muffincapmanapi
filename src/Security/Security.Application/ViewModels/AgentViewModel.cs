@@ -27,7 +27,7 @@ public class AgentViewModel
 
         private Guid? MapRoleId(Agent agent, AgentViewModel vm)
         {
-            if(agent.Role == null)
+            if (agent.Role == null)
             {
                 return null;
             }

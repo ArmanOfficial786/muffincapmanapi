@@ -23,6 +23,7 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
         try
         {
             var companyRepo = _unitOfWork.Repository<Company>();
+            var userStatusRepo = _unitOfWork.Repository<UserStatus>();
 
             Company company = new(
                 request.EngName,
@@ -47,7 +48,8 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
             User user = new(company, request.MainUserUsername, "Main", null, "User", request.MainUserEmail, request.MainUserContact, null);
             user.AddToBranch(branch);
             await _userManager.CreateAsync(user, "Test@123");
-
+            UserStatus uStatus = new(user, "main user created");
+            userStatusRepo.Insert(uStatus);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return Response<CompanyViewModel>.SuccessResponse(_mapper.Map<CompanyViewModel>(company));

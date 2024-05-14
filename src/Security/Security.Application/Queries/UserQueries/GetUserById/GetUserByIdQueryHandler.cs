@@ -1,15 +1,12 @@
 ﻿using AutoMapper;
-using Security.Domain.Entities;
 
 namespace Security.Application.Queries.UserQueries.GetUserById;
 public class GetUserByIdQueryHandler : IRequestHandler<GetUserByIdQuery, Response<UserViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public GetUserByIdQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public GetUserByIdQueryHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
     }
     public async Task<Response<UserViewModel>> Handle(GetUserByIdQuery request, CancellationToken cancellationToken)
     {
@@ -29,6 +26,8 @@ public class GetUserByIdQueryHandler : IRequestHandler<GetUserByIdQuery, Respons
             {
                 role.Id = branchRoles.Single(x => x.Role.Id == role.Id).Id;
             }
+
+            user.RoleList = user.RoleList.Where(x => x.ToDate == null).ToList();
 
             return Response<UserViewModel>.SuccessResponse(user);
         }

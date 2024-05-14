@@ -12,7 +12,11 @@ using Shared.Infrastructure.Data;
 namespace Shared.Infrastructure.Migrations
 {
     [DbContext(typeof(MuffinsCapmanDbContext))]
+<<<<<<<< HEAD:src/Shared/Shared.Infrastructure/Migrations/20240514121128_Initial.Designer.cs
     [Migration("20240514121128_Initial")]
+========
+    [Migration("20240513105733_Initial")]
+>>>>>>>> 9c8272e96d43b8000daf9fe9aa54f322c567c686:src/Shared/Shared.Infrastructure/Migrations/20240513105733_Initial.Designer.cs
     partial class Initial
     {
         /// <inheritdoc />

@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Identity;
 
 namespace Security.Application.Commands.UserCommands.UpdateUser;
 public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Response<UserViewModel>>
@@ -45,7 +44,7 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
                 user.AddToBranch(branch);
             }
 
-            List<UserRole> existingRoles = userRoleRepo.GetAll(x => user.UserRoles.Select(x => x.Id).Contains(x.Id), null, x => x.Role).ToList();
+            List<UserRole> existingRoles = userRoleRepo.GetAll(x => user.UserRoles.Select(x => x.Id).Contains(x.Id) && x.ToDate == null, null, x => x.Role).ToList();
             List<BranchRole> branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
 
             List<Guid> existingRoleIds = existingRoles.Select(x => x.Role.Id).ToList();
@@ -66,7 +65,7 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             var userVM = _mapper.Map<UserViewModel>(user);
-            foreach(var role in userVM.RoleList)
+            foreach (var role in userVM.RoleList)
             {
                 role.Id = branchRoles.Single(x => x.Role.Id == role.Id).Id;
             }
