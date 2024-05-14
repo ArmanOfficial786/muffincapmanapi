@@ -117,9 +117,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MutualFund.Infrastructure",
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "OpenEnd", "OpenEnd", "{9E9A7FC3-FFA9-4660-A2D5-9A9238ABAC09}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenEnd.Domain", "src\OpenEnd\OpenEnd.Domain\OpenEnd.Domain.csproj", "{C3A0FFDA-7123-403F-85D3-A30AD9F9C72B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OpenEnd.Domain", "src\OpenEnd\OpenEnd.Domain\OpenEnd.Domain.csproj", "{C3A0FFDA-7123-403F-85D3-A30AD9F9C72B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenEnd.Application", "src\OpenEnd\OpenEnd.Application\OpenEnd.Application.csproj", "{37D24047-4E39-4430-8345-BDB88C7E66A0}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OpenEnd.Application", "src\OpenEnd\OpenEnd.Application\OpenEnd.Application.csproj", "{37D24047-4E39-4430-8345-BDB88C7E66A0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
