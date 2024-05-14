@@ -17,7 +17,7 @@ public class UpdateAgentRoleCommandHandler : IRequestHandler<UpdateAgentRoleComm
         {
             var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
             var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
-            var agentRole = agentRoleRepo
+            AgentRole? agentRole = agentRoleRepo
                 .GetAll(x => x.Id == request.Id, null, x => x.Role, x => x.Role.RoleModulePermissions)
                 .FirstOrDefault();
 
@@ -26,18 +26,18 @@ public class UpdateAgentRoleCommandHandler : IRequestHandler<UpdateAgentRoleComm
                 return Response<RoleViewModel>.FailureResponse(Errors.NotFound);
             }
 
-            var existingPermissionIds = agentRole.Role.RoleModulePermissions.Select(x => x.ModulePermissionId).ToList();
-            var permssionIdsToAdd = request.ModulePermissions.Except(existingPermissionIds).ToList();
-            var permissionIdsToRemove = existingPermissionIds.Except(request.ModulePermissions).ToList();
+            List<Guid> existingPermissionIds = agentRole.Role.RoleModulePermissions.Select(x => x.ModulePermissionId).ToList();
+            List<Guid> permssionIdsToAdd = request.ModulePermissions.Except(existingPermissionIds).ToList();
+            List<Guid> permissionIdsToRemove = existingPermissionIds.Except(request.ModulePermissions).ToList();
 
-            var permissionsToAdd = modulePermissionRepo
+            List<ModulePermission> permissionsToAdd = modulePermissionRepo
                         .GetAll(e => permssionIdsToAdd.Contains(e.Id))
                         .ToList();
-            foreach (var permission in permissionsToAdd)
+            foreach (ModulePermission permission in permissionsToAdd)
             {
                 agentRole.Role.AddRoleModulePermission(permission);
             }
-            foreach (var id in permissionIdsToRemove)
+            foreach (Guid id in permissionIdsToRemove)
             {
                 agentRole.Role.RemoveRoleModulePermission(id);
             }

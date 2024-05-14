@@ -40,23 +40,23 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
             var bbbb = branchUserRepo.GetAll(x => x.User.Id == request.Id && x.ToDate == null, null, x => x.Branch).Single();
             if (bbbb.Branch.Id != request.Branch)
             {
-                var branch = branchRepo.GetById(request.Branch)!;
+                Branch branch = branchRepo.GetById(request.Branch)!;
                 user.AddToBranch(branch);
             }
 
-            var existingRoles = userRoleRepo.GetAll(x => user.UserRoles.Select(x => x.Id).Contains(x.Id), null, x => x.Role).ToList();
-            var branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
+            List<UserRole> existingRoles = userRoleRepo.GetAll(x => user.UserRoles.Select(x => x.Id).Contains(x.Id) && x.ToDate == null, null, x => x.Role).ToList();
+            List<BranchRole> branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
 
-            var existingRoleIds = existingRoles.Select(x => x.Role.Id).ToList();
-            var newRoleIds = branchRoles.Select(x => x.Role.Id).ToList();
-            var rolesToAdd = newRoleIds.Except(existingRoleIds).ToList();
-            var rolesToRemove = existingRoleIds.Except(newRoleIds).ToList();
+            List<Guid> existingRoleIds = existingRoles.Select(x => x.Role.Id).ToList();
+            List<Guid> newRoleIds = branchRoles.Select(x => x.Role.Id).ToList();
+            List<Guid> rolesToAdd = newRoleIds.Except(existingRoleIds).ToList();
+            List<Guid> rolesToRemove = existingRoleIds.Except(newRoleIds).ToList();
 
-            foreach (var id in rolesToRemove)
+            foreach (Guid id in rolesToRemove)
             {
                 user.RemoveRole(id);
             }
-            foreach (var id in rolesToAdd)
+            foreach (Guid id in rolesToAdd)
             {
                 user.AddRole(branchRoles.Single(x => x.Role.Id == id).Role);
             }

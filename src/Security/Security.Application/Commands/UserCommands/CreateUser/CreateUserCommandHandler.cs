@@ -29,6 +29,7 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
             var companyRepo = _unitOfWork.Repository<Company>();
             var branchRepo = _unitOfWork.Repository<Branch>();
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
+            var userStatusRepo = _unitOfWork.Repository<UserStatus>();
 
             var loggedInUserId = _currentUserService.UserInfo?.Id ?? throw new UnauthorizedAccessException();
             var entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedInUserId, false, cancellationToken)
@@ -64,6 +65,10 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
             {
                 return Response<UserViewModel>.FailureResponse(result.Errors.Select(err => Errors.Custom(err.Code + ": " + err.Description)).ToArray());
             }
+
+            UserStatus userStatus = new(user, "user created");
+            userStatusRepo.Insert(userStatus);
+
             await _unitOfWork.SaveChangesAsync();
 
             var userVM = _mapper.Map<UserViewModel>(user);

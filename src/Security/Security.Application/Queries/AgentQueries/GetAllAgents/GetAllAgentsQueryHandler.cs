@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 
 namespace Security.Application.Queries.AgentQueries.GetAllAgents;
-internal class GetAllAgentsQueryHandler : IRequestHandler<GetAllAgentsQuery, Response<List<AgentViewModel>>>
+internal class GetAllAgentsQueryHandler : IRequestHandler<GetAllAgentsQuery, Response<PaginatedData<AgentViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -12,18 +12,20 @@ internal class GetAllAgentsQueryHandler : IRequestHandler<GetAllAgentsQuery, Res
         _mapper = mapper;
     }
 
-    public async Task<Response<List<AgentViewModel>>> Handle(GetAllAgentsQuery request, CancellationToken cancellationToken)
+    public async Task<Response<PaginatedData<AgentViewModel>>> Handle(GetAllAgentsQuery request, CancellationToken cancellationToken)
     {
         try
         {
-            var repo = _unitOfWork.Repository<Agent>();
-            var agents = await repo
-                .GetListAsync<AgentViewModel>(x => x.ToDate == null, null, true, cancellationToken);
-            return Response<List<AgentViewModel>>.SuccessResponse(agents);
+            var agentRepo = _unitOfWork.Repository<Agent>();
+
+            Filter filter = _mapper.Map<Filter>(request);
+            PaginatedData<AgentViewModel> agents = await agentRepo
+                .GetPaginatedListAsync<AgentViewModel>(filter, x => x.ToDate == null, cancellationToken);
+            return Response<PaginatedData<AgentViewModel>>.SuccessResponse(agents);
         }
         catch (Exception ex)
         {
-            return Response<List<AgentViewModel>>.FailureResponse(Errors.Exception(ex));
+            return Response<PaginatedData<AgentViewModel>>.FailureResponse(Errors.Exception(ex));
         }
     }
 }

@@ -3,7 +3,7 @@
 # Add steps that publish symbols, save build artifacts, and more:
 # https://docs.microsoft.com/azure/devops/pipelines/languages/dotnet-core
 
-trigger:
+trigger :
 - dev
 
 pool:
@@ -31,7 +31,7 @@ steps:
     command: 'publish'
     publishWebProjects: true
     projects: '$(solution)'
-    arguments: '-o $(PublishPath)'
+    arguments: '-o $(PublishPath) /p:EnvironmentName=Development'
     zipAfterPublish: false
     modifyOutputPath: true
 

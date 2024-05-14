@@ -1,5 +1,4 @@
-﻿
-using MediatR;
+﻿using MediatR;
 using Security.Application.Commands.UserModulePermissionCommands.AddUserModulePermission;
 using Security.Application.ViewModels;
 using Shared.Domain.DTOs;
@@ -16,27 +15,10 @@ public class UserModulePermissionController : ControllerBase
         _sender = sender;
     }
 
-    [HttpGet]
-    public IActionResult Get()
-    {
-        return Ok(new List<string>());
-    }
-
     [HttpPost]
     public async Task<ActionResult<Response<UserViewModel>>> save(AddUserModulePermissionCommand request)
     {
         return await _sender.Send(request);
-    }
-
-    [HttpPut]
-    public IActionResult Update()
-    {
-        return Ok();
-    }
-    [HttpDelete]
-    public IActionResult Delete()
-    {
-        return NoContent();
     }
 }
 

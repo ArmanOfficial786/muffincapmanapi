@@ -78,7 +78,7 @@ public class User : IdentityUser<Guid>
 
     public void RemoveRole(Guid roleId)
     {
-        _userRoles.Single(x => x.Id == roleId && x.ToDate == null).Terminate();
+        _userRoles.Single(x => x.Role.Id == roleId && x.ToDate == null).Terminate();
     }
 
     public void AddModulePermission(ModulePermission modulePermission)

@@ -44,8 +44,8 @@ public class IdentityTokenClaimService : ITokenClaimsService
 
         var tokenDescriptor = new SecurityTokenDescriptor
         {
-            Issuer = _config.Issuer,
-            Audience = _config.Audience,
+            Issuer = _config.ApiURL,
+            Audience = _config.WebURL,
             Subject = new ClaimsIdentity(claims.ToArray()),
             Expires = DateTime.UtcNow.AddDays(7),
             SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
