@@ -20,8 +20,6 @@ public class GetAllBranchesQueryHandler : IRequestHandler<GetAllBranchesQuery, R
         {
             Guid agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
             var branchRepo = _unitOfWork.Repository<Branch>();
-
-            Filter filter = _mapper.Map<Filter>(request);
             List<BranchListViewModel> branches = await branchRepo
                 .GetListAsync<BranchListViewModel>(x => x.Agent.Id == agentId && x.ToDate == null, null, true, cancellationToken);
 
