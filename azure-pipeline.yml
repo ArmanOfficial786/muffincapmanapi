@@ -31,7 +31,7 @@ steps:
     command: 'publish'
     publishWebProjects: true
     projects: '$(solution)'
-    arguments: '-o $(PublishPath) /p:EnvironmentName=Development'
+    arguments: '-o $(PublishPath) /p:EnvironmentName=Staging'
     zipAfterPublish: false
     modifyOutputPath: true
 
