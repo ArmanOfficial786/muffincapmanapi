@@ -1,6 +1,5 @@
-﻿
-namespace Workflow.Domain.Setup;
-public  class WorkFlowStep :AuditableEntity
+﻿namespace Workflow.Domain.Entities.Setup;
+public class WorkFlowStep : AuditableEntity
 {
     public int Order { get; private set; }
     public string Name { get; private set; }

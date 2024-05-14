@@ -1,5 +1,7 @@
 ﻿
 
+using Workflow.Domain.Entities.Setup;
+
 namespace Shared.Infrastructure.Data.Configurations.WorkFlowConfigurations.SetupConfigurations;
 internal class WorkFlowSetupConfiguration : IEntityTypeConfiguration<WorkFlowSetup>
 {

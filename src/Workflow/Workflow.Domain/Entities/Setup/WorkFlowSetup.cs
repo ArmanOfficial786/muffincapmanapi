@@ -1,7 +1,7 @@
 ﻿using Security.Domain.Entities.BaseEntities;
 
-namespace Workflow.Domain.Setup;
-public class WorkFlowSetup :AuditableEntity
+namespace Workflow.Domain.Entities.Setup;
+public class WorkFlowSetup : AuditableEntity
 {
     public Module Module { get; private set; }
 

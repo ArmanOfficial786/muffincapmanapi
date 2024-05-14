@@ -1,10 +1,10 @@
-﻿namespace Workflow.Domain.Setup;
-public class StepRole:AuditableEntity
+﻿namespace Workflow.Domain.Entities.Setup;
+public class StepRole : AuditableEntity
 {
     public Role Role { get; private set; }
     public List<WorkFlowStep> Steps { get; private set; }
 
-    public StepRole(Role role,List<WorkFlowStep> steps)
+    public StepRole(Role role, List<WorkFlowStep> steps)
     {
         Role = role;
         Steps = steps;

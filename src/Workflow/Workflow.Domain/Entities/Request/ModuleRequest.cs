@@ -1,5 +1,6 @@
-﻿
-namespace Workflow.Domain.Request;
+﻿using Workflow.Domain.Entities.Setup;
+
+namespace Workflow.Domain.Entities.Request;
 public class ModuleRequest
 {
     public Guid Id { get; private set; }

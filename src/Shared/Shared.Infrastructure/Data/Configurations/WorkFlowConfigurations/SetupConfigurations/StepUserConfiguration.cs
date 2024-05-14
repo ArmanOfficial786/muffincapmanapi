@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Workflow.Domain.Entities.Setup;
 
 namespace Shared.Infrastructure.Data.Configurations.WorkFlowConfigurations.SetupConfigurations;
 internal class StepUserConfiguration : IEntityTypeConfiguration<StepUser>

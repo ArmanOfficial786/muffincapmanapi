@@ -2431,6 +2431,7 @@ namespace Shared.Infrastructure.Migrations
                     has_remarks = table.Column<bool>(type: "bit", nullable: false),
                     has_document = table.Column<bool>(type: "bit", nullable: false),
                     next_step_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    action_type = table.Column<int>(type: "int", nullable: false),
                     step_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                     to_date = table.Column<DateOnly>(type: "date", nullable: true),

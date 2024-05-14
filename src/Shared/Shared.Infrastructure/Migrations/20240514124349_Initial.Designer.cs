@@ -12,11 +12,7 @@ using Shared.Infrastructure.Data;
 namespace Shared.Infrastructure.Migrations
 {
     [DbContext(typeof(MuffinsCapmanDbContext))]
-<<<<<<<< HEAD:src/Shared/Shared.Infrastructure/Migrations/20240514121128_Initial.Designer.cs
-    [Migration("20240514121128_Initial")]
-========
-    [Migration("20240513105733_Initial")]
->>>>>>>> 9c8272e96d43b8000daf9fe9aa54f322c567c686:src/Shared/Shared.Infrastructure/Migrations/20240513105733_Initial.Designer.cs
+    [Migration("20240514124349_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -6606,7 +6602,7 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("relation_types", "lookup");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Request.ModuleRequest", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Request.ModuleRequest", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -6630,7 +6626,7 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("module_requests", "workflow");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.StepRole", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepRole", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -6684,7 +6680,7 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("role_steps", "workflow");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.StepUser", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepUser", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -6738,7 +6734,7 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("user_steps", "workflow");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.WorkFlowSetup", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowSetup", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -6792,7 +6788,7 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("setups", "workflow");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.WorkFlowStep", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowStep", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -6873,12 +6869,16 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("steps", "workflow");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.WorkFlowStepAction", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowStepAction", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
+
+                    b.Property<int>("ActionType")
+                        .HasColumnType("int")
+                        .HasColumnName("action_type");
 
                     b.Property<Guid?>("EntryById")
                         .HasColumnType("uniqueidentifier")
@@ -8152,9 +8152,9 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Country");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Request.ModuleRequest", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Request.ModuleRequest", b =>
                 {
-                    b.HasOne("Workflow.Domain.Setup.WorkFlowSetup", "Setup")
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowSetup", "Setup")
                         .WithMany()
                         .HasForeignKey("SetupId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -8164,7 +8164,7 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Setup");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.StepRole", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepRole", b =>
                 {
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()
@@ -8190,7 +8190,7 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.StepUser", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepUser", b =>
                 {
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()
@@ -8216,7 +8216,7 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.WorkFlowSetup", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowSetup", b =>
                 {
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()
@@ -8242,19 +8242,19 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.WorkFlowStep", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowStep", b =>
                 {
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()
                         .HasForeignKey("EntryById")
                         .HasConstraintName("fk_steps_users_entry_by_id");
 
-                    b.HasOne("Workflow.Domain.Setup.StepRole", null)
+                    b.HasOne("Workflow.Domain.Entities.Setup.StepRole", null)
                         .WithMany("Steps")
                         .HasForeignKey("StepRoleId")
                         .HasConstraintName("fk_steps_role_steps_step_role_id");
 
-                    b.HasOne("Workflow.Domain.Setup.StepUser", null)
+                    b.HasOne("Workflow.Domain.Entities.Setup.StepUser", null)
                         .WithMany("Steps")
                         .HasForeignKey("StepUserId")
                         .HasConstraintName("fk_steps_user_steps_step_user_id");
@@ -8264,7 +8264,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("UpdatedById")
                         .HasConstraintName("fk_steps_users_updated_by_id");
 
-                    b.HasOne("Workflow.Domain.Setup.WorkFlowSetup", null)
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowSetup", null)
                         .WithMany("Steps")
                         .HasForeignKey("WorkFlowSetupId")
                         .HasConstraintName("fk_steps_setups_work_flow_setup_id");
@@ -8274,21 +8274,21 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.WorkFlowStepAction", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowStepAction", b =>
                 {
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()
                         .HasForeignKey("EntryById")
                         .HasConstraintName("fk_step_actions_users_entry_by_id");
 
-                    b.HasOne("Workflow.Domain.Setup.WorkFlowStep", "NextStep")
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowStep", "NextStep")
                         .WithMany()
                         .HasForeignKey("NextStepId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_step_actions_work_flow_step_next_step_id");
 
-                    b.HasOne("Workflow.Domain.Setup.WorkFlowStep", null)
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowStep", null)
                         .WithMany("Actions")
                         .HasForeignKey("StepId")
                         .HasConstraintName("fk_step_actions_steps_step_id");
@@ -8427,22 +8427,22 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Municipalities");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.StepRole", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepRole", b =>
                 {
                     b.Navigation("Steps");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.StepUser", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepUser", b =>
                 {
                     b.Navigation("Steps");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.WorkFlowSetup", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowSetup", b =>
                 {
                     b.Navigation("Steps");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Setup.WorkFlowStep", b =>
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowStep", b =>
                 {
                     b.Navigation("Actions");
                 });

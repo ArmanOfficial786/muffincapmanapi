@@ -1,5 +1,7 @@
 ﻿
 
+using Workflow.Domain.Entities.Request;
+
 namespace Shared.Infrastructure.Data.Configurations.WorkFlowConfigurations.RequestConfigurations;
 internal class ModuleRequestConfiguration : IEntityTypeConfiguration<ModuleRequest>
 {
