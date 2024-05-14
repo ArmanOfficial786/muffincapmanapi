@@ -1,16 +1,12 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.UpdatePersonContact;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.UpdatePersonContact;
 public class UpdatePersonContactCommandHandler : IRequestHandler<UpdatePersonContactCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    private readonly ISender _sender;
-    public UpdatePersonContactCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ISender sender)
+    public UpdatePersonContactCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
-        _sender = sender;
     }
 
     public async Task<Response<PersonQueryViewModel>> Handle(UpdatePersonContactCommand request, CancellationToken cancellationToken)
@@ -32,42 +28,39 @@ public class UpdatePersonContactCommandHandler : IRequestHandler<UpdatePersonCon
             {
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             }
+            var person = userReg.Person;
             var personContacts = userReg.Person.Contacts;
             var RequestIds = request.Contacts.Select(x => x.Id);
             var RemoveData = personContacts.Where(x => !RequestIds
             .Contains(x.Id))
             .ToArray();
-            foreach (var deleteContact in RemoveData)
+            foreach (var Contact in RemoveData)
             {
-                var delId = deleteContact.Id;
-                await _sender.Send(new DeletePersonContactCommand(delId));
+                var deleteContact = contactRepo.GetById(Contact.Id);
+                deleteContact.Terminate();
             }
 
             foreach (var contact in request.Contacts)
             {
+                var country = countryRepo.GetById(contact.CountryId);
+                if (country == null)
+                {
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                }
                 if (contact.Id == null)
                 {
-                    var newContact = new List<PersonContactModel>
-                    {
-                        new PersonContactModel(contact.SeqNo, contact.ContactType, contact.ContactValue, contact.CountryId)
-                    };
-
-                    await _sender.Send(new CreatePersonContactCommand(request.SubmissionNo, newContact));
+                    DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue,
+                        country);
+                    person.AddContact(contactDetail);
                 }
                 else
                 {
                     var contactToUpdate = personContacts.FirstOrDefault(x => x.Id == contact.Id);
-                    var country = countryRepo.GetById(contact.CountryId);
-                    if (contactToUpdate == null || country == null)
-                    {
-                        return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
-                    }
 
                     contactToUpdate.UpdateContact(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                 }
 
             }
-            var person = userReg.Person;
             await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.UpdatedSuccessfully);

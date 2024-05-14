@@ -1,5 +1,5 @@
 ﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.CreateInstitutionPersonInfo;
-public class CreateInstitutionPersonInfoCommandValidator:AbstractValidator<CreateInstitutionContactPersonInfoCommand>
+public class CreateInstitutionPersonInfoCommandValidator : AbstractValidator<CreateInstitutionContactPersonInfoCommand>
 {
     public CreateInstitutionPersonInfoCommandValidator()
     {

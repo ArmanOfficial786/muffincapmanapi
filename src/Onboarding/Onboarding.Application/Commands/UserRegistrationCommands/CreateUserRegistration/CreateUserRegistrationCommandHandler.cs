@@ -1,5 +1,5 @@
 ﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
-public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRegistrationCommand, Response<UserRegistrationViewModel>>
+public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRegistrationCommand, Response<List<UserRegistrationQueryViewModel>>>
 {
 
     private readonly IUnitOfWork _unitOfWork;
@@ -10,7 +10,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
         _mapper = mapper;
     }
 
-    public async Task<Response<UserRegistrationViewModel>> Handle(CreateUserRegistrationCommand request, CancellationToken cancellationToken)
+    public async Task<Response<List<UserRegistrationQueryViewModel>>> Handle(CreateUserRegistrationCommand request, CancellationToken cancellationToken)
     {
         try
         {
@@ -19,13 +19,13 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             userRepo.Insert(entity);
             _unitOfWork.SaveChanges();
             await Task.Delay(0, cancellationToken);
-            var users = userRepo.GetAll().ProjectTo<UserRegistrationViewModel>(_mapper.ConfigurationProvider).ToList();
-            return Response<UserRegistrationViewModel>.FailureResponse(Errors.NotFound);
+            var users = await userRepo.GetListAsync<UserRegistrationQueryViewModel>(x => x.ToDate == null);
+            return Response<List<UserRegistrationQueryViewModel>>.SuccessResponse(users, Messages.SavedSuccessfully);
 
         }
         catch (Exception ex)
         {
-            return Response<UserRegistrationViewModel>.FailureResponse(Errors.Exception(ex));
+            return Response<List<UserRegistrationQueryViewModel>>.FailureResponse(Errors.Exception(ex));
         }
     }
 }

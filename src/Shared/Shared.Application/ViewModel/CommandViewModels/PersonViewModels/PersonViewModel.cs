@@ -13,7 +13,6 @@ public record PersonViewModel
     public List<AddressViewModel> Addresses { get; set; } = new List<AddressViewModel>();
     public List<ContactViewModel> ContactInfos { get; set; } = new List<ContactViewModel>();
     public List<PersonDocumentViewModel> Documents { get; set; } = new List<PersonDocumentViewModel>();
-    public List<RelativePersonViewModel> Relatives { get; set; } = new List<RelativePersonViewModel>();
     public List<PersonOccupationViewModel> Occupations { get; set; } = new List<PersonOccupationViewModel>();
 
     public PersonViewModel(string firstName,

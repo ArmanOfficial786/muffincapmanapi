@@ -1,11 +1,11 @@
-﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionDocumentCommands.UpdateInstitutionDocument; 
-public record UpdatenstitutionDocumentCommand : IRequest<Response<InstitutionQueryViewModel>>
+﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionDocumentCommands.UpdateInstitutionDocument;
+public record UpdateInstitutionDocumentCommand : IRequest<Response<InstitutionQueryViewModel>>
 {
     public long SubmissionNo { get; set; }
     public List<UpdateInstitutionDocumentModel> Documents { get; set; } = new();
 
 
-    public UpdatenstitutionDocumentCommand(long submissionNo)
+    public UpdateInstitutionDocumentCommand(long submissionNo)
     {
         SubmissionNo = submissionNo;
     }

@@ -5,7 +5,7 @@
 //[Authorize]
 public class DirtyInstitutionContactPersonInfoController : ControllerBase
 {
-    private ISender _sender; 
+    private ISender _sender;
 
     public DirtyInstitutionContactPersonInfoController(ISender sender)
     {
@@ -15,13 +15,8 @@ public class DirtyInstitutionContactPersonInfoController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitutionContactPerson([FromBody] CreateInstitutionContactPersonInfoCommand request)
     {
-        return await _sender.Send(request); 
-    }
-    [HttpPut]
-    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> UpdateInstitutionContact([FromBody] UpdateInstitutionContactCommand request)
-    {
         return await _sender.Send(request);
-    } 
+    }
     [HttpDelete("{ContactId}")]
     public async Task<Response<string>> DeleteInstitutionContact(Guid contactId)
     {

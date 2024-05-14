@@ -1,5 +1,5 @@
 ﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
-public record CreateUserRegistrationCommand : IRequest<Response<UserRegistrationViewModel>>
+public record CreateUserRegistrationCommand : IRequest<Response<List<UserRegistrationQueryViewModel>>>
 {
     public string Boid { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]

@@ -12,7 +12,7 @@ public record UpdatePersonCommand : IRequest<Response<PersonQueryViewModel>>
     public string? Photo { get; set; }
     public string? Boid { get; set; }
 
-    public UpdatePersonCommand(Guid id,int submissionNo, string firstName,
+    public UpdatePersonCommand(Guid id, int submissionNo, string firstName,
         string? middleName,
         string lastName,
         Gender gender,

@@ -4,17 +4,17 @@
 //[Authorize]
 public class DirtyPersonDocumentController : ControllerBase
 {
-    private readonly ISender _sender; 
+    private readonly ISender _sender;
 
     public DirtyPersonDocumentController(ISender sender)
     {
         _sender = sender;
-    }  
+    }
     [HttpPost]
     public async Task<ActionResult<Response<PersonQueryViewModel>>> save([FromBody] CreatePersonDocumentCommand request)
     {
         return await _sender.Send(request);
-    } 
+    }
     [HttpPut]
     public async Task<ActionResult<Response<PersonQueryViewModel>>> Update([FromBody] UpdatenstitutionDocumentCommand request)
     {

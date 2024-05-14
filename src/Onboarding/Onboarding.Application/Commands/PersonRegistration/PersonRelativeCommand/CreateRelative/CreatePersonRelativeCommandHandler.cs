@@ -1,4 +1,4 @@
-﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.CreateRelative;
 public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRelativeCommand, Response<PersonQueryViewModel>>
 {
 
@@ -15,8 +15,6 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
         try
         {
             var userRepo = _unitOfWork.Repository<UserRegistration>();
-            var personRepo = _unitOfWork.Repository<DirtyPerson>();
-            var relativeRepo = _unitOfWork.Repository<DirtyPersonRelative>();
             var documentRepo = _unitOfWork.Repository<DocumentType>();
             var relationTypeRepo = _unitOfWork.Repository<RelationType>();
             var occupationTypeRepo = _unitOfWork.Repository<OccupationType>();
@@ -30,7 +28,7 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             var person = userReg.Person;
-            foreach (var p in request.Persons)
+            foreach (var p in request.Relatives)
             {
                 var personToadd = p.Person;
                 DirtyPerson? AddPerson = new(personToadd.FirstName, personToadd.MiddleName, personToadd.LastName,
@@ -89,16 +87,8 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                     {
                         return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
                     }
-                    DirtyPersonOccupation occupationDetail = new(0, occupation.AnnualIncome, null, null, occupationType);
+                    DirtyPersonOccupation occupationDetail = new(0, occupation.AnnualIncome, occupationType);
                     AddPerson.AddOccupation(occupationDetail);
-                }
-                //relative of relative
-                foreach (var relative in personToadd.Relatives)
-                {
-                    //var relativePerson = new List<InstitutionPersonModel>
-                    //{
-                    //    new InstitutionPersonModel(relative.)
-                    //};
                 }
             }
             await _unitOfWork.SaveChangesAsync();

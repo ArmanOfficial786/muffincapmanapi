@@ -1,17 +1,12 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.CreatePersonDocument;
-using Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.DeletePersonDocument;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.UpdatePersonDocument;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.UpdatePersonDocument;
 public class UpdatePersonDocumentCommandHandler : IRequestHandler<UpdatenstitutionDocumentCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    private readonly ISender _sender;
-    public UpdatePersonDocumentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ISender sender)
+    public UpdatePersonDocumentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
-        _sender = sender;
     }
 
     public async Task<Response<PersonQueryViewModel>> Handle(UpdatenstitutionDocumentCommand request, CancellationToken cancellationToken)
@@ -33,6 +28,8 @@ public class UpdatePersonDocumentCommandHandler : IRequestHandler<Updatenstituti
             {
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             }
+            var person = userReg.Person;
+
             var personDocuments = userReg.Person.Documents;
             var reqIds = request.Documents.Select(x => x.Id);
             var removeDocs = personDocuments.Where(x => !reqIds.Contains(x.Id));
@@ -40,32 +37,31 @@ public class UpdatePersonDocumentCommandHandler : IRequestHandler<Updatenstituti
             {
                 foreach (var doc in removeDocs)
                 {
-                    await _sender.Send(new DeletePersonDocumentCommand(doc.Id));
+                    var deleteDoc = personDocumentRepo.GetById(doc.Id);
+                    deleteDoc.Terminate();
                 };
             }
 
             foreach (var document in request.Documents)
             {
+                var documentType = documentRepo.GetById(document.DocumentTypeId);
+                if (documentType == null)
+                {
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                }
                 if (document.Id == null)
                 {
-                    var addDoc = new List<PersonDocumentModel>
-                    {
-                        new PersonDocumentModel(document.DocumentNo,document.IssuedBy, document.IssueDate, document.File, document.DocumentTypeId)
-                    };
-                    await _sender.Send(new CreatePersonDocumentCommand(request.SubmissionNo, addDoc));
+                    DirtyPersonDocument? documentDetail = new(document.DocumentNo, document.IssuedBy, document.IssueDate,
+                        document.File, documentType);
+                    person.AddDocument(documentDetail);
                 }
                 else
                 {
                     var documentToUpdate = personDocuments.FirstOrDefault(x => x.Id == document.Id);
-                    var documentType = documentRepo.GetById(document.DocumentTypeId);
-                    if (documentToUpdate == null || documentType == null)
-                    {
-                        return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
-                    }
-                    documentToUpdate.UpdatePersonDocument(document.DocumentNo, document.IssuedBy, document.IssueDate, document.File, documentType);
+                    documentToUpdate.UpdatePersonDocument(document.DocumentNo, document.IssuedBy, document.IssueDate,
+                        document.File, documentType);
                 }
             }
-            var person = userReg.Person;
             await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.UpdatedSuccessfully);

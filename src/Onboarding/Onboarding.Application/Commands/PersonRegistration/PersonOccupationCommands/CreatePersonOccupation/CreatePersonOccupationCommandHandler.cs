@@ -31,13 +31,13 @@ public class CreatePersonOccupationCommandHandler : IRequestHandler<CreatePerson
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             }
             foreach (var occupation in request.Occupations)
-            { 
+            {
                 var occupationType = occupationRepo.GetById(occupation.OccupationTypeId);
                 if (occupationType == null)
                 {
                     return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
                 }
-                DirtyPersonOccupation occupationDetail = new(0, occupation.AnnualIncome, null, null, occupationType);
+                DirtyPersonOccupation occupationDetail = new(0, occupation.AnnualIncome, occupationType);
                 person.AddOccupation(occupationDetail);
             }
             await _unitOfWork.SaveChangesAsync();

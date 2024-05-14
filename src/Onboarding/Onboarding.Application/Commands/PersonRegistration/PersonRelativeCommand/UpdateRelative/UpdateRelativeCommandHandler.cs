@@ -1,7 +1,4 @@
-﻿using Common.Application.Queries.Common.ViewModels;
-using Common.Domain.Entities.PersonEntities;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.UpdateRelative;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.UpdateRelative;
 public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeCommand, Response<PersonQueryViewModel>>
 {
 
@@ -35,34 +32,42 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             var person = userReg.Person;
-            foreach (var p in request.Persons)
+            var personRelatives = userReg.Person.Relatives;
+            var requestIds = request.Relatives.Select(x => x.Id);
+            var relativesToDelete = personRelatives.Where(x => !requestIds.Contains(x.Id));
+            if (relativesToDelete != null)
+            {
+                foreach (var relative in relativesToDelete)
+                {
+                    person.RemoveRelative(relative);
+                }
+            }
+            foreach (var p in request.Relatives)
             {
                 var personToadd = p.Person;
                 if (p.Id == null)
                 {
-                    var personList = new List<personModel>
-                    {
-                        new personModel(personToadd,p.RelationTypeId,p.Nominee)
-                    };
-                    await _sender.Send(new CreatePersonRelativeCommand(request.SubmissionNo, personList));
+                    var relationType = relationTypeRepo.GetById(p.RelationTypeId);
+                    if (relationType == null)
+                        return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                    DirtyPerson? AddPerson = new(personToadd.FirstName, personToadd.MiddleName, personToadd.LastName,
+                       personToadd.Gender, personToadd.Dob, personToadd.Photo,
+                       personToadd.Boid);
+                    person.AddRelative(AddPerson, relationType, p.Nominee);
                 }
                 else
-                { 
-                    var relationType = relationTypeRepo.GetById(p.RelationTypeId);
-                    //if (relationType == null || person == null || personToUpdate == null)
-                    //    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
-                    //personToUpdate.UpdatePerson(personToadd.FirstName, personToadd.MiddleName, personToadd.LastName,
-                    //personToadd.Gender, personToadd.Dob, personToadd.Photo,
-                    //personToadd.Boid);
-                    //relativeToUpdate.UpdatePersonRelative(personToUpdate, relationType, p.Nominee); 
-                }
-                //Address
-                foreach (var address in personToadd.Addresses)
                 {
-                    var address_ = person.Addresses;
+                    var relativeToUpdate = personRelatives.FirstOrDefault(x => x.Id == p.Id);
+                    var relationType = relationTypeRepo.GetById(p.RelationTypeId);
+                    if (relationType == null || relativeToUpdate == null)
+                        return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                    DirtyPerson? AddPerson = new(personToadd.FirstName, personToadd.MiddleName, personToadd.LastName,
+                       personToadd.Gender, personToadd.Dob, personToadd.Photo,
+                       personToadd.Boid);
 
-                    var personToUpdate = address_.FirstOrDefault(x => x.Id == person.Id);
-
+                    relativeToUpdate.UpdatePersonRelative(AddPerson, relationType, p.Nominee);
+                    AddPerson.UpdatePerson(AddPerson.FirstName, AddPerson.MiddleName, AddPerson.LastName,
+                    AddPerson.Gender, AddPerson.Dob, AddPerson.Photo, AddPerson.Boid);
                 }
             }
             await _unitOfWork.SaveChangesAsync();

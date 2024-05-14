@@ -9,6 +9,8 @@ public record RelativePersonViewModel
     public Gender Gender { get; set; }
     public DateOnly Dob { get; set; }
     public string Photo { get; set; }
+     public Guid RelativeTypeId { get; set; }
+     public bool Nominee { get; set; }
 
     public List<AddressViewModel> Addresses { get; set; } = new List<AddressViewModel>();
     public List<ContactViewModel> ContactInfos { get; set; } = new List<ContactViewModel>();
@@ -20,7 +22,9 @@ public record RelativePersonViewModel
         string lastName,
         Gender gender,
         DateOnly dob,
-        string photo)
+        string photo,
+        Guid relativeTypeId,
+        bool nominee=false)
     {
 
         FirstName = firstName;
@@ -29,11 +33,14 @@ public record RelativePersonViewModel
         Gender = gender;
         Dob = dob;
         Photo = photo;
+        RelativeTypeId = relativeTypeId;
+        Nominee = nominee;
     }
     public class Mapping : Profile
     {
         public Mapping()
         {
+            CreateMap<DirtyPersonRelative, RelativePersonViewModel>();
             CreateMap<DirtyPerson, RelativePersonViewModel>();
         }
     }

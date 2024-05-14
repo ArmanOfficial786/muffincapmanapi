@@ -91,18 +91,10 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                     {
                         return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
                     }
-                    DirtyPersonOccupation occupationDetail = new(0, occupation.AnnualIncome, null, null, occupationType);
+                    DirtyPersonOccupation occupationDetail = new(0, occupation.AnnualIncome, occupationType);
                     AddPerson.AddOccupation(occupationDetail);
                 }
-                //relative of relative
 
-                foreach (var relative in personToadd.Relatives)
-                {
-                    //var relativePerson = new List<InstitutionPersonModel>
-                    //{
-                    //    new InstitutionPersonModel(relative.)
-                    //};
-                }
             }
             await _unitOfWork.SaveChangesAsync();
             var viewModel = _mapper.Map<InstitutionQueryViewModel>(institution);
