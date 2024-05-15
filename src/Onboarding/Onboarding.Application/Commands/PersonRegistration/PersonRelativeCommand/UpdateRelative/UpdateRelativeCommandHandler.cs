@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.UpdateRelative;
+﻿using System.Security.Cryptography.X509Certificates;
+
+namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.UpdateRelative;
 public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeCommand, Response<PersonQueryViewModel>>
 {
 
@@ -27,7 +29,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
             var municipalityRepo = _unitOfWork.Repository<Municipality>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Relatives, x => x.Person.Addresses)
+                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Relatives)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -57,7 +59,10 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                 }
                 else
                 {
-                    var relativeToUpdate = personRelatives.FirstOrDefault(x => x.Id == p.Id);
+                    // var relativeToUpdate = personRelatives.FirstOrDefault(x => x.Id == p.Id);
+                    var relativeToUpdate = relativeRepo
+                        .GetAll(x => x.Id == p.Id, null, rel => rel.Relative, rel => rel.Relative.Documents)
+                        .Single();
                     var relationType = relationTypeRepo.GetById(p.RelationTypeId);
                     if (relationType == null || relativeToUpdate == null)
                         return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -66,7 +71,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                        personToadd.Boid);
 
                     relativeToUpdate.UpdatePersonRelative(AddPerson, relationType, p.Nominee);
-                    AddPerson.UpdatePerson(AddPerson.FirstName, AddPerson.MiddleName, AddPerson.LastName,
+                    relativeToUpdate.Relative.UpdatePerson(AddPerson.FirstName, AddPerson.MiddleName, AddPerson.LastName,
                     AddPerson.Gender, AddPerson.Dob, AddPerson.Photo, AddPerson.Boid);
                 }
             }
