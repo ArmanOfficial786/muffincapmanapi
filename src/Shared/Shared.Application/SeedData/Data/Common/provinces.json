@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Koshi Province",
+    "countryId": 147
+  },
+  {
+    "id": 2,
+    "name": "Madhesh Province",
+    "countryId": 147
+  },
+  {
+    "id": 3,
+    "name": "Bagmati Province",
+    "countryId": 147
+  },
+  {
+    "id": 4,
+    "name": "Gandaki Province",
+    "countryId": 147
+  },
+  {
+    "id": 5,
+    "name": "Lumbini Province",
+    "countryId": 147
+  },
+  {
+    "id": 6,
+    "name": "Karnali Province",
+    "countryId": 147
+  },
+  {
+    "id": 7,
+    "name": "Sudurpaschim Province",
+    "countryId": 147
+  }
+]

@@ -16,6 +16,8 @@ public class CountryViewModel
         DialCode = dialCode;
         CountryName = countryName;
     }
+#pragma warning disable CS8618
+    public CountryViewModel() { }
     private class Mapping : Profile
     {
         public Mapping()

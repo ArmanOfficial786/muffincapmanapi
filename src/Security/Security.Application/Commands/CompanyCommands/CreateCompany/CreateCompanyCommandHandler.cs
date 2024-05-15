@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 
 namespace Security.Application.Commands.CompanyCommands.CreateCompany;
 public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand, Response<CompanyViewModel>>
@@ -7,12 +8,14 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
     private readonly UserManager<User> _userManager;
+    private readonly ILogger<CreateCompanyCommand> _logger;
 
-    public CreateCompanyCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, UserManager<User> userManager)
+    public CreateCompanyCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, UserManager<User> userManager, ILogger<CreateCompanyCommand> logger)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _userManager = userManager;
+        _logger = logger;
     }
 
     public async Task<Response<CompanyViewModel>> Handle(CreateCompanyCommand request, CancellationToken cancellationToken)
@@ -53,6 +56,7 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
         }
         catch (Exception ex)
         {
+            _logger.LogError ("An Error Occured on {} with Request {}",nameof(CreateCompanyCommand), request.ToString());
             return Response<CompanyViewModel>.FailureResponse(Errors.Exception(ex));
         }
     }
