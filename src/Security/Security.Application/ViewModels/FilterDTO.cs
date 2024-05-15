@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 
 namespace Security.Application.ViewModels;
-public class FilterDTO
+public record FilterDTO
 {
     public uint PageNumber { get; set; } = 0;
     public uint PageSize { get; set; } = 20;
@@ -18,7 +18,7 @@ public class FilterDTO
 
 }
 
-public class FilterParamDTO
+public record FilterParamDTO
 {
     public string Key { get; set; }
     public string Value { get; set; }
@@ -38,7 +38,7 @@ public class FilterParamDTO
     }
 }
 
-public class SortParamDTO
+public record SortParamDTO
 {
     public string Field { get; set; }
     public int SortOrder { get; set; }

@@ -1,2 +1,2 @@
 ﻿namespace Security.Application.Queries.UserQueries.GetAllUsers;
-public class GetAllUsersQuery() : FilterDTO, IRequest<Response<PaginatedData<UserListViewModel>>>;
+public record GetAllUsersQuery() : FilterDTO, IRequest<Response<PaginatedData<UserListViewModel>>>;
