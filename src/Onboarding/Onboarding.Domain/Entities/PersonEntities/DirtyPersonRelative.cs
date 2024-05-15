@@ -1,6 +1,4 @@
-﻿using MediatR;
-
-namespace Onboarding.Domain.Entities.PersonEntities;
+﻿namespace Onboarding.Domain.Entities.PersonEntities;
 
 public class DirtyPersonRelative : BaseRelative
 {
@@ -13,7 +11,7 @@ public class DirtyPersonRelative : BaseRelative
 #pragma warning disable CS8618
     private DirtyPersonRelative() { }
 
-    public void UpdatePersonRelative(DirtyPerson relativePerson, RelationType relationType, bool? nominee)
+    public void UpdatePersonRelative(RelationType relationType, bool? nominee)
     { 
         RelationType = relationType;
         Nominee = nominee;

@@ -1,4 +1,9 @@
-﻿using System.Security.Cryptography.X509Certificates;
+﻿using System.Diagnostics.Contracts;
+using System.Reflection.Metadata;
+using System.Security.Cryptography.X509Certificates;
+using System.Xml.Linq;
+using Common.Domain.Entities.PersonEntities;
+using Shared.Domain.Entities.LookupEntities;
 
 namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.UpdateRelative;
 public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeCommand, Response<PersonQueryViewModel>>
@@ -18,8 +23,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
     {
         try
         {
-            var userRepo = _unitOfWork.Repository<UserRegistration>();
-            var personRepo = _unitOfWork.Repository<DirtyPerson>();
+            var userRepo = _unitOfWork.Repository<UserRegistration>(); 
             var relativeRepo = _unitOfWork.Repository<DirtyPersonRelative>();
             var documentRepo = _unitOfWork.Repository<DocumentType>();
             var relationTypeRepo = _unitOfWork.Repository<RelationType>();
@@ -29,14 +33,15 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
             var municipalityRepo = _unitOfWork.Repository<Municipality>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Relatives)
+                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Relatives
+                , x => x.Person.Documents, x => x.Person.Addresses, x => x.Person.Contacts)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             var person = userReg.Person;
             var personRelatives = userReg.Person.Relatives;
             var requestIds = request.Relatives.Select(x => x.Id);
-            var relativesToDelete = personRelatives.Where(x => !requestIds.Contains(x.Id));
+            var relativesToDelete = personRelatives.Where(x => !requestIds.Contains(x.Id)).ToList();
             if (relativesToDelete != null)
             {
                 foreach (var relative in relativesToDelete)
@@ -56,23 +61,122 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                        personToadd.Gender, personToadd.Dob, personToadd.Photo,
                        personToadd.Boid);
                     person.AddRelative(AddPerson, relationType, p.Nominee);
+                    foreach (var address in personToadd.Addresses)
+                    {
+                        var country = countryRepo.GetById(address.CountryId);
+                        if (country == null)
+                        {
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                        }
+                        var province = provinceRepo.GetById(address.ProvinceId ?? 0);
+                        var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
+
+                        DirtyPersonAddress? addressDetail = new(address.AddressType, country,
+                                            province, address.StateName,
+                                            address.City, municipality,
+                                            address.WardNo, address.AddressLine1, address.AddressLine2);
+                        AddPerson.AddAddresses(addressDetail);
+                    }
+                    //contacts
+                    foreach (var contact in personToadd.ContactInfos)
+                    {
+                        var country = countryRepo.GetById(contact.CountryId);
+                        if (country == null)
+                        {
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                        }
+                        DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
+                        AddPerson.AddContact(contactDetail);
+                    }
+                    //documents
+                    foreach (var document in personToadd.Documents)
+                    {
+
+                        var documentType = documentRepo.GetById(document.DocumentTypeId);
+                        if (documentType == null)
+                        {
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                        }
+                        DirtyPersonDocument? documentDetail = new(document.DocumentNo,
+                                            document.IssuedBy, document.IssueDate, document.File, documentType);
+                        AddPerson.AddDocument(documentDetail);
+                    }
                 }
                 else
                 {
-                    // var relativeToUpdate = personRelatives.FirstOrDefault(x => x.Id == p.Id);
                     var relativeToUpdate = relativeRepo
-                        .GetAll(x => x.Id == p.Id, null, rel => rel.Relative, rel => rel.Relative.Documents)
-                        .Single();
+                        .GetAll(x => x.Id == p.Id, null, rel => rel.Relative, rel => rel.Relative.Documents
+                        , rel => rel.Relative.Addresses, rel => rel.Relative.Contacts)
+                        .ToList();
+                    var relativeTo = relativeToUpdate.FirstOrDefault(x => x.Id == p.Id);
                     var relationType = relationTypeRepo.GetById(p.RelationTypeId);
                     if (relationType == null || relativeToUpdate == null)
                         return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
-                    DirtyPerson? AddPerson = new(personToadd.FirstName, personToadd.MiddleName, personToadd.LastName,
+                    relativeTo.UpdatePersonRelative(relationType, p.Nominee);
+                    relativeTo.Relative.UpdatePerson(personToadd.FirstName, personToadd.MiddleName, personToadd.LastName,
                        personToadd.Gender, personToadd.Dob, personToadd.Photo,
-                       personToadd.Boid);
+                    personToadd.Boid);
+                    foreach (var address in personToadd.Addresses)
+                    {
+                        var country = countryRepo.GetById(address.CountryId);
+                        if (country == null)
+                        {
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                        }
+                        var province = provinceRepo.GetById(address.ProvinceId ?? 0);
+                        var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
+                        if (address.Id == null)
+                        {
+                            DirtyPersonAddress? addressDetail = new(address.AddressType, country,
+                                       province, address.StateName,
+                                       address.City, municipality,
+                                       address.WardNo, address.AddressLine1, address.AddressLine2);
+                            relativeTo.Relative.AddAddresses(addressDetail);
+                        }
 
-                    relativeToUpdate.UpdatePersonRelative(AddPerson, relationType, p.Nominee);
-                    relativeToUpdate.Relative.UpdatePerson(AddPerson.FirstName, AddPerson.MiddleName, AddPerson.LastName,
-                    AddPerson.Gender, AddPerson.Dob, AddPerson.Photo, AddPerson.Boid);
+                        var relAddress = relativeTo.Relative.Addresses.FirstOrDefault(x => x.Id == address.Id);
+                        relAddress.updatePersonAddress(address.AddressType, country,
+                                            province, address.StateName,
+                                            address.City, municipality,
+                                            address.WardNo, address.AddressLine1, address.AddressLine2);
+
+                    }
+                    foreach (var contact in personToadd.ContactInfos)
+                    {
+
+                        var country = countryRepo.GetById(contact.CountryId);
+                        if (country == null)
+                        {
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                        }
+                        if (contact.Id == null)
+                        {
+                            DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
+                            relativeTo.Relative.AddContact(contactDetail);
+                        }
+                        var relAddress = relativeTo.Relative.Contacts.FirstOrDefault(x => x.Id == contact.Id);
+                        relAddress.UpdateContact(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
+
+                    }
+                    foreach (var document in personToadd.Documents)
+                    {
+
+                        var documentTyp = documentRepo.GetById(document.DocumentTypeId);
+                        if (documentTyp == null)
+                        {
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                        }
+                        if (document.Id == null)
+                        {
+                            DirtyPersonDocument? documentDetail = new(document.DocumentNo,
+                                       document.IssuedBy, document.IssueDate, document.File, documentTyp);
+                            relativeTo.Relative.AddDocument(documentDetail);
+                        }
+                        var relAddress = relativeTo.Relative.Documents.FirstOrDefault(x => x.Id == document.Id);
+                        relAddress.UpdatePersonDocument(document.DocumentNo, document.IssuedBy, document.IssueDate,
+                        document.File, documentTyp);
+
+                    }
                 }
             }
             await _unitOfWork.SaveChangesAsync();

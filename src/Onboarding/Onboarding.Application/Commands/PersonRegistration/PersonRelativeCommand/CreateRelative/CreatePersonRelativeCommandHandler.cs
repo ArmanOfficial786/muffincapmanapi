@@ -76,7 +76,7 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                         return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
                     }
                     DirtyPersonDocument? documentDetail = new(document.DocumentNo,
-                                        document.IssuedBy, null, document.File, documentType);
+                                        document.IssuedBy, document.IssueDate, document.File, documentType);
                     AddPerson.AddDocument(documentDetail);
                 }
                 //occupation

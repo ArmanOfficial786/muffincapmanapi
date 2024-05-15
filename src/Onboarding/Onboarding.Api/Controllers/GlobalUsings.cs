@@ -39,3 +39,6 @@ global using Shared.Application.ViewModel.QueryViewModels;
 global using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
 global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 global using Shared.Domain.DTOs;
+global using Onboarding.Application.Commands.UserRegistrationCommands.SubmitUserRegistration;
+global using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.DeletePersonRelative;
+

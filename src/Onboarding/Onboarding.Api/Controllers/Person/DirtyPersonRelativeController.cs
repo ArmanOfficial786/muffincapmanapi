@@ -21,10 +21,10 @@ public class DirtyPersonRelativeController : ControllerBase
         return await _sender.Send(request);
     }
 
-    [HttpDelete("{personId}")]
-    public async Task<Response<string>> DeletePerson(Guid personId)
+    [HttpDelete]
+    public async Task<Response<string>> DeletePerson([FromBody] DeletePersonRelativeCommand req)
     {
-        return await _sender.Send(new DeletePersonCommand(personId));
+        return await _sender.Send(req);
     }
 
 

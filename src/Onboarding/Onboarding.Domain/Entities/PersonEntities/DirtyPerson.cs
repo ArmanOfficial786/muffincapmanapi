@@ -59,11 +59,7 @@ public class DirtyPerson : BasePerson
     {
         _occupations.Add(Occupation);
     }
-
-    public void RemoveOccupation(DirtyPersonOccupation Occupation)
-    {
-        _occupations.Remove(Occupation);
-    }
+     
     public void AddContact(DirtyPersonContact contact)
     {
         _contacts.Add(contact);

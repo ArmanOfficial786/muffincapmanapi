@@ -11,10 +11,10 @@ public class UpdateRelativeCommand : IRequest<Response<PersonQueryViewModel>>
 public class UpdatepersonModel
 {
     public Guid? Id { get; set; }
-    public PersonViewModel Person { get; set; }
+    public RelativeCommandViewModel Person { get; set; }
     public Guid RelationTypeId { get; set; }
     public bool? Nominee { get; set; }
-    public UpdatepersonModel(Guid? id, PersonViewModel person, Guid relationTypeId, bool? nominee)
+    public UpdatepersonModel(Guid? id, RelativeCommandViewModel person, Guid relationTypeId, bool? nominee)
     {
         Id = id;
         Person = person;
