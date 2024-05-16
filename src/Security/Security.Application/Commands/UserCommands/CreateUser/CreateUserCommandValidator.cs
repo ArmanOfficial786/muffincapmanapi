@@ -9,7 +9,6 @@ public class CreateUserCommandValidator : AbstractValidator<CreateUserCommand>
         RuleFor(x => x.LastName).NotEmpty().MaximumLength(30);
         RuleFor(x => x.Contact).MaximumLength(256);
         RuleFor(x => x.Email).NotEmpty().EmailAddress();
-        RuleFor(x => x.Branch).NotEmpty();
         RuleFor(x => x.Roles).NotNull().NotEmpty();
     }
 }
