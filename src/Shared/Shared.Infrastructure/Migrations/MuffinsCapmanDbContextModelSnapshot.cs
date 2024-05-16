@@ -6623,6 +6623,55 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("module_requests", "workflow");
                 });
 
+            modelBuilder.Entity("Workflow.Domain.Entities.Request.RequestProcessing", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ActionById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("action_by_id");
+
+                    b.Property<DateTime>("ActionDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("action_date");
+
+                    b.Property<Guid>("ActionId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("action_id");
+
+                    b.Property<Guid?>("ForwardUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("forward_user_id");
+
+                    b.Property<Guid?>("ModuleRequestId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("module_request_id");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("remarks");
+
+                    b.HasKey("Id")
+                        .HasName("pk_module_request_processing");
+
+                    b.HasIndex("ActionById")
+                        .HasDatabaseName("ix_module_request_processing_action_by_id");
+
+                    b.HasIndex("ActionId")
+                        .HasDatabaseName("ix_module_request_processing_action_id");
+
+                    b.HasIndex("ForwardUserId")
+                        .HasDatabaseName("ix_module_request_processing_forward_user_id");
+
+                    b.HasIndex("ModuleRequestId")
+                        .HasDatabaseName("ix_module_request_processing_module_request_id");
+
+                    b.ToTable("module_request_processing", "workflow");
+                });
+
             modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepRole", b =>
                 {
                     b.Property<Guid>("Id")
@@ -8161,6 +8210,39 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Setup");
                 });
 
+            modelBuilder.Entity("Workflow.Domain.Entities.Request.RequestProcessing", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.User", "ActionBy")
+                        .WithMany()
+                        .HasForeignKey("ActionById")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_module_request_processing_users_action_by_id");
+
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowStepAction", "Action")
+                        .WithMany()
+                        .HasForeignKey("ActionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_module_request_processing_work_flow_step_action_action_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "ForwardUser")
+                        .WithMany()
+                        .HasForeignKey("ForwardUserId")
+                        .HasConstraintName("fk_module_request_processing_users_forward_user_id");
+
+                    b.HasOne("Workflow.Domain.Entities.Request.ModuleRequest", null)
+                        .WithMany("Verifications")
+                        .HasForeignKey("ModuleRequestId")
+                        .HasConstraintName("fk_module_request_processing_module_requests_module_request_id");
+
+                    b.Navigation("Action");
+
+                    b.Navigation("ActionBy");
+
+                    b.Navigation("ForwardUser");
+                });
+
             modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepRole", b =>
                 {
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
@@ -8422,6 +8504,11 @@ namespace Shared.Infrastructure.Migrations
             modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Province", b =>
                 {
                     b.Navigation("Municipalities");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Request.ModuleRequest", b =>
+                {
+                    b.Navigation("Verifications");
                 });
 
             modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepRole", b =>
