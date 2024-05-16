@@ -8,7 +8,6 @@ public class UpdateBranchCommandValidator : AbstractValidator<UpdateBranchComman
         RuleFor(x => x.NepName).NotEmpty().MaximumLength(256);
         RuleFor(x => x.EngAddress).NotEmpty().MaximumLength(500);
         RuleFor(x => x.NepAddress).NotEmpty().MaximumLength(500);
-        RuleFor(x => x.Agent).NotNull();
         RuleFor(x => x.AgentRole).NotEmpty();
     }
 }
