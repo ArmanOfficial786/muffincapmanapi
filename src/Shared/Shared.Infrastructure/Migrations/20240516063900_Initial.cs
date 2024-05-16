@@ -26,6 +26,9 @@ public partial class Initial : Migration
             name: "onboarding");
 
         migrationBuilder.EnsureSchema(
+            name: "workflow");
+
+        migrationBuilder.EnsureSchema(
             name: "mutual_fund");
 
         migrationBuilder.EnsureSchema(
@@ -1043,6 +1046,45 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "user_steps",
+            schema: "workflow",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                verification_status = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_user_steps", x => x.id);
+                table.ForeignKey(
+                    name: "fk_user_steps_users_entry_by_id",
+                    column: x => x.entry_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_user_steps_users_updated_by_id",
+                    column: x => x.updated_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_user_steps_users_user_id",
+                    column: x => x.user_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
             name: "user_tokens",
             schema: "security",
             columns: table => new
@@ -1180,6 +1222,45 @@ public partial class Initial : Migration
                     principalTable: "roles",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "role_steps",
+            schema: "workflow",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                verification_status = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_role_steps", x => x.id);
+                table.ForeignKey(
+                    name: "fk_role_steps_roles_role_id",
+                    column: x => x.role_id,
+                    principalSchema: "security",
+                    principalTable: "roles",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_role_steps_users_entry_by_id",
+                    column: x => x.entry_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_role_steps_users_updated_by_id",
+                    column: x => x.updated_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
             });
 
         migrationBuilder.CreateTable(
@@ -2170,6 +2251,45 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "setups",
+            schema: "workflow",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                module_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                verification_status = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_setups", x => x.id);
+                table.ForeignKey(
+                    name: "fk_setups_modules_module_id",
+                    column: x => x.module_id,
+                    principalSchema: "security",
+                    principalTable: "modules",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_setups_users_entry_by_id",
+                    column: x => x.entry_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_setups_users_updated_by_id",
+                    column: x => x.updated_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+            });
+
+        migrationBuilder.CreateTable(
             name: "role_module_permissions",
             schema: "security",
             columns: table => new
@@ -2221,6 +2341,176 @@ public partial class Initial : Migration
                     column: x => x.user_id,
                     principalSchema: "security",
                     principalTable: "users",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "module_requests",
+            schema: "workflow",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                setup_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                reference_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_module_requests", x => x.id);
+                table.ForeignKey(
+                    name: "fk_module_requests_work_flow_setup_setup_id",
+                    column: x => x.setup_id,
+                    principalSchema: "workflow",
+                    principalTable: "setups",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "steps",
+            schema: "workflow",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                order = table.Column<int>(type: "int", nullable: false),
+                name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                terminal = table.Column<bool>(type: "bit", nullable: false),
+                step_role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                step_user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                work_flow_setup_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                verification_status = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_steps", x => x.id);
+                table.ForeignKey(
+                    name: "fk_steps_role_steps_step_role_id",
+                    column: x => x.step_role_id,
+                    principalSchema: "workflow",
+                    principalTable: "role_steps",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_steps_setups_work_flow_setup_id",
+                    column: x => x.work_flow_setup_id,
+                    principalSchema: "workflow",
+                    principalTable: "setups",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_steps_user_steps_step_user_id",
+                    column: x => x.step_user_id,
+                    principalSchema: "workflow",
+                    principalTable: "user_steps",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_steps_users_entry_by_id",
+                    column: x => x.entry_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_steps_users_updated_by_id",
+                    column: x => x.updated_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+            });
+
+        migrationBuilder.CreateTable(
+            name: "step_actions",
+            schema: "workflow",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                has_remarks = table.Column<bool>(type: "bit", nullable: false),
+                has_document = table.Column<bool>(type: "bit", nullable: false),
+                next_step_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                action_type = table.Column<int>(type: "int", nullable: false),
+                step_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                verification_status = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_step_actions", x => x.id);
+                table.ForeignKey(
+                    name: "fk_step_actions_steps_step_id",
+                    column: x => x.step_id,
+                    principalSchema: "workflow",
+                    principalTable: "steps",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_step_actions_users_entry_by_id",
+                    column: x => x.entry_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_step_actions_users_updated_by_id",
+                    column: x => x.updated_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_step_actions_work_flow_step_next_step_id",
+                    column: x => x.next_step_id,
+                    principalSchema: "workflow",
+                    principalTable: "steps",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "module_request_processing",
+            schema: "workflow",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                action_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                action_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                action_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                forward_user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                remarks = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                module_request_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_module_request_processing", x => x.id);
+                table.ForeignKey(
+                    name: "fk_module_request_processing_module_requests_module_request_id",
+                    column: x => x.module_request_id,
+                    principalSchema: "workflow",
+                    principalTable: "module_requests",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_module_request_processing_users_action_by_id",
+                    column: x => x.action_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_module_request_processing_users_forward_user_id",
+                    column: x => x.forward_user_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_module_request_processing_work_flow_step_action_action_id",
+                    column: x => x.action_id,
+                    principalSchema: "workflow",
+                    principalTable: "step_actions",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
             });
@@ -2471,6 +2761,224 @@ public partial class Initial : Migration
                 { 238, "YE", "YEM", "967", "Yemen" },
                 { 239, "ZM", "ZMB", "260", "Zambia" },
                 { 240, "ZW", "ZWE", "263", "Zimbabwe" }
+            });
+
+        migrationBuilder.InsertData(
+            schema: "common",
+            table: "provinces",
+            columns: new[] { "id", "country_id", "name" },
+            values: new object[,]
+            {
+                { 1, 147, "Koshi Province" },
+                { 2, 147, "Madhesh Province" },
+                { 3, 147, "Bagmati Province" },
+                { 4, 147, "Gandaki Province" },
+                { 5, 147, "Lumbini Province" },
+                { 6, 147, "Karnali Province" },
+                { 7, 147, "Sudurpaschim Province" }
+            });
+
+        migrationBuilder.InsertData(
+            schema: "common",
+            table: "municipalities",
+            columns: new[] { "id", "name", "province_id" },
+            values: new object[,]
+            {
+                { 401, "Bardaghat Municipality", 5 },
+                { 402, "Bulingtar Rural Municipality", 4 },
+                { 403, "Madhyabindu Municipality", 4 },
+                { 404, "Ramgram Municipality", 5 },
+                { 405, "Binayee Triveni Rural Municipality", 4 },
+                { 406, "Sunwal Municipality", 5 },
+                { 407, "Hupsekot Rural Municipality", 4 },
+                { 408, "Omsatiya Rural Municipality", 5 },
+                { 409, "Kotahimai Rural Municipality", 5 },
+                { 410, "Gaidahawa Rural Municipality", 5 },
+                { 411, "Tillotama Municipality", 5 },
+                { 412, "Devdaha Municipality", 5 },
+                { 413, "Marchawari Rural Municipality", 5 },
+                { 414, "Mayadevi Rural Municipality", 5 },
+                { 415, "Rohini Rural Municipality", 5 },
+                { 416, "Sudhdhodhan Rural Municipality", 5 },
+                { 417, "Sammarimai Rural Municipality", 5 },
+                { 418, "Siddharthanagar Municipality", 5 },
+                { 419, "Siyari Rural Municipality", 5 },
+                { 420, "Kapilvastu Municipality", 5 },
+                { 421, "Krishnanagar Municipality", 5 },
+                { 422, "Banganga Municipality", 5 },
+                { 423, "Buddhabhumi Municipality", 5 },
+                { 424, "Mayadevi Rural Municipality", 5 },
+                { 425, "Yashodhara Rural Municipality", 5 },
+                { 426, "Bijayanagar Rural Municipality", 5 },
+                { 427, "Sudhodhan Rural Municipality", 5 },
+                { 428, "Gharapjhong Rural Municipality", 4 },
+                { 429, "Thasang Rural Municipality", 4 },
+                { 430, "Barha Gaun Muktikshetra Rural Municipality", 4 },
+                { 431, "Lomanthang Rural Municipality", 4 },
+                { 432, "Annapurna Rural Municipality", 4 },
+                { 433, "Beni Municipality", 4 },
+                { 434, "Mangala Rural Municipality", 4 },
+                { 435, "Malika Rural Municipality", 4 },
+                { 436, "Kanthekhola Rural Municipality", 4 },
+                { 437, "Byas Municipality", 4 },
+                { 438, "Shuklagandaki Municipality", 4 },
+                { 439, "Arjunchaupari Rural Municipality", 4 },
+                { 440, "Aandhikhola Rural Municipality", 4 },
+                { 441, "Kaligandagi Rural Municipality", 4 },
+                { 442, "Galyang Municipality", 4 },
+                { 443, "Chapakot Municipality", 4 },
+                { 444, "Putalibazar Municipality", 4 },
+                { 445, "Phedikhola Rural Municipality", 4 },
+                { 446, "Bhirkot Municipality", 4 },
+                { 447, "Waling Municipality", 4 },
+                { 448, "Biruwa Rural Municipality", 4 },
+                { 449, "Harinas Rural Municipality", 4 },
+                { 450, "Isma Rural Municipality", 5 },
+                { 451, "Kaligandaki Rural Municipality", 5 },
+                { 452, "Gulmidarbar Rural Municipality", 5 },
+                { 453, "Chandrakot Rural Municipality", 5 },
+                { 454, "Chatrakot Rural Municipality", 5 },
+                { 455, "Dhurkot Rural Municipality", 5 },
+                { 456, "Madane Rural Municipality", 5 },
+                { 457, "Malika Rural Municipality", 5 },
+                { 458, "Musikot Municipality", 5 },
+                { 459, "Ruru Rural Municipality", 5 },
+                { 460, "Resunga Municipality", 5 },
+                { 461, "Satyawati Rural Municipality", 5 },
+                { 462, "Tinau Rural Municipality", 5 },
+                { 463, "Nisdi Rural Municipality", 5 },
+                { 464, "Purbakhola Rural Municipality", 5 },
+                { 465, "Bagnaskali Rural Municipality", 5 },
+                { 466, "Mathagadhi Rural Municipality", 5 },
+                { 467, "Rambha Rural Municipality", 5 },
+                { 468, "Rampur Municipality", 5 },
+                { 469, "Ribdikot Rural Municipality", 5 },
+                { 470, "Rainadevi Chhahara Rural Municipality", 5 },
+                { 471, "Chhatradev Rural Municipality", 5 },
+                { 472, "Panini Rural Municipality", 5 },
+                { 473, "Bhumikasthan Municipality", 5 },
+                { 474, "Malarani Rural Municipality", 5 },
+                { 475, "Sandhikharka Municipality", 5 },
+                { 476, "Sitganga Municipality", 5 },
+                { 477, "Kawasoti Municipality", 4 },
+                { 478, "Gaidakot Municipality", 4 },
+                { 479, "Tribenisusta Rural Municipality", 5 },
+                { 480, "Devchuli Municipality", 4 },
+                { 481, "Palhi Nandan Rural Municipality", 5 },
+                { 482, "Pratappur Rural Municipality", 5 },
+                { 483, "Galkot Municipality", 4 },
+                { 484, "Jaimuni Municipality", 4 },
+                { 485, "Dhorpatan Municipality", 4 },
+                { 486, "Taman Khola Rural Municipality", 4 },
+                { 487, "Tara Khola Rural Municipality", 4 },
+                { 488, "Nisikhola Rural Municipality", 4 },
+                { 489, "Baglung Municipality", 4 },
+                { 490, "Badigad Rural Municipality", 4 },
+                { 491, "Kushma Municipality", 4 },
+                { 492, "Jaljala Rural Municipality", 4 },
+                { 493, "Painyu Rural Municipality", 4 },
+                { 494, "Phalebas Municipality", 4 },
+                { 495, "Modi Rural Municipality", 4 },
+                { 496, "Bihadi Rural Municipality", 4 },
+                { 497, "Putha Uttarganga Rural Municipality", 5 },
+                { 498, "Sisne Rural Municipality", 5 },
+                { 499, "Thawang Rural Municipality", 5 },
+                { 500, "Duikholi Rural Municipality", 5 },
+                { 501, "Madi Rural Municipality", 5 },
+                { 502, "Runtigadi Rural Municipality", 5 },
+                { 503, "Lungri Rural Municipality", 5 },
+                { 504, "Sukidaha Rural Municipality", 5 },
+                { 505, "Sunchhahari Rural Municipality", 5 },
+                { 506, "Ayirabati Rural Municipality", 5 },
+                { 507, "Gaumukhi Rural Municipality", 5 },
+                { 508, "Jhimruk Rural Municipality", 5 },
+                { 509, "Pyuthan Municipality", 5 },
+                { 510, "Mallarani Rural Municipality", 5 },
+                { 511, "Mandavi Rural Municipality", 5 },
+                { 512, "Sarumarani Rural Municipality", 5 },
+                { 513, "Kapurkot Rural Municipality", 6 },
+                { 514, "Kalimati Rural Municipality", 6 },
+                { 515, "Kumakh Malika Rural Municipality", 6 },
+                { 516, "Dhorchaur Rural Municipality", 6 },
+                { 517, "Tribeni Rural Municipality", 6 },
+                { 518, "Darma Rural Municipality", 6 },
+                { 519, "Bangad Kupinde Municipality", 6 },
+                { 520, "Sharada Mun Municipality", 6 },
+                { 521, "Gadhawa Rural Municipality", 5 },
+                { 522, "Ghorahi Sub Metropolitan", 5 },
+                { 523, "Duduwa Rural Municipality", 5 },
+                { 524, "Narainapur Rural Municipality", 5 },
+                { 525, "Nepalganj Sub Metropolitan", 5 },
+                { 526, "Raptisonari Rural Municipality", 5 },
+                { 527, "Gulariya Municipality", 5 },
+                { 528, "Geruwa Rural Municipality", 5 },
+                { 529, "Thakurbaba Municipality", 5 },
+                { 530, "Barbardiya Municipality", 5 },
+                { 531, "Bansagadhi Municipality", 5 },
+                { 532, "Aathrai Tribeni Rural Municipality", 1 },
+                { 533, "Phaktanglung Rural Municipality", 1 },
+                { 534, "Phungling Municipality", 1 },
+                { 535, "Mikwakhola Rural Municipality", 1 },
+                { 536, "Meringden Rural Municipality", 1 },
+                { 537, "Maiwakhola Rural Municipality", 1 },
+                { 538, "Yangwarak Rural Municipality", 1 },
+                { 539, "Sidingba Rural Municipality", 1 },
+                { 540, "Sirijangha Rural Municipality", 1 },
+                { 541, "Kummayak Rural Municipality", 1 },
+                { 542, "Tumbewa Rural Municipality", 1 },
+                { 543, "Falelung Rural Municipality", 1 },
+                { 544, "Falgunanda Rural Municipality", 1 },
+                { 545, "Phidim Municipality", 1 },
+                { 546, "Miklajung Rural Municipality", 1 },
+                { 547, "Yangwarak Rural Municipality", 1 },
+                { 548, "Hilihang Rural Municipality", 1 },
+                { 549, "Illam Municipality", 1 },
+                { 550, "Chulachuli Rural Municipality", 1 },
+                { 551, "Deumai Municipality", 1 },
+                { 552, "Fakphokthum Rural Municipality", 1 },
+                { 553, "Mai Municipality", 1 },
+                { 554, "Maijogmai Rural Municipality", 1 },
+                { 555, "Mangsebung Rural Municipality", 1 },
+                { 556, "Rong Rural Municipality", 1 },
+                { 557, "Sandakpur Rural Municipality", 1 },
+                { 558, "Suryodaya Municipality", 1 },
+                { 559, "Arjundhara Municipality", 1 },
+                { 560, "Kachankawal Rural Municipality", 1 },
+                { 561, "Kamal Rural Municipality", 1 },
+                { 562, "Gauradhaha Municipality", 1 },
+                { 563, "Gauriganj Rural Municipality", 1 },
+                { 564, "Damak Municipality", 1 },
+                { 565, "Barhadashi Rural Municipality", 1 },
+                { 566, "Buddhashanti Rural Municipality", 1 },
+                { 567, "Mechinagar Municipality", 1 },
+                { 568, "Birtamod Municipality", 1 },
+                { 569, "Shivasataxi Municipality", 1 },
+                { 570, "Haldibari Rural Municipality", 1 },
+                { 571, "Chichila Rural Municipality", 1 },
+                { 572, "Chainpur Municipality", 1 },
+                { 573, "Dharmadevi Municipality", 1 },
+                { 574, "Madhuwan Municipality", 5 },
+                { 575, "Rajapur Municipality", 5 },
+                { 576, "Chhededaha Rural Municipality", 7 },
+                { 577, "Tribeni Municipality", 7 },
+                { 578, "Pandav Gupha Rural Municipality", 7 },
+                { 579, "Budhiganga Municipality", 7 },
+                { 580, "Budhinanda Municipality", 7 },
+                { 581, "Swami Kartik Rural Municipality", 7 },
+                { 582, "Kamalbazar Municipality", 7 },
+                { 583, "Chaurpati Rural Municipality", 7 },
+                { 584, "Dhakari Rural Municipality", 7 },
+                { 585, "Turmakhad Rural Municipality", 7 },
+                { 586, "Mangalsen Municipality", 7 },
+                { 587, "Mellekh Rural Municipality", 7 },
+                { 588, "Ramaroshan Rural Municipality", 7 },
+                { 589, "Sanphebagar Municipality", 7 },
+                { 590, "Kedarseu Rural Municipality", 7 },
+                { 591, "Khaptadchhanna Rural Municipality", 7 },
+                { 592, "Chabispathivera Rural Municipality", 7 },
+                { 593, "Talkot Rural Municipality", 7 },
+                { 594, "Thalara Rural Municipality", 7 },
+                { 595, "Durgathali Rural Municipality", 7 }
             });
 
         migrationBuilder.CreateIndex(
@@ -2791,6 +3299,36 @@ public partial class Initial : Migration
             column: "module_id");
 
         migrationBuilder.CreateIndex(
+            name: "ix_module_request_processing_action_by_id",
+            schema: "workflow",
+            table: "module_request_processing",
+            column: "action_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_module_request_processing_action_id",
+            schema: "workflow",
+            table: "module_request_processing",
+            column: "action_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_module_request_processing_forward_user_id",
+            schema: "workflow",
+            table: "module_request_processing",
+            column: "forward_user_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_module_request_processing_module_request_id",
+            schema: "workflow",
+            table: "module_request_processing",
+            column: "module_request_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_module_requests_setup_id",
+            schema: "workflow",
+            table: "module_requests",
+            column: "setup_id");
+
+        migrationBuilder.CreateIndex(
             name: "ix_modules_application_id",
             schema: "security",
             table: "modules",
@@ -3013,6 +3551,24 @@ public partial class Initial : Migration
             columns: new[] { "module_permission_id", "module_permission_permission" });
 
         migrationBuilder.CreateIndex(
+            name: "ix_role_steps_entry_by_id",
+            schema: "workflow",
+            table: "role_steps",
+            column: "entry_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_role_steps_role_id",
+            schema: "workflow",
+            table: "role_steps",
+            column: "role_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_role_steps_updated_by_id",
+            schema: "workflow",
+            table: "role_steps",
+            column: "updated_by_id");
+
+        migrationBuilder.CreateIndex(
             name: "ix_roles_entry_by_id",
             schema: "security",
             table: "roles",
@@ -3226,6 +3782,78 @@ public partial class Initial : Migration
             column: "updated_by_id");
 
         migrationBuilder.CreateIndex(
+            name: "ix_setups_entry_by_id",
+            schema: "workflow",
+            table: "setups",
+            column: "entry_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_setups_module_id",
+            schema: "workflow",
+            table: "setups",
+            column: "module_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_setups_updated_by_id",
+            schema: "workflow",
+            table: "setups",
+            column: "updated_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_step_actions_entry_by_id",
+            schema: "workflow",
+            table: "step_actions",
+            column: "entry_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_step_actions_next_step_id",
+            schema: "workflow",
+            table: "step_actions",
+            column: "next_step_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_step_actions_step_id",
+            schema: "workflow",
+            table: "step_actions",
+            column: "step_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_step_actions_updated_by_id",
+            schema: "workflow",
+            table: "step_actions",
+            column: "updated_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_steps_entry_by_id",
+            schema: "workflow",
+            table: "steps",
+            column: "entry_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_steps_step_role_id",
+            schema: "workflow",
+            table: "steps",
+            column: "step_role_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_steps_step_user_id",
+            schema: "workflow",
+            table: "steps",
+            column: "step_user_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_steps_updated_by_id",
+            schema: "workflow",
+            table: "steps",
+            column: "updated_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_steps_work_flow_setup_id",
+            schema: "workflow",
+            table: "steps",
+            column: "work_flow_setup_id");
+
+        migrationBuilder.CreateIndex(
             name: "ix_user_claims_user_id",
             schema: "security",
             table: "user_claims",
@@ -3295,6 +3923,24 @@ public partial class Initial : Migration
             name: "ix_user_statuses_user_id",
             schema: "security",
             table: "user_statuses",
+            column: "user_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_user_steps_entry_by_id",
+            schema: "workflow",
+            table: "user_steps",
+            column: "entry_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_user_steps_updated_by_id",
+            schema: "workflow",
+            table: "user_steps",
+            column: "updated_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_user_steps_user_id",
+            schema: "workflow",
+            table: "user_steps",
             column: "user_id");
 
         migrationBuilder.CreateIndex(
@@ -3388,6 +4034,10 @@ public partial class Initial : Migration
         migrationBuilder.DropTable(
             name: "login_logs",
             schema: "security");
+
+        migrationBuilder.DropTable(
+            name: "module_request_processing",
+            schema: "workflow");
 
         migrationBuilder.DropTable(
             name: "person_addresses",
@@ -3506,6 +4156,14 @@ public partial class Initial : Migration
             schema: "lookup");
 
         migrationBuilder.DropTable(
+            name: "module_requests",
+            schema: "workflow");
+
+        migrationBuilder.DropTable(
+            name: "step_actions",
+            schema: "workflow");
+
+        migrationBuilder.DropTable(
             name: "municipalities",
             schema: "common");
 
@@ -3546,12 +4204,28 @@ public partial class Initial : Migration
             schema: "onboarding");
 
         migrationBuilder.DropTable(
+            name: "steps",
+            schema: "workflow");
+
+        migrationBuilder.DropTable(
             name: "provinces",
             schema: "common");
 
         migrationBuilder.DropTable(
             name: "scheme_customers",
             schema: "open_end");
+
+        migrationBuilder.DropTable(
+            name: "role_steps",
+            schema: "workflow");
+
+        migrationBuilder.DropTable(
+            name: "setups",
+            schema: "workflow");
+
+        migrationBuilder.DropTable(
+            name: "user_steps",
+            schema: "workflow");
 
         migrationBuilder.DropTable(
             name: "countries",

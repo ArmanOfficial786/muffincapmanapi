@@ -12,7 +12,7 @@ using Shared.Infrastructure.Data;
 namespace Shared.Infrastructure.Migrations
 {
     [DbContext(typeof(MuffinsCapmanDbContext))]
-    [Migration("20240513105733_Initial")]
+    [Migration("20240516063900_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -5244,6 +5244,1178 @@ namespace Shared.Infrastructure.Migrations
                         .HasDatabaseName("ix_municipalities_province_id");
 
                     b.ToTable("municipalities", "common");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 401,
+                            Name = "Bardaghat Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 402,
+                            Name = "Bulingtar Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 403,
+                            Name = "Madhyabindu Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 404,
+                            Name = "Ramgram Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 405,
+                            Name = "Binayee Triveni Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 406,
+                            Name = "Sunwal Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 407,
+                            Name = "Hupsekot Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 408,
+                            Name = "Omsatiya Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 409,
+                            Name = "Kotahimai Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 410,
+                            Name = "Gaidahawa Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 411,
+                            Name = "Tillotama Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 412,
+                            Name = "Devdaha Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 413,
+                            Name = "Marchawari Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 414,
+                            Name = "Mayadevi Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 415,
+                            Name = "Rohini Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 416,
+                            Name = "Sudhdhodhan Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 417,
+                            Name = "Sammarimai Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 418,
+                            Name = "Siddharthanagar Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 419,
+                            Name = "Siyari Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 420,
+                            Name = "Kapilvastu Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 421,
+                            Name = "Krishnanagar Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 422,
+                            Name = "Banganga Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 423,
+                            Name = "Buddhabhumi Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 424,
+                            Name = "Mayadevi Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 425,
+                            Name = "Yashodhara Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 426,
+                            Name = "Bijayanagar Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 427,
+                            Name = "Sudhodhan Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 428,
+                            Name = "Gharapjhong Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 429,
+                            Name = "Thasang Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 430,
+                            Name = "Barha Gaun Muktikshetra Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 431,
+                            Name = "Lomanthang Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 432,
+                            Name = "Annapurna Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 433,
+                            Name = "Beni Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 434,
+                            Name = "Mangala Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 435,
+                            Name = "Malika Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 436,
+                            Name = "Kanthekhola Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 437,
+                            Name = "Byas Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 438,
+                            Name = "Shuklagandaki Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 439,
+                            Name = "Arjunchaupari Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 440,
+                            Name = "Aandhikhola Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 441,
+                            Name = "Kaligandagi Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 442,
+                            Name = "Galyang Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 443,
+                            Name = "Chapakot Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 444,
+                            Name = "Putalibazar Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 445,
+                            Name = "Phedikhola Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 446,
+                            Name = "Bhirkot Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 447,
+                            Name = "Waling Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 448,
+                            Name = "Biruwa Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 449,
+                            Name = "Harinas Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 450,
+                            Name = "Isma Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 451,
+                            Name = "Kaligandaki Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 452,
+                            Name = "Gulmidarbar Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 453,
+                            Name = "Chandrakot Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 454,
+                            Name = "Chatrakot Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 455,
+                            Name = "Dhurkot Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 456,
+                            Name = "Madane Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 457,
+                            Name = "Malika Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 458,
+                            Name = "Musikot Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 459,
+                            Name = "Ruru Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 460,
+                            Name = "Resunga Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 461,
+                            Name = "Satyawati Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 462,
+                            Name = "Tinau Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 463,
+                            Name = "Nisdi Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 464,
+                            Name = "Purbakhola Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 465,
+                            Name = "Bagnaskali Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 466,
+                            Name = "Mathagadhi Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 467,
+                            Name = "Rambha Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 468,
+                            Name = "Rampur Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 469,
+                            Name = "Ribdikot Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 470,
+                            Name = "Rainadevi Chhahara Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 471,
+                            Name = "Chhatradev Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 472,
+                            Name = "Panini Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 473,
+                            Name = "Bhumikasthan Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 474,
+                            Name = "Malarani Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 475,
+                            Name = "Sandhikharka Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 476,
+                            Name = "Sitganga Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 477,
+                            Name = "Kawasoti Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 478,
+                            Name = "Gaidakot Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 479,
+                            Name = "Tribenisusta Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 480,
+                            Name = "Devchuli Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 481,
+                            Name = "Palhi Nandan Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 482,
+                            Name = "Pratappur Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 483,
+                            Name = "Galkot Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 484,
+                            Name = "Jaimuni Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 485,
+                            Name = "Dhorpatan Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 486,
+                            Name = "Taman Khola Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 487,
+                            Name = "Tara Khola Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 488,
+                            Name = "Nisikhola Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 489,
+                            Name = "Baglung Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 490,
+                            Name = "Badigad Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 491,
+                            Name = "Kushma Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 492,
+                            Name = "Jaljala Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 493,
+                            Name = "Painyu Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 494,
+                            Name = "Phalebas Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 495,
+                            Name = "Modi Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 496,
+                            Name = "Bihadi Rural Municipality",
+                            ProvinceId = 4
+                        },
+                        new
+                        {
+                            Id = 497,
+                            Name = "Putha Uttarganga Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 498,
+                            Name = "Sisne Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 499,
+                            Name = "Thawang Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 500,
+                            Name = "Duikholi Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 501,
+                            Name = "Madi Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 502,
+                            Name = "Runtigadi Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 503,
+                            Name = "Lungri Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 504,
+                            Name = "Sukidaha Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 505,
+                            Name = "Sunchhahari Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 506,
+                            Name = "Ayirabati Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 507,
+                            Name = "Gaumukhi Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 508,
+                            Name = "Jhimruk Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 509,
+                            Name = "Pyuthan Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 510,
+                            Name = "Mallarani Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 511,
+                            Name = "Mandavi Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 512,
+                            Name = "Sarumarani Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 513,
+                            Name = "Kapurkot Rural Municipality",
+                            ProvinceId = 6
+                        },
+                        new
+                        {
+                            Id = 514,
+                            Name = "Kalimati Rural Municipality",
+                            ProvinceId = 6
+                        },
+                        new
+                        {
+                            Id = 515,
+                            Name = "Kumakh Malika Rural Municipality",
+                            ProvinceId = 6
+                        },
+                        new
+                        {
+                            Id = 516,
+                            Name = "Dhorchaur Rural Municipality",
+                            ProvinceId = 6
+                        },
+                        new
+                        {
+                            Id = 517,
+                            Name = "Tribeni Rural Municipality",
+                            ProvinceId = 6
+                        },
+                        new
+                        {
+                            Id = 518,
+                            Name = "Darma Rural Municipality",
+                            ProvinceId = 6
+                        },
+                        new
+                        {
+                            Id = 519,
+                            Name = "Bangad Kupinde Municipality",
+                            ProvinceId = 6
+                        },
+                        new
+                        {
+                            Id = 520,
+                            Name = "Sharada Mun Municipality",
+                            ProvinceId = 6
+                        },
+                        new
+                        {
+                            Id = 521,
+                            Name = "Gadhawa Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 522,
+                            Name = "Ghorahi Sub Metropolitan",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 523,
+                            Name = "Duduwa Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 524,
+                            Name = "Narainapur Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 525,
+                            Name = "Nepalganj Sub Metropolitan",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 526,
+                            Name = "Raptisonari Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 527,
+                            Name = "Gulariya Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 528,
+                            Name = "Geruwa Rural Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 529,
+                            Name = "Thakurbaba Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 530,
+                            Name = "Barbardiya Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 531,
+                            Name = "Bansagadhi Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 532,
+                            Name = "Aathrai Tribeni Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 533,
+                            Name = "Phaktanglung Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 534,
+                            Name = "Phungling Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 535,
+                            Name = "Mikwakhola Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 536,
+                            Name = "Meringden Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 537,
+                            Name = "Maiwakhola Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 538,
+                            Name = "Yangwarak Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 539,
+                            Name = "Sidingba Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 540,
+                            Name = "Sirijangha Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 541,
+                            Name = "Kummayak Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 542,
+                            Name = "Tumbewa Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 543,
+                            Name = "Falelung Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 544,
+                            Name = "Falgunanda Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 545,
+                            Name = "Phidim Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 546,
+                            Name = "Miklajung Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 547,
+                            Name = "Yangwarak Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 548,
+                            Name = "Hilihang Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 549,
+                            Name = "Illam Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 550,
+                            Name = "Chulachuli Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 551,
+                            Name = "Deumai Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 552,
+                            Name = "Fakphokthum Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 553,
+                            Name = "Mai Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 554,
+                            Name = "Maijogmai Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 555,
+                            Name = "Mangsebung Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 556,
+                            Name = "Rong Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 557,
+                            Name = "Sandakpur Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 558,
+                            Name = "Suryodaya Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 559,
+                            Name = "Arjundhara Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 560,
+                            Name = "Kachankawal Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 561,
+                            Name = "Kamal Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 562,
+                            Name = "Gauradhaha Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 563,
+                            Name = "Gauriganj Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 564,
+                            Name = "Damak Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 565,
+                            Name = "Barhadashi Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 566,
+                            Name = "Buddhashanti Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 567,
+                            Name = "Mechinagar Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 568,
+                            Name = "Birtamod Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 569,
+                            Name = "Shivasataxi Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 570,
+                            Name = "Haldibari Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 571,
+                            Name = "Chichila Rural Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 572,
+                            Name = "Chainpur Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 573,
+                            Name = "Dharmadevi Municipality",
+                            ProvinceId = 1
+                        },
+                        new
+                        {
+                            Id = 574,
+                            Name = "Madhuwan Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 575,
+                            Name = "Rajapur Municipality",
+                            ProvinceId = 5
+                        },
+                        new
+                        {
+                            Id = 576,
+                            Name = "Chhededaha Rural Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 577,
+                            Name = "Tribeni Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 578,
+                            Name = "Pandav Gupha Rural Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 579,
+                            Name = "Budhiganga Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 580,
+                            Name = "Budhinanda Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 581,
+                            Name = "Swami Kartik Rural Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 582,
+                            Name = "Kamalbazar Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 583,
+                            Name = "Chaurpati Rural Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 584,
+                            Name = "Dhakari Rural Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 585,
+                            Name = "Turmakhad Rural Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 586,
+                            Name = "Mangalsen Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 587,
+                            Name = "Mellekh Rural Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 588,
+                            Name = "Ramaroshan Rural Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 589,
+                            Name = "Sanphebagar Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 590,
+                            Name = "Kedarseu Rural Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 591,
+                            Name = "Khaptadchhanna Rural Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 592,
+                            Name = "Chabispathivera Rural Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 593,
+                            Name = "Talkot Rural Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 594,
+                            Name = "Thalara Rural Municipality",
+                            ProvinceId = 7
+                        },
+                        new
+                        {
+                            Id = 595,
+                            Name = "Durgathali Rural Municipality",
+                            ProvinceId = 7
+                        });
                 });
 
             modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Province", b =>
@@ -5271,6 +6443,50 @@ namespace Shared.Infrastructure.Migrations
                         .HasDatabaseName("ix_provinces_country_id");
 
                     b.ToTable("provinces", "common");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CountryId = 147,
+                            Name = "Koshi Province"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CountryId = 147,
+                            Name = "Madhesh Province"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CountryId = 147,
+                            Name = "Bagmati Province"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CountryId = 147,
+                            Name = "Gandaki Province"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CountryId = 147,
+                            Name = "Lumbini Province"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CountryId = 147,
+                            Name = "Karnali Province"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CountryId = 147,
+                            Name = "Sudurpaschim Province"
+                        });
                 });
 
             modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.DocumentType", b =>
@@ -5384,6 +6600,400 @@ namespace Shared.Infrastructure.Migrations
                         .HasName("pk_relation_types");
 
                     b.ToTable("relation_types", "lookup");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Request.ModuleRequest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("reference_id");
+
+                    b.Property<Guid>("SetupId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("setup_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_module_requests");
+
+                    b.HasIndex("SetupId")
+                        .HasDatabaseName("ix_module_requests_setup_id");
+
+                    b.ToTable("module_requests", "workflow");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Request.RequestProcessing", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ActionById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("action_by_id");
+
+                    b.Property<DateTime>("ActionDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("action_date");
+
+                    b.Property<Guid>("ActionId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("action_id");
+
+                    b.Property<Guid?>("ForwardUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("forward_user_id");
+
+                    b.Property<Guid?>("ModuleRequestId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("module_request_id");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("remarks");
+
+                    b.HasKey("Id")
+                        .HasName("pk_module_request_processing");
+
+                    b.HasIndex("ActionById")
+                        .HasDatabaseName("ix_module_request_processing_action_by_id");
+
+                    b.HasIndex("ActionId")
+                        .HasDatabaseName("ix_module_request_processing_action_id");
+
+                    b.HasIndex("ForwardUserId")
+                        .HasDatabaseName("ix_module_request_processing_forward_user_id");
+
+                    b.HasIndex("ModuleRequestId")
+                        .HasDatabaseName("ix_module_request_processing_module_request_id");
+
+                    b.ToTable("module_request_processing", "workflow");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepRole", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("role_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_role_steps");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_role_steps_entry_by_id");
+
+                    b.HasIndex("RoleId")
+                        .HasDatabaseName("ix_role_steps_role_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_role_steps_updated_by_id");
+
+                    b.ToTable("role_steps", "workflow");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepUser", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_user_steps");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_user_steps_entry_by_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_user_steps_updated_by_id");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_user_steps_user_id");
+
+                    b.ToTable("user_steps", "workflow");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowSetup", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<Guid>("ModuleId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("module_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_setups");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_setups_entry_by_id");
+
+                    b.HasIndex("ModuleId")
+                        .HasDatabaseName("ix_setups_module_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_setups_updated_by_id");
+
+                    b.ToTable("setups", "workflow");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowStep", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("int")
+                        .HasColumnName("order");
+
+                    b.Property<Guid?>("StepRoleId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("step_role_id");
+
+                    b.Property<Guid?>("StepUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("step_user_id");
+
+                    b.Property<bool>("Terminal")
+                        .HasColumnType("bit")
+                        .HasColumnName("terminal");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
+                    b.Property<Guid?>("WorkFlowSetupId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("work_flow_setup_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_steps");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_steps_entry_by_id");
+
+                    b.HasIndex("StepRoleId")
+                        .HasDatabaseName("ix_steps_step_role_id");
+
+                    b.HasIndex("StepUserId")
+                        .HasDatabaseName("ix_steps_step_user_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_steps_updated_by_id");
+
+                    b.HasIndex("WorkFlowSetupId")
+                        .HasDatabaseName("ix_steps_work_flow_setup_id");
+
+                    b.ToTable("steps", "workflow");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowStepAction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<int>("ActionType")
+                        .HasColumnType("int")
+                        .HasColumnName("action_type");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<bool>("HasDocument")
+                        .HasColumnType("bit")
+                        .HasColumnName("has_document");
+
+                    b.Property<bool>("HasRemarks")
+                        .HasColumnType("bit")
+                        .HasColumnName("has_remarks");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("name");
+
+                    b.Property<Guid>("NextStepId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("next_step_id");
+
+                    b.Property<Guid?>("StepId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("step_id");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_step_actions");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_step_actions_entry_by_id");
+
+                    b.HasIndex("NextStepId")
+                        .HasDatabaseName("ix_step_actions_next_step_id");
+
+                    b.HasIndex("StepId")
+                        .HasDatabaseName("ix_step_actions_step_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_step_actions_updated_by_id");
+
+                    b.ToTable("step_actions", "workflow");
                 });
 
             modelBuilder.Entity("Common.Domain.Entities.InstitutionEntities.InstitutionAddress", b =>
@@ -6571,14 +8181,12 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Municipality", b =>
                 {
-                    b.HasOne("Shared.Domain.Entities.CommonEntities.Province", "Province")
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Province", null)
                         .WithMany("Municipalities")
                         .HasForeignKey("ProvinceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_municipalities_provinces_province_id");
-
-                    b.Navigation("Province");
                 });
 
             modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Province", b =>
@@ -6591,6 +8199,192 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_provinces_countries_country_id");
 
                     b.Navigation("Country");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Request.ModuleRequest", b =>
+                {
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowSetup", "Setup")
+                        .WithMany()
+                        .HasForeignKey("SetupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_module_requests_work_flow_setup_setup_id");
+
+                    b.Navigation("Setup");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Request.RequestProcessing", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.User", "ActionBy")
+                        .WithMany()
+                        .HasForeignKey("ActionById")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_module_request_processing_users_action_by_id");
+
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowStepAction", "Action")
+                        .WithMany()
+                        .HasForeignKey("ActionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_module_request_processing_work_flow_step_action_action_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "ForwardUser")
+                        .WithMany()
+                        .HasForeignKey("ForwardUserId")
+                        .HasConstraintName("fk_module_request_processing_users_forward_user_id");
+
+                    b.HasOne("Workflow.Domain.Entities.Request.ModuleRequest", null)
+                        .WithMany("Verifications")
+                        .HasForeignKey("ModuleRequestId")
+                        .HasConstraintName("fk_module_request_processing_module_requests_module_request_id");
+
+                    b.Navigation("Action");
+
+                    b.Navigation("ActionBy");
+
+                    b.Navigation("ForwardUser");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepRole", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_role_steps_users_entry_by_id");
+
+                    b.HasOne("Security.Domain.Entities.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_role_steps_roles_role_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_role_steps_users_updated_by_id");
+
+                    b.Navigation("EntryBy");
+
+                    b.Navigation("Role");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepUser", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_user_steps_users_entry_by_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_user_steps_users_updated_by_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_steps_users_user_id");
+
+                    b.Navigation("EntryBy");
+
+                    b.Navigation("UpdatedBy");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowSetup", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_setups_users_entry_by_id");
+
+                    b.HasOne("Security.Domain.Entities.Module", "Module")
+                        .WithMany()
+                        .HasForeignKey("ModuleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_setups_modules_module_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_setups_users_updated_by_id");
+
+                    b.Navigation("EntryBy");
+
+                    b.Navigation("Module");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowStep", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_steps_users_entry_by_id");
+
+                    b.HasOne("Workflow.Domain.Entities.Setup.StepRole", null)
+                        .WithMany("Steps")
+                        .HasForeignKey("StepRoleId")
+                        .HasConstraintName("fk_steps_role_steps_step_role_id");
+
+                    b.HasOne("Workflow.Domain.Entities.Setup.StepUser", null)
+                        .WithMany("Steps")
+                        .HasForeignKey("StepUserId")
+                        .HasConstraintName("fk_steps_user_steps_step_user_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_steps_users_updated_by_id");
+
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowSetup", null)
+                        .WithMany("Steps")
+                        .HasForeignKey("WorkFlowSetupId")
+                        .HasConstraintName("fk_steps_setups_work_flow_setup_id");
+
+                    b.Navigation("EntryBy");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowStepAction", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_step_actions_users_entry_by_id");
+
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowStep", "NextStep")
+                        .WithMany()
+                        .HasForeignKey("NextStepId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_step_actions_work_flow_step_next_step_id");
+
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowStep", null)
+                        .WithMany("Actions")
+                        .HasForeignKey("StepId")
+                        .HasConstraintName("fk_step_actions_steps_step_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_step_actions_users_updated_by_id");
+
+                    b.Navigation("EntryBy");
+
+                    b.Navigation("NextStep");
+
+                    b.Navigation("UpdatedBy");
                 });
 
             modelBuilder.Entity("Common.Domain.Entities.InstitutionEntities.Institution", b =>
@@ -6713,6 +8507,31 @@ namespace Shared.Infrastructure.Migrations
             modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Province", b =>
                 {
                     b.Navigation("Municipalities");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Request.ModuleRequest", b =>
+                {
+                    b.Navigation("Verifications");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepRole", b =>
+                {
+                    b.Navigation("Steps");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepUser", b =>
+                {
+                    b.Navigation("Steps");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowSetup", b =>
+                {
+                    b.Navigation("Steps");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowStep", b =>
+                {
+                    b.Navigation("Actions");
                 });
 #pragma warning restore 612, 618
         }
