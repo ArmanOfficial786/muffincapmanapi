@@ -2,7 +2,7 @@
 
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
-//[Authorize]
+[Authorize]
 public class DirtyPersonOccupationController : ControllerBase
 {
     private readonly ISender _sender;

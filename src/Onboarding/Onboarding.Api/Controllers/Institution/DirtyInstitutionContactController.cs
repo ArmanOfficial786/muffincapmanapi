@@ -2,6 +2,7 @@
 
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
+[Authorize]
 public class DirtyInstitutionContactController : ControllerBase
 {
     private ISender _sender;

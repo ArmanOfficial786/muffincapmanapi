@@ -2,6 +2,7 @@
 
 [ApiController]
 [Route("onboarding/[controller]")]
+[Authorize]
 public class RegistrationController : ControllerBase
 {
     private ISender _sender;
@@ -11,7 +12,6 @@ public class RegistrationController : ControllerBase
     {
         _sender = sender;
     }
-    //get by id to check if it already exists!
     [HttpGet]
     public async Task<Response<List<UserRegistrationQueryViewModel>>> Get()
     {
