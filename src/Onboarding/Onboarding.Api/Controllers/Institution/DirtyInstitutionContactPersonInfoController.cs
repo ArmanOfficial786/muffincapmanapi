@@ -3,25 +3,20 @@
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
 [Authorize]
-public class DirtyInstitutionContactInstitutionInfoController : ControllerBase
+public class DirtyInstitutionContactPersonInfoController : ControllerBase
 {
-    private ISender _sender; 
+    private ISender _sender;
 
-    public DirtyInstitutionContactInstitutionInfoController(ISender sender)
+    public DirtyInstitutionContactPersonInfoController(ISender sender)
     {
         _sender = sender;
     }
 
     [HttpPost]
-    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitutionContact([FromBody] CreateInstitutionContactCommand request)
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitutionContactPerson([FromBody] CreateInstitutionContactPersonInfoCommand request)
     {
         return await _sender.Send(request);
     }
-    [HttpPut]
-    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> UpdateInstitutionContact([FromBody] UpdateInstitutionContactCommand request)
-    {
-        return await _sender.Send(request);
-    } 
     [HttpDelete("{ContactId}")]
     public async Task<Response<string>> DeleteInstitutionContact(Guid contactId)
     {

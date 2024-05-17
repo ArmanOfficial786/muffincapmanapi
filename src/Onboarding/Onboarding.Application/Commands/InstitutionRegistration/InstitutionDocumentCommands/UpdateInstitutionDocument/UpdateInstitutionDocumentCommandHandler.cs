@@ -1,20 +1,15 @@
-﻿using Onboarding.Application.Commands.InstitutionRegistration.InstitutionDocumentCommands.CreateInstitutionDocument;
-using Onboarding.Application.Commands.InstitutionRegistration.InstitutionDocumentCommands.DeleteInstitutionDocument;
-
-namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionDocumentCommands.UpdateInstitutionDocument;
-public class UpdateInstitutionDocumentCommandHandler : IRequestHandler<UpdatenstitutionDocumentCommand, Response<InstitutionQueryViewModel>>
+﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionDocumentCommands.UpdateInstitutionDocument;
+public class UpdateInstitutionDocumentCommandHandler : IRequestHandler<UpdateInstitutionDocumentCommand, Response<InstitutionQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    private readonly ISender _sender;
-    public UpdateInstitutionDocumentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ISender sender)
+    public UpdateInstitutionDocumentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
-        _sender = sender;
     }
 
-    public async Task<Response<InstitutionQueryViewModel>> Handle(UpdatenstitutionDocumentCommand request, CancellationToken cancellationToken)
+    public async Task<Response<InstitutionQueryViewModel>> Handle(UpdateInstitutionDocumentCommand request, CancellationToken cancellationToken)
     {
         try
         {
@@ -33,6 +28,7 @@ public class UpdateInstitutionDocumentCommandHandler : IRequestHandler<Updatenst
             {
                 return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
             }
+            var Institution = userReg.Institution;
             var InstitutionDocuments = userReg.Institution.InstitutionDocuments;
             var reqIds = request.Documents.Select(x => x.Id);
             var removeDocs = InstitutionDocuments.Where(x => !reqIds.Contains(x.Id));
@@ -40,32 +36,31 @@ public class UpdateInstitutionDocumentCommandHandler : IRequestHandler<Updatenst
             {
                 foreach (var doc in removeDocs)
                 {
-                    await _sender.Send(new DeleteInstitutionDocumentCommand(doc.Id));
+
+                    var deleteDoc = InstitutionDocumentRepo.GetById(doc.Id);
+                    deleteDoc.Terminate();
                 };
             }
 
             foreach (var document in request.Documents)
             {
+                var documentType = documentRepo.GetById(document.DocumentTypeId);
+                if (documentType == null)
+                {
+                    return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
+                }
                 if (document.Id == null)
                 {
-                    var addDoc = new List<InstitutionDocumentModel>
-                    {
-                        new InstitutionDocumentModel(document.SeqNo,document.DocumentNo,document.IssuedBy, document.IssueDate, document.File, document.DocumentTypeId)
-                    };
-                    await _sender.Send(new CreateInstitutionDocumentCommand(request.SubmissionNo, addDoc));
+                    DirtyInstitutionDocument? documentDetail = new(document.SeqNo, documentType, document.DocumentNo,
+                        document.IssuedBy, document.IssueDate, document.File);
+                    Institution.AddDocument(documentDetail);
                 }
                 else
                 {
                     var documentToUpdate = InstitutionDocuments.FirstOrDefault(x => x.Id == document.Id);
-                    var documentType = documentRepo.GetById(document.DocumentTypeId);
-                    if (documentToUpdate == null || documentType == null)
-                    {
-                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
-                    }
                     documentToUpdate.updateInstitutionDocument(document.SeqNo, documentType, document.DocumentNo, document.IssuedBy, document.IssueDate, document.File);
                 }
             }
-            var Institution = userReg.Institution;
             await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<InstitutionQueryViewModel>(Institution);
             return Response<InstitutionQueryViewModel>.SuccessResponse(view, Messages.UpdatedSuccessfully);

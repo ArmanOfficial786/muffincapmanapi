@@ -1,7 +1,7 @@
 ﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionDocumentCommands.UpdateInstitutionDocument;
-public class UpdatenstitutionDocumentCommandValidator : AbstractValidator<UpdatenstitutionDocumentCommand>
+public class UpdateInstitutionDocumentCommandValidator : AbstractValidator<UpdateInstitutionDocumentCommand>
 {
-    public UpdatenstitutionDocumentCommandValidator()
+    public UpdateInstitutionDocumentCommandValidator()
     {
         RuleFor(x => x.SubmissionNo)
             .NotNull()

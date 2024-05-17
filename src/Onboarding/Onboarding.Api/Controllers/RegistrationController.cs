@@ -1,19 +1,10 @@
-﻿using Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
-using Onboarding.Application.Queries.UserRegistrationQueries.GetAllUserRegistration;
-using Onboarding.Application.Queries.UserRegistrationQueries.GetUserRegistrationById;
-using Shared.Application.ViewModel.CommandViewModels;
-using Shared.Application.ViewModel.QueryViewModels;
-
-namespace Onboarding.Api.Controllers;
+﻿namespace Onboarding.Api.Controllers;
 
 [ApiController]
 [Route("onboarding/[controller]")]
+[Authorize]
 public class RegistrationController : ControllerBase
 {
-    private static readonly string[] Summaries = new[]
-    {
-        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    };
     private ISender _sender;
 
 
@@ -21,7 +12,6 @@ public class RegistrationController : ControllerBase
     {
         _sender = sender;
     }
-    //get by id to check if it already exists!
     [HttpGet]
     public async Task<Response<List<UserRegistrationQueryViewModel>>> Get()
     {
@@ -33,13 +23,13 @@ public class RegistrationController : ControllerBase
         return await _sender.Send(new GetUserRegistrationByIdQuery(submissionNo));
     }
     [HttpPost]
-    public async Task<Response<UserRegistrationViewModel>> Save([FromBody] CreateUserRegistrationCommand request)
+    public async Task<Response<List<UserRegistrationQueryViewModel>>> Save([FromBody] CreateUserRegistrationCommand request)
     {
-        return await _sender.Send(request);//CreateUserRegistrationCommand
+        return await _sender.Send(request);
     }
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<Response<UserRegistrationQueryViewModel>> Submit([FromBody] SubmitUserRegistrationCommand request)
     {
-        return Summaries;
+        return await _sender.Send(request);
     }
 }

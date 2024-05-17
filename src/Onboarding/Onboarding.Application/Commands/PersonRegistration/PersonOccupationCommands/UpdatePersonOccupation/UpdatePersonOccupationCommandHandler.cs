@@ -1,17 +1,12 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonOccupationCommands.CreatePersonOccupation;
-using Onboarding.Application.Commands.PersonRegistration.PersonOccupationCommands.DeletePersonOccupation;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonOccupationCommands.UpdatePersonOccupation;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonOccupationCommands.UpdatePersonOccupation;
 public class UpdatePersonOccupationCommandHandler : IRequestHandler<UpdatePersonOccupationCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    private readonly ISender _sender;
-    public UpdatePersonOccupationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ISender sender)
+    public UpdatePersonOccupationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
-        _sender = sender;
     }
 
     public async Task<Response<PersonQueryViewModel>> Handle(UpdatePersonOccupationCommand request, CancellationToken cancellationToken)
@@ -33,6 +28,7 @@ public class UpdatePersonOccupationCommandHandler : IRequestHandler<UpdatePerson
             {
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             }
+            var person = userReg.Person;
             var personOccupations = userReg.Person.Occupations;
             var reqIds = request.Occupations.Select(x => x.Id);
             var occupationToDelete = personOccupations.Where(x => !reqIds.Contains(x.Id));
@@ -40,28 +36,30 @@ public class UpdatePersonOccupationCommandHandler : IRequestHandler<UpdatePerson
             {
                 foreach (var occupation in occupationToDelete)
                 {
-                    await _sender.Send(new DeletePersonOccupationCommand(occupation.Id));
+                    var deleteOccupation = personOccupationRepo.GetById(occupation
+                        .Id);
+                    deleteOccupation.Terminate();
                 }
             }
 
             foreach (var occupation in request.Occupations)
             {
-                if (occupation.Id == null)
-                {
-                    var addOccupation = new List<PersonOccupationModel>
-                    {
-                        new PersonOccupationModel(0, occupation.AnnualIncome, occupation.OccupationTypeId)
-                    };
-                }
-                var occupationToUpdate = personOccupations.FirstOrDefault(x => x.Id == occupation.Id);
                 var occupationType = occupationRepo.GetById(occupation.OccupationTypeId);
-                if (occupationToUpdate == null || occupationType == null)
+                if (occupationType == null)
                 {
                     return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
                 }
+                if (occupation.Id == null)
+                {
+                    DirtyPersonOccupation? occupationDetail = new(0, occupation.AnnualIncome, occupationType);
+                    person.AddOccupation(occupationDetail);
+                }
+                else
+                {
+                var occupationToUpdate = personOccupations.FirstOrDefault(x => x.Id == occupation.Id);
                 occupationToUpdate.UpdatePersonOccupation(0, occupation.AnnualIncome, occupationType);
+                }
             }
-            var person = userReg.Person;
             await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.UpdatedSuccessfully);

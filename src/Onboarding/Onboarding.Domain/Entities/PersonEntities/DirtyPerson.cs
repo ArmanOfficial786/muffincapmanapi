@@ -59,11 +59,7 @@ public class DirtyPerson : BasePerson
     {
         _occupations.Add(Occupation);
     }
-
-    public void RemoveOccupation(DirtyPersonOccupation Occupation)
-    {
-        _occupations.Remove(Occupation);
-    }
+     
     public void AddContact(DirtyPersonContact contact)
     {
         _contacts.Add(contact);
@@ -75,11 +71,16 @@ public class DirtyPerson : BasePerson
     public void AddAddresses(DirtyPersonAddress address)
     {
         _addresses.Add(address);
+    } 
+
+    public void AddRelative(DirtyPerson relative,RelationType relationType , bool? nominiee = false)
+    {
+       var _relative= new DirtyPersonRelative(relative, relationType, nominiee);
+        _relatives.Add(_relative);
     }
 
-    public void AddRelative(DirtyPersonRelative relative)
-    { 
-        _relatives.Add(relative);
+    public void RemoveRelative(DirtyPersonRelative relative)
+    {
+        _relatives.Remove(relative);
     }
-
 }

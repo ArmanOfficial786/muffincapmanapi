@@ -1,16 +1,16 @@
 ﻿namespace Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
-public record RelativeViewModel
+public record RelativeQueryViewModel
 {
     public Guid Id { get; set; }
-    public Guid RelativeId { get; set; }
+    public Guid RelativeId { get; set; } 
     public bool? Nominee { get; set; }
 
     public Guid RelationTypeId { get; set; }
 
-    public RelativeViewModel(Guid id, Guid relativeId, bool? nominee, Guid relationTypeId)
+    public RelativeQueryViewModel(Guid id, Guid relativeId,  bool? nominee, Guid relationTypeId)
     {
         Id = id;
-        RelativeId = relativeId;
+        RelativeId = relativeId; 
         Nominee = nominee;
         RelationTypeId = relationTypeId;
     }
@@ -19,7 +19,9 @@ public record RelativeViewModel
     {
         public Mapping()
         {
-            CreateMap<DirtyPersonRelative, RelativeViewModel>();
+            CreateMap<DirtyPersonRelative, RelativeQueryViewModel>();
         }
     }
+#pragma warning disable CS8618
+    public RelativeQueryViewModel() { }
 }

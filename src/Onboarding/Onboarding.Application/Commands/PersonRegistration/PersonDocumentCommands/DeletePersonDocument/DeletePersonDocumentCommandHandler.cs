@@ -13,9 +13,9 @@ internal class DeletePersonDocumentCommandHandler : IRequestHandler<DeletePerson
     {
         try
         {
-            var addressRepo = _unitOfWork.Repository<DirtyPersonDocument>();
+            var documentRepo = _unitOfWork.Repository<DirtyPersonDocument>();
 
-            var documentToDelete = await addressRepo.GetByIdAsync(request.id);
+            var documentToDelete = await documentRepo.GetByIdAsync(request.id);
             if (documentToDelete == null)
             {
 

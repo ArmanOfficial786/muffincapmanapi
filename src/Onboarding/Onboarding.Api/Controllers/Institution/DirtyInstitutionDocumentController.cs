@@ -5,37 +5,27 @@
 [Authorize]
 public class DirtyInstitutionDocumentController : ControllerBase
 {
-
-    private static readonly string[] s = new[]{
-  "3","j","h","g",
-  };
+    private ISender _sender;
 
 
-    public DirtyInstitutionDocumentController()
+    public DirtyInstitutionDocumentController(ISender sender)
     {
-
-    }
-
-    [HttpGet]
-    public IEnumerable<string> Get()
-    {
-        return s;
+        _sender = sender;
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitutionAddress([FromBody] CreateInstitutionDocumentCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> UpdateInstitutionAddress(long submissionNo, [FromBody] UpdateInstitutionDocumentCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<Response<String>>> Delete(Guid id)
     {
-        return s;
+        return await _sender.Send(new DeleteInstitutionDocumentCommand(id));
     }
 }

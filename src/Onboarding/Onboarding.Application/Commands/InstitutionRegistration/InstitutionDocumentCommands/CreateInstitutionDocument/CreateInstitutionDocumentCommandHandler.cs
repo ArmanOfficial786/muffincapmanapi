@@ -37,7 +37,7 @@ public class CreateInstitutionDocumentCommandHandler : IRequestHandler<CreateIns
 
                 var documentType = documentRepo.GetById(document.DocumentTypeId);
                 if (documentType == null)
-                { 
+                {
                     return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
                 }
                 DirtyInstitutionDocument? documentDetail = new(document.SeqNo, documentType, document.DocumentNo,
@@ -54,4 +54,4 @@ public class CreateInstitutionDocumentCommandHandler : IRequestHandler<CreateIns
             return Response<InstitutionQueryViewModel>.FailureResponse(Errors.Exception(ex));
         }
     }
-} 
+}

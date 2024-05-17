@@ -1,7 +1,7 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonCommands.CreatePerson;
 public record CreatePersonCommand : IRequest<Response<PersonQueryViewModel>>
 {
-    public int SubmissionNo { get; set; }
+    public long SubmissionNo { get; set; }
     public string FirstName { get; set; }
     public string? MiddleName { get; set; }
     public string LastName { get; set; }
@@ -11,7 +11,7 @@ public record CreatePersonCommand : IRequest<Response<PersonQueryViewModel>>
     public string? Photo { get; set; }
     public string? Boid { get; set; }
 
-    public CreatePersonCommand(int submissionNo, string firstName,
+    public CreatePersonCommand(long submissionNo, string firstName,
         string? middleName,
         string lastName,
         Gender gender,

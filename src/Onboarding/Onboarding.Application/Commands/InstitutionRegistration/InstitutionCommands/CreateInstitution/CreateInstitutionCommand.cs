@@ -4,9 +4,9 @@ public class CreateInstitutionCommand : IRequest<Response<InstitutionQueryViewMo
     public long SubmissionNo { get; set; }
     public string Name { get; set; }
     public string Boid { get; set; }
-    public string TelNo { get; set; }
-    public string Pan { get; set; }
-    public CreateInstitutionCommand(long submissionNo, string name, string boid, string telNo, string pan)
+    public string? TelNo { get; set; }
+    public string? Pan { get; set; }
+    public CreateInstitutionCommand(long submissionNo, string name, string boid, string? telNo, string? pan)
     {
         SubmissionNo = submissionNo;
         Name = name;

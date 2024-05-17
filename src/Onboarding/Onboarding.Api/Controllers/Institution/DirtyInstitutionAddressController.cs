@@ -2,14 +2,11 @@
 
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
+[Authorize]
 
 public class DirtyInstitutionAddressController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-    };
     private ISender _sender;
-
 
     public DirtyInstitutionAddressController(ISender sender)
     {

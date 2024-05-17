@@ -1,19 +1,11 @@
-﻿using Onboarding.Application.Commands.InstitutionRegistration.InstitutionCommands.CreateInstitution;
-using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
-
-namespace Onboarding.Api.Controllers.Institution;
+﻿namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
-
+[Authorize]
 public class DirtyInstitutionController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-};
-
     private readonly ISender _sender;
-
 
     public DirtyInstitutionController(ISender sender)
     {
@@ -26,13 +18,13 @@ public class DirtyInstitutionController : ControllerBase
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> Update([FromBody] UpdateInstitutionCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{InstitutionId}")]
+    public async Task<Response<string>> DeleteInstitutionContact(Guid institutionId)
     {
-        return s;
+        return await _sender.Send(new DeleteInstitutionCommand(institutionId));
     }
 }

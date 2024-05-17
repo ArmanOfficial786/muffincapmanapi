@@ -1,26 +1,13 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonCommands.CreatePerson;
-using Onboarding.Application.Commands.PersonRegistration.PersonCommands.DeletePerson;
-using Onboarding.Application.Commands.PersonRegistration.PersonCommands.UpdatePerson;
-
-namespace Onboarding.Api.Controllers.Person;
+﻿namespace Onboarding.Api.Controllers.Person;
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
+[Authorize]
 public class DirtyPersonController : ControllerBase
 {
     private ISender _sender;
-
-    private static readonly string[] Summaries = new[]
-   {
-        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    };
     public DirtyPersonController(ISender sender)
     {
         _sender = sender;
-    }
-    [HttpGet]
-    public IEnumerable<string> GetPerson()
-    {
-        return Summaries;
     }
 
     [HttpPost]
@@ -28,7 +15,6 @@ public class DirtyPersonController : ControllerBase
     {
         return await _sender.Send(request);
     }
-
 
     [HttpPut]
     public async Task<Response<PersonQueryViewModel>> updatePerson([FromBody] UpdatePersonCommand request)

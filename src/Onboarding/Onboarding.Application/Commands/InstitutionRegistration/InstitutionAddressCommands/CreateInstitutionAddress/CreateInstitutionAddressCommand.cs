@@ -6,10 +6,10 @@ public class CreateInstitutionAddressCommand : IRequest<Response<InstitutionQuer
     public List<AddressViewModel> Address { get; set; }
 
 
-    public CreateInstitutionAddressCommand(long submissionNo, List<AddressViewModel> addresss)
+    public CreateInstitutionAddressCommand(long submissionNo, List<AddressViewModel> address)
     {
         SubmissionNo = submissionNo;
-        Address = addresss;
+        Address = address;
     }
 
 }

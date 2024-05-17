@@ -3,12 +3,10 @@ public class UpdateInstitutionAddressCommandHandler : IRequestHandler<UpdateInst
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    private readonly ISender _sender;
-    public UpdateInstitutionAddressCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ISender sender)
+    public UpdateInstitutionAddressCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
-        _sender = sender;
     }
 
     public async Task<Response<InstitutionQueryViewModel>> Handle(UpdateInstitutionAddressCommand request, CancellationToken cancellationToken)
@@ -32,6 +30,7 @@ public class UpdateInstitutionAddressCommandHandler : IRequestHandler<UpdateInst
             {
                 return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
             }
+            var Institution = userReg.Institution;
             var InstitutionAddress = userReg.Institution.InstitutionAddresses;
             var reqIds = request.Address.Select(x => x.Id);
             var addressToDelete = InstitutionAddress.Where(x => !reqIds
@@ -40,32 +39,30 @@ public class UpdateInstitutionAddressCommandHandler : IRequestHandler<UpdateInst
             {
                 foreach (var address in addressToDelete)
                 {
-                    await _sender.Send(new DeleteInstitutionAddressCommand(address.Id));
+                    var deleteAddress = addressRepo.GetById(address.Id);
+                    deleteAddress.Terminate();
                 }
             }
             foreach (var address in request.Address)
             {
+                var country = countryRepo.GetById(address.CountryId);
+                if (country == null)
+                {
+                    return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
+                }
+                var province = provinceRepo.GetById(address.ProvinceId ?? 0);
+                var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
                 if (address.Id == null)
                 {
-                    var addAddress = new List<AddressViewModel>
-                    {
-                        new AddressViewModel(address.AddressType, address.CountryId,
-                                     address.ProvinceId, address.StateName,
-                                     address.City, address.MunicipalityId,
-                                     address.WardNo, address.AddressLine1, address.AddressLine2)
-                    };
-                    await _sender.Send(new CreateInstitutionAddressCommand(request.SubmissionNo, addAddress));
+                    DirtyInstitutionAddress? addressDetail = new(address.AddressType, country,
+                                         province, address.StateName,
+                                         address.City, municipality,
+                                         address.WardNo, address.AddressLine1, address.AddressLine2);
+                    Institution.AddAddress(addressDetail);
                 }
                 else
                 {
 
-                    var country = countryRepo.GetById(address.CountryId);
-                    if (country == null)
-                    {
-                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
-                    }
-                    var province = provinceRepo.GetById(address.ProvinceId ?? 0);
-                    var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
                     var InstitutionToUpdate = InstitutionAddress.FirstOrDefault(x => x.Id == address.Id);
                     InstitutionToUpdate.updateInstitutionAddress(address.AddressType, country,
                                          province, address.StateName,
@@ -73,7 +70,6 @@ public class UpdateInstitutionAddressCommandHandler : IRequestHandler<UpdateInst
                                          address.WardNo, address.AddressLine1, address.AddressLine2);
                 }
             }
-            var Institution = userReg.Institution;
             await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<InstitutionQueryViewModel>(Institution);
             return Response<InstitutionQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);

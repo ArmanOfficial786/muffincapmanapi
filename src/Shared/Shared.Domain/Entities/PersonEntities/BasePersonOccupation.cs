@@ -11,9 +11,7 @@ public abstract class BasePersonOccupation : BaseDatedEntity
 
 
     public BasePersonOccupation(int seqNo,
-        decimal annualIncome,
-        DateOnly? fromDate,
-        DateOnly? toDate,
+        decimal annualIncome, 
         OccupationType? occupation)
     {
         SeqNo = seqNo;

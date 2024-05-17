@@ -1,6 +1,4 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.DeletePersonAddress;
-
-namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionAddressCommands.DeleteInstitutionAddress;
+﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionAddressCommands.DeleteInstitutionAddress;
 public class DeleteInstitutionAddressCommandHandler : IRequestHandler<DeleteInstitutionAddressCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
