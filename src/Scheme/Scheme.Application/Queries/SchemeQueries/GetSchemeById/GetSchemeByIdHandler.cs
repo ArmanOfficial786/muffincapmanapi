@@ -2,6 +2,8 @@
 
 
 
+using MutualFund.Application.ViewModals.SchemeViewModels;
+
 namespace MutualFund.Application.Queries.SchemeQueries.GetSchemeById;
 public class GetSchemeByIdHandler : IRequestHandler<GetSchemeByIdQuery, Response<SchemeViewModal>>
 {

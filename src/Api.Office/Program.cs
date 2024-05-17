@@ -4,6 +4,7 @@ using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
 using Onboarding.Application;
 using Security.Application;
+using MutualFund.Application;
 using Security.Infrastructure;
 using Shared.Application;
 using Shared.Application.Configuration;
@@ -38,6 +39,7 @@ public static class Program
         builder.Services.AddOnboarding();
         builder.Services.AddSharedApplicationService();
         builder.Services.AddCommonApplicationService();
+        builder.Services.MutualFund();
 
         var app = builder.Build();
 
