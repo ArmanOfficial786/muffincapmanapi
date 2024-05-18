@@ -7,11 +7,7 @@ public class CountryViewModel
 
     public string? DialCode { get; set; }
 
-    public string? Name { get; set; }
-    public CountryViewModel()
-    {
-        
-    }
+    public string Name { get; set; }
     public CountryViewModel(int id, string? cd2, string? cd3, string? dialCode, string name)
     {
         Id = id;
