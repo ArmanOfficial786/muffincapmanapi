@@ -2,8 +2,8 @@
 
 public class DirtyPersonOccupation : BasePersonOccupation
 {
-    public DirtyPersonOccupation(int seqNo, decimal annualIncome, DateOnly? fromDate, DateOnly? toDate, OccupationType? occupation)
-        : base(seqNo, annualIncome, fromDate, toDate, occupation)
+    public DirtyPersonOccupation(int seqNo, decimal annualIncome, OccupationType? occupation)
+        : base(seqNo, annualIncome, occupation)
     {
     }
 #pragma warning disable CS8618

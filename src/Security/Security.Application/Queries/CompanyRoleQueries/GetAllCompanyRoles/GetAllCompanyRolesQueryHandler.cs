@@ -22,7 +22,7 @@ public class GetAllCompanyRolesQueryHandler : IRequestHandler<GetAllCompanyRoles
             var companyRepo = _unitOfWork.Repository<Company>();
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
 
-            CompanyWithRolesViewModel company = companyRepo
+            var company = companyRepo
                 .GetAll(x => x.Id == companyId, null, x => x.RolesForAgent)
                 .ProjectTo<CompanyWithRolesViewModel>(_mapper.ConfigurationProvider)
                 .Single();

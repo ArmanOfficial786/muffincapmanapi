@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
 public class UpdateDocumntTypeCommand : IRequest<Response<LookupViewModel>>
 {
     public Guid Id { get; init; }

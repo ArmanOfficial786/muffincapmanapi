@@ -6,7 +6,7 @@ public static class JsonFileReader<T> where T : class
     {
         //try
         //{
-        using FileStream fs = File.OpenRead(filePath);
+        using var fs = File.OpenRead(filePath);
         JsonSerializerOptions options = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
         return JsonSerializer.Deserialize<List<T>>(fs, options);
         //}

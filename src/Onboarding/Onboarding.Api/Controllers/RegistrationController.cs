@@ -5,29 +5,31 @@
 [Authorize]
 public class RegistrationController : ControllerBase
 {
-    private static readonly string[] Summaries = new[]
-    {
-        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    };
+    private ISender _sender;
 
 
-    public RegistrationController()
+    public RegistrationController(ISender sender)
     {
+        _sender = sender;
     }
-    //get by id to check if it already exists!
     [HttpGet]
-    public IEnumerable<string> Get()
+    public async Task<Response<List<UserRegistrationQueryViewModel>>> Get()
     {
-        return Summaries;
+        return await _sender.Send(new GetAllUserRegistrationQuery());
+    }
+    [HttpGet("{SubmissionNo}")]
+    public async Task<Response<UserRegistrationQueryViewModel>> GetBySubmissionNo(long submissionNo)
+    {
+        return await _sender.Send(new GetUserRegistrationByIdQuery(submissionNo));
     }
     [HttpPost]
-    public IEnumerable<string> Save()
+    public async Task<Response<List<UserRegistrationQueryViewModel>>> Save([FromBody] CreateUserRegistrationCommand request)
     {
-        return Summaries;
+        return await _sender.Send(request);
     }
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<Response<UserRegistrationQueryViewModel>> Submit([FromBody] SubmitUserRegistrationCommand request)
     {
-        return Summaries;
+        return await _sender.Send(request);
     }
 }

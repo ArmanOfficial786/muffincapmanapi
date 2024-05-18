@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Commands.LookupCommands.OccupationTypeCommand.CreateOccupationType;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Commands.LookupCommands.OccupationTypeCommand.CreateOccupationType;
 public class CreateOccupationTypeCommandHandler : IRequestHandler<CreateOccupationTypeCommand, Response<LookupViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;

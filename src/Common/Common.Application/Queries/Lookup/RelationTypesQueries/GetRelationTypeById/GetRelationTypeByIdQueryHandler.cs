@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationTypeById;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationTypeById;
 public class GetRelationTypeByIdQueryHandler : IRequestHandler<GetRelationTypeByIdQuery, Response<List<LookupViewModel>>>
 {
     private IUnitOfWork _unitOfWork;
@@ -12,8 +14,7 @@ public class GetRelationTypeByIdQueryHandler : IRequestHandler<GetRelationTypeBy
     public async Task<Response<List<LookupViewModel>>> Handle(GetRelationTypeByIdQuery request, CancellationToken cancellation)
     {
         var repo = _unitOfWork.Repository<RelationType>();
-        var relationTypes = await repo.GetAll(x => x.Id == request.id)
-            .ProjectTo<LookupViewModel>(_mapper.ConfigurationProvider).ToListAsync();
+        var relationTypes = await repo.GetListAsync<LookupViewModel>(x => x.Id == request.id);
         if (relationTypes.Count == 0)
             return Response<List<LookupViewModel>>.FailureResponse(Errors.NotFound);
         else

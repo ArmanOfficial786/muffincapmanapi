@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Queries.Lookup.InstitutionDesignationQueries.GetInstitutionDesignationById;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Queries.Lookup.InstitutionDesignationQueries.GetInstitutionDesignationById;
 public class GetInstitutionDesignationByIdQueryHandler : IRequestHandler<GetInstitutionDesignationByIdQuery, Response<List<InstitutionDesignationViewModel>>>
 {
     private IUnitOfWork _unitOfWork;
@@ -12,8 +14,7 @@ public class GetInstitutionDesignationByIdQueryHandler : IRequestHandler<GetInst
     public async Task<Response<List<InstitutionDesignationViewModel>>> Handle(GetInstitutionDesignationByIdQuery request, CancellationToken cancellation)
     {
         var repo = _unitOfWork.Repository<InstitutionDesignation>();
-        var resp = await repo.GetAll(x => x.Id == request.id)
-            .ProjectTo<InstitutionDesignationViewModel>(_mapper.ConfigurationProvider).ToListAsync();
+        var resp = await repo.GetListAsync<InstitutionDesignationViewModel>(x => x.Id == request.id);
 
         if (resp.Count == 0)
             return Response<List<InstitutionDesignationViewModel>>.FailureResponse(Errors.NotFound);

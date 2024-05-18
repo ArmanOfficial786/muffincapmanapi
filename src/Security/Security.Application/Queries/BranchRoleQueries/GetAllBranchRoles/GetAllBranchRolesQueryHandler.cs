@@ -22,7 +22,7 @@ public class GetAllBranchRolesQueryHandler : IRequestHandler<GetAllBranchRolesQu
             var branchRepo = _unitOfWork.Repository<Branch>();
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
 
-            BranchWithRolesViewModel branch = branchRepo
+            var branch = branchRepo
                 .GetAll(x => x.Id == branchId, null, x => x.RolesForUser)
                 .ProjectTo<BranchWithRolesViewModel>(_mapper.ConfigurationProvider)
                 .Single();

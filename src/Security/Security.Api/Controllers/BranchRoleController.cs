@@ -24,7 +24,7 @@ public class BranchRoleController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Response<RoleViewModel>>> CreateBranchRole([FromBody] CreateBranchRoleCommand command)
     {
-        Response<RoleViewModel> response = await _sender.Send(command);
+        var response = await _sender.Send(command);
         return response.Success ? Created("", response) : response;
     }
 

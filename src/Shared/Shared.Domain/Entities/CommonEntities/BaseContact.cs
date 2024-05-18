@@ -18,4 +18,12 @@ public class BaseContact : BaseDatedEntity
     }
 #pragma warning disable CS8618
     protected BaseContact() { }
+
+    public void UpdateContact(int seqNo, ContactType contactType, string? contactValue, Country country)
+    {
+        SeqNo = seqNo;
+        ContactType = contactType;
+        ContactValue = contactValue;
+        Country = country;
+    }
 }

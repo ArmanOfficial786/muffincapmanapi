@@ -1,43 +1,30 @@
 ﻿namespace Onboarding.Api.Controllers.Institution;
 
 [ApiController]
-[Route("onboarding/[controller]")]
+[Route("onboarding/Registration/[controller]")]
 [Authorize]
-
 public class DirtyInstitutionController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-};
+    private readonly ISender _sender;
 
-
-    public DirtyInstitutionController()
+    public DirtyInstitutionController(ISender sender)
     {
-
+        _sender = sender;
     }
-
-
-
-    [HttpGet("{id}")]
-    public IEnumerable<string> Get(int id)
-    {
-        return s;
-    }
-
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitution([FromBody] CreateInstitutionCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> Update([FromBody] UpdateInstitutionCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{InstitutionId}")]
+    public async Task<Response<string>> DeleteInstitutionContact(Guid institutionId)
     {
-        return s;
+        return await _sender.Send(new DeleteInstitutionCommand(institutionId));
     }
 }

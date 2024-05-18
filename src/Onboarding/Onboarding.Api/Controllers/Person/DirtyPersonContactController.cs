@@ -1,40 +1,31 @@
 ﻿namespace Onboarding.Api.Controllers.Person;
 
 [ApiController]
-[Route("onboarding/[controller]")]
+[Route("onboarding/Registration/[controller]")]
 [Authorize]
 public class PersonContactController : ControllerBase
 {
-
-    private static readonly string[] s = new[]
+    private ISender _sender;
+    public PersonContactController(ISender sender)
     {
-        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    };
-
-    public PersonContactController()
-    {
+        _sender = sender;
 
     }
 
     [HttpPost]
-    public IEnumerable<string> SavePersonContact()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> SavePersonContact([FromBody] CreatePersonContactCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
     [HttpPut]
-    public IEnumerable<string> UpdatePersonContact()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> UpdatePersonContact([FromBody] UpdatePersonContactCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-    [HttpGet]
-    public IEnumerable<string> GetPersonContact()
+    [HttpDelete("{ContactId}")]
+    public async Task<Response<string>> DeletePersonContact(Guid contactId)
     {
-        return s;
-    }
-    [HttpDelete]
-    public IEnumerable<string> DeletePersonContact()
-    {
-        return s;
+        return await _sender.Send(new DeletePersonContactCommand(contactId));
     }
 
 }

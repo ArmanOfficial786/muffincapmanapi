@@ -1,0 +1,32 @@
+﻿namespace Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
+public record InstitutionQueryViewModel
+{
+    public Guid Id { get; set; }
+    public string Name { get; set; }
+    public string Boid { get; set; }
+    public string TelNo { get; set; }
+    public string Pan { get; set; }
+    public List<AddressQueryViewModel> institutionAddresses { get; set; } = new List<AddressQueryViewModel>();
+    public List<ContactQueryViewModel> InstitutionContacts { get; set; } = new List<ContactQueryViewModel>();
+    public List<InstitutionContactPersonViewModel> InstitutionContactPersons { get; set; } = new List<InstitutionContactPersonViewModel>();
+    public List<InstitutionDocumentQueryViewModel> InstitutionDocuments { get; set; } = new List<InstitutionDocumentQueryViewModel>();
+
+    public InstitutionQueryViewModel(Guid id, string name, string boid, string telNo, string pan)
+    {
+        Id = id;
+        Name = name;
+        Boid = boid;
+        TelNo = telNo;
+        Pan = pan;
+    }
+
+    public class Mapping : Profile
+    {
+
+        public Mapping()
+        {
+            CreateMap<DirtyInstitution, InstitutionQueryViewModel>();
+        }
+    }
+
+}

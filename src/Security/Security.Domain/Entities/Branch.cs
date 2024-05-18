@@ -1,6 +1,4 @@
-﻿using System.Data;
-
-namespace Security.Domain.Entities;
+﻿namespace Security.Domain.Entities;
 
 public class Branch : AuditableEntity
 {

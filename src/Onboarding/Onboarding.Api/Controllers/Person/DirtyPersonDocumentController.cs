@@ -1,40 +1,29 @@
 ﻿namespace Onboarding.Api.Controllers.Person;
 [ApiController]
-[Route("onboarding/[controller]")]
+[Route("onboarding/Registration/[controller]")]
 [Authorize]
 public class DirtyPersonDocumentController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-        "3","j","h","g",
-    };
+    private readonly ISender _sender;
 
-    public DirtyPersonDocumentController()
+    public DirtyPersonDocumentController(ISender sender)
     {
-
+        _sender = sender;
     }
-
-    [HttpGet]
-    public IEnumerable<string> Get()
-    {
-        return s;
-    }
-
-
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> save([FromBody] CreatePersonDocumentCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> Update([FromBody] UpdatenstitutionDocumentCommand request)
     {
-        return s;
+        return await _sender.Send(request); ;
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{Id}")]
+    public async Task<Response<string>> Delete(Guid id)
     {
-        return s;
+        return await _sender.Send(new DeletePersonDocumentCommand(id));
     }
 
 }

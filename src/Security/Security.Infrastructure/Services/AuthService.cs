@@ -30,7 +30,7 @@ public class AuthService : IAuthService
     {
         try
         {
-            SignInResult result = await _signInManager.PasswordSignInAsync(username, password, false, lockoutOnFailure: false);
+            var result = await _signInManager.PasswordSignInAsync(username, password, false, lockoutOnFailure: false);
             if (!result.Succeeded)
             {
                 return AuthResponse.Failure();

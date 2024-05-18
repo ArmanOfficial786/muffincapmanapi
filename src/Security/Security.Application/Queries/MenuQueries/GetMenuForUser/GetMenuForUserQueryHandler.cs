@@ -20,11 +20,11 @@ public class GetMenuForUserQueryHandler : IRequestHandler<GetMenuForUserQuery, R
         try
         {
             await Task.Delay(0, cancellationToken);
-            Guid userId = _currentUserService.UserId ?? throw new UnauthorizedAccessException();
+            var userId = _currentUserService.UserId ?? throw new UnauthorizedAccessException();
 
             var userRepo = _unitOfWork.Repository<User>();
 
-            UserWithRoleViewModel? userWithRoles = await userRepo.GetSingleOrDefaultAsync<UserWithRoleViewModel>(x => x.Id == userId, true, cancellationToken);
+            var userWithRoles = await userRepo.GetSingleOrDefaultAsync<UserWithRoleViewModel>(x => x.Id == userId, true, cancellationToken);
 
             if (userWithRoles == null)
             {
@@ -34,7 +34,7 @@ public class GetMenuForUserQueryHandler : IRequestHandler<GetMenuForUserQuery, R
             List<MenuViewModel> result = [];
             HashSet<ModuleForUserRoleViewModel> uniqueModules = new(new ModuleForUserRoleComparator());
 
-            foreach (UserRoleViewModel role in userWithRoles.Roles)
+            foreach (var role in userWithRoles.Roles)
             {
                 var modulesWithReadOrWritePermission = role.ModulePermissions
                     .Where(x => x.Permission == Permission.Read || x.Permission == Permission.Write)
@@ -43,7 +43,7 @@ public class GetMenuForUserQueryHandler : IRequestHandler<GetMenuForUserQuery, R
                 uniqueModules.UnionWith(modulesWithReadOrWritePermission);
             }
 
-            foreach (ModulePermissionForUserRoleViewModel userModulePermission in userWithRoles.UserModulePermissionList)
+            foreach (var userModulePermission in userWithRoles.UserModulePermissionList)
             {
                 uniqueModules.Add(userModulePermission.RoleModule);
             }
@@ -52,7 +52,7 @@ public class GetMenuForUserQueryHandler : IRequestHandler<GetMenuForUserQuery, R
                 .GroupBy<ModuleForUserRoleViewModel, string, ModuleForUserRoleViewModel>(x => x.ApplicationName!, x => x);
             foreach (var appWithModules in modulesGroupedByAppName)
             {
-                List<MenuViewModel> children = appWithModules.Select(x => x.MenuDetail).ToList();
+                var children = appWithModules.Select(x => x.MenuDetail).ToList();
                 result.Add(new MenuViewModel(appWithModules.First().MenuDetail.ParentId ?? new Guid(), appWithModules.Key, appWithModules.Key.ToLower(), children));
             }
 

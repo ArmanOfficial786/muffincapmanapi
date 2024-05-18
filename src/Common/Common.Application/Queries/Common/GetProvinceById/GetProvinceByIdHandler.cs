@@ -12,9 +12,7 @@ public class GetProvinceByIdHandler : IRequestHandler<GetProvinceByIdQuery, Resp
     public async Task<Response<List<ProvinceViewModel>>> Handle(GetProvinceByIdQuery request, CancellationToken cancellationToken)
     {
         var repo = _unitOfWork.Repository<Province>();
-        var provinces = await repo.GetAll(x => x.CountryId == request.countryId)
-            .ProjectTo<ProvinceViewModel>(_mapper.ConfigurationProvider)
-            .ToListAsync();
+        var provinces = await repo.GetListAsync<ProvinceViewModel>(x => x.CountryId == request.countryId);
         if (provinces.Count == 0)
             return Response<List<ProvinceViewModel>>.FailureResponse(Errors.NotFound);
         else

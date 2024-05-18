@@ -28,10 +28,10 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
 
             var loggedInUser = _currentUserService.UserInfo ?? throw new UnauthorizedAccessException();
-            User entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedInUser.Id, false, cancellationToken)
+            var entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedInUser.Id, false, cancellationToken)
                             ?? throw new UnauthorizedAccessException();
 
-            User? user = userRepo.GetAll(x => x.Id == request.Id, null, x => x.BranchUsers, x => x.UserRoles).Single();
+            var user = userRepo.GetAll(x => x.Id == request.Id, null, x => x.BranchUsers, x => x.UserRoles).Single();
             if (user == null)
             {
                 return Response<UserViewModel>.FailureResponse(Errors.NotFound);

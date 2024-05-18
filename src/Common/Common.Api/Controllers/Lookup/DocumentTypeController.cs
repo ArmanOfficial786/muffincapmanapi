@@ -1,13 +1,10 @@
-﻿using Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
-using Common.Application.Commands.LookupCommands.DocumentTypeCommand.DeleteDocumentType;
-using Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
-using Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentTypesById;
+﻿using Shared.Application.ViewModel.CommonViewModels;
 
 namespace Common.Api.Controllers.Lookup;
 
 [ApiController]
 [Route("lookup/[controller]")]
-[Authorize]
+//[Authorize]
 public class DocumentTypeController : ControllerBase
 {
     private readonly ISender _sender;

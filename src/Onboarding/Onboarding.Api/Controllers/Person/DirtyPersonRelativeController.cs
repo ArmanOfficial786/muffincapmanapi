@@ -1,43 +1,30 @@
 ﻿namespace Onboarding.Api.Controllers.Person;
 [ApiController]
-[Route("onboarding/[controller]")]
+[Route("onboarding/Registration/[controller]")]
 [Authorize]
 public class DirtyPersonRelativeController : ControllerBase
 {
-
-    private static readonly string[] s = new[]
-   {
-        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    };
-
-
-    public DirtyPersonRelativeController()
+    private readonly ISender _sender;
+    public DirtyPersonRelativeController(ISender sender)
     {
-
+        _sender = sender;
     }
-    [HttpGet]
-    public IEnumerable<string> get()
-    {
-        return s;
-    }
-
     [HttpPut]
-    public IEnumerable<string> update()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> Save([FromBody] UpdateRelativeCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-
 
     [HttpPost]
-    public IEnumerable<string> Save()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> Save([FromBody] CreatePersonRelativeCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
 
     [HttpDelete]
-    public IEnumerable<string> Delete()
+    public async Task<Response<string>> DeletePerson([FromBody] DeletePersonRelativeCommand req)
     {
-        return s;
+        return await _sender.Send(req);
     }
 
 

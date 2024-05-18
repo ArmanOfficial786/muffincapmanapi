@@ -1,37 +1,37 @@
 ﻿namespace Onboarding.Api.Controllers.Person;
 [ApiController]
-[Route("onboarding/[controller]")]
+[Route("onboarding/Registration/[controller]")]
 [Authorize]
 public class DirtyPersonAddressController : ControllerBase
 {
+    private ISender _sender;
 
-    private static readonly string[] s = new[]
+    public DirtyPersonAddressController(ISender sender)
     {
-        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    };
-    public DirtyPersonAddressController()
-    {
+        _sender = sender;
 
     }
+
     [HttpPost]
-    public IEnumerable<string> SavePersonAddress()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> SavePersonAddress([FromBody] CreatePersonAddressCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
+
     [HttpPut]
-    public IEnumerable<string> UpdatePersonAddress()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> UpdatePersonAddress(long submissionNo, [FromBody] UpdatePersonAddressCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
-    [HttpGet]
-    public IEnumerable<string> GetPersonAddress()
+    [HttpGet("{submissionNo}")]
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> GetPersonAddress(long submissionNo)
     {
-        return s;
+        return await _sender.Send(new GetPersonAddressByIdQuery(submissionNo));
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<Response<String>>> Delete(Guid id)
     {
-        return s;
+        return await _sender.Send(new DeletePersonAddressCommand(id));
     }
 
 

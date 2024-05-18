@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationType;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationType;
 public class GetOccupationTypeQueryHandler : IRequestHandler<GetRelationTypeQuery, Response<List<LookupViewModel>>>
 {
     private IUnitOfWork _unitOfWork;
@@ -9,11 +11,12 @@ public class GetOccupationTypeQueryHandler : IRequestHandler<GetRelationTypeQuer
         _mapper = mapper;
     }
 
-    public async Task<Response<List<LookupViewModel>>> Handle(GetRelationTypeQuery request, CancellationToken cancellation)
+    public async Task<Response<List<LookupViewModel>>> Handle(GetRelationTypeQuery request, CancellationToken cancellationToken)
     {
         var repo = _unitOfWork.Repository<RelationType>();
-        var relationTypes = await repo.GetAll()
-            .ProjectTo<LookupViewModel>(_mapper.ConfigurationProvider).ToListAsync();
+        await Task.Delay(0, cancellationToken);
+        var relationTypes = repo.GetAll()
+            .ProjectTo<LookupViewModel>(_mapper.ConfigurationProvider).ToList();
         if (relationTypes.Count == 0)
             return Response<List<LookupViewModel>>.FailureResponse(Errors.NotFound);
         else

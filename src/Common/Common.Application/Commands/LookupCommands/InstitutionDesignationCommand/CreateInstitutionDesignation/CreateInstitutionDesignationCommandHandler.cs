@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
 public class CreateInstitutionDesignationCommandHandler : IRequestHandler<CreateInstitutionDesignationCommand, Response<InstitutionDesignationViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;

@@ -9,13 +9,10 @@ global using Onboarding.Domain.Entities;
 global using Onboarding.Domain.Entities.InstitutionEntities;
 global using Onboarding.Domain.Entities.PersonEntities;
 global using OpenEnd.Domain.Entities.CustomerEntites;
+global using OpenEnd.Domain.Entities.SIPEntities;
 global using OpenEnd.Domain.Entities.TransactionEntities;
 global using Security.Domain.Entities;
 global using Shared.Domain.Entities.CommonEntities;
 global using Shared.Domain.Entities.LookupEntities;
 global using OpenEnd.Domain.Entities.SIPEntities;
 global using Workflow.Domain.Entities.Request;
-
-
-
-

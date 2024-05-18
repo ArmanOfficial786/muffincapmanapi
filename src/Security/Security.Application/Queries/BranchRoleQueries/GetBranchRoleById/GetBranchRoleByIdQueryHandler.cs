@@ -16,7 +16,7 @@ public class GetBranchRoleByIdQueryHandler : IRequestHandler<GetBranchRoleByIdQu
         {
             var branchRolesRepo = _unitOfWork.Repository<BranchRole>();
 
-            RoleViewModel? branchRole = await branchRolesRepo
+            var branchRole = await branchRolesRepo
                 .GetSingleOrDefaultAsync<RoleViewModel>(x => x.Id == request.id && x.ToDate == null, true, cancellationToken);
 
             if (branchRole == null)

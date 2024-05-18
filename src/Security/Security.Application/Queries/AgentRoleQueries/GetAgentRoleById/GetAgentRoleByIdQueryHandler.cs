@@ -16,7 +16,7 @@ public class GetAgentRoleByIdQueryHandler : IRequestHandler<GetAgentRoleByIdQuer
         {
             var agentRolesRepo = _unitOfWork.Repository<AgentRole>();
 
-            RoleViewModel? agentRole = await agentRolesRepo
+            var agentRole = await agentRolesRepo
                 .GetSingleOrDefaultAsync<RoleViewModel>(x => x.Id == request.id && x.ToDate == null, true, cancellationToken);
 
             if (agentRole == null)

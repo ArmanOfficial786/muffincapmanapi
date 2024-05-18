@@ -17,9 +17,9 @@ public class CreateAgentRoleCommandHandler : IRequestHandler<CreateAgentRoleComm
     {
         try
         {
-            Guid agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
+            var agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
             var agentRepo = _unitOfWork.Repository<Agent>();
-            Agent agent = agentRepo.GetAll(x => x.Id == agentId, null, x => x.RolesForBranch).FirstOrDefault()
+            var agent = agentRepo.GetAll(x => x.Id == agentId, null, x => x.RolesForBranch).FirstOrDefault()
                           ?? throw new UnauthorizedAccessException();
 
             Role role = new(request.Name, request.Desc);
@@ -28,7 +28,7 @@ public class CreateAgentRoleCommandHandler : IRequestHandler<CreateAgentRoleComm
                 var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
                 IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
                     .GetAll(e => request.ModulePermissions.Contains(e.Id));
-                foreach (ModulePermission permission in modulePermissions)
+                foreach (var permission in modulePermissions)
                 {
                     role.AddRoleModulePermission(permission);
                 }

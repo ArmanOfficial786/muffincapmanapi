@@ -1,43 +1,32 @@
 ﻿namespace Onboarding.Api.Controllers.Person;
 
 [ApiController]
-[Route("onboarding/[controller]")]
+[Route("onboarding/Registration/[controller]")]
 [Authorize]
 public class DirtyPersonOccupationController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-};
+    private readonly ISender _sender;
 
-
-    public DirtyPersonOccupationController()
+    public DirtyPersonOccupationController(ISender sender)
     {
-
-    }
-
-
-
-    [HttpGet]
-    public IEnumerable<string> Get()
-    {
-        return s;
+        _sender = sender;
     }
 
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> save([FromBody] CreatePersonOccupationCommand request) //CreatePersonOccupationCommand
     {
-        return s;
+        return await _sender.Send(request);
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> Update([FromBody] UpdatePersonOccupationCommand request)
     {
-        return s;
+        return await _sender.Send(request); ;
     }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
+    [HttpDelete("{Id}")]
+    public async Task<Response<string>> Delete(Guid id)
     {
-        return s;
+        return await _sender.Send(new DeletePersonOccupationCommand(id));
     }
 
 

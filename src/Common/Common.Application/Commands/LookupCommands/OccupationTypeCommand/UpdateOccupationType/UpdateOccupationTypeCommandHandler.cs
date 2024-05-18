@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Commands.LookupCommands.OccupationTypeCommand.UpdateOccupationType;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Commands.LookupCommands.OccupationTypeCommand.UpdateOccupationType;
 public class UpdateOccupationTypeCommandHandler : IRequestHandler<UpdateOccupationTypeCommand, Response<LookupViewModel>>
 {
 
@@ -16,7 +18,7 @@ public class UpdateOccupationTypeCommandHandler : IRequestHandler<UpdateOccupati
         {
 
             var repo = _unitOfWork.Repository<OccupationType>();
-            OccupationType? entityToUpdate = await repo.GetByIdAsync(request.Id);
+            var entityToUpdate = await repo.GetByIdAsync(request.Id);
             if (entityToUpdate == null)
             {
                 return Response<LookupViewModel>.FailureResponse(Errors.NotFound);
