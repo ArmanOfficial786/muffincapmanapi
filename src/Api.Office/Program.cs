@@ -21,13 +21,15 @@ public static class Program
         builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig"));
 
         var WebURL = builder.Configuration["AppConfig:WebURL"] ?? "";
+        var CORSAllow = builder.Configuration["AppConfig:CORSAllow"] ?? "";
+
         builder.Services.AddCors(options =>
         {
             options.AddPolicy(name: "AllowMuffinsCapmanWeb",
                   policy =>
                   {
                       policy
-                      .WithOrigins(WebURL)
+                      .WithOrigins(CORSAllow)
                       .WithHeaders("Authorization", "Content-Type")
                       .AllowAnyMethod();
                   });
