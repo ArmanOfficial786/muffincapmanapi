@@ -73,7 +73,7 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
 
             await _unitOfWork.SaveChangesAsync();
 
-            UserViewModel userVM = _mapper.Map<UserViewModel>(user);
+            var userVM = _mapper.Map<UserViewModel>(user);
             foreach (var role in userVM.RoleList)
             {
                 role.Id = branchRoles.Single(x => x.Role.Id == role.Id).Id;

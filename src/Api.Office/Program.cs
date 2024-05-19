@@ -1,11 +1,13 @@
 ﻿using Api.Office.Configuration;
 using Common.Application;
+using Microsoft.OpenApi.Any;
+using Microsoft.OpenApi.Models;
+using Onboarding.Application;
 using Security.Application;
 using Security.Infrastructure;
+using Shared.Application;
 using Shared.Application.Configuration;
-using Shared.Infrastructure;
-using Microsoft.OpenApi.Models;
-using Microsoft.OpenApi.Any;
+using Shared.Infrastructure; 
 namespace Api.Office;
 
 public static class Program
@@ -19,13 +21,15 @@ public static class Program
         builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig"));
 
         var WebURL = builder.Configuration["AppConfig:WebURL"] ?? "";
+        var CORSAllow = builder.Configuration["AppConfig:CORSAllow"] ?? "";
+
         builder.Services.AddCors(options =>
         {
             options.AddPolicy(name: "AllowMuffinsCapmanWeb",
                   policy =>
                   {
                       policy
-                      .WithOrigins(WebURL)
+                      .WithOrigins(CORSAllow)
                       .WithHeaders("Authorization", "Content-Type")
                       .AllowAnyMethod();
                   });
@@ -47,7 +51,8 @@ public static class Program
         builder.Services.AddSecurityInfrastructure();
         builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddInfrastructure(builder.Configuration);
-
+        builder.Services.AddOnboarding();
+        builder.Services.AddSharedApplicationService();
         builder.Services.AddCommonApplicationService();
 
         var app = builder.Build();

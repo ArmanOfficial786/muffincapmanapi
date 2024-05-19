@@ -14,14 +14,14 @@ public class GetUserByIdQueryHandler : IRequestHandler<GetUserByIdQuery, Respons
         {
             var userRepo = _unitOfWork.Repository<User>();
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
-            UserViewModel? user = await userRepo
+            var user = await userRepo
                 .GetSingleOrDefaultAsync<UserViewModel>(x => x.Id == request.Id, true, cancellationToken);
             if (user == null)
             {
                 return Response<UserViewModel>.FailureResponse(Errors.NotFound);
             }
 
-            List<BranchRole> branchRoles = branchRoleRepo.GetAll(x => user.RoleList.Select(r => r.Id).Contains(x.Role.Id), null, x => x.Role).ToList();
+            var branchRoles = branchRoleRepo.GetAll(x => user.RoleList.Select(r => r.Id).Contains(x.Role.Id), null, x => x.Role).ToList();
             foreach (var role in user.RoleList)
             {
                 role.Id = branchRoles.Single(x => x.Role.Id == role.Id).Id;

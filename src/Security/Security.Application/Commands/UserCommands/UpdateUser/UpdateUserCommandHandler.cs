@@ -28,7 +28,6 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
             var userRoleRepo = _unitOfWork.Repository<UserRole>();
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
             var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
-
             
             User entryBy = await userRepo
                 .GetSingleOrDefaultAsync(x => x.Id == loggedInUser.Id, false, cancellationToken)

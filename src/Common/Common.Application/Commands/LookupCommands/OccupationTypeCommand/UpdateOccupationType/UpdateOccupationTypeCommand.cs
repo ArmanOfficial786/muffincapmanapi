@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Commands.LookupCommands.OccupationTypeCommand.UpdateOccupationType;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Commands.LookupCommands.OccupationTypeCommand.UpdateOccupationType;
 public class UpdateOccupationTypeCommand : IRequest<Response<LookupViewModel>>
 
 {

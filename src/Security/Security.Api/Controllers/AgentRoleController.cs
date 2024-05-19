@@ -23,7 +23,7 @@ public class AgentRoleController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Response<RoleViewModel>>> SaveAgentRole(CreateAgentRoleCommand request)
     {
-        Response<RoleViewModel> response = await _sender.Send(request);
+        var response = await _sender.Send(request);
         return response.Success ? Created("", response) : response;
     }
 

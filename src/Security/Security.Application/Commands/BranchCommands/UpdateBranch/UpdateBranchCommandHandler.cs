@@ -23,7 +23,7 @@ public class UpdateBranchCommandHandler : IRequestHandler<UpdateBranchCommand, R
             var agentRepo = _unitOfWork.Repository<Agent>();
             var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
 
-            Branch? branch = await branchRepo.GetSingleOrDefaultAsync(x => x.Id == request.Id, false, cancellationToken);
+            var branch = await branchRepo.GetSingleOrDefaultAsync(x => x.Id == request.Id, false, cancellationToken);
             if (branch == null)
             {
                 return Response<BranchViewModel>.FailureResponse(Errors.NotFound);
@@ -34,7 +34,7 @@ public class UpdateBranchCommandHandler : IRequestHandler<UpdateBranchCommand, R
                 return Response<BranchViewModel>.FailureResponse(Errors.AgentNotFoundForBranch);
             }
 
-            AgentRole? agentRole = await agentRoleRepo.GetSingleOrDefaultAsync(x => x.Id == request.AgentRole, false, cancellationToken);
+            var agentRole = await agentRoleRepo.GetSingleOrDefaultAsync(x => x.Id == request.AgentRole, false, cancellationToken);
             if (agentRole == null)
             {
                 return Response<BranchViewModel>.FailureResponse(Errors.AgentRoleNotFoundForBranch);

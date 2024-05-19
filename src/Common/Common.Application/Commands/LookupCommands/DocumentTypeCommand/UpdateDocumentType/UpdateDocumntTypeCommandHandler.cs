@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
 public class UpdateDocumntTypeCommandHandler : IRequestHandler<UpdateDocumntTypeCommand, Response<LookupViewModel>>
 {
 
@@ -16,7 +18,7 @@ public class UpdateDocumntTypeCommandHandler : IRequestHandler<UpdateDocumntType
         {
 
             var repo = _unitOfWork.Repository<DocumentType>();
-            DocumentType? entityToUpdate = await repo.GetByIdAsync(request.Id);
+            var entityToUpdate = await repo.GetByIdAsync(request.Id);
             if (entityToUpdate == null)
             {
                 return Response<LookupViewModel>.FailureResponse(Errors.NotFound);

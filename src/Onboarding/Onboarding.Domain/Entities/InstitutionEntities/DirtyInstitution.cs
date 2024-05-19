@@ -29,5 +29,33 @@ public class DirtyInstitution : BaseInstitution
     }
 
 #pragma warning disable CS8618
-    private DirtyInstitution() { }
+    public DirtyInstitution() { }
+
+    public void UpdateInstitution(string name, string boid, string? telNo, string? pan)
+    {
+        Name = name;
+        Boid = boid;
+        TelNo = telNo;
+        Pan = pan;
+    }
+
+    public void AddAddress(DirtyInstitutionAddress address)
+    {
+        _institutionAddresses.Add(address);
+    }
+    public void AddContact(DirtyInstitutionContact contact)
+    {
+        _institutionContacts.Add(contact);
+    } 
+    public void AddDocument(DirtyInstitutionDocument document)
+    {
+        _institutionDocuments.Add(document);
+    }
+
+    public void AddContactPersonInfo(int seqNo, DirtyPerson person, InstitutionDesignation designation)
+    {
+        var contactPersonInfo = new DirtyInstitutionContactPerson(seqNo, person, designation);
+        _institutionContactPersons.Add(contactPersonInfo);
+    }
+
 }

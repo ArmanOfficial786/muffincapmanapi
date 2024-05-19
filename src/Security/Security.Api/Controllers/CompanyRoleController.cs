@@ -1,9 +1,9 @@
 ﻿using MediatR;
+using Security.Application.Commands.CompanyRoleCommands.CreateCompanyRole;
 using Security.Application.Commands.CompanyRoleCommands.DeleteCompanyRole;
 using Security.Application.Commands.CompanyRoleCommands.UpdateCompanyRole;
-using Security.Application.Commands.CompanyRoleCommands.CreateCompanyRole;
-using Security.Application.Queries.CompanyRoleQueries.GetCompanyRoleById;
 using Security.Application.Queries.CompanyRoleQueries.GetAllCompanyRoles;
+using Security.Application.Queries.CompanyRoleQueries.GetCompanyRoleById;
 using Security.Application.ViewModels;
 using Shared.Domain.DTOs;
 
@@ -23,7 +23,7 @@ public class CompanyRoleController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Response<RoleViewModel>>> SaveCompanyRole(CreateCompanyRoleCommand request)
     {
-        Response<RoleViewModel> response = await _sender.Send(request);
+        var response = await _sender.Send(request);
         return response.Success ? Created("", response) : response;
     }
 

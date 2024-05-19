@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
 public class UpdateInstitutionDesignationCommandHandler : IRequestHandler<UpdateInstitutionDesignationCommand, Response<InstitutionDesignationViewModel>>
 {
 
@@ -16,7 +18,7 @@ public class UpdateInstitutionDesignationCommandHandler : IRequestHandler<Update
         {
 
             var repo = _unitOfWork.Repository<InstitutionDesignation>();
-            InstitutionDesignation? entityToUpdate = await repo.GetByIdAsync(request.Id);
+            var entityToUpdate = await repo.GetByIdAsync(request.Id);
             if (entityToUpdate == null)
             {
                 return Response<InstitutionDesignationViewModel>.FailureResponse(Errors.NotFound);

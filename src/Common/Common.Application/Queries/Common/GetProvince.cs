@@ -15,6 +15,7 @@ public class GetProvinceHandler : IRequestHandler<GetProvinceQuery, List<Provinc
     public async Task<List<ProvinceViewModel>> Handle(GetProvinceQuery request, CancellationToken cancellationtoken)
     {
         var repo = _unitOfWork.Repository<Province>();
-        return await repo.GetAll().ProjectTo<ProvinceViewModel>(_mapper.ConfigurationProvider).ToListAsync();
+        await Task.Delay(0, cancellationtoken);
+        return repo.GetAll().ProjectTo<ProvinceViewModel>(_mapper.ConfigurationProvider).ToList();
     }
 }

@@ -16,7 +16,7 @@ public class GetCompanyRoleByIdQueryHandler : IRequestHandler<GetCompanyRoleById
         {
             var companyRolesRepo = _unitOfWork.Repository<CompanyRole>();
 
-            RoleViewModel? companyRole = await companyRolesRepo
+            var companyRole = await companyRolesRepo
                 .GetSingleOrDefaultAsync<RoleViewModel>(x => x.Id == request.id && x.ToDate == null, true, cancellationToken);
 
             if (companyRole == null)

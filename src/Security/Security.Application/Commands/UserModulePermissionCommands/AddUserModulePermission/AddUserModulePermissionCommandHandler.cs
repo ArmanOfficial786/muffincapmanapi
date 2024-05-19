@@ -25,7 +25,7 @@ public class AddUserModulePermissionCommandHandler : IRequestHandler<AddUserModu
             var userModulePermissionRepo = _unitOfWork.Repository<UserModulePermission>();
             var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
 
-            User? user = userRepo
+            var user = userRepo
                 .GetAll(x => x.Id == request.UserId, null, x => x.UserModulePermissions).SingleOrDefault();
 
             if (user == null)
@@ -33,9 +33,9 @@ public class AddUserModulePermissionCommandHandler : IRequestHandler<AddUserModu
                 return Response<UserViewModel>.FailureResponse(Errors.NotFound);
             }
 
-            List<Guid> permissionIdsToAdd = request.ModulePermissions.Except(user.UserModulePermissions.Select(um => um.ModulePermissionId)).ToList();
+            var permissionIdsToAdd = request.ModulePermissions.Except(user.UserModulePermissions.Select(um => um.ModulePermissionId)).ToList();
 
-            List<ModulePermission> permissionsToAdd = await modulePermissionRepo.GetListAsync(x => permissionIdsToAdd.Contains(x.Id), null, false, cancellationToken);
+            var permissionsToAdd = await modulePermissionRepo.GetListAsync(x => permissionIdsToAdd.Contains(x.Id), null, false, cancellationToken);
 
             permissionsToAdd.ForEach(x => user.AddModulePermission(x));
 

@@ -23,7 +23,7 @@ public class GetAllAgentRolesQueryHandler : IRequestHandler<GetAllAgentRolesQuer
             var agentRepo = _unitOfWork.Repository<Agent>();
             var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
 
-            AgentWithRolesViewModel agent = agentRepo
+            var agent = agentRepo
                 .GetAll(x => x.Id == agentId, null, x => x.RolesForBranch)
                 .ProjectTo<AgentWithRolesViewModel>(_mapper.ConfigurationProvider)
                 .Single();

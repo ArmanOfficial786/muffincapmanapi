@@ -11,7 +11,6 @@ namespace Security.Api.Controllers;
 
 [ApiController]
 [Route("security/[controller]")]
-[Authorize]
 public class AgentController : ControllerBase
 {
     private readonly ISender _sender;
@@ -23,7 +22,7 @@ public class AgentController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Response<AgentViewModel>>> SaveAgent(CreateAgentCommand request)
     {
-        Response<AgentViewModel> response = await _sender.Send(request);
+        var response = await _sender.Send(request);
         return response.Success ? Created("", response) : response;
     }
 

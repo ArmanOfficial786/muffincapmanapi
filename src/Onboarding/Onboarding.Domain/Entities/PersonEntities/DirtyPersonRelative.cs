@@ -3,11 +3,17 @@
 public class DirtyPersonRelative : BaseRelative
 {
     public virtual DirtyPerson Relative { get; set; }
-    public DirtyPersonRelative(bool? nominee, DirtyPerson relativePerson, RelationType relationType)
+    public DirtyPersonRelative(DirtyPerson relativePerson, RelationType relationType, bool? nominee)
         : base(nominee, relationType)
     {
         Relative = relativePerson;
     }
 #pragma warning disable CS8618
     private DirtyPersonRelative() { }
+
+    public void UpdatePersonRelative(RelationType relationType, bool? nominee)
+    { 
+        RelationType = relationType;
+        Nominee = nominee;
+    }
 }

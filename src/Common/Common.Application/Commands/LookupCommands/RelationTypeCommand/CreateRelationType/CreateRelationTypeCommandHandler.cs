@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Commands.LookupCommands.RelationTypeCommand.CreateRelationType;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Commands.LookupCommands.RelationTypeCommand.CreateRelationType;
 public class CreateRelationTypeCommandHandler : IRequestHandler<CreateRelationTypeCommand, Response<LookupViewModel>>
 {
 

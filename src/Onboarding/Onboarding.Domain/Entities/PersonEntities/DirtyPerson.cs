@@ -2,33 +2,29 @@
 
 public class DirtyPerson : BasePerson
 {
-    public virtual ICollection<DirtyPersonContact> ContactInfos { get; set; } = new List<DirtyPersonContact>();
 
     private readonly List<DirtyPersonContact> _contacts = new();
 
-    [NotMapped]
     public IReadOnlyCollection<DirtyPersonContact> Contacts => _contacts.AsReadOnly();
 
     private readonly List<DirtyPersonAddress> _addresses = new();
-
     [NotMapped]
     public IReadOnlyCollection<DirtyPersonAddress> Addresses => _addresses.AsReadOnly();
 
-    public virtual ICollection<DirtyPersonRelative> Relatives { get; set; } = new List<DirtyPersonRelative>();
-
-    private readonly List<DirtyPersonOccupation> _occupation = new();
-
+    public readonly List<DirtyPersonRelative> _relatives = new();
     [NotMapped]
-    public IReadOnlyCollection<DirtyPersonOccupation> Occupations => _occupation.AsReadOnly();
+    public IReadOnlyCollection<DirtyPersonRelative> Relatives => _relatives.AsReadOnly();
 
-    private readonly List<DirtyPersonDocument> _document = new();
+    private readonly List<DirtyPersonOccupation> _occupations = new();
 
-    [NotMapped]
-    public IReadOnlyCollection<DirtyPersonDocument> Documents => _document.AsReadOnly();
+    public IReadOnlyCollection<DirtyPersonOccupation> Occupations => _occupations.AsReadOnly();
+
+    private readonly List<DirtyPersonDocument> _documents = new();
+    public IReadOnlyCollection<DirtyPersonDocument> Documents => _documents.AsReadOnly();
 
     public DirtyPerson(
         string firstName,
-        string middleName,
+        string? middleName,
         string lastName,
         Gender gender,
         DateOnly? dob,
@@ -37,35 +33,54 @@ public class DirtyPerson : BasePerson
     ) : base(firstName, middleName, lastName, gender, dob, photo, boid)
     {
     }
+#pragma warning disable CS8618
+    public DirtyPerson() { }
 
+    public void UpdatePerson(
+        string firstName,
+        string? middleName,
+        string lastName,
+        Gender gender,
+        DateOnly? dob,
+        string? photo,
+        string? boid
+    )
+    {
+        FirstName = firstName;
+        MiddleName = middleName;
+        LastName = lastName;
+        Gender = gender;
+        Dob = dob;
+        Photo = photo;
+        Boid = boid;
+    }
+
+    public void AddOccupation(DirtyPersonOccupation Occupation)
+    {
+        _occupations.Add(Occupation);
+    }
+     
     public void AddContact(DirtyPersonContact contact)
     {
         _contacts.Add(contact);
     }
-
-    public void AddAddress(
-        AddressType addressType,
-        Country country,
-        Province? province,
-        string? stateName,
-        string? city,
-        Municipality? municipality,
-        int? wardNo,
-        string addressLine1,
-        string? addressLine2
-    )
+    public void AddDocument(DirtyPersonDocument document)
     {
-        var address = new DirtyPersonAddress(addressType, country, province, stateName, city, municipality, wardNo, addressLine1, addressLine2);
+        _documents.Add(document);
+    }
+    public void AddAddresses(DirtyPersonAddress address)
+    {
         _addresses.Add(address);
+    } 
+
+    public void AddRelative(DirtyPerson relative,RelationType relationType , bool? nominiee = false)
+    {
+       var _relative= new DirtyPersonRelative(relative, relationType, nominiee);
+        _relatives.Add(_relative);
     }
 
-    public void AddOccupation(DirtyPersonOccupation Occupations)
+    public void RemoveRelative(DirtyPersonRelative relative)
     {
-        _occupation.Add(Occupations);
-    }
-
-    public void RemoveOccupation(DirtyPersonOccupation Occupations)
-    {
-        _occupation.Remove(Occupations);
+        _relatives.Remove(relative);
     }
 }

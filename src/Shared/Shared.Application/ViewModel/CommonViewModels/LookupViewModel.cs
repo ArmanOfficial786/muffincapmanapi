@@ -1,13 +1,12 @@
-﻿
-namespace Common.Application.ViewModel;
+﻿namespace Shared.Application.ViewModel.CommonViewModels;
 
 public record LookupViewModel
 {
-    public Guid Id { get; init; }
-    public string? NameEng { get; init; }
-    public string? NameAlt { get; init; }
+    public Guid Id { get; set; }
+    public string? NameEng { get; set; }
+    public string? NameAlt { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public Status Status { get; init; }
+    public Status Status { get; set; }
 
     public LookupViewModel(Guid id, string? nameeng, string? namealt, Status status)
     {

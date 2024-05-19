@@ -14,7 +14,7 @@ public class DeleteBranchCommandHandler : IRequestHandler<DeleteBranchCommand, R
         {
             var branchRepo = _unitOfWork.Repository<Branch>();
 
-            Branch? branch = await branchRepo.GetSingleOrDefaultAsync(x => x.Id == request.Id, true, cancellationToken);
+            var branch = await branchRepo.GetSingleOrDefaultAsync(x => x.Id == request.Id, true, cancellationToken);
             if (branch == null)
             {
                 return Response<string>.FailureResponse(Errors.NotFound);

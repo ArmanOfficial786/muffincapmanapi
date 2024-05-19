@@ -26,4 +26,19 @@ public abstract class BaseInstitutionDocument : BaseDatedEntity
 #pragma warning disable CS8618
     protected BaseInstitutionDocument() { }
 
+    public void updateInstitutionDocument(int seqNo,
+        DocumentType documentType,
+        string? documentNo, 
+        string? issuedBy,
+        DateOnly? issueDate,
+        string? file)
+    {
+        SeqNo = seqNo;
+        DocumentType = documentType;
+        DocumentNo = documentNo;
+        IssuedBy = issuedBy;
+        IssueDate = issueDate;
+        File = file;
+    }
+
 }

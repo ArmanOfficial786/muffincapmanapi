@@ -1,7 +1,4 @@
-﻿
-using Security.Domain.Entities.BaseEntities;
-
-namespace OpenEnd.Domain.Entities.CustomerEntites;
+﻿namespace OpenEnd.Domain.Entities.CustomerEntites;
 public class SchemeCustomer : AuditableEntity
 {
     public Branch Branch { get; private set; }

@@ -23,7 +23,7 @@ public class CreateBranchRoleCommandHandler : IRequestHandler<CreateBranchRoleCo
         {
             Guid? branchId = _currentUserService.BranchId ?? throw new UnauthorizedAccessException();
             var branchRepo = _unitOfWork.Repository<Branch>();
-            Branch branch = branchRepo
+            var branch = branchRepo
                 .GetAll(x => x.Id == branchId, null, x => x.RolesForUser)
                 .FirstOrDefault()
                 ?? throw new UnauthorizedAccessException();
@@ -34,7 +34,7 @@ public class CreateBranchRoleCommandHandler : IRequestHandler<CreateBranchRoleCo
                 var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
                 IEnumerable<ModulePermission> modulePermissions = modulePermissionRepo
                     .GetAll(e => request.ModulePermissions.Contains(e.Id));
-                foreach (ModulePermission permission in modulePermissions)
+                foreach (var permission in modulePermissions)
                 {
                     role.AddRoleModulePermission(permission);
                 }

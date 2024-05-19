@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Commands.LookupCommands.RelationTypeCommand.UpdateRelationType;
+﻿using Shared.Application.ViewModel.CommonViewModels;
+
+namespace Common.Application.Commands.LookupCommands.RelationTypeCommand.UpdateRelationType;
 public class UpdateRelationTypeCommandHandler : IRequestHandler<UpdateRelationTypeCommand, Response<LookupViewModel>>
 {
 
@@ -16,7 +18,7 @@ public class UpdateRelationTypeCommandHandler : IRequestHandler<UpdateRelationTy
         {
 
             var repo = _unitOfWork.Repository<RelationType>();
-            RelationType? entityToUpdate = await repo.GetByIdAsync(request.Id);
+            var entityToUpdate = await repo.GetByIdAsync(request.Id);
             if (entityToUpdate == null)
             {
                 return Response<LookupViewModel>.FailureResponse(Errors.NotFound);

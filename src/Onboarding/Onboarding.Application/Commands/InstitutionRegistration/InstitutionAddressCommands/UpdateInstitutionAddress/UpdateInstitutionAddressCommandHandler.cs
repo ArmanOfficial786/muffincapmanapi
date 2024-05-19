@@ -1,0 +1,83 @@
+﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionAddressCommands.UpdateInstitutionAddress;
+public class UpdateInstitutionAddressCommandHandler : IRequestHandler<UpdateInstitutionAddressCommand, Response<InstitutionQueryViewModel>>
+{
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
+    public UpdateInstitutionAddressCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    {
+        _unitOfWork = unitOfWork;
+        _mapper = mapper;
+    }
+
+    public async Task<Response<InstitutionQueryViewModel>> Handle(UpdateInstitutionAddressCommand request, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var addressRepo = _unitOfWork.Repository<DirtyInstitutionAddress>();
+            var countryRepo = _unitOfWork.Repository<Country>();
+            var provinceRepo = _unitOfWork.Repository<Province>();
+            var municipalityRepo = _unitOfWork.Repository<Municipality>();
+            var userRepo = _unitOfWork.Repository<UserRegistration>();
+#pragma warning disable CS8602
+            var userReg = userRepo
+                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution, x => x.Institution.InstitutionAddresses)
+                .FirstOrDefault();
+
+            if (userReg == null || userReg.Institution == null || userReg.Institution.InstitutionAddresses == null)
+                return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
+
+            if (request.Address.Count == 0)
+            {
+                return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
+            }
+            var Institution = userReg.Institution;
+            var InstitutionAddress = userReg.Institution.InstitutionAddresses;
+            var reqIds = request.Address.Select(x => x.Id);
+            var addressToDelete = InstitutionAddress.Where(x => !reqIds
+            .Contains(x.Id));
+            if (addressToDelete != null)
+            {
+                foreach (var address in addressToDelete)
+                {
+                    var deleteAddress = addressRepo.GetById(address.Id);
+                    deleteAddress.Terminate();
+                }
+            }
+            foreach (var address in request.Address)
+            {
+                var country = countryRepo.GetById(address.CountryId);
+                if (country == null)
+                {
+                    return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
+                }
+                var province = provinceRepo.GetById(address.ProvinceId ?? 0);
+                var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
+                if (address.Id == null)
+                {
+                    DirtyInstitutionAddress? addressDetail = new(address.AddressType, country,
+                                         province, address.StateName,
+                                         address.City, municipality,
+                                         address.WardNo, address.AddressLine1, address.AddressLine2);
+                    Institution.AddAddress(addressDetail);
+                }
+                else
+                {
+
+                    var InstitutionToUpdate = InstitutionAddress.FirstOrDefault(x => x.Id == address.Id);
+                    InstitutionToUpdate.updateInstitutionAddress(address.AddressType, country,
+                                         province, address.StateName,
+                                         address.City, municipality,
+                                         address.WardNo, address.AddressLine1, address.AddressLine2);
+                }
+            }
+            await _unitOfWork.SaveChangesAsync();
+            var view = _mapper.Map<InstitutionQueryViewModel>(Institution);
+            return Response<InstitutionQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
+
+        }
+        catch (Exception ex)
+        {
+            return Response<InstitutionQueryViewModel>.FailureResponse(Errors.Exception(ex));
+        }
+    }
+}

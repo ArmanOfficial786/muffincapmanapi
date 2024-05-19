@@ -11,7 +11,7 @@ public class DeleteAgentRoleCommandHandler : IRequestHandler<DeleteAgentRoleComm
         try
         {
             var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
-            AgentRole? agentRole = await agentRoleRepo.GetByIdAsync(request.id);
+            var agentRole = await agentRoleRepo.GetByIdAsync(request.id);
             if (agentRole == null)
             {
                 return Response<string>.FailureResponse(Errors.NotFound);
