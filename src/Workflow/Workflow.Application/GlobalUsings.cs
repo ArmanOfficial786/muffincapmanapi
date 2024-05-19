@@ -1,0 +1,10 @@
+﻿global using Workflow.Domain.Entities.Setup;
+global using AutoMapper; 
+global using MediatR;
+global using Shared.Domain.DTOs;
+global using Workflow.Application.ViewModels; 
+global using Workflow.Domain.Enums;
+global using FluentValidation;
+global using Security.Domain.Entities;
+global using Shared.Application.Interfaces;
+global using Shared.Domain.Constants;

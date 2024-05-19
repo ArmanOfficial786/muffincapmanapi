@@ -10,11 +10,20 @@ public class WorkFlowStepAction : AuditableEntity
 
     public ActionType ActionType { get; private set; }
 
-    public WorkFlowStepAction(Guid id, string name, WorkFlowStep nextStep)
+    public WorkFlowStepAction(
+        string name,
+        bool hasRemarks,
+        bool hasdocument,
+        WorkFlowStep nextStep,
+        ActionType actionType,
+        User? entryBy)
     {
-        Id = id;
         Name = name;
+        HasRemarks = hasRemarks;
+        HasDocument = hasdocument;
         NextStep = nextStep;
+        ActionType = actionType;
+        base.SetEntry(entryBy);
     }
 #pragma warning disable CS8618
     private WorkFlowStepAction() { }

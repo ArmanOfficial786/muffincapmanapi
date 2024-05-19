@@ -27,6 +27,7 @@
     <ProjectReference Include="..\Security\Security.Infrastructure\Security.Infrastructure.csproj" />
     <ProjectReference Include="..\Shared\Shared.Domain\Shared.Domain.csproj" />
     <ProjectReference Include="..\Shared\Shared.Infrastructure\Shared.Infrastructure.csproj" />
+    <ProjectReference Include="..\Workflow\Workflow.Api\Workflow.Api.csproj" /> 
   </ItemGroup>
 
   <ItemGroup>
