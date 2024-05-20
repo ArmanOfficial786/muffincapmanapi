@@ -1,6 +1,7 @@
 ﻿using Api.Office.Configuration;
 using Common.Application;
 using Security.Application;
+using MutualFund.Application;
 using Security.Infrastructure;
 using Shared.Application.Configuration;
 using Shared.Infrastructure;
@@ -47,7 +48,7 @@ public static class Program
         builder.Services.AddSecurityInfrastructure();
         builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddInfrastructure(builder.Configuration);
-
+        builder.Services.AddMutualFund();
         builder.Services.AddCommonApplicationService();
 
         var app = builder.Build();

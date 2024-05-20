@@ -1,5 +1,6 @@
 ﻿using MutualFund.Domain.Entities.AgentEntities;
 using MutualFund.Domain.Entities.NavEntities;
+using Security.Domain.Entities;
 using Security.Domain.Entities.BaseEntities;
 
 namespace MutualFund.Domain.Entities.SchemeEntities;
@@ -64,6 +65,11 @@ public class Scheme : AuditableEntity
     }
 #pragma warning disable CS8618
     private Scheme() { }
+
+    public void AddSchemeCharge(SchemeCharge schemeCharge)
+    {
+        _schemeCharges.Add(schemeCharge);
+    }
 }
 
 

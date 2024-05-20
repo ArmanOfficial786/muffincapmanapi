@@ -23,12 +23,14 @@
     <ProjectReference Include="..\Common\Common.Api\Common.Api.csproj" />
     <ProjectReference Include="..\Common\Common.Application\Common.Application.csproj" />
     <ProjectReference Include="..\Onboarding\Onboarding.Api\Onboarding.Api.csproj" />
+    <ProjectReference Include="..\Scheme\Scheme.Application\MutualFund.Application.csproj" />
     <ProjectReference Include="..\Security\Security.Api\Security.Api.csproj" />
     <ProjectReference Include="..\Security\Security.Infrastructure\Security.Infrastructure.csproj" />
     <ProjectReference Include="..\Shared\Shared.Domain\Shared.Domain.csproj" />
     <ProjectReference Include="..\Shared\Shared.Infrastructure\Shared.Infrastructure.csproj" />
-  </ItemGroup>
-
+    <ProjectReference Include="..\Scheme\Scheme.Api\MutualFund.Api.csproj" />
+     
+  </ItemGroup> 
   <ItemGroup>
     <Folder Include="DTOs\" />
   </ItemGroup>
