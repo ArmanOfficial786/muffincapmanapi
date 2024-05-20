@@ -1,24 +1,28 @@
-﻿using MutualFund.Domain.Entities.AgentEntities;
+﻿using System.Net;
+using System.Text.RegularExpressions;
+using System;
+using MutualFund.Domain.Entities.AgentEntities;
 using MutualFund.Domain.Entities.NavEntities;
+using Security.Domain.Entities;
 using Security.Domain.Entities.BaseEntities;
 
 namespace MutualFund.Domain.Entities.SchemeEntities;
 
 public class Scheme : AuditableEntity
 {
-    public Company Company { get; set; }
+    public Company Company { get; private set; }
 
-    public string SchemeNameEng { get; set; }
-    public string AddressEng1 { get; set; }
-    public string AddressEng2 { get; set; }
-    public string PhoneNumberEng { get; set; }
+    public string SchemeNameEng { get; private set; }
+    public string AddressEng1 { get; private set; }
+    public string AddressEng2 { get; private set; }
+    public string PhoneNumberEng { get; private set; }
 
-    public string SchemeNameNp { get; set; }
-    public string AddressNp1 { get; set; }
-    public string AddressNp2 { get; set; }
-    public string PhoneNumberNp { get; set; }
-    public string Email { get; set; }
-    public string Image { get; set; }
+    public string SchemeNameNp { get; private set; }
+    public string AddressNp1 { get; private set; }
+    public string AddressNp2 { get; private set; }
+    public string PhoneNumberNp { get; private set; }
+    public string Email { get; private set; }
+    public string Image { get; private set; }
 
     private readonly List<SchemeCharge> _schemeCharges = new();
 
@@ -62,8 +66,56 @@ public class Scheme : AuditableEntity
         Email = email;
         Image = image;
     }
+    public void Update(Company company,
+                  string schemeNameEng,
+                  string addressEng1,
+                  string addressEng2,
+                  string phoneNumberEng,
+                  string schemeNameNp,
+                  string addressNp1,
+                  string addressNp2,
+                  string phoneNumberNp,
+                  string email,
+                  string image)
+    {
+        Company = company;
+        SchemeNameEng = schemeNameEng;
+        AddressEng1 = addressEng1;
+        AddressEng2 = addressEng2;
+        PhoneNumberEng = phoneNumberEng;
+        SchemeNameNp = schemeNameNp;
+        AddressNp1 = addressNp1;
+        AddressNp2 = addressNp2;
+        PhoneNumberNp = phoneNumberNp;
+        Email = email;
+        Image = image;
+    }
+    public void Update(Scheme other)
+    {
+        Company = other.Company;
+        SchemeNameEng = other.SchemeNameEng;
+        AddressEng1 = other.AddressEng1;
+        AddressEng2 = other.AddressEng2;
+        PhoneNumberEng = other.PhoneNumberEng;
+        SchemeNameNp = other.SchemeNameNp;
+        AddressNp1 = other.AddressNp1;
+        AddressNp2 = other.AddressNp2;
+        PhoneNumberNp = other.PhoneNumberNp;
+        Email = other.Email;
+        Image = other.Image;
+
+    }
+
+
 #pragma warning disable CS8618
     private Scheme() { }
+
+    
+
+    //public void AddScheme(Scheme scheme)
+    //{
+    //    sscheme = scheme;
+    //}
 }
 
 
