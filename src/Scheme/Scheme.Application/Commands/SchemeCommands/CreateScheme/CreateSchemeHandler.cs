@@ -23,8 +23,11 @@ public class CreateSchemeHandler : IRequestHandler<CreateSchemeCommand, Response
         {
 
             var repo = _unitOfWork.Repository<Scheme>();
+            if (repo==null) {
+                return Response<SchemeViewModal>.FailureResponse(Errors.NotFound);
+            }
           
-            Scheme entity = new(request.company, request.schemeNameEng, request.addressEng1, request.addressEng2, request.phoneNumberEng, request.schemeNameNp, request.addressNp1, request.addressNp2, request.phoneNumberNp, request.email, request.image);
+            Scheme entity = new(request.schemeNameEng, request.addressEng1, request.addressEng2, request.phoneNumberEng, request.schemeNameNp, request.addressNp1, request.addressNp2, request.phoneNumberNp, request.email, request.image);
             await repo.InsertAsync(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<SchemeViewModal>(entity);

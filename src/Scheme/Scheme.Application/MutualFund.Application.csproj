@@ -21,4 +21,8 @@
     <ProjectReference Include="..\Scheme.Domain\MutualFund.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="ViewModals\Scheme\" />
+  </ItemGroup>
+
 </Project>

@@ -10,7 +10,7 @@ namespace MutualFund.Domain.Entities.SchemeEntities;
 
 public class Scheme : AuditableEntity
 {
-    public Company Company { get; private set; }
+    //public Company Company { get; private set; }
 
     public string SchemeNameEng { get; private set; }
     public string AddressEng1 { get; private set; }
@@ -42,7 +42,8 @@ public class Scheme : AuditableEntity
     [NotMapped]
     public IReadOnlyCollection<SchemeAgent> SchemeAgents => _schemeAgents.AsReadOnly();
 
-    public Scheme(Company company,
+    public Scheme(
+        //Company company,
                   string schemeNameEng,
                   string addressEng1,
                   string addressEng2,
@@ -54,7 +55,7 @@ public class Scheme : AuditableEntity
                   string email,
                   string image)
     {
-        Company = company;
+        //Company = company;
         SchemeNameEng = schemeNameEng;
         AddressEng1 = addressEng1;
         AddressEng2 = addressEng2;
