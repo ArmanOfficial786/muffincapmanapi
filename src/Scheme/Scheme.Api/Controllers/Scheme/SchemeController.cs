@@ -4,7 +4,7 @@ using MutualFund.Application.ViewModals.SchemeViewModels;
 namespace MutualFund.Api.Controllers.Scheme;
 
 [ApiController]
-[Route("scheme/[controller]")]
+[Route("MutualFund/[controller]")]
 public class SchemeController : ControllerBase
 {
 
