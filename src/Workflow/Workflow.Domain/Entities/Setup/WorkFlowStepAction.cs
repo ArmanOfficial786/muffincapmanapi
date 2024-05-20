@@ -1,5 +1,4 @@
-﻿
-namespace Workflow.Domain.Entities.Setup;
+﻿namespace Workflow.Domain.Entities.Setup;
 public class WorkFlowStepAction : AuditableEntity
 {
     public string Name { get; private set; }

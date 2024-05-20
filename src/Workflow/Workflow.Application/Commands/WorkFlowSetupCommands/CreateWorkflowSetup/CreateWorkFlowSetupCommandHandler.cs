@@ -1,4 +1,6 @@
-﻿namespace Workflow.Application.Commands.WorkFlowSetupCommands.CreateWorkflowSetup;
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace Workflow.Application.Commands.WorkFlowSetupCommands.CreateWorkflowSetup;
 public class CreateWorkFlowSetupCommandHandler : IRequestHandler<CreateWorkFlowSetupCommand, Response<WorkFlowSetupViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -20,8 +22,8 @@ public class CreateWorkFlowSetupCommandHandler : IRequestHandler<CreateWorkFlowS
             var setupRepo = _unitOfWork.Repository<WorkFlowSetup>();
             var userRepo = _unitOfWork.Repository<User>();
             var module = moduleRepo.GetById(request.ModuleId);
-            var loggedUser = _currentUserService.UserInfo?.Id ?? throw new UnauthorizedAccessException();
-            User? entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedUser, false, cancellationToken);
+            //var loggedUser = _currentUserService.UserInfo?.Id ?? throw new UnauthorizedAccessException();
+            //var entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedUser, false, cancellationToken);
             if (module == null)
             {
                 return Response<WorkFlowSetupViewModel>.FailureResponse(Errors.NotFound);
@@ -31,6 +33,9 @@ public class CreateWorkFlowSetupCommandHandler : IRequestHandler<CreateWorkFlowS
             {
                 //module already exist
             }
+            string guidString = "AEDFF3B5-E472-4E4F-BEF8-D7F7A7B88C4C";
+            Guid guid = Guid.Parse(guidString);
+            var entryBy = userRepo.GetById(guid);
             WorkFlowSetup? entity = new(module, entryBy);
             setupRepo.Insert(entity);
             await _unitOfWork.SaveChangesAsync();

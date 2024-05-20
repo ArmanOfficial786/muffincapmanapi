@@ -1,5 +1,5 @@
 ﻿namespace Workflow.Application.Commands.WorkFlowStepActionCommands.CreateWorkFlowStepAction;
-public class CreateWorkFlowStepActionCommand : IRequest<Response<WorkFlowStepViewModel>>
+public record CreateWorkFlowStepActionCommand : IRequest<Response<WorkFlowStepViewModel>>
 {
     public Guid StepId { get; set; }
 
@@ -13,7 +13,7 @@ public class CreateWorkFlowStepActionCommand : IRequest<Response<WorkFlowStepVie
         string name,
         bool hasRemarks,
         bool hasDocument,
-        WorkFlowStepViewModel nextStep,
+        Guid nextStep,
         ActionType actionType)
     {
         Name = name;

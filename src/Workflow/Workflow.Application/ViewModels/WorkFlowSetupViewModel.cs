@@ -5,7 +5,7 @@ public class WorkFlowSetupViewModel
 
     public List<WorkFlowStepViewModel> Steps { get; set; } = new List<WorkFlowStepViewModel>();
 
-    public class Mapping:Profile
+    public class Mapping : Profile
     {
         public Mapping()
         {

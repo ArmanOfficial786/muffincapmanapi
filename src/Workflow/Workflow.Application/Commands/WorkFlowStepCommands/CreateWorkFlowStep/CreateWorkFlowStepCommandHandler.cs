@@ -14,13 +14,16 @@ public class CreateWorkFlowStepCommandHandler : IRequestHandler<CreateWorkFlowSt
     public async Task<Response<WorkFlowStepViewModel>> Handle(CreateWorkFlowStepCommand request, CancellationToken cancellationToken)
     {
         try
-        { 
+        {
             var setupRepo = _unitOfWork.Repository<WorkFlowSetup>();
             var moduleRepo = _unitOfWork.Repository<Module>();
             var module = moduleRepo.GetById(request.ModuleId);
             var userRepo = _unitOfWork.Repository<User>();
-            var loggedUser = _currentUserService.UserInfo?.Id ?? throw new UnauthorizedAccessException();
-            var entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedUser, false, cancellationToken);
+            //var loggedUser = _currentUserService.UserInfo?.Id ?? throw new UnauthorizedAccessException();
+            //var entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedUser, false, cancellationToken);
+            string guidString = "AEDFF3B5-E472-4E4F-BEF8-D7F7A7B88C4C";
+            Guid guid = Guid.Parse(guidString);
+            var entryBy = userRepo.GetById(guid);
             var setup = setupRepo.GetAll(x => x.Module == module, null, x => x.Steps).FirstOrDefault();
             if (setup == null)
             {
