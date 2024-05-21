@@ -1,4 +1,5 @@
 ﻿using MutualFund.Application.ViewModals.SchemeViewModels;
+using Security.Domain.Entities;
 using Shared.Application.ViewModel.CommonViewModels;
 using Shared.Domain.Constants;
 using Shared.Domain.Entities.LookupEntities;
@@ -21,13 +22,16 @@ public class CreateSchemeHandler : IRequestHandler<CreateSchemeCommand, Response
     {
         try
         {
+            var companyRepo = _unitOfWork.Repository<Company>();
+            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
 
+            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
             var repo = _unitOfWork.Repository<Scheme>();
             if (repo==null) {
                 return Response<SchemeViewModal>.FailureResponse(Errors.NotFound);
             }
           
-            Scheme entity = new(request.schemeNameEng, request.addressEng1, request.addressEng2, request.phoneNumberEng, request.schemeNameNp, request.addressNp1, request.addressNp2, request.phoneNumberNp, request.email, request.image);
+            Scheme entity = new(company,request.schemeNameEng, request.addressEng1, request.addressEng2, request.phoneNumberEng, request.schemeNameNp, request.addressNp1, request.addressNp2, request.phoneNumberNp, request.email, request.image);
             await repo.InsertAsync(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<SchemeViewModal>(entity);

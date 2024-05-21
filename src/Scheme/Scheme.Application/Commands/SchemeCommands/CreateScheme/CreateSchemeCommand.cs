@@ -7,7 +7,6 @@ namespace MutualFund.Application.Commands.SchemeCommands.CreateScheme;
 
 
 public record CreateSchemeCommand(
-                      //Company company,
                       string schemeNameEng,
                       string addressEng1,
                       string addressEng2,

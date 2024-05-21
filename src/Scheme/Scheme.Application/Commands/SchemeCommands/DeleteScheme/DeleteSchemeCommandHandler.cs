@@ -14,17 +14,18 @@ public class DeleteSchemeCommandHandler : IRequestHandler<DeleteSchemeCommand, R
     {
         try
         {
+          
             var repo = _unitOfWork.Repository<Scheme>();
             var entityToDelete = await repo.GetByIdAsync(request.Id);
             if (entityToDelete == null)
             {
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
-            repo.Delete(entityToDelete);
+            entityToDelete.Terminate();
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-            return Response<string>.SuccessResponse(Messages.DeletedSuccessfully);
+            return Response<string>.SuccessResponse("Successfully Deleted");
 
-            
+
         }
         catch (Exception ex)
         {

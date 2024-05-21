@@ -1,10 +1,12 @@
-﻿using MutualFund.Application.Commands.SchemeCommands.DeleteScheme;
+﻿using Microsoft.AspNetCore.Authorization;
+using MutualFund.Application.Commands.SchemeCommands.DeleteScheme;
 using MutualFund.Application.ViewModals.SchemeViewModels;
 
 namespace MutualFund.Api.Controllers.Scheme;
 
 [ApiController]
 [Route("MutualFund/[controller]")]
+[Authorize]
 public class SchemeController : ControllerBase
 {
 
@@ -15,13 +17,7 @@ public class SchemeController : ControllerBase
         _sender = sender;
     }
 
-    //[HttpGet]
-    //public ActionResult<string> Test()
-    //{
-    //    return Ok();
-    //}
-
-    [HttpGet]
+     [HttpGet]
     public async Task<ActionResult<Response<List<SchemeViewModal>>>> GetScheme()
     {
         return await _sender.Send(new GetAllSchemeQuery());
@@ -45,7 +41,7 @@ public class SchemeController : ControllerBase
         return await _sender.Send(request);
     }
     [HttpDelete]
-    public async Task<ActionResult<Response<string>>> Delete(Guid Id)
+    public async Task<ActionResult<Response<string>>> DeleteScheme(Guid Id)
     {
         DeleteSchemeCommand command = new(Id);
         return await _sender.Send(command);

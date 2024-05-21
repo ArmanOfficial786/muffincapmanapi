@@ -5,23 +5,33 @@ using MutualFund.Domain.Entities.AgentEntities;
 using MutualFund.Domain.Entities.NavEntities;
 using Security.Domain.Entities;
 using Security.Domain.Entities.BaseEntities;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+using System.ComponentModel.DataAnnotations;
 
 namespace MutualFund.Domain.Entities.SchemeEntities;
 
 public class Scheme : AuditableEntity
 {
-    //public Company Company { get; private set; }
-
+    public Company Company { get; private set; }
+    [MaxLength(256)]
     public string SchemeNameEng { get; private set; }
+    [MaxLength(500)]
     public string AddressEng1 { get; private set; }
+    [MaxLength(500)]
     public string AddressEng2 { get; private set; }
+    [MaxLength(20)]
     public string PhoneNumberEng { get; private set; }
-
+    [MaxLength(500)]
     public string SchemeNameNp { get; private set; }
+    [MaxLength(500)]
     public string AddressNp1 { get; private set; }
+    [MaxLength(500)]
     public string AddressNp2 { get; private set; }
+    [MaxLength(20)]
     public string PhoneNumberNp { get; private set; }
+    [MaxLength(20)]
     public string Email { get; private set; }
+    [MaxLength(500)]
     public string Image { get; private set; }
 
     private readonly List<SchemeCharge> _schemeCharges = new();
@@ -43,31 +53,7 @@ public class Scheme : AuditableEntity
     public IReadOnlyCollection<SchemeAgent> SchemeAgents => _schemeAgents.AsReadOnly();
 
     public Scheme(
-        //Company company,
-                  string schemeNameEng,
-                  string addressEng1,
-                  string addressEng2,
-                  string phoneNumberEng,
-                  string schemeNameNp,
-                  string addressNp1,
-                  string addressNp2,
-                  string phoneNumberNp,
-                  string email,
-                  string image)
-    {
-        //Company = company;
-        SchemeNameEng = schemeNameEng;
-        AddressEng1 = addressEng1;
-        AddressEng2 = addressEng2;
-        PhoneNumberEng = phoneNumberEng;
-        SchemeNameNp = schemeNameNp;
-        AddressNp1 = addressNp1;
-        AddressNp2 = addressNp2;
-        PhoneNumberNp = phoneNumberNp;
-        Email = email;
-        Image = image;
-    }
-    public void Update(Company company,
+                  Company company,
                   string schemeNameEng,
                   string addressEng1,
                   string addressEng2,
@@ -91,9 +77,34 @@ public class Scheme : AuditableEntity
         Email = email;
         Image = image;
     }
+
+#pragma warning disable CS8618
+    public Scheme() { }
+    public void Update(
+                  string schemeNameEng,
+                  string addressEng1,
+                  string addressEng2,
+                  string phoneNumberEng,
+                  string schemeNameNp,
+                  string addressNp1,
+                  string addressNp2,
+                  string phoneNumberNp,
+                  string email,
+                  string image)
+    {
+        SchemeNameEng = schemeNameEng;
+        AddressEng1 = addressEng1;
+        AddressEng2 = addressEng2;
+        PhoneNumberEng = phoneNumberEng;
+        SchemeNameNp = schemeNameNp;
+        AddressNp1 = addressNp1;
+        AddressNp2 = addressNp2;
+        PhoneNumberNp = phoneNumberNp;
+        Email = email;
+        Image = image;
+    }
     public void Update(Scheme other)
     {
-        Company = other.Company;
         SchemeNameEng = other.SchemeNameEng;
         AddressEng1 = other.AddressEng1;
         AddressEng2 = other.AddressEng2;
@@ -109,14 +120,14 @@ public class Scheme : AuditableEntity
 
 
 #pragma warning disable CS8618
-    private Scheme() { }
-
     
 
     //public void AddScheme(Scheme scheme)
     //{
     //    sscheme = scheme;
     //}
+
+
 }
 
 

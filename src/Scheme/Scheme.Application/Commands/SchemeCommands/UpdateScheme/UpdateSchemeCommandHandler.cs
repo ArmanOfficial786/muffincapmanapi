@@ -21,8 +21,14 @@ public class UpdateSchemeCommandHandler : IRequestHandler<UpdateSchemeCommand, R
 
     public async Task<Response<SchemeViewModal>> Handle(UpdateSchemeCommand request, CancellationToken cancellationToken)
     {
-        try 
-        { 
+        try
+
+        {
+            var companyRepo = _unitOfWork.Repository<Company>();
+            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
+
+            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
+
             var repo = _unitOfWork.Repository<Scheme>();
             var scheme = await repo.GetSingleOrDefaultAsync(x => x.Id == request.Id && x.Company.Id == _currentUserService.CompanyId, false, cancellationToken);
             if (scheme == null)
@@ -30,7 +36,7 @@ public class UpdateSchemeCommandHandler : IRequestHandler<UpdateSchemeCommand, R
                 return Response<SchemeViewModal>.FailureResponse(Errors.NotFound);
             }
 
-            var newScheme = _mapper.Map<Scheme>(request); 
+            var newScheme = _mapper.Map<Scheme>(request);
             scheme.Update(newScheme);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 

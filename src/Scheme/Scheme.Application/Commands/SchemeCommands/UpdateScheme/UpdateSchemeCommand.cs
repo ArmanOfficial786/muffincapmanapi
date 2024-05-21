@@ -2,17 +2,29 @@
 using Security.Domain.Entities;
 
 namespace MutualFund.Application.Commands.SchemeCommands.UpdateScheme;
-public record UpdateSchemeCommand(
-                      Guid Id,
-                      string schemeNameEng,
-                      string addressEng1,
-                      string addressEng2,
-                      string phoneNumberEng,
-                      string schemeNameNp,
-                      string addressNp1,
-                      string addressNp2,
-                      string phoneNumberNp,
-                      string email,
-                      string image
-) : IRequest<Response<SchemeViewModal>>;
+public class UpdateSchemeCommand : IRequest<Response<SchemeViewModal>>
+{
+    public Guid Id { get; set; }
+    public string? schemeNameEng { get; set; }
+    public string? addressEng1 { get; set; }
+    public string? addressEng2 { get; set; }
+    public string? phoneNumberEng { get; set; }
+    public string? schemeNameNp { get; set; }
+    public string? addressNp1 { get; set; }
+    public string? addressNp2 { get; set; }
+    public string? phoneNumberNp { get; set; }
+    public string? email { get; set; }
+    public string? image { get; set; }
+
+    public class Mapping : Profile
+    {
+
+        public Mapping()
+        {
+            CreateMap<UpdateSchemeCommand, Scheme>();
+
+        }
+
+    }
+}
 
