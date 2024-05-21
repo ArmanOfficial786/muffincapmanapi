@@ -1,7 +1,5 @@
-﻿using Shared.Application.ViewModel.CommonViewModels;
-
-namespace Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentTypesById;
-public class GetDocumentTypesByIdQueryHandler : IRequestHandler<GetDocumentTypesByIdQuery, Response<List<LookupViewModel>>>
+﻿namespace Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentTypesById;
+public class GetDocumentTypesByIdQueryHandler : IRequestHandler<GetDocumentTypesByIdQuery, Response<List<DocumentTypeViewModel>>>
 {
 
     private IUnitOfWork _unitOfWork;
@@ -12,13 +10,13 @@ public class GetDocumentTypesByIdQueryHandler : IRequestHandler<GetDocumentTypes
         _mapper = mapper;
     }
 
-    public async Task<Response<List<LookupViewModel>>> Handle(GetDocumentTypesByIdQuery request, CancellationToken cancellation)
+    public async Task<Response<List<DocumentTypeViewModel>>> Handle(GetDocumentTypesByIdQuery request, CancellationToken cancellation)
     {
         var repo = _unitOfWork.Repository<DocumentType>();
-        var documentTypes = await repo.GetListAsync<LookupViewModel>(x => x.Id == request.id);
+        var documentTypes = await repo.GetListAsync<DocumentTypeViewModel>(x => x.Id == request.id);
         if (documentTypes.Count == 0)
-            return Response<List<LookupViewModel>>.FailureResponse(Errors.NotFound);
+            return Response<List<DocumentTypeViewModel>>.FailureResponse(Errors.NotFound);
         else
-            return Response<List<LookupViewModel>>.SuccessResponse(documentTypes);
+            return Response<List<DocumentTypeViewModel>>.SuccessResponse(documentTypes);
     }
 }

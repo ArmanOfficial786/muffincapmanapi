@@ -1,9 +1,7 @@
-﻿using Shared.Application.ViewModel.CommonViewModels;
-
-namespace Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentType;
+﻿namespace Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentType;
 
 
-public class GetDocumentTypesQueryHandler : IRequestHandler<GetDocumentTypesQuery, Response<List<LookupViewModel>>>
+public class GetDocumentTypesQueryHandler : IRequestHandler<GetDocumentTypesQuery, Response<List<DocumentTypeViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -13,14 +11,14 @@ public class GetDocumentTypesQueryHandler : IRequestHandler<GetDocumentTypesQuer
         _mapper = mapper;
     }
 
-    public async Task<Response<List<LookupViewModel>>> Handle(GetDocumentTypesQuery request, CancellationToken cancellationToken)
+    public async Task<Response<List<DocumentTypeViewModel>>> Handle(GetDocumentTypesQuery request, CancellationToken cancellationToken)
     {
         var repo = _unitOfWork.Repository<DocumentType>();
-        var documentTypes = repo.GetAll().ProjectTo<LookupViewModel>(_mapper.ConfigurationProvider).ToList();
+        var documentTypes = repo.GetAll().ProjectTo<DocumentTypeViewModel>(_mapper.ConfigurationProvider).ToList();
         await Task.Delay(0, cancellationToken);
         if (documentTypes.Count == 0)
-            return Response<List<LookupViewModel>>.FailureResponse(Errors.NotFound);
+            return Response<List<DocumentTypeViewModel>>.FailureResponse(Errors.NotFound);
         else
-            return Response<List<LookupViewModel>>.SuccessResponse(documentTypes);
+            return Response<List<DocumentTypeViewModel>>.SuccessResponse(documentTypes);
     }
 }

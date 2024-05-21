@@ -1,7 +1,7 @@
 ﻿namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
-public class UpdateDocumntTypeCommandValidator : AbstractValidator<UpdateDocumntTypeCommand>
+public class UpdateDocumentTypeCommandValidator : AbstractValidator<UpdateDocumentTypeCommand>
 {
-    public UpdateDocumntTypeCommandValidator()
+    public UpdateDocumentTypeCommandValidator()
     {
         RuleFor(x => x.Id).NotEmpty();
         RuleFor(x => x.NameEng)

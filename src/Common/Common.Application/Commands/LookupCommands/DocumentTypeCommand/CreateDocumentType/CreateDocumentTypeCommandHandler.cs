@@ -1,7 +1,5 @@
-﻿using Shared.Application.ViewModel.CommonViewModels;
-
-namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
-public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateDocumentTypeCommand, Response<LookupViewModel>>
+﻿namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
+public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateDocumentTypeCommand, Response<DocumentTypeViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -11,20 +9,21 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateDocumentTy
         _mapper = mapper;
     }
 
-    public async Task<Response<LookupViewModel>> Handle(CreateDocumentTypeCommand request, CancellationToken cancellationToken)
+    public async Task<Response<DocumentTypeViewModel>> Handle(CreateDocumentTypeCommand request, CancellationToken cancellationToken)
     {
         try
         {
             var repo = _unitOfWork.Repository<DocumentType>();
-            DocumentType entity = new(request.NameEng, request.NameAlt);
+            DocumentType entity = new(request.NameEng, request.NameAlt, null, request.Required,
+                request.HasIssuedBy, request.HasIssuedDate);
             await repo.InsertAsync(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-            var resp = _mapper.Map<LookupViewModel>(entity);
-            return Response<LookupViewModel>.SuccessResponse(resp, Messages.SavedSuccessfully);
+            var resp = _mapper.Map<DocumentTypeViewModel>(entity);
+            return Response<DocumentTypeViewModel>.SuccessResponse(resp, Messages.SavedSuccessfully);
         }
         catch (Exception ex)
         {
-            return Response<LookupViewModel>.FailureResponse(Errors.Exception(ex));
+            return Response<DocumentTypeViewModel>.FailureResponse(Errors.Exception(ex));
         }
     }
 }

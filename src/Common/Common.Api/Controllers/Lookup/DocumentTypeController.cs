@@ -15,25 +15,25 @@ public class DocumentTypeController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<Response<List<LookupViewModel>>>> Get()
+    public async Task<ActionResult<Response<List<DocumentTypeViewModel>>>> Get()
     {
         return await _sender.Send(new GetDocumentTypesQuery());
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<Response<List<LookupViewModel>>>> GetByid(Guid id)
+    public async Task<ActionResult<Response<List<DocumentTypeViewModel>>>> GetByid(Guid id)
     {
         return await _sender.Send(new GetDocumentTypesByIdQuery(id));
     }
 
     [HttpPost]
-    public async Task<ActionResult<Response<LookupViewModel>>> save([FromBody] CreateDocumentTypeCommand request)
+    public async Task<ActionResult<Response<DocumentTypeViewModel>>> save([FromBody] CreateDocumentTypeCommand request)
     {
         return await _sender.Send(request);
     }
 
     [HttpPut]
-    public async Task<ActionResult<Response<LookupViewModel>>> Update([FromBody] UpdateDocumntTypeCommand request)
+    public async Task<ActionResult<Response<DocumentTypeViewModel>>> Update([FromBody] UpdateDocumentTypeCommand request)
     {
         return await _sender.Send(request);
     }
