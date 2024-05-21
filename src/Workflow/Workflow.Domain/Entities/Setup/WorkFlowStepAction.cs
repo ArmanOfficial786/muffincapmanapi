@@ -14,15 +14,13 @@ public class WorkFlowStepAction : AuditableEntity
         bool hasRemarks,
         bool hasdocument,
         WorkFlowStep nextStep,
-        ActionType actionType,
-        User? entryBy)
+        ActionType actionType)
     {
         Name = name;
         HasRemarks = hasRemarks;
         HasDocument = hasdocument;
         NextStep = nextStep;
         ActionType = actionType;
-        base.SetEntry(entryBy);
     }
 #pragma warning disable CS8618
     private WorkFlowStepAction() { }

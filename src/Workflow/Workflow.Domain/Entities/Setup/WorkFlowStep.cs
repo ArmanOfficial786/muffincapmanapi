@@ -13,12 +13,11 @@ public class WorkFlowStep : AuditableEntity
     public IReadOnlyCollection<StepRole> Roles => _roles.AsReadOnly();
 
 
-    public WorkFlowStep(int order, string name, bool terminal, User? entryBy)
+    public WorkFlowStep(int order, string name, bool terminal)
     { 
         Order = order;
         Name = name;
         Terminal = terminal; 
-        base.SetEntry(entryBy);
     }
 #pragma warning disable CS8618
     private WorkFlowStep() { }

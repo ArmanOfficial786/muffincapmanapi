@@ -6,10 +6,9 @@ public class WorkFlowSetup : AuditableEntity
     private readonly List<WorkFlowStep> _steps = new();
     public IReadOnlyCollection<WorkFlowStep> Steps => _steps.AsReadOnly();
 
-    public WorkFlowSetup( Module module, User? entryBy)
+    public WorkFlowSetup( Module module)
     { 
-        Module = module; 
-        base.SetEntry(entryBy);
+        Module = module;  
     }
 
 #pragma warning disable CS8618

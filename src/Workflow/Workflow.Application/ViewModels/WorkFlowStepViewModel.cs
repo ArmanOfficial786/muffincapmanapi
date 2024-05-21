@@ -4,9 +4,9 @@ public class WorkFlowStepViewModel
     public int Order { get; private set; }
     public string Name { get; private set; }
     public bool Terminal { get; private set; }
-    public List<WorkFlowStepActionViewModel> Actions = new List<WorkFlowStepActionViewModel>();
-    public List<StepUserViewModel> Users = new List<StepUserViewModel>();
-    public List<StepRoleViewModel> Roles = new List<StepRoleViewModel>();
+    public List<WorkFlowStepActionViewModel> Actions { get; set; } = new List<WorkFlowStepActionViewModel>();
+    public List<StepUserViewModel> Users { get; set; } = new List<StepUserViewModel>();
+    public List<StepRoleViewModel> Roles { get; set; } = new List<StepRoleViewModel>();
 
     public WorkFlowStepViewModel(int order, string name, bool terminal)
     {
@@ -18,7 +18,9 @@ public class WorkFlowStepViewModel
     {
         public Mapping()
         {
-            CreateMap<WorkFlowStep, WorkFlowStepViewModel>();
+            CreateMap<WorkFlowStep, WorkFlowStepViewModel>()
+                .ForMember(x => x.Roles, options => options.MapFrom(prop => prop.Roles.Where(x => x.ToDate == null)))
+                .ForMember(x => x.Users, options => options.MapFrom(prop => prop.Users.Where(x => x.ToDate == null)));
         }
     }
 }

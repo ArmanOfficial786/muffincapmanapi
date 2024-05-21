@@ -1,7 +1,7 @@
 ﻿namespace Workflow.Api.Controllers.Setup;
 [ApiController]
 [Route("workflow/[controller]")]
-[Authorize]
+//[Authorize]
 public class StepRoleCommand
 {
     private readonly ISender _sender;

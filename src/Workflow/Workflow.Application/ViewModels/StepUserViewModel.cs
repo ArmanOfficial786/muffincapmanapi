@@ -2,11 +2,12 @@
 public class StepUserViewModel
 {
     public Guid Id { get; set; }
-    public User User { get; private set; }
-    public StepUserViewModel(Guid id, User user)
+
+    public string UserFullName { get; set; }
+    public StepUserViewModel(Guid id, string userFullName)
     {
         Id = id;
-        User = user;
+        UserFullName = userFullName;
     }
 
     public class Mapping : Profile
@@ -16,4 +17,6 @@ public class StepUserViewModel
             CreateMap<StepUser, StepUserViewModel>();
         }
     }
+#pragma warning disable CS8618
+    public StepUserViewModel() { }
 }

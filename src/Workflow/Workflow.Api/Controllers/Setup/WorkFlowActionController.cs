@@ -2,7 +2,7 @@
 
 [ApiController]
 [Route("workflow/[controller]")]
-[Authorize]
+//[Authorize]
 public class WorkFlowActionController
 {
     private readonly ISender _sender;

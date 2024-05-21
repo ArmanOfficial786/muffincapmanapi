@@ -2,12 +2,12 @@
 public class StepRoleViewModel
 {
     public Guid Id { get; set; }
-    public Role Role { get; private set; }
+    public string RoleName { get; set; }
 
-    public StepRoleViewModel(Guid id, Role role)
+    public StepRoleViewModel(Guid id, string roleName)
     {
         Id = id;
-        Role = role;
+        RoleName = roleName;
     }
     public class Mapping : Profile
     {
@@ -16,4 +16,6 @@ public class StepRoleViewModel
             CreateMap<StepRole, StepRoleViewModel>();
         }
     }
+#pragma warning disable CS8618
+    private StepRoleViewModel() { }
 }

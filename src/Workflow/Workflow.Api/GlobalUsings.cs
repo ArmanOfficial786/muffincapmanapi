@@ -7,5 +7,7 @@ global using Workflow.Application.Commands.WorkFlowSetupCommands.CreateWorkflowS
 global using Workflow.Application.Commands.WorkFlowStepCommands.CreateWorkFlowStep;
 global using Workflow.Application.Commands.WorkFlowStepActionCommands.CreateWorkFlowStepAction;
 global using Workflow.Application.Commands.StepRoleCommands.CreateStepRole;
+global using Workflow.Application.Commands.StepUserCommands.CreateStepUser;
+
 
 
