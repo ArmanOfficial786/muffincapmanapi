@@ -6493,6 +6493,14 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
+                    b.Property<bool>("HasIssuedBy")
+                        .HasColumnType("bit")
+                        .HasColumnName("has_issued_by");
+
+                    b.Property<bool>("HasIssuedDate")
+                        .HasColumnType("bit")
+                        .HasColumnName("has_issued_date");
+
                     b.Property<string>("NameAlt")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)")
@@ -6502,6 +6510,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)")
                         .HasColumnName("name_eng");
+
+                    b.Property<bool>("Required")
+                        .HasColumnType("bit")
+                        .HasColumnName("required");
 
                     b.Property<int>("Status")
                         .HasColumnType("int")
@@ -7559,7 +7571,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_person_contacts_countries_country_id");
 
                     b.HasOne("Onboarding.Domain.Entities.PersonEntities.DirtyPerson", null)
-                        .WithMany("ContactInfos")
+                        .WithMany("Contacts")
                         .HasForeignKey("PersonId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -8434,7 +8446,7 @@ namespace Shared.Infrastructure.Migrations
                 {
                     b.Navigation("Addresses");
 
-                    b.Navigation("ContactInfos");
+                    b.Navigation("Contacts");
 
                     b.Navigation("Documents");
 

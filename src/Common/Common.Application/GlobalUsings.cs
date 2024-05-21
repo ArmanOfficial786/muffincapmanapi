@@ -8,6 +8,5 @@ global using Shared.Domain.Constants;
 global using Shared.Domain.DTOs;
 global using Shared.Domain.Entities.CommonEntities;
 global using Shared.Domain.Entities.LookupEntities;
-
-
+global using Shared.Application.ViewModel.CommonViewModels; 
 
