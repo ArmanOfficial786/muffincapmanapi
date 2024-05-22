@@ -3,7 +3,7 @@ public class CreatePersonAddressCommandValidator : AbstractValidator<CreatePerso
 {
     public CreatePersonAddressCommandValidator()
     {
-        RuleFor(x => x.SubmissionNo).NotEmpty();
+        RuleFor(x => x.SubmissionNo).NotNull();
     }
 }
 
