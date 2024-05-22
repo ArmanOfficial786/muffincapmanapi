@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using MutualFund.Application.Commands.SchemeCommands.DeleteScheme;
-using MutualFund.Application.ViewModals.SchemeViewModels;
 
 namespace MutualFund.Api.Controllers.Scheme;
 
@@ -12,12 +11,12 @@ public class SchemeController : ControllerBase
 
     private readonly ISender _sender;
 
-  public SchemeController(ISender sender)
+    public SchemeController(ISender sender)
     {
         _sender = sender;
     }
 
-     [HttpGet]
+    [HttpGet]
     public async Task<ActionResult<Response<List<SchemeViewModal>>>> GetScheme()
     {
         return await _sender.Send(new GetAllSchemeQuery());
@@ -30,7 +29,7 @@ public class SchemeController : ControllerBase
     }
     [HttpPost]
     public async Task<ActionResult<Response<SchemeViewModal>>> savescheme(CreateSchemeCommand request)
-    
+
     {
         return await _sender.Send(request);
     }
