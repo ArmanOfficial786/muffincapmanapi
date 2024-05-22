@@ -2,6 +2,7 @@
 public class WorkFlowSetupViewModel
 {
     public Guid Id { get; set; }
+    public Guid ModuleId { get; set; }
 
     public List<WorkFlowStepViewModel> Steps { get; set; } = new List<WorkFlowStepViewModel>();
 

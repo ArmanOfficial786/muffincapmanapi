@@ -8,6 +8,13 @@ global using Workflow.Application.Commands.WorkFlowStepCommands.CreateWorkFlowSt
 global using Workflow.Application.Commands.WorkFlowStepActionCommands.CreateWorkFlowStepAction;
 global using Workflow.Application.Commands.StepRoleCommands.CreateStepRole;
 global using Workflow.Application.Commands.StepUserCommands.CreateStepUser;
-
-
-
+global using Workflow.Application.Queries.SetUp.GetWorkflowSetup.GetAllSetup;
+global using Workflow.Application.Queries.SetUp.GetWorkflowSetup.GetSetUpByModuleId;
+global using Workflow.Application.Commands.StepRoleCommands.UpdateStepRole;
+global using Workflow.Application.Commands.WorkFlowSetupCommands.DeleteWorkFlowSetup;
+global using Workflow.Application.Queries.SetUp.GetWorkflowSetup.GetSetUpBySetupId;
+global using Workflow.Application.Commands.StepRoleCommands.DeleteStepRole;
+global using Workflow.Application.Queries.SetUp.GetSteps.GetStepById;
+global using Workflow.Application.Commands.WorkFlowStepActionCommands.DeleteStepAction;
+global using Workflow.Application.Commands.StepUserCommands.DeleteStepUser;
+global using Workflow.Application.Commands.WorkFlowStepCommands.DeleteWorkflowStep;

@@ -25,6 +25,14 @@ public class CreateStepRoleCommandHandler : IRequestHandler<CreateStepRoleComman
             {
                 return Response<WorkFlowStepViewModel>.FailureResponse(Errors.NotFound);
             }
+            var roles = step.Roles;
+            foreach (var r in roles)
+            {
+                if (r.Role == role)
+                {
+                    return Response<WorkFlowStepViewModel>.FailureResponse(Errors.Custom("Given step is already assigned to this Role!!"));
+                } 
+            }
             StepRole? entity = new(role);
             step.AddRole(entity);
             await _unitOfWork.SaveChangesAsync();

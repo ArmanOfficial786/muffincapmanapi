@@ -1,4 +1,6 @@
-﻿namespace Workflow.Application.Commands.StepUserCommands.CreateStepUser;
+﻿using Security.Domain.Entities;
+
+namespace Workflow.Application.Commands.StepUserCommands.CreateStepUser;
 public class CreateStepUserCommandHandler : IRequestHandler<CreateStepUserCommand, Response<WorkFlowStepViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -22,6 +24,14 @@ public class CreateStepUserCommandHandler : IRequestHandler<CreateStepUserComman
             if (user == null || step == null)
             {
                 return Response<WorkFlowStepViewModel>.FailureResponse(Errors.NotFound);
+            }
+            var users = step.Users;
+            foreach (var r in users)
+            {
+                if (r.User == user)
+                {
+                    return Response<WorkFlowStepViewModel>.FailureResponse(Errors.Custom("Given step is already assigned to this User!!"));
+                }
             }
             StepUser? entity = new(user);
             step.AddUser(entity);

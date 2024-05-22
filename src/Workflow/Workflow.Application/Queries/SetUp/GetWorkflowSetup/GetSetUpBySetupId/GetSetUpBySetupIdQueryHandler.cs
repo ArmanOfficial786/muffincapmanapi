@@ -14,14 +14,13 @@ internal class GetSetUpBySetupIdQueryHandler : IRequestHandler<GetSetUpBySetupId
         {
             var moduleRepo = _unitOfWork.Repository<Module>();
             var setupRepo = _unitOfWork.Repository<WorkFlowSetup>();
-            var setup = setupRepo.GetAll(x => x.Id == request.setUpId);
-            if (setup != null)
+            var setup = await setupRepo.GetSingleOrDefaultAsync<WorkFlowSetupViewModel>(x => x.Id == request.setUpId);
+            if (setup == null)
             {
                 return Response<WorkFlowSetupViewModel>.FailureResponse(Errors.NotFound);
             }
             var setupVm = _mapper.Map<WorkFlowSetupViewModel>(setup);
-            await Task.Delay(0);
-            return Response<WorkFlowSetupViewModel>.SuccessResponse(setupVm);
+            return Response<WorkFlowSetupViewModel>.SuccessResponse(setup);
         }
         catch (Exception ex)
         {

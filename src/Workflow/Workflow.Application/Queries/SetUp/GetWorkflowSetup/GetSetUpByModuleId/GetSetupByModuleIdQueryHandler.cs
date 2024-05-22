@@ -19,14 +19,12 @@ public class GetSetupByModuleIdQueryHandler : IRequestHandler<GetSetupByModuleId
             {
                 return Response<WorkFlowSetupViewModel>.FailureResponse(Errors.NotFound);
             }
-            var setup = setupRepo.GetAll(x => x.Module == module, null, x=>x.Steps);
+            var setup = await setupRepo.GetSingleOrDefaultAsync<WorkFlowSetupViewModel>(x => x.Module == module, true, cancellationToken);
             if (setup == null)
             {
                 return Response<WorkFlowSetupViewModel>.FailureResponse(Errors.NotFound);
             }
-            var setupVm = _mapper.Map<WorkFlowSetupViewModel>(setup);
-            await Task.Delay(0);
-            return Response<WorkFlowSetupViewModel>.SuccessResponse(setupVm);
+            return Response<WorkFlowSetupViewModel>.SuccessResponse(setup);
         }
         catch (Exception ex)
         {

@@ -10,6 +10,10 @@ public class WorkFlowSetup : AuditableEntity
     { 
         Module = module;  
     }
+    public void UpdateSetUp(Module module)
+    {
+        Module = module;
+    }
 
 #pragma warning disable CS8618
     private WorkFlowSetup() { }

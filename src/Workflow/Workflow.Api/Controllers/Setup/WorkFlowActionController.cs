@@ -2,7 +2,7 @@
 
 [ApiController]
 [Route("workflow/[controller]")]
-//[Authorize]
+[Authorize]
 public class WorkFlowActionController
 {
     private readonly ISender _sender;
@@ -11,9 +11,14 @@ public class WorkFlowActionController
         _sender = sender;
     }
     [HttpPost]
-    public async Task<ActionResult<Response<WorkFlowStepViewModel>>> saveRole(CreateWorkFlowStepActionCommand request)
+    public async Task<ActionResult<Response<WorkFlowStepViewModel>>> SaveStepAction(CreateWorkFlowStepActionCommand request)
     {
         return await _sender.Send(request);
+    }
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<Response<string>>> DeleteStepAction(Guid id)
+    {
+        return await _sender.Send(new DeleteStepActionCommand(id));
     }
 }
 

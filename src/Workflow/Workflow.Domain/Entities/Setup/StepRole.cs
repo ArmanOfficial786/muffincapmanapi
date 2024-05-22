@@ -7,6 +7,10 @@ public class StepRole : AuditableEntity
     {
         Role = role; 
     }
+    public void UpdateRole(Role role)
+    {
+        Role = role;
+    }
 #pragma warning disable CS8618
 
     private StepRole() { }

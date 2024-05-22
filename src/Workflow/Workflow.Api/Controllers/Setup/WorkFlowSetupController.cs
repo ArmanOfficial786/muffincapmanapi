@@ -1,8 +1,4 @@
-﻿using Workflow.Application.Queries.SetUp.GetWorkflowSetup.GetAllSetup;
-using Workflow.Application.Queries.SetUp.GetWorkflowSetup.GetSetUpByModuleId;
-using Workflow.Application.Queries.SetUp.GetWorkflowSetup.GetSetUpBySetupId;
-
-namespace Workflow.Api.Controllers.Setup;
+﻿namespace Workflow.Api.Controllers.Setup;
 [ApiController]
 [Route("workflow/[controller]")]
 [Authorize]
@@ -29,9 +25,15 @@ public class WorkFlowSetupController
         return await _sender.Send(new GetSetupByModuleIdQuery(moduleId));
     }
     [HttpGet("setup/{setUpId}")]
-    public async Task<ActionResult<Response<List<WorkFlowSetupViewModel>>>> GetSetUpById(Guid setUpId)
+    public async Task<ActionResult<Response<WorkFlowSetupViewModel>>> GetSetUpById(Guid setUpId)
     {
-        return await _sender.Send(new GetAllWorkflowSetupQuery());
+        return await _sender.Send(new GetSetUpBySetupIdQuery(setUpId));
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<Response<string>>> DeleteSetup(Guid id)
+    {
+        return await _sender.Send(new DeleteWorkFlowSetupCommand(id));
     }
 
 }
