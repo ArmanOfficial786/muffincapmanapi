@@ -5,8 +5,9 @@
 
 trigger :
   branches:
-    - dev
-    - main
+    include:
+      - dev
+      - main
 
 pool:
   vmImage: 'windows-latest'
