@@ -1,9 +1,7 @@
-﻿using FluentValidation;
-
-namespace MutualFund.Application.Commands.SchemeChargeCommand.UpdateSchemeCharge;
-public class UpdateSchemeChargeCommandValidator : AbstractValidator<UpdateSchemeChargeCommand>
+﻿namespace MutualFund.Application.Commands.SchemeChargeCommand.UpdateSchemeCharge;
+public class UpdateSchemeParameterCommandValidator : AbstractValidator<UpdateSchemeChargeCommand>
 {
-    public UpdateSchemeChargeCommandValidator()
+    public UpdateSchemeParameterCommandValidator()
     {
         RuleFor(x => x.Id).NotEmpty();
         RuleFor(x => x.ChargeType).NotEmpty();
@@ -13,4 +11,4 @@ public class UpdateSchemeChargeCommandValidator : AbstractValidator<UpdateScheme
         RuleFor(x => x.RangeTo).NotEmpty().GreaterThanOrEqualTo(0);
     }
 }
- 
+

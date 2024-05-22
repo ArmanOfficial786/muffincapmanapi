@@ -70,6 +70,11 @@ public class Scheme : AuditableEntity
     {
         _schemeCharges.Add(schemeCharge);
     }
+
+    public void AddSchemParameter(SchemeParameter schemeparameter)
+    {
+        _schemeParameters.Add(schemeparameter);
+    }
 }
 
 

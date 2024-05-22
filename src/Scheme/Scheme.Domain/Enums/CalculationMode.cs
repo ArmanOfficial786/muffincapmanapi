@@ -1,7 +1,4 @@
-﻿
-
-
-namespace MutualFund.Domain.Enums;
+﻿namespace MutualFund.Domain.Enums;
 public enum CalculationMode
 {
     [Description("Percentage")]

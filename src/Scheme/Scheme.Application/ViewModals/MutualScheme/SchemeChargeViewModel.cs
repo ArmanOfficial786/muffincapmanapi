@@ -1,16 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using MutualFund.Domain.Enums;
-using Security.Domain.Entities;
-
-namespace MutualFund.Application.ViewModals.Scheme;
+﻿namespace MutualFund.Application.ViewModals.MutualScheme;
 public class SchemeChargeViewModel
 {
-    public SchemeChargeType ChargeType { get; private set; }
 
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public SchemeChargeType ChargeType { get; private set; }
+    //public string ChargeTypeName => ChargeType.ToString();
+
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public CalculationMode CalculationMode { get; private set; }
     public decimal Rate { get; private set; }
     public decimal RangeFrom { get; private set; }

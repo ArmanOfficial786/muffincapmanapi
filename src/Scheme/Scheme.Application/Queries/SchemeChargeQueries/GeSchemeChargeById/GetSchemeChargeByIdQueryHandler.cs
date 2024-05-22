@@ -18,7 +18,7 @@ public class GetSchemeChargeByIdQueryHandler : IRequestHandler<GetSchemeChargeBy
         {
             var repo = _unitOfWork.Repository<SchemeCharge>();
             SchemeChargeViewModel? scheme = await repo
-                .GetSingleOrDefaultAsync<SchemeChargeViewModel>(x => x.Id == request.Id && x.ToDate == null, true, cancellationToken);
+            .GetSingleOrDefaultAsync<SchemeChargeViewModel>(x => x.Id == request.Id && x.ToDate == null, true, cancellationToken);
             if (scheme == null)
             {
                 return Response<SchemeChargeViewModel>.FailureResponse(Errors.NotFound);

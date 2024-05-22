@@ -1,11 +1,8 @@
-﻿
-using FluentValidation;
+﻿namespace MutualFund.Application.Commands.SchemeChargeCommand.CreateSchemeCharge;
 
-namespace MutualFund.Application.Commands.SchemeChargeCommand.CreateSchemeCharge;
-
-public class CreateSchemeChargeCommandValidator : AbstractValidator<CreateSchemeChargeCommand>
+public class CreateSchemeParameterCommandValidator : AbstractValidator<CreateSchemeChargeCommand>
 {
-    public CreateSchemeChargeCommandValidator()
+    public CreateSchemeParameterCommandValidator()
     {
         RuleFor(x => x.ChargeType).NotEmpty();
         RuleFor(x => x.CalculationMode).NotEmpty();

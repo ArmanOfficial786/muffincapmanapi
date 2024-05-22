@@ -22,4 +22,10 @@ public class Nav : AuditableEntity
 #pragma warning disable CS8618
 
     private Nav() { }
+
+    //public void AddSchemeCharge(SchemeCharge schemeCharge)
+    //{
+    //    _schemeCharges.Add(schemeCharge);
+    //}
+
 }

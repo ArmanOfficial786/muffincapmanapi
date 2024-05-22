@@ -1,20 +1,29 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using MutualFund.Domain.Enums;
+﻿namespace MutualFund.Application.Commands.SchemeChargeCommand.CreateSchemeCharge;
+public record CreateSchemeChargeCommand : IRequest<Response<SchemeChargeViewModel>>
+{
+    public Guid SchemeId { get; set; }
 
-namespace MutualFund.Application.Commands.SchemeChargeCommand.CreateSchemeCharge;
- 
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public SchemeChargeType ChargeType { get; set; }
 
-public record CreateSchemeChargeCommand(
-    Guid schemeId,
-    SchemeChargeType ChargeType,
-    CalculationMode CalculationMode,
-    decimal Rate,
-    decimal RangeFrom,
-    decimal RangeTo
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public CalculationMode CalculationMode { get; set; }
+    public decimal Rate { get; set; }
+    public decimal RangeFrom { get; set; }
+    public decimal RangeTo { get; set; }
 
-) : IRequest<Response<SchemeChargeViewModel>>;
+
+
+    public CreateSchemeChargeCommand(Guid schemeId, SchemeChargeType ChargeType, CalculationMode calculationMode, decimal rate, decimal rangeFrom, decimal rangeTo)
+    {
+        SchemeId = schemeId;
+        this.ChargeType = ChargeType;
+        this.CalculationMode = calculationMode;
+        Rate = rate;
+        RangeFrom = rangeFrom;
+        RangeTo = rangeTo;
+
+    }
+
+}
 

@@ -4,14 +4,13 @@ using MutualFund.Application.Commands.SchemeChargeCommand.DeleteSchemeCharge;
 using MutualFund.Application.Commands.SchemeChargeCommand.UpdateSchemeCharge;
 using MutualFund.Application.Queries.SchemeChargeCommand.GetAllSchemeCharge;
 using MutualFund.Application.Queries.SchemeChargeQueries.GeSchemeChargeById;
-using MutualFund.Application.Queries.SchemeQueries.GetAllScheme;
-using MutualFund.Application.ViewModals.Scheme;
+using MutualFund.Application.ViewModals.MutualScheme;
 
 namespace MutualFund.Api.Controllers.Scheme;
 
 [ApiController]
 [Route("MutualFund/[controller]")]
-//[Authorize]
+[Authorize]
 public class SchemeChargeController : ControllerBase
 {
     private readonly ISender _sender;
@@ -20,26 +19,26 @@ public class SchemeChargeController : ControllerBase
     {
         _sender = sender;
     }
+
+
     [HttpPost]
-    public async Task<ActionResult<Response<SchemeChargeViewModel>>> SaveSchemeCharge(CreateSchemeChargeCommand request)
+    public async Task<Response<SchemeChargeViewModel>> SaveSchemeCharge([FromBody] CreateSchemeChargeCommand request)
     {
-        Response<SchemeChargeViewModel> response = await _sender.Send(request);
-        return response.Success ? Created("", response) : response;
+        return await _sender.Send(request);
     }
 
     [HttpGet]
-    
     public async Task<ActionResult<Response<List<SchemeChargeViewModel>>>> GetSchemecharge()
     {
         return await _sender.Send(new GetAllSchemeChargeQuery());
     }
+
     [HttpGet("{Id}")]
     public async Task<ActionResult<Response<SchemeChargeViewModel>>> GetSchemeCharge(Guid Id)
     {
         GetSchemeChargeByIdQuery query = new(Id);
         return await _sender.Send(query);
     }
-
 
     [HttpPut]
     public async Task<ActionResult<Response<SchemeChargeViewModel>>> Updateschemecharge(UpdateSchemeChargeCommand request)
