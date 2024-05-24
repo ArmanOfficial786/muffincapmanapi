@@ -16,4 +16,8 @@
     <ProjectReference Include="..\Scheme.Application\MutualFund.Application.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Controllers\NewFolder\" />
+  </ItemGroup>
+
 </Project>

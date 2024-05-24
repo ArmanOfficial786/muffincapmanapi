@@ -10,3 +10,4 @@ global using Shared.Domain.Entities.LookupEntities;
 global using Shared.Domain.Enums;
 global using Shared.Application.ViewModel.CommonViewModels;
 
+

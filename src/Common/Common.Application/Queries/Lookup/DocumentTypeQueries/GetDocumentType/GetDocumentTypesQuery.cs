@@ -1,5 +1,3 @@
-﻿using Shared.Application.ViewModel.CommonViewModels;
+﻿namespace Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentType;
 
-namespace Common.Application.Queries.Lookup.DocumentTypeQueries.GetDocumentType;
-
-public record GetDocumentTypesQuery : IRequest<Response<List<LookupViewModel>>>;
+public record GetDocumentTypesQuery : IRequest<Response<List<DocumentTypeViewModel>>>;

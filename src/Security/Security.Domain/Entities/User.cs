@@ -86,6 +86,11 @@ public class User : IdentityUser<Guid>
         _userModulePermissions.Add(new UserModulePermission(this, modulePermission));
     }
 
+    public void RemoveModulePermission(Guid modulePermissionId)
+    {
+        _userModulePermissions.Remove(_userModulePermissions.Single(x => x.ModulePermissionId == modulePermissionId));
+    }
+
     public void Update(
         string userName,
         string firstName,

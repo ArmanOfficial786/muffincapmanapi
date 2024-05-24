@@ -25,20 +25,25 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
     {
         try
         {
+            var loggedInUserId = _currentUserService.UserInfo?.Id ?? throw new UnauthorizedAccessException();
+            int companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
+            Guid branchId = _currentUserService.BranchId ?? throw new UnauthorizedAccessException();
+            if (request.Roles == null || request.Roles.Count < 1)
+            {
+                return Response<UserViewModel>.FailureResponse(Errors.RoleIsRequired);
+            }
             var userRepo = _unitOfWork.Repository<User>();
             var companyRepo = _unitOfWork.Repository<Company>();
             var branchRepo = _unitOfWork.Repository<Branch>();
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
             var userStatusRepo = _unitOfWork.Repository<UserStatus>();
+            var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
 
-            var loggedInUserId = _currentUserService.UserInfo?.Id ?? throw new UnauthorizedAccessException();
-            var entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedInUserId, false, cancellationToken)
+            User entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedInUserId, false, cancellationToken)
                                 ?? throw new UnauthorizedAccessException();
-            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
 
-            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
-
-            var branch = (await branchRepo.GetSingleOrDefaultAsync(x => x.Id == request.Branch, false, cancellationToken));
+            Company company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
+            Branch? branch = (await branchRepo.GetSingleOrDefaultAsync(x => x.Id == branchId, false, cancellationToken));
             if (branch == null)
             {
                 return Response<UserViewModel>.FailureResponse(Errors.BranchIsRequired);
@@ -46,19 +51,16 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
 
             User user = new(company, request.UserName, request.FirstName, request.MiddleName, request.LastName, request.Email, request.Contact, entryBy);
             user.AddToBranch(branch);
-            if (request.Roles == null || request.Roles.Count < 1)
-            {
-                return Response<UserViewModel>.FailureResponse(Errors.RoleIsRequired);
-            }
-            var branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
+            
+            List<BranchRole> branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
             if (branchRoles == null || branchRoles.Count < 1)
             {
                 return Response<UserViewModel>.FailureResponse(Errors.RoleIsRequired);
             }
-            foreach (var branchRole in branchRoles)
-            {
-                user.AddRole(branchRole.Role);
-            }
+            branchRoles.ForEach(x => user.AddRole(x.Role));
+
+            List<ModulePermission> permissionsToAdd = await modulePermissionRepo.GetListAsync(x => request.ModulePermissions.Contains(x.Id), null, false, cancellationToken);
+            permissionsToAdd.ForEach(x => user.AddModulePermission(x));
 
             var result = await _userManager.CreateAsync(user);
             if (!result.Succeeded)

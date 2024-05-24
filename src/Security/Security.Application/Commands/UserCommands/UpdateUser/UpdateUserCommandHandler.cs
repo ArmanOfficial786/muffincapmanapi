@@ -20,32 +20,42 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
     {
         try
         {
+            var loggedInUser = _currentUserService.UserInfo ?? throw new UnauthorizedAccessException();
             var userRepo = _unitOfWork.Repository<User>();
             var companyRepo = _unitOfWork.Repository<Company>();
             var branchRepo = _unitOfWork.Repository<Branch>();
             var branchUserRepo = _unitOfWork.Repository<BranchUser>();
             var userRoleRepo = _unitOfWork.Repository<UserRole>();
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
+            var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
+            
+            User entryBy = await userRepo
+                .GetSingleOrDefaultAsync(x => x.Id == loggedInUser.Id, false, cancellationToken)
+                ?? throw new UnauthorizedAccessException();
 
-            var loggedInUser = _currentUserService.UserInfo ?? throw new UnauthorizedAccessException();
-            var entryBy = await userRepo.GetSingleOrDefaultAsync(x => x.Id == loggedInUser.Id, false, cancellationToken)
-                            ?? throw new UnauthorizedAccessException();
-
-            var user = userRepo.GetAll(x => x.Id == request.Id, null, x => x.BranchUsers, x => x.UserRoles).Single();
+            User? user = userRepo
+                .GetAll(x => x.Id == request.Id, null, x => x.BranchUsers, x => x.UserRoles, x => x.UserModulePermissions)
+                .Single();
             if (user == null)
             {
                 return Response<UserViewModel>.FailureResponse(Errors.NotFound);
             }
 
-            var bbbb = branchUserRepo.GetAll(x => x.User.Id == request.Id && x.ToDate == null, null, x => x.Branch).Single();
-            if (bbbb.Branch.Id != request.Branch)
-            {
-                Branch branch = branchRepo.GetById(request.Branch)!;
-                user.AddToBranch(branch);
-            }
+            var bbbb = branchUserRepo
+                .GetAll(x => x.User.Id == request.Id && x.ToDate == null, null, x => x.Branch)
+                .Single();
+            //if (bbbb.Branch.Id != request.Branch)
+            //{
+            //    Branch branch = branchRepo.GetById(request.Branch)!;
+            //    user.AddToBranch(branch);
+            //}
 
-            List<UserRole> existingRoles = userRoleRepo.GetAll(x => user.UserRoles.Select(x => x.Id).Contains(x.Id) && x.ToDate == null, null, x => x.Role).ToList();
-            List<BranchRole> branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
+            List<UserRole> existingRoles = userRoleRepo
+                .GetAll(x => user.UserRoles.Select(x => x.Id).Contains(x.Id) && x.ToDate == null, null, x => x.Role)
+                .ToList();
+            List<BranchRole> branchRoles = branchRoleRepo
+                .GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role)
+                .ToList();
 
             List<Guid> existingRoleIds = existingRoles.Select(x => x.Role.Id).ToList();
             List<Guid> newRoleIds = branchRoles.Select(x => x.Role.Id).ToList();
@@ -59,6 +69,22 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
             foreach (Guid id in rolesToAdd)
             {
                 user.AddRole(branchRoles.Single(x => x.Role.Id == id).Role);
+            }
+
+            List<ModulePermission> modulePermissions = await modulePermissionRepo
+                .GetListAsync(x => request.ModulePermissions.Contains(x.Id), null, false, cancellationToken);
+            List<Guid> existingModulePermissionIds = user.UserModulePermissions.Select(x => x.ModulePermissionId).ToList();
+            List<Guid> newModulePermissionIds = modulePermissions.Select(x => x.Id).ToList();
+            List<Guid> modulePermissionsToAdd = newModulePermissionIds.Except(existingModulePermissionIds).ToList();
+            List<Guid> modulePermissionsToRemove = existingModulePermissionIds.Except(newModulePermissionIds).ToList();
+
+            foreach (Guid id in modulePermissionsToRemove)
+            {
+                user.RemoveModulePermission(id);
+            }
+            foreach (Guid id in modulePermissionsToAdd)
+            {
+                user.AddModulePermission(modulePermissions.Single(x => x.Id == id));
             }
 
             user.Update(request.UserName, request.FirstName, request.MiddleName, request.LastName, request.Email, request.Contact, entryBy);

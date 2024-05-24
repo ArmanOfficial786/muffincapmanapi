@@ -1,3 +1,5 @@
 ﻿
+using MutualFund.Application.ViewModals.SchemeViewModels;
+
 namespace MutualFund.Application.Queries.SchemeQueries.GetSchemeById;
-public record GetSchemeByIdQuery(int Id) : IRequest<Response<SchemeViewModal>>;
+public record GetSchemeByIdQuery(Guid Id) : IRequest<Response<SchemeViewModal>>;

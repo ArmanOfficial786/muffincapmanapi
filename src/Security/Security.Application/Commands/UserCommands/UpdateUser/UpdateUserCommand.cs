@@ -8,5 +8,5 @@ public record UpdateUserCommand(
     string Contact,
     string Email,
     List<Guid> Roles,
-    Guid Branch
+    List<Guid> ModulePermissions
 ) : IRequest<Response<UserViewModel>>;
