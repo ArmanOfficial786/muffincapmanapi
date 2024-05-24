@@ -3,6 +3,7 @@ global using System.Threading.Tasks;
 global using AutoMapper;
 global using FluentValidation;
 global using MediatR;
+global using MutualFund.Application.ViewModals.MutualNav;
 global using MutualFund.Application.ViewModals.MutualScheme;
 global using MutualFund.Application.ViewModals.Scheme;
 global using MutualFund.Domain.Entities.SchemeEntities;

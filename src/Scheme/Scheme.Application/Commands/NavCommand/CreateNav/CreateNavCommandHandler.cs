@@ -1,5 +1,4 @@
-﻿using MutualFund.Application.ViewModals.MutualNav;
-using MutualFund.Domain.Entities.NavEntities;
+﻿using MutualFund.Domain.Entities.NavEntities;
 using Shared.Domain.Constants;
 
 namespace MutualFund.Application.Commands.NavCommand.CreateNav;
@@ -7,12 +6,11 @@ public class CreateNavCommandHandler : IRequestHandler<CreateNavCommand, Respons
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    private readonly ICurrentUserService _currentUserService;
-    public CreateNavCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
+
+    public CreateNavCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
-        _currentUserService = currentUserService;
     }
     public async Task<Response<NavViewModel>> Handle(CreateNavCommand request, CancellationToken cancellationToken)
     {
@@ -27,9 +25,9 @@ public class CreateNavCommandHandler : IRequestHandler<CreateNavCommand, Respons
             var NavRepo = _unitOfWork.Repository<Nav>();
             Nav entity = new(request.NavValue, request.NavDate, request.RedemptionComplete, request.AllocationComplete);
             await NavRepo.InsertAsync(entity);
+            schemeReg.AddNav(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<NavViewModel>(entity);
-
             return Response<NavViewModel>.SuccessResponse(resp, Messages.SavedSuccessfully);
         }
         catch (Exception ex)

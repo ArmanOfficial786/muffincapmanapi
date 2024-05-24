@@ -1,10 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace MutualFund.Application.Commands.NavCommand.DeleteNav;
+public record DeleteNavCommand(Guid Id) : IRequest<Response<string>>;
 
-namespace MutualFund.Application.Commands.NavCommand.DeleteNav;
-internal class DeleteNavCommand
-{
-}

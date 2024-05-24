@@ -23,9 +23,15 @@ public class Nav : AuditableEntity
 
     private Nav() { }
 
-    //public void AddSchemeCharge(SchemeCharge schemeCharge)
-    //{
-    //    _schemeCharges.Add(schemeCharge);
-    //}
+    public void updateNav(decimal navValue,
+               DateOnly navDate,
+               bool redemptionComplete,
+               bool allocationComplete)
+    {
+        NavValue = navValue;
+        NavDate = navDate;
+        RedemptionComplete = redemptionComplete;
+        AllocationComplete = allocationComplete;
+    }
 
 }

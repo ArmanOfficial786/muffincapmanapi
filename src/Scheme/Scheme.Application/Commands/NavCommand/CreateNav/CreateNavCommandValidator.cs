@@ -1,10 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace MutualFund.Application.Commands.NavCommand.CreateNav;
-internal class CreateNavCommandValidator
+﻿namespace MutualFund.Application.Commands.NavCommand.CreateNav;
+public class CreateNavCommandValidator : AbstractValidator<CreateNavCommand>
 {
+    public CreateNavCommandValidator()
+    {
+        RuleFor(x => x.NavValue).NotEmpty();
+        RuleFor(x => x.NavDate).NotEmpty();
+        RuleFor(x => x.RedemptionComplete).NotEmpty();
+        RuleFor(x => x.AllocationComplete).NotEmpty();
+
+    }
 }

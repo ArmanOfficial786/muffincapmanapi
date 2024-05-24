@@ -1,6 +1,4 @@
-﻿using MutualFund.Application.ViewModals.MutualNav;
-
-namespace MutualFund.Application.Commands.NavCommand.CreateNav;
+﻿namespace MutualFund.Application.Commands.NavCommand.CreateNav;
 public record CreateNavCommand(
     Guid SchemeId,
     decimal NavValue,

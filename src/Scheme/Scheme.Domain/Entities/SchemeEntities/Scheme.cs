@@ -1,6 +1,5 @@
 ﻿using MutualFund.Domain.Entities.AgentEntities;
 using MutualFund.Domain.Entities.NavEntities;
-using Security.Domain.Entities;
 using Security.Domain.Entities.BaseEntities;
 
 namespace MutualFund.Domain.Entities.SchemeEntities;
@@ -74,6 +73,11 @@ public class Scheme : AuditableEntity
     public void AddSchemParameter(SchemeParameter schemeparameter)
     {
         _schemeParameters.Add(schemeparameter);
+    }
+
+    public void AddNav(Nav nav)
+    {
+        _schemeNAVs.Add(nav);
     }
 }
 
