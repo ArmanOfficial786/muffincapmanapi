@@ -1,14 +1,9 @@
-﻿using System.Text.Json.Serialization;
-using Security.Domain.Entities.BaseEntities;
+﻿using Security.Domain.Entities.BaseEntities;
 
 namespace MutualFund.Domain.Entities.SchemeEntities;
 public class SchemeCharge : AuditableEntity
 {
-
-    [JsonConverter(typeof(SchemeChargeType))]
     public SchemeChargeType ChargeType { get; private set; }
-
-    [JsonConverter(typeof(CalculationMode))]
     public CalculationMode CalculationMode { get; private set; }
     public decimal Rate { get; private set; }
     public decimal RangeFrom { get; private set; }

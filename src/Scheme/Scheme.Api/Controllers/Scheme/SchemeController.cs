@@ -1,9 +1,4 @@
-﻿
-
-
-using MutualFund.Application.ViewModals.Scheme;
-
-namespace MutualFund.Api.Controllers.Scheme;
+﻿namespace MutualFund.Api.Controllers.Scheme;
 
 public class SchemeController : ControllerBase
 {
@@ -20,10 +15,10 @@ public class SchemeController : ControllerBase
     }
 
     [HttpPost]
-    //public async Task<ActionResult<Response<SchemeViewModal>>> save([FromBody] CreateSchemeCommand request)
-    //{
-    //    return await _sender.Send(request);
-    //}
+    public IActionResult Post()
+    {
+        return Ok();
+    }
 
     [HttpPut]
     public IActionResult Update()
