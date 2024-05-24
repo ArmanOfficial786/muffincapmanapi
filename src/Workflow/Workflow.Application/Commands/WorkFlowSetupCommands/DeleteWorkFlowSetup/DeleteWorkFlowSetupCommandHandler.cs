@@ -1,7 +1,7 @@
 ﻿namespace Workflow.Application.Commands.WorkFlowSetupCommands.DeleteWorkFlowSetup;
 public class DeleteWorkFlowSetupCommandHandler : IRequestHandler<DeleteWorkFlowSetupCommand, Response<string>>
 {
-    private readonly IUnitOfWork _unitOfWork; 
+    private readonly IUnitOfWork _unitOfWork;
     public DeleteWorkFlowSetupCommandHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;

@@ -14,7 +14,7 @@ public class GetStepByIdQueryHandler : IRequestHandler<GetStepByIdQuery, Respons
         {
             var moduleRepo = _unitOfWork.Repository<Module>();
             var stepRepo = _unitOfWork.Repository<WorkFlowStep>();
-            var step = await stepRepo.GetSingleOrDefaultAsync<WorkFlowStepViewModel>(x => x.Id == request.setUpId);
+            var step = await stepRepo.GetSingleOrDefaultAsync<WorkFlowStepViewModel>(x => x.Id == request.setUpId && x.ToDate == null);
             if (step == null)
             {
                 return Response<WorkFlowStepViewModel>.FailureResponse(Errors.NotFound);

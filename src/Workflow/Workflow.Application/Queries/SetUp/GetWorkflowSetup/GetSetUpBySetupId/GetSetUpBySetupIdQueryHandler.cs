@@ -14,7 +14,7 @@ internal class GetSetUpBySetupIdQueryHandler : IRequestHandler<GetSetUpBySetupId
         {
             var moduleRepo = _unitOfWork.Repository<Module>();
             var setupRepo = _unitOfWork.Repository<WorkFlowSetup>();
-            var setup = await setupRepo.GetSingleOrDefaultAsync<WorkFlowSetupViewModel>(x => x.Id == request.setUpId);
+            var setup = await setupRepo.GetSingleOrDefaultAsync<WorkFlowSetupViewModel>(x => x.Id == request.setUpId && x.ToDate == null);
             if (setup == null)
             {
                 return Response<WorkFlowSetupViewModel>.FailureResponse(Errors.NotFound);

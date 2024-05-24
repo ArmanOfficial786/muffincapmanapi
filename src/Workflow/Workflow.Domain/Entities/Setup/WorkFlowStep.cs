@@ -19,6 +19,13 @@ public class WorkFlowStep : AuditableEntity
         Name = name;
         Terminal = terminal; 
     }
+
+    public void UpdateStep(int order, string name, bool terminal)
+    {
+        Order = order;
+        Name = name;
+        Terminal = terminal;
+    }
 #pragma warning disable CS8618
     private WorkFlowStep() { }
 

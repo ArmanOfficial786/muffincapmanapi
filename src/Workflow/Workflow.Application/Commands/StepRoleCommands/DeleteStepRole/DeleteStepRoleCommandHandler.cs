@@ -2,11 +2,9 @@
 public class DeleteStepRoleCommandHandler : IRequestHandler<DeleteStepRoleCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public DeleteStepRoleCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public DeleteStepRoleCommandHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
     }
 
     public async Task<Response<string>> Handle(DeleteStepRoleCommand request, CancellationToken cancellationToken)

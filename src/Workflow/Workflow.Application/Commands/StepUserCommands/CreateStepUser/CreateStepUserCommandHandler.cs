@@ -1,6 +1,4 @@
-﻿using Security.Domain.Entities;
-
-namespace Workflow.Application.Commands.StepUserCommands.CreateStepUser;
+﻿namespace Workflow.Application.Commands.StepUserCommands.CreateStepUser;
 public class CreateStepUserCommandHandler : IRequestHandler<CreateStepUserCommand, Response<WorkFlowStepViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -20,7 +18,7 @@ public class CreateStepUserCommandHandler : IRequestHandler<CreateStepUserComman
             var stepRepo = _unitOfWork.Repository<WorkFlowStep>();
             var userRepo = _unitOfWork.Repository<User>();
             var user = userRepo.GetById(request.UserId);
-            var step = stepRepo.GetAll(x => x.Id == request.StepId, null, x => x.Users).FirstOrDefault();
+            var step = stepRepo.GetAll(x => x.Id == request.StepId && x.ToDate == null, null, x => x.Users).FirstOrDefault();
             if (user == null || step == null)
             {
                 return Response<WorkFlowStepViewModel>.FailureResponse(Errors.NotFound);

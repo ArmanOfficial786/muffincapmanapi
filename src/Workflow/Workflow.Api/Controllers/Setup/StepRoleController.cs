@@ -15,7 +15,7 @@ public class StepRoleController
         return await _sender.Send(request);
     }
     [HttpPut]
-    public async Task<ActionResult<Response<WorkFlowStepViewModel>>> UpdateStepRole(UpdateStepRoleCommand request)
+    public async Task<ActionResult<Response<StepRoleViewModel>>> UpdateStepRole(UpdateStepRoleCommand request)
     {
         return await _sender.Send(request);
     }

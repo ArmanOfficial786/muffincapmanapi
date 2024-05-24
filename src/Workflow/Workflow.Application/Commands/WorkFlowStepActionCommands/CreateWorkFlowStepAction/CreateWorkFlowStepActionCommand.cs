@@ -3,13 +3,13 @@ public record CreateWorkFlowStepActionCommand : IRequest<Response<WorkFlowStepVi
 {
     public Guid StepId { get; set; }
 
-    public string Name { get; private set; }
+    public string Name { get; set; }
 
-    public bool HasRemarks { get; private set; }
-    public bool HasDocument { get; private set; }
-    public Guid NextStep { get; private set; }
+    public bool HasRemarks { get; set; }
+    public bool HasDocument { get; set; }
+    public Guid NextStep { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public ActionType ActionType { get; private set; }
+    public ActionType ActionType { get; set; }
     public CreateWorkFlowStepActionCommand(
         string name,
         bool hasRemarks,

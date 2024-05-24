@@ -2,11 +2,9 @@
 public class DeleteStepUserCommandHandler : IRequestHandler<DeleteStepUserCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public DeleteStepUserCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public DeleteStepUserCommandHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
     }
 
     public async Task<Response<string>> Handle(DeleteStepUserCommand request, CancellationToken cancellationToken)
@@ -14,8 +12,8 @@ public class DeleteStepUserCommandHandler : IRequestHandler<DeleteStepUserComman
         try
         {
             var stepUserRepo = _unitOfWork.Repository<StepUser>();
-
             var userToDelete = await stepUserRepo.GetByIdAsync(request.id);
+
             if (userToDelete == null)
             {
                 return Response<string>.FailureResponse(Errors.NotFound);

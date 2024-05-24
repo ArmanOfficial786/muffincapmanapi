@@ -3,21 +3,18 @@ public class CreateWorkFlowStepActionCommandHandler : IRequestHandler<CreateWork
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    private readonly ICurrentUserService _currentUserService;
-    public CreateWorkFlowStepActionCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
+    public CreateWorkFlowStepActionCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
-        _currentUserService = currentUserService;
     }
 
     public async Task<Response<WorkFlowStepViewModel>> Handle(CreateWorkFlowStepActionCommand request, CancellationToken cancellationToken)
     {
         try
         {
-            var setupRepo = _unitOfWork.Repository<WorkFlowSetup>();
             var stepRepo = _unitOfWork.Repository<WorkFlowStep>();
-            var step = stepRepo.GetAll(x => x.Id == request.StepId, null, x => x.Actions).FirstOrDefault();
+            var step = stepRepo.GetAll(x => x.Id == request.StepId && x.ToDate == null, null, x => x.Actions).FirstOrDefault();
             var nextstep = stepRepo.GetAll(x => x.Id == request.NextStep).FirstOrDefault();
             if (nextstep == null || step == null)
             {

@@ -1,4 +1,6 @@
-﻿namespace Workflow.Api.Controllers.Setup; 
+﻿using Workflow.Application.Commands.WorkFlowStepActionCommands.UpdateWorkFlowStepAction;
+
+namespace Workflow.Api.Controllers.Setup;
 
 [ApiController]
 [Route("workflow/[controller]")]
@@ -12,6 +14,11 @@ public class WorkFlowActionController
     }
     [HttpPost]
     public async Task<ActionResult<Response<WorkFlowStepViewModel>>> SaveStepAction(CreateWorkFlowStepActionCommand request)
+    {
+        return await _sender.Send(request);
+    }
+    [HttpPut]
+    public async Task<ActionResult<Response<WorkFlowStepActionViewModel>>> UpdateStepAction(UpdateWorkFlowStepActionCommand request)
     {
         return await _sender.Send(request);
     }

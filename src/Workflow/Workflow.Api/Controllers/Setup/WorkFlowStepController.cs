@@ -1,4 +1,6 @@
-﻿namespace Workflow.Api.Controllers.Setup; 
+﻿using Workflow.Application.Commands.WorkFlowStepCommands.UpdateWorkFlowStep;
+
+namespace Workflow.Api.Controllers.Setup;
 [ApiController]
 [Route("workflow/[controller]")]
 [Authorize]
@@ -14,9 +16,14 @@ public class WorkFlowStepController
     {
         return await _sender.Send(request);
     }
+    [HttpPut]
+    public async Task<ActionResult<Response<WorkFlowStepViewModel>>> updateStep(UpdateWorkFlowStepCommand request)
+    {
+        return await _sender.Send(request);
+    }
 
     [HttpGet("{stepId}")]
-    public async Task<ActionResult<Response<WorkFlowStepViewModel>>> GetStepById( Guid stepId)
+    public async Task<ActionResult<Response<WorkFlowStepViewModel>>> GetStepById(Guid stepId)
     {
         return await _sender.Send(new GetStepByIdQuery(stepId));
     }

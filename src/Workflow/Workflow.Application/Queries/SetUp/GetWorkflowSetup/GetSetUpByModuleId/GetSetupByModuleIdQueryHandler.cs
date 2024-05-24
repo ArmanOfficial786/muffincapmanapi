@@ -19,7 +19,7 @@ public class GetSetupByModuleIdQueryHandler : IRequestHandler<GetSetupByModuleId
             {
                 return Response<WorkFlowSetupViewModel>.FailureResponse(Errors.NotFound);
             }
-            var setup = await setupRepo.GetSingleOrDefaultAsync<WorkFlowSetupViewModel>(x => x.Module == module, true, cancellationToken);
+            var setup = await setupRepo.GetSingleOrDefaultAsync<WorkFlowSetupViewModel>(x => x.Module == module && x.ToDate == null, true, cancellationToken);
             if (setup == null)
             {
                 return Response<WorkFlowSetupViewModel>.FailureResponse(Errors.NotFound);

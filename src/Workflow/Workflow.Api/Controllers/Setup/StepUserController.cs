@@ -14,6 +14,11 @@ public class StepUserController
     {
         return await _sender.Send(request);
     }
+    [HttpPut]
+    public async Task<ActionResult<Response<StepUserViewModel>>> UpdateStepUser(UpdateStepUserCommand request)
+    {
+        return await _sender.Send(request);
+    }
 
     [HttpDelete("{id}")]
     public async Task<ActionResult<Response<string>>> DeleteStepUser(Guid id)

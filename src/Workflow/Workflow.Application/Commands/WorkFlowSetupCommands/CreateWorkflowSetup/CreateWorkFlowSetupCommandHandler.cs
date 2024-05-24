@@ -23,7 +23,7 @@ public class CreateWorkFlowSetupCommandHandler : IRequestHandler<CreateWorkFlowS
             {
                 return Response<WorkFlowSetupViewModel>.FailureResponse(Errors.NotFound);
             }
-            var existingModule = setupRepo.GetAll(x => x.Module == module);
+            var existingModule = setupRepo.GetAll(x => x.Module == module && x.ToDate == null).SingleOrDefault();
             if (existingModule != null)
             {
                 return Response<WorkFlowSetupViewModel>.FailureResponse(Errors.Custom("Module already exist!!"));

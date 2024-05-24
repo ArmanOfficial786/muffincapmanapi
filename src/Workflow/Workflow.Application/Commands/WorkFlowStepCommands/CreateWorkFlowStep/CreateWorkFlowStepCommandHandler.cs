@@ -18,7 +18,7 @@ public class CreateWorkFlowStepCommandHandler : IRequestHandler<CreateWorkFlowSt
             var setupRepo = _unitOfWork.Repository<WorkFlowSetup>();
             var moduleRepo = _unitOfWork.Repository<Module>();
             var module = moduleRepo.GetById(request.ModuleId);
-            var setup = setupRepo.GetAll(x => x.Module == module, null, x => x.Steps).FirstOrDefault();
+            var setup = setupRepo.GetAll(x => x.Module == module && x.ToDate == null, null, x => x.Steps).FirstOrDefault();
             if (setup == null)
             {
                 return Response<WorkFlowStepViewModel>.FailureResponse(Errors.NotFound);

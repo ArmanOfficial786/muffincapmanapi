@@ -16,7 +16,7 @@ public class GetAllWorkflowSetupQueryHandler : IRequestHandler<GetAllWorkflowSet
         try
         {
             var setupRepo = _unitOfWork.Repository<WorkFlowSetup>();
-            var setUp = await setupRepo.GetListAsync<WorkFlowSetupViewModel>(x => x.ToDate == null);
+            var setUp = await setupRepo.GetListAsync<WorkFlowSetupViewModel>(x => x.ToDate == null && x.ToDate == null);
             if (setUp == null)
             {
                 return Response<List<WorkFlowSetupViewModel>>.FailureResponse(Errors.NotFound);

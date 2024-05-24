@@ -24,4 +24,18 @@ public class WorkFlowStepAction : AuditableEntity
     }
 #pragma warning disable CS8618
     private WorkFlowStepAction() { }
+
+    public void UpdateStepAction(
+        string name,
+        bool hasRemarks,
+        bool hasdocument,
+        WorkFlowStep nextStep,
+        ActionType actionType)
+    {
+        Name = name;
+        HasRemarks = hasRemarks;
+        HasDocument = hasdocument;
+        NextStep = nextStep;
+        ActionType = actionType;
+    }
 }

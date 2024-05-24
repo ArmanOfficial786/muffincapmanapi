@@ -20,7 +20,7 @@ public class CreateStepRoleCommandHandler : IRequestHandler<CreateStepRoleComman
             var stepRepo = _unitOfWork.Repository<WorkFlowStep>();
             var userRepo = _unitOfWork.Repository<User>();
             var role = roleRepo.GetById(request.RoleId);
-            var step = stepRepo.GetAll(x => x.Id == request.StepId, null, x => x.Roles).FirstOrDefault();
+            var step = stepRepo.GetAll(x => x.Id == request.StepId && x.ToDate == null, null, x => x.Roles).FirstOrDefault();
             if (role == null || step == null)
             {
                 return Response<WorkFlowStepViewModel>.FailureResponse(Errors.NotFound);
@@ -31,7 +31,7 @@ public class CreateStepRoleCommandHandler : IRequestHandler<CreateStepRoleComman
                 if (r.Role == role)
                 {
                     return Response<WorkFlowStepViewModel>.FailureResponse(Errors.Custom("Given step is already assigned to this Role!!"));
-                } 
+                }
             }
             StepRole? entity = new(role);
             step.AddRole(entity);
