@@ -1,13 +1,18 @@
-﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
+﻿using Security.Domain.Entities;
+using Shared.Application.Interfaces;
+
+namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
 public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRegistrationCommand, Response<List<UserRegistrationQueryViewModel>>>
 {
 
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    public CreateUserRegistrationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    private readonly ICurrentUserService _currentUserService;
+    public CreateUserRegistrationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _currentUserService = currentUserService;
     }
 
     public async Task<Response<List<UserRegistrationQueryViewModel>>> Handle(CreateUserRegistrationCommand request, CancellationToken cancellationToken)
@@ -15,7 +20,10 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
         try
         {
             var userRepo = _unitOfWork.Repository<UserRegistration>();
-            UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, 0, 0);
+            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
+            var companyRepo = _unitOfWork.Repository<Company>();
+            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
+            UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, 0, 0,company);
             userRepo.Insert(entity);
             _unitOfWork.SaveChanges();
             await Task.Delay(0, cancellationToken);

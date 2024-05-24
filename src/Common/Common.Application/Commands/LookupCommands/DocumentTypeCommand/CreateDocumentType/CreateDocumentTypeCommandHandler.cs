@@ -1,12 +1,17 @@
-﻿namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
+﻿using Security.Domain.Entities;
+using Shared.Application.Interfaces;
+
+namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
 public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateDocumentTypeCommand, Response<DocumentTypeViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    public CreateDocumentTypeCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    private readonly ICurrentUserService _currentUserService;
+    public CreateDocumentTypeCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _currentUserService = currentUserService;
     }
 
     public async Task<Response<DocumentTypeViewModel>> Handle(CreateDocumentTypeCommand request, CancellationToken cancellationToken)
@@ -14,7 +19,10 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateDocumentTy
         try
         {
             var repo = _unitOfWork.Repository<DocumentType>();
-            DocumentType entity = new(request.NameEng, request.NameAlt, null, request.Required,
+            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
+            var companyRepo = _unitOfWork.Repository<Company>();
+            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
+            DocumentType entity = new(company,request.NameEng, request.NameAlt, null, request.Required,
                 request.HasIssuedBy, request.HasIssuedDate);
             await repo.InsertAsync(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);

@@ -3,10 +3,8 @@
 namespace MutualFund.Domain.Entities.NavEntities;
 public class Nav : AuditableEntity
 {
-
     public decimal NavValue { get; set; }
     public DateOnly NavDate { get; set; }
-
     public bool RedemptionComplete { get; set; }
     public bool AllocationComplete { get; set; }
     public Nav(decimal navValue,

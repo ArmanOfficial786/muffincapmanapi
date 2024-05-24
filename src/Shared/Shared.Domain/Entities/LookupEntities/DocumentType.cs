@@ -5,13 +5,13 @@ public class DocumentType : BaseLookup
     public bool Required { get; set; }
     public bool HasIssuedBy { get; set; }
     public bool HasIssuedDate { get; set; }
-    public DocumentType(string nameEng,
+    public DocumentType(Company company, string nameEng,
         string nameAlt,
         Status? status = null,
         bool required=false, 
         bool hasIssuedBy = false,
         bool hasIssuedDate = false) 
-        : base(nameEng, nameAlt, status)
+        : base(company, nameEng, nameAlt, status)
     {
         Required = required;
         HasIssuedBy = hasIssuedBy;
