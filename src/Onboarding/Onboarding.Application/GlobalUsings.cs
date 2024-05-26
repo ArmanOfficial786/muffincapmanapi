@@ -19,5 +19,8 @@ global using Shared.Domain.Entities.CommonEntities;
 global using Shared.Domain.Entities.LookupEntities;
 global using Shared.Domain.Enums;
 global using Shared.Application.ViewModel.CommandViewModels.PersonViewModels.Relative;
+global using Onboarding.Application.Common.Behaviors;
+global using System.Reflection;
+global using Microsoft.Extensions.DependencyInjection;
 
 

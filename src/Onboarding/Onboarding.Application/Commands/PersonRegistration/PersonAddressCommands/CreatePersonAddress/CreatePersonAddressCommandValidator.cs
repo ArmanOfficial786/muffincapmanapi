@@ -4,6 +4,8 @@ public class CreatePersonAddressCommandValidator : AbstractValidator<CreatePerso
     public CreatePersonAddressCommandValidator()
     {
         RuleFor(x => x.SubmissionNo).NotEmpty();
+        RuleFor(x => x.Address).NotEmpty();
+        RuleForEach(x => x.Address).SetValidator(new PersonAddressModelValidator());
     }
 }
 
@@ -11,7 +13,7 @@ public class PersonAddressModelValidator : AbstractValidator<PersonAddressModel>
 {
     public PersonAddressModelValidator()
     {
-        RuleFor(x => x.CountryId).NotNull();
+        RuleFor(x => x.CountryId).NotNull().NotEmpty();
         RuleFor(x => x.StateName).MaximumLength(50);
         RuleFor(x => x.City).MaximumLength(50);
         RuleFor(x => x.AddressLine1).MaximumLength(250);

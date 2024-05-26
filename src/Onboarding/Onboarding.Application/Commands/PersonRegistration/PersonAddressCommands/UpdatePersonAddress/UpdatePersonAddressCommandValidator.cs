@@ -4,6 +4,7 @@ public class UpdatePersonAddressCommandValidator : AbstractValidator<UpdatePerso
     public UpdatePersonAddressCommandValidator()
     {
         RuleFor(x => x.SubmissionNo).NotEmpty();
+        RuleForEach(x => x.Address).SetValidator(new UpdatePersonAddressModelValidator());
     }
 }
 
