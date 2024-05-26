@@ -1,6 +1,4 @@
-﻿using Shared.Application.ViewModel.CommonViewModels;
-
-namespace Common.Application.Commands.LookupCommands.RelationTypeCommand.UpdateRelationType;
+﻿namespace Common.Application.Commands.LookupCommands.RelationTypeCommand.UpdateRelationType;
 public class UpdateRelationTypeCommandHandler : IRequestHandler<UpdateRelationTypeCommand, Response<LookupViewModel>>
 {
 

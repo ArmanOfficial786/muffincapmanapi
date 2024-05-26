@@ -1,6 +1,4 @@
-﻿using Shared.Application.ViewModel.CommonViewModels;
-
-namespace Common.Api.Controllers.Lookup;
+﻿namespace Common.Api.Controllers.Lookup;
 
 [ApiController]
 [Route("lookup/[controller]")]

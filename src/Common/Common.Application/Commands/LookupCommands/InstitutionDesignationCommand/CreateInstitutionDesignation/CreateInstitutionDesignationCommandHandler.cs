@@ -1,8 +1,4 @@
-﻿using Security.Domain.Entities;
-using Shared.Application.Interfaces;
-using Shared.Application.ViewModel.CommonViewModels;
-
-namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
+﻿namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
 public class CreateInstitutionDesignationCommandHandler : IRequestHandler<CreateInstitutionDesignationCommand, Response<InstitutionDesignationViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;

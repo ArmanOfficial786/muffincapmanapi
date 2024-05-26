@@ -10,4 +10,4 @@ global using Shared.Domain.Enums;
 global using Security.Domain.Entities.BaseEntities;
 global using Security.Domain.Enums;
 global using Security.Domain.Entities;
-
+global using MutualFund.Domain.Entities.SchemeEntities;

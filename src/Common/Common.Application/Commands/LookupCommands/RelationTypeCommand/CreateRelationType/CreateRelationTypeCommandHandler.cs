@@ -5,7 +5,7 @@ public class CreateRelationTypeCommandHandler : IRequestHandler<CreateRelationTy
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
-    public CreateRelationTypeCommandHandler(IUnitOfWork unitOfWork, IMapper mapper,ICurrentUserService currentUserService)
+    public CreateRelationTypeCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;

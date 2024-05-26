@@ -1,6 +1,4 @@
-﻿using Shared.Application.ViewModel.CommonViewModels;
-
-namespace Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationType;
+﻿namespace Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationType;
 public class GetOccupationTypeQueryHandler : IRequestHandler<GetRelationTypeQuery, Response<List<LookupViewModel>>>
 {
     private IUnitOfWork _unitOfWork;

@@ -900,6 +900,9 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_scheme_navs_entry_by_id");
 
+                    b.HasIndex("NavDate")
+                        .HasDatabaseName("ix_scheme_navs_nav_date");
+
                     b.HasIndex("SchemeId")
                         .HasDatabaseName("ix_scheme_navs_scheme_id");
 
@@ -918,22 +921,26 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("AddressEng1")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("address_eng1");
 
                     b.Property<string>("AddressEng2")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("address_eng2");
 
                     b.Property<string>("AddressNp1")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("address_np1");
 
                     b.Property<string>("AddressNp2")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("address_np2");
 
                     b.Property<int>("CompanyId")
@@ -942,7 +949,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
                         .HasColumnName("email");
 
                     b.Property<Guid?>("EntryById")
@@ -959,27 +967,32 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Image")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("image");
 
                     b.Property<string>("PhoneNumberEng")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
                         .HasColumnName("phone_number_eng");
 
                     b.Property<string>("PhoneNumberNp")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
                         .HasColumnName("phone_number_np");
 
                     b.Property<string>("SchemeNameEng")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("scheme_name_eng");
 
                     b.Property<string>("SchemeNameNp")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("scheme_name_np");
 
                     b.Property<DateOnly?>("ToDate")
@@ -1735,6 +1748,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(16)")
                         .HasColumnName("boid");
 
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
+
                     b.Property<Guid?>("EntryById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("entry_by_id");
@@ -1768,6 +1785,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("referrer_type_id");
 
+                    b.Property<Guid>("SchemeId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_id");
+
                     b.Property<int>("Status")
                         .HasColumnType("int")
                         .HasColumnName("status");
@@ -1795,6 +1816,9 @@ namespace Shared.Infrastructure.Migrations
                     b.HasKey("Id")
                         .HasName("pk_user_registrations");
 
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_user_registrations_company_id");
+
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_user_registrations_entry_by_id");
 
@@ -1803,6 +1827,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("PersonId")
                         .HasDatabaseName("ix_user_registrations_person_id");
+
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_user_registrations_scheme_id");
 
                     b.HasIndex("UpdatedById")
                         .HasDatabaseName("ix_user_registrations_updated_by_id");
@@ -6493,6 +6520,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
+
                     b.Property<bool>("HasIssuedBy")
                         .HasColumnType("bit")
                         .HasColumnName("has_issued_by");
@@ -6522,6 +6553,9 @@ namespace Shared.Infrastructure.Migrations
                     b.HasKey("Id")
                         .HasName("pk_document_types");
 
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_document_types_company_id");
+
                     b.ToTable("document_types", "lookup");
                 });
 
@@ -6531,6 +6565,10 @@ namespace Shared.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
 
                     b.Property<string>("Description")
                         .HasMaxLength(1000)
@@ -6554,6 +6592,9 @@ namespace Shared.Infrastructure.Migrations
                     b.HasKey("Id")
                         .HasName("pk_institution_designations");
 
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_institution_designations_company_id");
+
                     b.ToTable("institution_designations", "lookup");
                 });
 
@@ -6563,6 +6604,10 @@ namespace Shared.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
 
                     b.Property<string>("NameAlt")
                         .HasMaxLength(256)
@@ -6581,6 +6626,9 @@ namespace Shared.Infrastructure.Migrations
                     b.HasKey("Id")
                         .HasName("pk_occupation_types");
 
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_occupation_types_company_id");
+
                     b.ToTable("occupation_types", "lookup");
                 });
 
@@ -6590,6 +6638,10 @@ namespace Shared.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
 
                     b.Property<string>("NameAlt")
                         .HasMaxLength(256)
@@ -6607,6 +6659,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_relation_types");
+
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_relation_types_company_id");
 
                     b.ToTable("relation_types", "lookup");
                 });
@@ -7646,6 +7701,13 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Onboarding.Domain.Entities.UserRegistration", b =>
                 {
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_registrations_company_company_id");
+
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()
                         .HasForeignKey("EntryById")
@@ -7661,16 +7723,27 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("PersonId")
                         .HasConstraintName("fk_user_registrations_dirty_persons_person_id");
 
+                    b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", "Scheme")
+                        .WithMany()
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_registrations_scheme_scheme_id");
+
                     b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById")
                         .HasConstraintName("fk_user_registrations_users_updated_by_id");
+
+                    b.Navigation("Company");
 
                     b.Navigation("EntryBy");
 
                     b.Navigation("Institution");
 
                     b.Navigation("Person");
+
+                    b.Navigation("Scheme");
 
                     b.Navigation("UpdatedBy");
                 });
@@ -8208,6 +8281,54 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_provinces_countries_country_id");
 
                     b.Navigation("Country");
+                });
+
+            modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.DocumentType", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_document_types_company_company_id");
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.InstitutionDesignation", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_institution_designations_company_company_id");
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.OccupationType", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_occupation_types_company_company_id");
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.RelationType", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_relation_types_company_company_id");
+
+                    b.Navigation("Company");
                 });
 
             modelBuilder.Entity("Workflow.Domain.Entities.Request.ModuleRequest", b =>

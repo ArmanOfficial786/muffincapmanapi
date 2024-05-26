@@ -3,7 +3,7 @@ public class UpdateDocumentTypeCommandHandler : IRequestHandler<UpdateDocumentTy
 {
 
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper; 
+    private readonly IMapper _mapper;
     public UpdateDocumentTypeCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;

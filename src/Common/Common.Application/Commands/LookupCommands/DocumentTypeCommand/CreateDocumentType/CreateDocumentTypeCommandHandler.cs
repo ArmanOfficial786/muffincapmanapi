@@ -1,7 +1,4 @@
-﻿using Security.Domain.Entities;
-using Shared.Application.Interfaces;
-
-namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
+﻿namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
 public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateDocumentTypeCommand, Response<DocumentTypeViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -22,7 +19,7 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateDocumentTy
             var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
             var companyRepo = _unitOfWork.Repository<Company>();
             var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
-            DocumentType entity = new(company,request.NameEng, request.NameAlt, null, request.Required,
+            DocumentType entity = new(company, request.NameEng, request.NameAlt, null, request.Required,
                 request.HasIssuedBy, request.HasIssuedDate);
             await repo.InsertAsync(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);

@@ -15,13 +15,22 @@ public class UserRegistration : AuditableEntity
     public int? ReferrerTypeId { get; set; }
 
     public Status Status { get; set; }
-    public Company Company { get; private set; }
+    public Company Company { get; set; }
+    public Scheme Scheme { get; set; }
     public virtual DirtyInstitution? Institution { get; set; }
 
     public virtual DirtyPerson? Person { get; set; }
 
 
-    public UserRegistration(long submissionNo, string boid, OtpType otpType, string? otpContact, int? referrerTypeId, Status status, VerificationStatus verificationStatus, Company company)
+    public UserRegistration(long submissionNo,
+        string boid,
+        OtpType otpType,
+        string? otpContact,
+        int? referrerTypeId,
+        Status status,
+        VerificationStatus verificationStatus,
+        Company company,
+        Scheme scheme)
     {
         SubmissionNo = submissionNo;
         Boid = boid;
@@ -31,6 +40,7 @@ public class UserRegistration : AuditableEntity
         Status = status;
         VerificationStatus = verificationStatus;
         Company = company;
+        Scheme = scheme;
     }
 
 #pragma warning disable CS8618

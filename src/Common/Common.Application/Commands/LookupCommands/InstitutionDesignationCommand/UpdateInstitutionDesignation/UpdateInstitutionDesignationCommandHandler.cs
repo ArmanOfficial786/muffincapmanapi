@@ -1,6 +1,4 @@
-﻿using Shared.Application.ViewModel.CommonViewModels;
-
-namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
+﻿namespace Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
 public class UpdateInstitutionDesignationCommandHandler : IRequestHandler<UpdateInstitutionDesignationCommand, Response<InstitutionDesignationViewModel>>
 {
 

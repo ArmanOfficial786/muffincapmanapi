@@ -8,11 +8,11 @@ public class UpdateDocumentTypeCommand : IRequest<Response<DocumentTypeViewModel
     public bool HasIssuedBy { get; set; }
     public bool HasIssuedDate { get; set; }
 
-    public UpdateDocumentTypeCommand(Guid id, 
-        string nameeng, 
-        string namealt, 
-        bool required, 
-        bool hasIssuedBy, 
+    public UpdateDocumentTypeCommand(Guid id,
+        string nameeng,
+        string namealt,
+        bool required,
+        bool hasIssuedBy,
         bool hasIssuedDate)
     {
         Id = id;
