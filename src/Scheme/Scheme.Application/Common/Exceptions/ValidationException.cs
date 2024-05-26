@@ -1,6 +1,6 @@
 ﻿using FluentValidation.Results;
 
-namespace Onboarding.Application.Common.Exceptions;
+namespace MutualFund.Application.Common.Exceptions;
 public class ValidationException : Exception
 {
     public ValidationException()

@@ -1,7 +1,4 @@
-﻿
-
-using MutualFund.Application.ViewModals.SchemeViewModels;
-using Security.Domain.Entities;
+﻿using MutualFund.Application.ViewModels.SchemeViewModels;
 
 namespace MutualFund.Application.Commands.SchemeCommands.CreateScheme;
 
@@ -17,4 +14,4 @@ public record CreateSchemeCommand(
                       string phoneNumberNp,
                       string email,
                       string image
-) : IRequest<Response<SchemeViewModal>>;
+) : IRequest<Response<SchemeViewModel>>;

@@ -1,8 +1,7 @@
-﻿using MutualFund.Application.ViewModals.SchemeViewModels;
-using Security.Domain.Entities;
+﻿using MutualFund.Application.ViewModels.SchemeViewModels;
 
 namespace MutualFund.Application.Commands.SchemeCommands.UpdateScheme;
-public class UpdateSchemeCommand : IRequest<Response<SchemeViewModal>>
+public class UpdateSchemeCommand : IRequest<Response<SchemeViewModel>>
 {
     public Guid Id { get; set; }
     public string? schemeNameEng { get; set; }

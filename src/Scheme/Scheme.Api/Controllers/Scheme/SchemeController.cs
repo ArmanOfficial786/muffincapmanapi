@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using MutualFund.Application.Commands.SchemeCommands.DeleteScheme;
+using MutualFund.Application.ViewModels.SchemeViewModels;
 
 namespace MutualFund.Api.Controllers.Scheme;
 
@@ -17,25 +18,25 @@ public class SchemeController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<Response<List<SchemeViewModal>>>> GetScheme()
+    public async Task<ActionResult<Response<List<SchemeViewModel>>>> GetScheme()
     {
         return await _sender.Send(new GetAllSchemeQuery());
     }
     [HttpGet("{Id}")]
-    public async Task<ActionResult<Response<SchemeViewModal>>> GetScheme(Guid Id)
+    public async Task<ActionResult<Response<SchemeViewModel>>> GetScheme(Guid Id)
     {
         GetSchemeByIdQuery query = new(Id);
         return await _sender.Send(query);
     }
     [HttpPost]
-    public async Task<ActionResult<Response<SchemeViewModal>>> savescheme(CreateSchemeCommand request)
+    public async Task<ActionResult<Response<SchemeViewModel>>> savescheme(CreateSchemeCommand request)
 
     {
         return await _sender.Send(request);
     }
 
     [HttpPut]
-    public async Task<ActionResult<Response<SchemeViewModal>>> UpdateScheme(UpdateSchemeCommand request)
+    public async Task<ActionResult<Response<SchemeViewModel>>> UpdateScheme(UpdateSchemeCommand request)
     {
         return await _sender.Send(request);
     }

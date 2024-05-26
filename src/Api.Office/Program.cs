@@ -55,8 +55,8 @@ public static class Program
         builder.Services.AddInfrastructure(builder.Configuration);
         builder.Services.AddOnboarding();
         builder.Services.AddSharedApplicationService();
+        builder.Services.AddMutualFund();
         builder.Services.AddCommonApplicationService();
-        builder.Services.MutualFund();
         builder.Services.WorkFlow();
 
         var app = builder.Build();
