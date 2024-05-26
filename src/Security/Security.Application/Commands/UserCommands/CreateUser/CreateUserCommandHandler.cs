@@ -34,7 +34,7 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserComman
             }
             var userRepo = _unitOfWork.Repository<User>();
             var companyRepo = _unitOfWork.Repository<Company>();
-            var branchRepo = _unitOfWork.Repository<Branch>();
+            var branchRepo = _unitOfWork.Repository<Branch>(); 
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
             var userStatusRepo = _unitOfWork.Repository<UserStatus>();
             var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();

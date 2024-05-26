@@ -5,14 +5,8 @@ using Security.Domain.Entities;
 
 namespace MutualFund.Application.Commands.SchemeCommands.CreateScheme;
 
-//public class CreateSchemeCommand : IRequest<Response<SchemeViewModal>>
-//{
-
-//}
-
 
 public record CreateSchemeCommand(
-                      Company company,
                       string schemeNameEng,
                       string addressEng1,
                       string addressEng2,

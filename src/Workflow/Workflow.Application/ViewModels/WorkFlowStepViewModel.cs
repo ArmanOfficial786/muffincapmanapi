@@ -1,0 +1,26 @@
+﻿namespace Workflow.Application.ViewModels;
+public class WorkFlowStepViewModel
+{
+    public int Order { get; private set; }
+    public string Name { get; private set; }
+    public bool Terminal { get; private set; }
+    public List<WorkFlowStepActionViewModel> Actions { get; set; } = new List<WorkFlowStepActionViewModel>();
+    public List<StepUserViewModel> Users { get; set; } = new List<StepUserViewModel>();
+    public List<StepRoleViewModel> Roles { get; set; } = new List<StepRoleViewModel>();
+
+    public WorkFlowStepViewModel(int order, string name, bool terminal)
+    {
+        Order = order;
+        Name = name;
+        Terminal = terminal;
+    }
+    public class Mapping : Profile
+    {
+        public Mapping()
+        {
+            CreateMap<WorkFlowStep, WorkFlowStepViewModel>()
+                .ForMember(x => x.Roles, options => options.MapFrom(prop => prop.Roles.Where(x => x.ToDate == null)))
+                .ForMember(x => x.Users, options => options.MapFrom(prop => prop.Users.Where(x => x.ToDate == null)));
+        }
+    }
+}

@@ -6723,6 +6723,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("verification_status");
 
+                    b.Property<Guid?>("WorkFlowStepId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("work_flow_step_id");
+
                     b.HasKey("Id")
                         .HasName("pk_role_steps");
 
@@ -6734,6 +6738,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("UpdatedById")
                         .HasDatabaseName("ix_role_steps_updated_by_id");
+
+                    b.HasIndex("WorkFlowStepId")
+                        .HasDatabaseName("ix_role_steps_work_flow_step_id");
 
                     b.ToTable("role_steps", "workflow");
                 });
@@ -6777,6 +6784,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("verification_status");
 
+                    b.Property<Guid?>("WorkFlowStepId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("work_flow_step_id");
+
                     b.HasKey("Id")
                         .HasName("pk_user_steps");
 
@@ -6788,6 +6799,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("UserId")
                         .HasDatabaseName("ix_user_steps_user_id");
+
+                    b.HasIndex("WorkFlowStepId")
+                        .HasDatabaseName("ix_user_steps_work_flow_step_id");
 
                     b.ToTable("user_steps", "workflow");
                 });
@@ -6874,14 +6888,6 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("order");
 
-                    b.Property<Guid?>("StepRoleId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("step_role_id");
-
-                    b.Property<Guid?>("StepUserId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("step_user_id");
-
                     b.Property<bool>("Terminal")
                         .HasColumnType("bit")
                         .HasColumnName("terminal");
@@ -6911,12 +6917,6 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_steps_entry_by_id");
-
-                    b.HasIndex("StepRoleId")
-                        .HasDatabaseName("ix_steps_step_role_id");
-
-                    b.HasIndex("StepUserId")
-                        .HasDatabaseName("ix_steps_step_user_id");
 
                     b.HasIndex("UpdatedById")
                         .HasDatabaseName("ix_steps_updated_by_id");
@@ -8274,6 +8274,11 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("UpdatedById")
                         .HasConstraintName("fk_role_steps_users_updated_by_id");
 
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowStep", null)
+                        .WithMany("Roles")
+                        .HasForeignKey("WorkFlowStepId")
+                        .HasConstraintName("fk_role_steps_work_flow_step_work_flow_step_id");
+
                     b.Navigation("EntryBy");
 
                     b.Navigation("Role");
@@ -8299,6 +8304,11 @@ namespace Shared.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_user_steps_users_user_id");
+
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowStep", null)
+                        .WithMany("Users")
+                        .HasForeignKey("WorkFlowStepId")
+                        .HasConstraintName("fk_user_steps_work_flow_step_work_flow_step_id");
 
                     b.Navigation("EntryBy");
 
@@ -8339,16 +8349,6 @@ namespace Shared.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("EntryById")
                         .HasConstraintName("fk_steps_users_entry_by_id");
-
-                    b.HasOne("Workflow.Domain.Entities.Setup.StepRole", null)
-                        .WithMany("Steps")
-                        .HasForeignKey("StepRoleId")
-                        .HasConstraintName("fk_steps_role_steps_step_role_id");
-
-                    b.HasOne("Workflow.Domain.Entities.Setup.StepUser", null)
-                        .WithMany("Steps")
-                        .HasForeignKey("StepUserId")
-                        .HasConstraintName("fk_steps_user_steps_step_user_id");
 
                     b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
                         .WithMany()
@@ -8523,16 +8523,6 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Verifications");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepRole", b =>
-                {
-                    b.Navigation("Steps");
-                });
-
-            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepUser", b =>
-                {
-                    b.Navigation("Steps");
-                });
-
             modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowSetup", b =>
                 {
                     b.Navigation("Steps");
@@ -8541,6 +8531,10 @@ namespace Shared.Infrastructure.Migrations
             modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowStep", b =>
                 {
                     b.Navigation("Actions");
+
+                    b.Navigation("Roles");
+
+                    b.Navigation("Users");
                 });
 #pragma warning restore 612, 618
         }

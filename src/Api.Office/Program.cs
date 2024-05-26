@@ -8,7 +8,8 @@ using MutualFund.Application;
 using Security.Infrastructure;
 using Shared.Application;
 using Shared.Application.Configuration;
-using Shared.Infrastructure; 
+using Shared.Infrastructure;
+using Workflow.Application;
 namespace Api.Office;
 
 public static class Program
@@ -56,6 +57,7 @@ public static class Program
         builder.Services.AddSharedApplicationService();
         builder.Services.AddCommonApplicationService();
         builder.Services.MutualFund();
+        builder.Services.WorkFlow();
 
         var app = builder.Build();
 
