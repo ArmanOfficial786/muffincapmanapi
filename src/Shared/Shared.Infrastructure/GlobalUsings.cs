@@ -13,5 +13,5 @@ global using OpenEnd.Domain.Entities.SIPEntities;
 global using OpenEnd.Domain.Entities.TransactionEntities;
 global using Security.Domain.Entities;
 global using Shared.Domain.Entities.CommonEntities;
-global using Shared.Domain.Entities.LookupEntities;
+global using Shared.Domain.Entities.LookupEntities; 
 global using Workflow.Domain.Entities.Request;
