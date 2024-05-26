@@ -1,11 +1,6 @@
-﻿using System.Net;
-using System.Text.RegularExpressions;
-using System;
-using MutualFund.Domain.Entities.AgentEntities;
+﻿using MutualFund.Domain.Entities.AgentEntities;
 using MutualFund.Domain.Entities.NavEntities;
-using Security.Domain.Entities;
 using Security.Domain.Entities.BaseEntities;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 using System.ComponentModel.DataAnnotations;
 
 namespace MutualFund.Domain.Entities.SchemeEntities;
@@ -118,16 +113,18 @@ public class Scheme : AuditableEntity
 
     }
 
+    public void AddSchemeCharge(SchemeCharge schemeCharge)
+    {
+        _schemeCharges.Add(schemeCharge);
+    }
 
-#pragma warning disable CS8618
-    
+    public void AddSchemParameter(SchemeParameter schemeparameter)
+    {
+        _schemeParameters.Add(schemeparameter);
+    }
 
-    //public void AddScheme(Scheme scheme)
-    //{
-    //    sscheme = scheme;
-    //}
-
-
+    public void AddNav(Nav nav)
+    {
+        _schemeNAVs.Add(nav);
+    }
 }
-
-

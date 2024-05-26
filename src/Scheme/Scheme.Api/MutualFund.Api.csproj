@@ -14,7 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Shared\Shared.Domain\Shared.Domain.csproj" />
     <ProjectReference Include="..\Scheme.Application\MutualFund.Application.csproj" />
-  </ItemGroup>
+  </ItemGroup> 
 
   <ItemGroup>
     <Folder Include="Controllers\NewFolder\" />

@@ -1,6 +1,5 @@
-﻿ 
+﻿
 using Shared.Domain.Constants;
-using Shared.Domain.Entities.LookupEntities;
 
 namespace MutualFund.Application.Commands.SchemeCommands.DeleteScheme;
 public class DeleteSchemeCommandHandler : IRequestHandler<DeleteSchemeCommand, Response<string>>
@@ -14,7 +13,7 @@ public class DeleteSchemeCommandHandler : IRequestHandler<DeleteSchemeCommand, R
     {
         try
         {
-          
+
             var repo = _unitOfWork.Repository<Scheme>();
             var entityToDelete = await repo.GetByIdAsync(request.Id);
             if (entityToDelete == null)

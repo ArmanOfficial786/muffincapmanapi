@@ -1,6 +1,4 @@
-﻿using MutualFund.Application.Commands.SchemeCommands.UpdateScheme;
-
-namespace Security.Application.Commands.SchemeCommands.UpdateScheme;
+﻿namespace MutualFund.Application.Commands.SchemeCommands.UpdateScheme;
 public class UpdateSchemeCommandValidator : AbstractValidator<UpdateSchemeCommand>
 {
     public UpdateSchemeCommandValidator()
