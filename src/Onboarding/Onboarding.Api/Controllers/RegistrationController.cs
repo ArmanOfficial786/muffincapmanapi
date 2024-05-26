@@ -1,8 +1,10 @@
-﻿namespace Onboarding.Api.Controllers;
+﻿using Shared.Application.ViewModel.CommandViewModels;
+
+namespace Onboarding.Api.Controllers;
 
 [ApiController]
 [Route("onboarding/[controller]")]
-//[Authorize]
+[Authorize]
 public class RegistrationController : ControllerBase
 {
     private ISender _sender;
@@ -23,7 +25,7 @@ public class RegistrationController : ControllerBase
         return await _sender.Send(new GetUserRegistrationByIdQuery(submissionNo));
     }
     [HttpPost]
-    public async Task<Response<List<UserRegistrationQueryViewModel>>> Save([FromBody] CreateUserRegistrationCommand request)
+    public async Task<Response<UserRegistrationViewModel>> Save([FromBody] CreateUserRegistrationCommand request)
     {
         return await _sender.Send(request);
     }

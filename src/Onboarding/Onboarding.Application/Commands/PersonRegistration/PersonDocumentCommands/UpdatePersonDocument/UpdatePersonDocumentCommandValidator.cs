@@ -4,8 +4,7 @@ public class UpdatenstitutionDocumentCommandValidator : AbstractValidator<Update
     public UpdatenstitutionDocumentCommandValidator()
     {
         RuleFor(x => x.SubmissionNo)
-            .NotNull()
-            .NotEmpty();
+            .NotNull();
     }
 }
 

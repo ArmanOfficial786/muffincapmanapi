@@ -10,6 +10,9 @@ using Shared.Application;
 using Shared.Application.Configuration;
 using Shared.Infrastructure;
 using System.Text.Json.Serialization;
+using Shared.Application.Interfaces;
+using Onboarding.Infrastructure.Services;
+using Shared.Infrastructure.Services;
 namespace Api.Office;
 
 public static class Program
@@ -58,6 +61,15 @@ public static class Program
         builder.Services.AddSharedApplicationService();
         builder.Services.AddCommonApplicationService();
         builder.Services.MutualFund();
+
+        builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
+        {
+            return key switch
+            {
+                "onboarding" => serviceProvider.GetService<OnboardingTokenClaimService>()!,
+                _ => serviceProvider.GetService<IdentityTokenClaimService>()!,
+            };
+        });
 
         var app = builder.Build();
 

@@ -4,8 +4,7 @@ public class CreatePersonDocumentCommandValidator : AbstractValidator<CreatePers
     public CreatePersonDocumentCommandValidator()
     {
         RuleFor(x => x.SubmissionNo)
-            .NotNull()
-            .NotEmpty();
+            .NotNull();
     }
 }
 
