@@ -4,10 +4,11 @@ public class CreateInstitutionPersonInfoCommandValidator : AbstractValidator<Cre
     public CreateInstitutionPersonInfoCommandValidator()
     {
         RuleFor(x => x.SubmissionNo)
-            .NotNull().NotEmpty(); 
+            .NotNull().NotEmpty();
+        RuleForEach(x => x.Persons).NotEmpty();
         RuleForEach(x => x.Persons).SetValidator(new InstitutionPersonModelValidator());
     }
-    
+
 }
 
 public class InstitutionPersonModelValidator : AbstractValidator<InstitutionPersonModel>

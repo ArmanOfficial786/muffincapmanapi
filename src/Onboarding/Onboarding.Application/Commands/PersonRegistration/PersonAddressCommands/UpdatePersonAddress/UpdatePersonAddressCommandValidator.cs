@@ -3,7 +3,7 @@ public class UpdatePersonAddressCommandValidator : AbstractValidator<UpdatePerso
 {
     public UpdatePersonAddressCommandValidator()
     {
-        RuleFor(x => x.SubmissionNo).NotEmpty();
+        RuleFor(x => x.SubmissionNo).NotEmpty().NotNull();
         RuleForEach(x => x.Address).SetValidator(new UpdatePersonAddressModelValidator());
     }
 }
@@ -19,4 +19,3 @@ public class UpdatePersonAddressModelValidator : AbstractValidator<UpdatePersonA
         RuleFor(x => x.AddressLine2).MaximumLength(250);
     }
 }
-

@@ -5,6 +5,8 @@ public class CreateInstitutionContactCommandValidator : AbstractValidator<Create
     public CreateInstitutionContactCommandValidator()
     {
         RuleFor(x => x.SubmissionNo).NotNull();
+        RuleForEach(x => x.Contacts).NotEmpty();
+        RuleForEach(x => x.Contacts).SetValidator(new InstitutionContactModelValidator());
     }
 }
 public class InstitutionContactModelValidator : AbstractValidator<ContactViewModel>

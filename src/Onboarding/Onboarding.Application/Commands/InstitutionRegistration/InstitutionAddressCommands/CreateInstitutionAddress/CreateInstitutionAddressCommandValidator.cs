@@ -3,15 +3,17 @@ public class CreateInstitutionAddressCommandValidator : AbstractValidator<Create
 {
     public CreateInstitutionAddressCommandValidator()
     {
-        RuleFor(x => x.SubmissionNo).NotNull();
+        RuleFor(x => x.SubmissionNo).NotNull().NotEmpty();
+        RuleFor(x => x.Address).NotEmpty();
+        RuleForEach(x => x.Address).SetValidator(new InstitutionAddressModelValidator());
     }
 }
 
-public class InstitutionAddressModelValidator : AbstractValidator<PersonAddressModel>
+public class InstitutionAddressModelValidator : AbstractValidator<AddressViewModel>
 {
     public InstitutionAddressModelValidator()
     {
-        RuleFor(x => x.CountryId).NotNull();
+        RuleFor(x => x.CountryId).NotNull().NotEmpty();
         RuleFor(x => x.StateName).MaximumLength(50);
         RuleFor(x => x.City).MaximumLength(50);
         RuleFor(x => x.AddressLine1).MaximumLength(250);

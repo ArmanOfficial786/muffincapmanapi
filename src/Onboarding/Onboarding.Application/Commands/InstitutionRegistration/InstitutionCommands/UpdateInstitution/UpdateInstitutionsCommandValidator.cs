@@ -3,6 +3,7 @@ public class UpdateInstitutionsCommandValidator : AbstractValidator<UpdateInstit
 {
     public UpdateInstitutionsCommandValidator()
     {
+        RuleFor(x => x.Id).NotNull();
         RuleFor(x => x.SubmissionNo)
             .NotNull();
         RuleFor(x => x.Name)

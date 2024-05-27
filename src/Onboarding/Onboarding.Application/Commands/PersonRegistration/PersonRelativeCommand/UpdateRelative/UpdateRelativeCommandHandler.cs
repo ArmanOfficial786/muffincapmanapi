@@ -1,11 +1,4 @@
-﻿using System.Diagnostics.Contracts;
-using System.Reflection.Metadata;
-using System.Security.Cryptography.X509Certificates;
-using System.Xml.Linq;
-using Common.Domain.Entities.PersonEntities;
-using Shared.Domain.Entities.LookupEntities;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.UpdateRelative;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.UpdateRelative;
 public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeCommand, Response<PersonQueryViewModel>>
 {
 
@@ -23,7 +16,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
     {
         try
         {
-            var userRepo = _unitOfWork.Repository<UserRegistration>(); 
+            var userRepo = _unitOfWork.Repository<UserRegistration>();
             var relativeRepo = _unitOfWork.Repository<DirtyPersonRelative>();
             var documentRepo = _unitOfWork.Repository<DocumentType>();
             var relationTypeRepo = _unitOfWork.Repository<RelationType>();

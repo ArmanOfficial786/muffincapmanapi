@@ -15,7 +15,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
         try
         {
             var userRepo = _unitOfWork.Repository<UserRegistration>();
-            UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, 0, 0);
+            UserRegistration? entity = new(0, request.Boid, request.OtpType, request.OtpContact, 0, 0, 0);
             userRepo.Insert(entity);
             _unitOfWork.SaveChanges();
             await Task.Delay(0, cancellationToken);
