@@ -5,6 +5,7 @@ public class DocumentType : BaseLookup
     public bool Required { get; set; }
     public bool HasIssuedBy { get; set; }
     public bool HasIssuedDate { get; set; }
+    public DocumentTypeEnum TypeCode { get; set; }
     public DocumentType(string nameEng,
         string nameAlt,
         Status? status = null,
