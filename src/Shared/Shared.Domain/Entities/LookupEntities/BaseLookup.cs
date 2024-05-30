@@ -8,14 +8,16 @@ public abstract class BaseLookup : BaseEntity
     public string? NameAlt { get; private set; }
 
     public Status Status { get; private set; }
+    public Company Company { get; private set; }
 
-    public BaseLookup(string nameEng, string nameAlt, Status? status = null)
+    public BaseLookup(Company company, string nameEng, string nameAlt, Status? status = null)
     {
         NameEng = nameEng;
         NameAlt = nameAlt;
         Status = status ?? Status.Active;
+        Company = company;
     }
-
+#pragma warning disable CS8618
     protected BaseLookup() { }
     public void UpdateDetails(string nameEng, string nameAlt)
     {

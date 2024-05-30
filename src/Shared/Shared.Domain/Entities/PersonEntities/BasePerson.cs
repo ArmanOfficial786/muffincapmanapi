@@ -1,7 +1,4 @@
-﻿using Security.Domain.Entities.BaseEntities;
-using Shared.Domain.Enums;
-
-namespace Shared.Domain.Entities.PersonEntities;
+﻿namespace Shared.Domain.Entities.PersonEntities;
 
 public abstract class BasePerson : BaseEntity
 {
@@ -38,6 +35,26 @@ public abstract class BasePerson : BaseEntity
 #pragma warning disable CS8618
     protected BasePerson() { }
 
+    public int GetAge()
+    {
+        var dob = this.Dob;
+        if (!dob.HasValue)
+        {
+            return 0;
+        }
+        else
+        {
+            var personDob = dob.Value;
+            var currentDate = DateTime.UtcNow;
+            DateOnly today = DateOnly.FromDateTime(currentDate);
+            int age = today.Year - personDob.Year;//today.CompareTo(dob);
+            if (today.Month < personDob.Month || (today.Month == personDob.Month && today.Day < personDob.Day))
+            {
+                age--;
+            }
+            return age;
 
+        }
+    }
 
 }

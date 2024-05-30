@@ -43,10 +43,6 @@ public class UpdatePersonContactCommandHandler : IRequestHandler<UpdatePersonCon
             foreach (var contact in request.Contacts)
             {
                 var country = countryRepo.GetById(contact.CountryId);
-                if (country == null)
-                {
-                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
-                }
                 if (contact.Id == null)
                 {
                     DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue,

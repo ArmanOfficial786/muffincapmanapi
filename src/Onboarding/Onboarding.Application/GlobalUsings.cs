@@ -3,11 +3,12 @@ global using System.Text.Json.Serialization;
 global using AutoMapper;
 global using FluentValidation;
 global using MediatR;
-global using Microsoft.Extensions.DependencyInjection;
-global using Onboarding.Application.Common.Behaviors;
+global using MutualFund.Domain.Entities.SchemeEntities;
+global using Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
 global using Onboarding.Domain.Entities;
 global using Onboarding.Domain.Entities.InstitutionEntities;
 global using Onboarding.Domain.Entities.PersonEntities;
+global using Security.Domain.Entities;
 global using Security.Domain.Enums;
 global using Shared.Application.Interfaces;
 global using Shared.Application.ViewModel.CommandViewModels;
@@ -21,5 +22,6 @@ global using Shared.Domain.DTOs;
 global using Shared.Domain.Entities.CommonEntities;
 global using Shared.Domain.Entities.LookupEntities;
 global using Shared.Domain.Enums;
-
+global using Microsoft.Extensions.DependencyInjection;
+global using Onboarding.Application.Common.Behaviors;
 

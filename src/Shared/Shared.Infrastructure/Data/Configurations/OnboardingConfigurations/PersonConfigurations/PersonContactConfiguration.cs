@@ -3,12 +3,7 @@ internal class PersonContactConfiguration : IEntityTypeConfiguration<DirtyPerson
 {
     public void Configure(EntityTypeBuilder<DirtyPersonContact> builder)
     {
-        builder.ToTable("person_contacts", Schemas.Onboarding);
-        //builder.HasKey(x => x.PersonContactId);
-        builder.HasOne(x => x.Country)
-         .WithMany()
-         .HasForeignKey("CountryId")
-         .IsRequired();
+        builder.ToTable("person_contacts", Schemas.Onboarding);      
 
     }
 }

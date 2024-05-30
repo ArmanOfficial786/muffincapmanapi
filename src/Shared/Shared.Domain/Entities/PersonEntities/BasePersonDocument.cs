@@ -1,7 +1,4 @@
-﻿
-using Security.Domain.Entities.BaseEntities;
-
-namespace Shared.Domain.Entities.PersonEntities;
+﻿namespace Shared.Domain.Entities.PersonEntities;
 
 public abstract class BasePersonDocument : BaseDatedEntity
 {
@@ -10,7 +7,7 @@ public abstract class BasePersonDocument : BaseDatedEntity
     [MaxLength(30)]
     public string? IssuedBy { get; set; }
 
-    public DateOnly? IssueDate { get; set; }
+    public DateOnly? IssueDate { get; set; } 
 
     public string? File { get; set; }
 

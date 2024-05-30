@@ -1,13 +1,12 @@
 ﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
 public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRegistrationCommand, Response<List<UserRegistrationQueryViewModel>>>
 {
-
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public CreateUserRegistrationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    private readonly ICurrentUserService _currentUserService;
+    public CreateUserRegistrationCommandHandler(IUnitOfWork unitOfWork, ICurrentUserService currentUserService)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
+        _currentUserService = currentUserService;
     }
 
     public async Task<Response<List<UserRegistrationQueryViewModel>>> Handle(CreateUserRegistrationCommand request, CancellationToken cancellationToken)
@@ -15,7 +14,21 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
         try
         {
             var userRepo = _unitOfWork.Repository<UserRegistration>();
-            UserRegistration? entity = new(0, request.Boid, request.OtpType, request.OtpContact, 0, 0, 0);
+            var schemeRepo = _unitOfWork.Repository<Scheme>();
+            var agentRepo = _unitOfWork.Repository<Agent>();
+            var scheme = schemeRepo.GetById(request.SchemeId);
+            if (scheme == null)
+            {
+                return Response<List<UserRegistrationQueryViewModel>>.FailureResponse(Errors.NotFound);
+            }
+            Guid agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
+            var agent = agentRepo.GetById(agentId);
+            if (agent == null)
+            {
+                return Response<List<UserRegistrationQueryViewModel>>.FailureResponse(Errors.NotFound);
+            }
+            UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, 0,
+                0, scheme, agent);
             userRepo.Insert(entity);
             _unitOfWork.SaveChanges();
             await Task.Delay(0, cancellationToken);

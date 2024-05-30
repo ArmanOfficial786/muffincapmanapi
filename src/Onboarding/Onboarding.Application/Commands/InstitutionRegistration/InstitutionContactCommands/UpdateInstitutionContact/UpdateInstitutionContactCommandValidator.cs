@@ -12,7 +12,6 @@ public class UpdateInstitutionContactModelValidator : AbstractValidator<UpdateIn
 {
     public UpdateInstitutionContactModelValidator()
     {
-        RuleFor(x => x.CountryId).NotNull();
         RuleFor(x => x.ContactValue).MaximumLength(50);
     }
 }

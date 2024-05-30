@@ -42,6 +42,13 @@ public class CreateInstitutionAddressCommandHandler : IRequestHandler<CreateInst
                 {
                     return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
                 }
+                if (country.Cd2 == "NP")
+                {
+                    if (address.ProvinceId == 0 || address.MunicipalityId == 0)
+                    {
+                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.Custom("Province and Municipality is required"));
+                    }
+                }
                 var province = provinceRepo.GetById(address.ProvinceId ?? 0);
                 var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
 

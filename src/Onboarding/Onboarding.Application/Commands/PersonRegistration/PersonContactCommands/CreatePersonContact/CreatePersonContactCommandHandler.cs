@@ -38,10 +38,6 @@ public class CreatePersonContactCommandHandler : IRequestHandler<CreatePersonCon
             foreach (var contact in request.Contacts)
             {
                 var country = countryRepo.GetById(contact.CountryId);
-                if (country == null)
-                {
-                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
-                }
                 DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                 person.AddContact(contactDetail);
             }

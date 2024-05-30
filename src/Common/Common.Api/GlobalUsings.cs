@@ -1,6 +1,9 @@
 ﻿global using Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
 global using Common.Application.Commands.LookupCommands.DocumentTypeCommand.DeleteDocumentType;
 global using Common.Application.Commands.LookupCommands.DocumentTypeCommand.UpdateDocumentType;
+global using Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
+global using Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.DelelteInstitutionDesignation;
+global using Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
 global using Common.Application.Commands.LookupCommands.OccupationTypeCommand.CreateOccupationType;
 global using Common.Application.Commands.LookupCommands.OccupationTypeCommand.DeleteOccupationType;
 global using Common.Application.Commands.LookupCommands.OccupationTypeCommand.UpdateOccupationType;
@@ -22,7 +25,5 @@ global using Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationT
 global using MediatR;
 global using Microsoft.AspNetCore.Authorization;
 global using Microsoft.AspNetCore.Mvc;
+global using Shared.Application.ViewModel.CommonViewModels;
 global using Shared.Domain.DTOs;
-
-
-

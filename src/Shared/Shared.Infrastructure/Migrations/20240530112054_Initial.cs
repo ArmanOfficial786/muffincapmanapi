@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+﻿using System;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -105,37 +106,6 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "document_types",
-            schema: "lookup",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                name_eng = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                name_alt = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                status = table.Column<int>(type: "int", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_document_types", x => x.id);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "institution_designations",
-            schema: "lookup",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
-                name_eng = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                name_alt = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                status = table.Column<int>(type: "int", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_institution_designations", x => x.id);
-            });
-
-        migrationBuilder.CreateTable(
             name: "institutions",
             schema: "common",
             columns: table => new
@@ -168,21 +138,6 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "occupation_types",
-            schema: "lookup",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                name_eng = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                name_alt = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                status = table.Column<int>(type: "int", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_occupation_types", x => x.id);
-            });
-
-        migrationBuilder.CreateTable(
             name: "persons",
             schema: "common",
             columns: table => new
@@ -221,6 +176,110 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "source_of_fund",
+            schema: "lookup",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                source_type = table.Column<int>(type: "int", nullable: false),
+                names = table.Column<string>(type: "nvarchar(max)", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_source_of_fund", x => x.id);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "source_of_fund",
+            schema: "onboarding",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                source_type = table.Column<int>(type: "int", nullable: false),
+                names = table.Column<string>(type: "nvarchar(max)", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_source_of_fund", x => x.id);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "document_types",
+            schema: "lookup",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                required = table.Column<bool>(type: "bit", nullable: false),
+                has_issued_by = table.Column<bool>(type: "bit", nullable: false),
+                has_issued_date = table.Column<bool>(type: "bit", nullable: false),
+                type_code = table.Column<int>(type: "int", nullable: false),
+                note = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                sample = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                name_eng = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                name_alt = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                status = table.Column<int>(type: "int", nullable: false),
+                company_id = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_document_types", x => x.id);
+                table.ForeignKey(
+                    name: "fk_document_types_company_company_id",
+                    column: x => x.company_id,
+                    principalSchema: "security",
+                    principalTable: "companies",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "institution_designations",
+            schema: "lookup",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
+                name_eng = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                name_alt = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                status = table.Column<int>(type: "int", nullable: false),
+                company_id = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_institution_designations", x => x.id);
+                table.ForeignKey(
+                    name: "fk_institution_designations_company_company_id",
+                    column: x => x.company_id,
+                    principalSchema: "security",
+                    principalTable: "companies",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "occupation_types",
+            schema: "lookup",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                name_eng = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                name_alt = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                status = table.Column<int>(type: "int", nullable: false),
+                company_id = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_occupation_types", x => x.id);
+                table.ForeignKey(
+                    name: "fk_occupation_types_company_company_id",
+                    column: x => x.company_id,
+                    principalSchema: "security",
+                    principalTable: "companies",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
             name: "relation_types",
             schema: "lookup",
             columns: table => new
@@ -228,11 +287,19 @@ public partial class Initial : Migration
                 id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 name_eng = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                 name_alt = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                status = table.Column<int>(type: "int", nullable: false)
+                status = table.Column<int>(type: "int", nullable: false),
+                company_id = table.Column<int>(type: "int", nullable: false)
             },
             constraints: table =>
             {
                 table.PrimaryKey("pk_relation_types", x => x.id);
+                table.ForeignKey(
+                    name: "fk_relation_types_company_company_id",
+                    column: x => x.company_id,
+                    principalSchema: "security",
+                    principalTable: "companies",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
             });
 
         migrationBuilder.CreateTable(
@@ -321,7 +388,7 @@ public partial class Initial : Migration
                 seq_no = table.Column<int>(type: "int", nullable: false),
                 contact_type = table.Column<int>(type: "int", nullable: false),
                 contact_value = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                country_id = table.Column<int>(type: "int", nullable: false)
+                country_id = table.Column<int>(type: "int", nullable: true)
             },
             constraints: table =>
             {
@@ -331,45 +398,9 @@ public partial class Initial : Migration
                     column: x => x.country_id,
                     principalSchema: "common",
                     principalTable: "countries",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
+                    principalColumn: "id");
                 table.ForeignKey(
                     name: "fk_institution_contacts_institutions_institution_id",
-                    column: x => x.institution_id,
-                    principalSchema: "common",
-                    principalTable: "institutions",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "institution_documents",
-            schema: "common",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                seq_no = table.Column<int>(type: "int", nullable: false),
-                document_no = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                issued_by = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                issue_date = table.Column<DateOnly>(type: "date", nullable: true),
-                file = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                document_type_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_institution_documents", x => x.id);
-                table.ForeignKey(
-                    name: "fk_institution_documents_document_types_document_type_id",
-                    column: x => x.document_type_id,
-                    principalSchema: "lookup",
-                    principalTable: "document_types",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
-                    name: "fk_institution_documents_institutions_institution_id",
                     column: x => x.institution_id,
                     principalSchema: "common",
                     principalTable: "institutions",
@@ -389,7 +420,7 @@ public partial class Initial : Migration
                 seq_no = table.Column<int>(type: "int", nullable: false),
                 contact_type = table.Column<int>(type: "int", nullable: false),
                 contact_value = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                country_id = table.Column<int>(type: "int", nullable: false)
+                country_id = table.Column<int>(type: "int", nullable: true)
             },
             constraints: table =>
             {
@@ -399,87 +430,12 @@ public partial class Initial : Migration
                     column: x => x.country_id,
                     principalSchema: "common",
                     principalTable: "countries",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
+                    principalColumn: "id");
                 table.ForeignKey(
                     name: "fk_institution_contacts_institutions_institution_id",
                     column: x => x.institution_id,
                     principalSchema: "onboarding",
                     principalTable: "institutions",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "institution_documents",
-            schema: "onboarding",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                seq_no = table.Column<int>(type: "int", nullable: false),
-                document_no = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                issued_by = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                issue_date = table.Column<DateOnly>(type: "date", nullable: true),
-                file = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                document_type_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_institution_documents", x => x.id);
-                table.ForeignKey(
-                    name: "fk_institution_documents_document_types_document_type_id",
-                    column: x => x.document_type_id,
-                    principalSchema: "lookup",
-                    principalTable: "document_types",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
-                    name: "fk_institution_documents_institutions_institution_id",
-                    column: x => x.institution_id,
-                    principalSchema: "onboarding",
-                    principalTable: "institutions",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "institution_contact_persons",
-            schema: "common",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                person_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                seq_no = table.Column<int>(type: "int", nullable: false),
-                institution_designation_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_institution_contact_persons", x => x.id);
-                table.ForeignKey(
-                    name: "fk_institution_contact_persons_institution_designations_institution_designation_id",
-                    column: x => x.institution_designation_id,
-                    principalSchema: "lookup",
-                    principalTable: "institution_designations",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_institution_contact_persons_institutions_institution_id",
-                    column: x => x.institution_id,
-                    principalSchema: "common",
-                    principalTable: "institutions",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_institution_contact_persons_person_person_id",
-                    column: x => x.person_id,
-                    principalSchema: "common",
-                    principalTable: "persons",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
             });
@@ -549,6 +505,108 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "person_contacts",
+            schema: "onboarding",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                person_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                seq_no = table.Column<int>(type: "int", nullable: false),
+                contact_type = table.Column<int>(type: "int", nullable: false),
+                contact_value = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                country_id = table.Column<int>(type: "int", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_person_contacts", x => x.id);
+                table.ForeignKey(
+                    name: "fk_person_contacts_countries_country_id",
+                    column: x => x.country_id,
+                    principalSchema: "common",
+                    principalTable: "countries",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_person_contacts_persons_person_id",
+                    column: x => x.person_id,
+                    principalSchema: "onboarding",
+                    principalTable: "persons",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "institution_documents",
+            schema: "common",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                seq_no = table.Column<int>(type: "int", nullable: false),
+                document_no = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                issued_by = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                issue_date = table.Column<DateOnly>(type: "date", nullable: true),
+                file = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                document_type_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_institution_documents", x => x.id);
+                table.ForeignKey(
+                    name: "fk_institution_documents_document_types_document_type_id",
+                    column: x => x.document_type_id,
+                    principalSchema: "lookup",
+                    principalTable: "document_types",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Restrict);
+                table.ForeignKey(
+                    name: "fk_institution_documents_institutions_institution_id",
+                    column: x => x.institution_id,
+                    principalSchema: "common",
+                    principalTable: "institutions",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "institution_documents",
+            schema: "onboarding",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                seq_no = table.Column<int>(type: "int", nullable: false),
+                document_no = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                issued_by = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                issue_date = table.Column<DateOnly>(type: "date", nullable: true),
+                file = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                document_type_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_institution_documents", x => x.id);
+                table.ForeignKey(
+                    name: "fk_institution_documents_document_types_document_type_id",
+                    column: x => x.document_type_id,
+                    principalSchema: "lookup",
+                    principalTable: "document_types",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Restrict);
+                table.ForeignKey(
+                    name: "fk_institution_documents_institutions_institution_id",
+                    column: x => x.institution_id,
+                    principalSchema: "onboarding",
+                    principalTable: "institutions",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
             name: "person_documents",
             schema: "common",
             columns: table => new
@@ -583,29 +641,71 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "person_occupations",
-            schema: "common",
+            name: "person_documents",
+            schema: "onboarding",
             columns: table => new
             {
                 id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 person_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                 to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                seq_no = table.Column<int>(type: "int", nullable: false),
-                annual_income = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                occupation_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+                document_no = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                issued_by = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: true),
+                issue_date = table.Column<DateOnly>(type: "date", nullable: true),
+                file = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                document_type_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_person_occupations", x => x.id);
+                table.PrimaryKey("pk_person_documents", x => x.id);
                 table.ForeignKey(
-                    name: "fk_person_occupations_occupation_types_occupation_id",
-                    column: x => x.occupation_id,
+                    name: "fk_person_documents_document_types_document_type_id",
+                    column: x => x.document_type_id,
                     principalSchema: "lookup",
-                    principalTable: "occupation_types",
-                    principalColumn: "id");
+                    principalTable: "document_types",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Restrict);
                 table.ForeignKey(
-                    name: "fk_person_occupations_persons_person_id",
+                    name: "fk_person_documents_persons_person_id",
+                    column: x => x.person_id,
+                    principalSchema: "onboarding",
+                    principalTable: "persons",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "institution_contact_persons",
+            schema: "common",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                person_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                seq_no = table.Column<int>(type: "int", nullable: false),
+                institution_designation_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_institution_contact_persons", x => x.id);
+                table.ForeignKey(
+                    name: "fk_institution_contact_persons_institution_designations_institution_designation_id",
+                    column: x => x.institution_designation_id,
+                    principalSchema: "lookup",
+                    principalTable: "institution_designations",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_institution_contact_persons_institutions_institution_id",
+                    column: x => x.institution_id,
+                    principalSchema: "common",
+                    principalTable: "institutions",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_institution_contact_persons_person_person_id",
                     column: x => x.person_id,
                     principalSchema: "common",
                     principalTable: "persons",
@@ -653,8 +753,8 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "person_contacts",
-            schema: "onboarding",
+            name: "person_occupations",
+            schema: "common",
             columns: table => new
             {
                 id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -662,58 +762,22 @@ public partial class Initial : Migration
                 from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                 to_date = table.Column<DateOnly>(type: "date", nullable: true),
                 seq_no = table.Column<int>(type: "int", nullable: false),
-                contact_type = table.Column<int>(type: "int", nullable: false),
-                contact_value = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                country_id = table.Column<int>(type: "int", nullable: false)
+                annual_income = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                occupation_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_person_contacts", x => x.id);
+                table.PrimaryKey("pk_person_occupations", x => x.id);
                 table.ForeignKey(
-                    name: "fk_person_contacts_countries_country_id",
-                    column: x => x.country_id,
-                    principalSchema: "common",
-                    principalTable: "countries",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_person_contacts_persons_person_id",
-                    column: x => x.person_id,
-                    principalSchema: "onboarding",
-                    principalTable: "persons",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "person_documents",
-            schema: "onboarding",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                person_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                document_no = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                issued_by = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: true),
-                issue_date = table.Column<DateOnly>(type: "date", nullable: true),
-                file = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                document_type_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_person_documents", x => x.id);
-                table.ForeignKey(
-                    name: "fk_person_documents_document_types_document_type_id",
-                    column: x => x.document_type_id,
+                    name: "fk_person_occupations_occupation_types_occupation_id",
+                    column: x => x.occupation_id,
                     principalSchema: "lookup",
-                    principalTable: "document_types",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Restrict);
+                    principalTable: "occupation_types",
+                    principalColumn: "id");
                 table.ForeignKey(
-                    name: "fk_person_documents_persons_person_id",
+                    name: "fk_person_occupations_persons_person_id",
                     column: x => x.person_id,
-                    principalSchema: "onboarding",
+                    principalSchema: "common",
                     principalTable: "persons",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
@@ -883,16 +947,16 @@ public partial class Initial : Migration
             {
                 id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 company_id = table.Column<int>(type: "int", nullable: false),
-                scheme_name_eng = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                address_eng1 = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                address_eng2 = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                phone_number_eng = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                scheme_name_np = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                address_np1 = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                address_np2 = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                phone_number_np = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                email = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                image = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                scheme_name_eng = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
+                address_eng1 = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                address_eng2 = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                phone_number_eng = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                scheme_name_np = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                address_np1 = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                address_np2 = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                phone_number_np = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                email = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                image = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
                 from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                 to_date = table.Column<DateOnly>(type: "date", nullable: true),
                 entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
@@ -971,57 +1035,6 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "user_registrations",
-            schema: "onboarding",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                submission_no = table.Column<long>(type: "bigint", nullable: false),
-                boid = table.Column<string>(type: "nvarchar(16)", maxLength: 16, nullable: false),
-                otp_type = table.Column<int>(type: "int", nullable: false),
-                otp_contact = table.Column<string>(type: "nvarchar(320)", maxLength: 320, nullable: true),
-                referrer_type_id = table.Column<int>(type: "int", nullable: true),
-                status = table.Column<int>(type: "int", nullable: false),
-                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                person_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
-                verification_status = table.Column<int>(type: "int", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_user_registrations", x => x.id);
-                table.ForeignKey(
-                    name: "fk_user_registrations_dirty_institutions_institution_id",
-                    column: x => x.institution_id,
-                    principalSchema: "onboarding",
-                    principalTable: "institutions",
-                    principalColumn: "id");
-                table.ForeignKey(
-                    name: "fk_user_registrations_dirty_persons_person_id",
-                    column: x => x.person_id,
-                    principalSchema: "onboarding",
-                    principalTable: "persons",
-                    principalColumn: "id");
-                table.ForeignKey(
-                    name: "fk_user_registrations_users_entry_by_id",
-                    column: x => x.entry_by_id,
-                    principalSchema: "security",
-                    principalTable: "users",
-                    principalColumn: "id");
-                table.ForeignKey(
-                    name: "fk_user_registrations_users_updated_by_id",
-                    column: x => x.updated_by_id,
-                    principalSchema: "security",
-                    principalTable: "users",
-                    principalColumn: "id");
-            });
-
-        migrationBuilder.CreateTable(
             name: "user_statuses",
             schema: "security",
             columns: table => new
@@ -1042,45 +1055,6 @@ public partial class Initial : Migration
                     principalTable: "users",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Restrict);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "user_steps",
-            schema: "workflow",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
-                verification_status = table.Column<int>(type: "int", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_user_steps", x => x.id);
-                table.ForeignKey(
-                    name: "fk_user_steps_users_entry_by_id",
-                    column: x => x.entry_by_id,
-                    principalSchema: "security",
-                    principalTable: "users",
-                    principalColumn: "id");
-                table.ForeignKey(
-                    name: "fk_user_steps_users_updated_by_id",
-                    column: x => x.updated_by_id,
-                    principalSchema: "security",
-                    principalTable: "users",
-                    principalColumn: "id");
-                table.ForeignKey(
-                    name: "fk_user_steps_users_user_id",
-                    column: x => x.user_id,
-                    principalSchema: "security",
-                    principalTable: "users",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
             });
 
         migrationBuilder.CreateTable(
@@ -1221,45 +1195,6 @@ public partial class Initial : Migration
                     principalTable: "roles",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "role_steps",
-            schema: "workflow",
-            columns: table => new
-            {
-                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
-                verification_status = table.Column<int>(type: "int", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("pk_role_steps", x => x.id);
-                table.ForeignKey(
-                    name: "fk_role_steps_roles_role_id",
-                    column: x => x.role_id,
-                    principalSchema: "security",
-                    principalTable: "roles",
-                    principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "fk_role_steps_users_entry_by_id",
-                    column: x => x.entry_by_id,
-                    principalSchema: "security",
-                    principalTable: "users",
-                    principalColumn: "id");
-                table.ForeignKey(
-                    name: "fk_role_steps_users_updated_by_id",
-                    column: x => x.updated_by_id,
-                    principalSchema: "security",
-                    principalTable: "users",
-                    principalColumn: "id");
             });
 
         migrationBuilder.CreateTable(
@@ -1784,6 +1719,73 @@ public partial class Initial : Migration
                     principalTable: "schemes",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "user_registrations",
+            schema: "onboarding",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                submission_no = table.Column<long>(type: "bigint", nullable: false),
+                boid = table.Column<string>(type: "nvarchar(16)", maxLength: 16, nullable: false),
+                otp_type = table.Column<int>(type: "int", nullable: false),
+                otp_contact = table.Column<string>(type: "nvarchar(320)", maxLength: 320, nullable: true),
+                referrer_type_id = table.Column<int>(type: "int", nullable: true),
+                status = table.Column<int>(type: "int", nullable: false),
+                scheme_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                agent_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                institution_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                person_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                verification_status = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_user_registrations", x => x.id);
+                table.ForeignKey(
+                    name: "fk_user_registrations_agent_agent_id",
+                    column: x => x.agent_id,
+                    principalSchema: "security",
+                    principalTable: "agents",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_user_registrations_dirty_institutions_institution_id",
+                    column: x => x.institution_id,
+                    principalSchema: "onboarding",
+                    principalTable: "institutions",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_user_registrations_dirty_persons_person_id",
+                    column: x => x.person_id,
+                    principalSchema: "onboarding",
+                    principalTable: "persons",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_user_registrations_scheme_scheme_id",
+                    column: x => x.scheme_id,
+                    principalSchema: "mutual_fund",
+                    principalTable: "schemes",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Restrict);
+                table.ForeignKey(
+                    name: "fk_user_registrations_users_entry_by_id",
+                    column: x => x.entry_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_user_registrations_users_updated_by_id",
+                    column: x => x.updated_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
             });
 
         migrationBuilder.CreateTable(
@@ -2374,8 +2376,6 @@ public partial class Initial : Migration
                 order = table.Column<int>(type: "int", nullable: false),
                 name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 terminal = table.Column<bool>(type: "bit", nullable: false),
-                step_role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                step_user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 work_flow_setup_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                 to_date = table.Column<DateOnly>(type: "date", nullable: true),
@@ -2389,22 +2389,10 @@ public partial class Initial : Migration
             {
                 table.PrimaryKey("pk_steps", x => x.id);
                 table.ForeignKey(
-                    name: "fk_steps_role_steps_step_role_id",
-                    column: x => x.step_role_id,
-                    principalSchema: "workflow",
-                    principalTable: "role_steps",
-                    principalColumn: "id");
-                table.ForeignKey(
                     name: "fk_steps_setups_work_flow_setup_id",
                     column: x => x.work_flow_setup_id,
                     principalSchema: "workflow",
                     principalTable: "setups",
-                    principalColumn: "id");
-                table.ForeignKey(
-                    name: "fk_steps_user_steps_step_user_id",
-                    column: x => x.step_user_id,
-                    principalSchema: "workflow",
-                    principalTable: "user_steps",
                     principalColumn: "id");
                 table.ForeignKey(
                     name: "fk_steps_users_entry_by_id",
@@ -2417,6 +2405,52 @@ public partial class Initial : Migration
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
+                    principalColumn: "id");
+            });
+
+        migrationBuilder.CreateTable(
+            name: "role_steps",
+            schema: "workflow",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                work_flow_step_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                verification_status = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_role_steps", x => x.id);
+                table.ForeignKey(
+                    name: "fk_role_steps_roles_role_id",
+                    column: x => x.role_id,
+                    principalSchema: "security",
+                    principalTable: "roles",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_role_steps_users_entry_by_id",
+                    column: x => x.entry_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_role_steps_users_updated_by_id",
+                    column: x => x.updated_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_role_steps_work_flow_step_work_flow_step_id",
+                    column: x => x.work_flow_step_id,
+                    principalSchema: "workflow",
+                    principalTable: "steps",
                     principalColumn: "id");
             });
 
@@ -2468,6 +2502,52 @@ public partial class Initial : Migration
                     principalTable: "steps",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "user_steps",
+            schema: "workflow",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                work_flow_step_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                verification_status = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_user_steps", x => x.id);
+                table.ForeignKey(
+                    name: "fk_user_steps_users_entry_by_id",
+                    column: x => x.entry_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_user_steps_users_updated_by_id",
+                    column: x => x.updated_by_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id");
+                table.ForeignKey(
+                    name: "fk_user_steps_users_user_id",
+                    column: x => x.user_id,
+                    principalSchema: "security",
+                    principalTable: "users",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_user_steps_work_flow_step_work_flow_step_id",
+                    column: x => x.work_flow_step_id,
+                    principalSchema: "workflow",
+                    principalTable: "steps",
+                    principalColumn: "id");
             });
 
         migrationBuilder.CreateTable(
@@ -3125,6 +3205,12 @@ public partial class Initial : Migration
             column: "updated_by_id");
 
         migrationBuilder.CreateIndex(
+            name: "ix_document_types_company_id",
+            schema: "lookup",
+            table: "document_types",
+            column: "company_id");
+
+        migrationBuilder.CreateIndex(
             name: "ix_institution_addresses_country_id",
             schema: "common",
             table: "institution_addresses",
@@ -3231,6 +3317,12 @@ public partial class Initial : Migration
             schema: "onboarding",
             table: "institution_contacts",
             column: "institution_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_institution_designations_company_id",
+            schema: "lookup",
+            table: "institution_designations",
+            column: "company_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_institution_documents_document_type_id",
@@ -3354,6 +3446,12 @@ public partial class Initial : Migration
             schema: "common",
             table: "municipalities",
             column: "province_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_occupation_types_company_id",
+            schema: "lookup",
+            table: "occupation_types",
+            column: "company_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_person_addresses_country_id",
@@ -3538,6 +3636,12 @@ public partial class Initial : Migration
             column: "country_id");
 
         migrationBuilder.CreateIndex(
+            name: "ix_relation_types_company_id",
+            schema: "lookup",
+            table: "relation_types",
+            column: "company_id");
+
+        migrationBuilder.CreateIndex(
             name: "ix_role_claims_role_id",
             schema: "security",
             table: "role_claims",
@@ -3566,6 +3670,12 @@ public partial class Initial : Migration
             schema: "workflow",
             table: "role_steps",
             column: "updated_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_role_steps_work_flow_step_id",
+            schema: "workflow",
+            table: "role_steps",
+            column: "work_flow_step_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_roles_entry_by_id",
@@ -3715,6 +3825,12 @@ public partial class Initial : Migration
             column: "entry_by_id");
 
         migrationBuilder.CreateIndex(
+            name: "ix_scheme_navs_nav_date",
+            schema: "mutual_fund",
+            table: "scheme_navs",
+            column: "nav_date");
+
+        migrationBuilder.CreateIndex(
             name: "ix_scheme_navs_scheme_id",
             schema: "mutual_fund",
             table: "scheme_navs",
@@ -3829,18 +3945,6 @@ public partial class Initial : Migration
             column: "entry_by_id");
 
         migrationBuilder.CreateIndex(
-            name: "ix_steps_step_role_id",
-            schema: "workflow",
-            table: "steps",
-            column: "step_role_id");
-
-        migrationBuilder.CreateIndex(
-            name: "ix_steps_step_user_id",
-            schema: "workflow",
-            table: "steps",
-            column: "step_user_id");
-
-        migrationBuilder.CreateIndex(
             name: "ix_steps_updated_by_id",
             schema: "workflow",
             table: "steps",
@@ -3871,6 +3975,12 @@ public partial class Initial : Migration
             columns: new[] { "module_permission_id", "module_permission_permission" });
 
         migrationBuilder.CreateIndex(
+            name: "ix_user_registrations_agent_id",
+            schema: "onboarding",
+            table: "user_registrations",
+            column: "agent_id");
+
+        migrationBuilder.CreateIndex(
             name: "ix_user_registrations_entry_by_id",
             schema: "onboarding",
             table: "user_registrations",
@@ -3887,6 +3997,12 @@ public partial class Initial : Migration
             schema: "onboarding",
             table: "user_registrations",
             column: "person_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_user_registrations_scheme_id",
+            schema: "onboarding",
+            table: "user_registrations",
+            column: "scheme_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_user_registrations_updated_by_id",
@@ -3941,6 +4057,12 @@ public partial class Initial : Migration
             schema: "workflow",
             table: "user_steps",
             column: "user_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_user_steps_work_flow_step_id",
+            schema: "workflow",
+            table: "user_steps",
+            column: "work_flow_step_id");
 
         migrationBuilder.CreateIndex(
             name: "EmailIndex",
@@ -4091,6 +4213,10 @@ public partial class Initial : Migration
             schema: "security");
 
         migrationBuilder.DropTable(
+            name: "role_steps",
+            schema: "workflow");
+
+        migrationBuilder.DropTable(
             name: "scheme_agents",
             schema: "mutual_fund");
 
@@ -4123,6 +4249,14 @@ public partial class Initial : Migration
             schema: "open_end");
 
         migrationBuilder.DropTable(
+            name: "source_of_fund",
+            schema: "lookup");
+
+        migrationBuilder.DropTable(
+            name: "source_of_fund",
+            schema: "onboarding");
+
+        migrationBuilder.DropTable(
             name: "user_claims",
             schema: "security");
 
@@ -4145,6 +4279,10 @@ public partial class Initial : Migration
         migrationBuilder.DropTable(
             name: "user_statuses",
             schema: "security");
+
+        migrationBuilder.DropTable(
+            name: "user_steps",
+            schema: "workflow");
 
         migrationBuilder.DropTable(
             name: "user_tokens",
@@ -4215,15 +4353,7 @@ public partial class Initial : Migration
             schema: "open_end");
 
         migrationBuilder.DropTable(
-            name: "role_steps",
-            schema: "workflow");
-
-        migrationBuilder.DropTable(
             name: "setups",
-            schema: "workflow");
-
-        migrationBuilder.DropTable(
-            name: "user_steps",
             schema: "workflow");
 
         migrationBuilder.DropTable(
