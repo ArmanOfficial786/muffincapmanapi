@@ -21,7 +21,7 @@ public class UpdateDocumentTypeCommandHandler : IRequestHandler<UpdateDocumentTy
                 return Response<DocumentTypeViewModel>.FailureResponse(Errors.NotFound);
             }
             entityToUpdate.UpdateDocumentType(request.NameEng, request.NameAlt, request.Required, request.HasIssuedBy,
-                request.HasIssuedDate);
+                request.HasIssuedDate, request.TypeCode, request.Note);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             var resp = _mapper.Map<DocumentTypeViewModel>(entityToUpdate);

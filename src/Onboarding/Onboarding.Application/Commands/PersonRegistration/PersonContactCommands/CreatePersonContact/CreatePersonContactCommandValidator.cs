@@ -9,8 +9,7 @@ public class CreatePersonContactCommandValidator : AbstractValidator<CreatePerso
 public class PersonContactModelValidator : AbstractValidator<PersonContactModel>
 {
     public PersonContactModelValidator()
-    {
-        RuleFor(x => x.CountryId).NotNull();
+    { 
         RuleFor(x => x.ContactValue).MaximumLength(50);
     }
 }

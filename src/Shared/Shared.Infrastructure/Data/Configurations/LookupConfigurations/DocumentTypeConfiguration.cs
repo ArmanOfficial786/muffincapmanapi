@@ -5,5 +5,8 @@ public class DocumentTypeConfiguration : IEntityTypeConfiguration<DocumentType>
     {
         builder.ToTable("document_types", Schemas.Lookup);
         builder.HasKey(x => x.Id);
+        builder.HasOne(x => x.Company)
+            .WithMany()
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

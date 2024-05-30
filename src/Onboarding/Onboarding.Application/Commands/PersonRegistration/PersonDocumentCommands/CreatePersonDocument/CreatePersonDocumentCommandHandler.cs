@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.CreatePersonDocument;
+﻿using Shared.Domain.Entities.LookupEntities;
+
+namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.CreatePersonDocument;
 public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDocumentCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -21,9 +23,7 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
                 .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Documents)
                 .FirstOrDefault();
 
-            if (userReg == null)
-                return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
-            else if (userReg.Person == null)
+            if (userReg == null || userReg.Person == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             var person = userReg.Person;
 
@@ -31,7 +31,25 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
             {
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             }
+            var personAge = person.GetAge(person.Dob);
 
+            if (personAge < 18)
+            {
+                foreach (var document in request.Documents)
+                {
+                    var hasParentCitizenship = false;
+                    var documentType = documentRepo.GetById(document.DocumentTypeId);
+                    if (documentType.TypeCode == DocumentTypeEnum.ParentCitizenship)
+                    {
+                        hasParentCitizenship = true;
+                        break;
+                    }
+                    if (!hasParentCitizenship)
+                    {
+                        return Response<PersonQueryViewModel>.FailureResponse(Errors.Custom("Parent citizenship is required in case of Minor!!"));
+                    }
+                }
+            }
             foreach (var document in request.Documents)
             {
 
@@ -40,6 +58,7 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
                 {
                     return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
                 }
+
                 DirtyPersonDocument? documentDetail = new(document.DocumentNo,
                                     document.IssuedBy, null, document.File, documentType);
                 person.AddDocument(documentDetail);

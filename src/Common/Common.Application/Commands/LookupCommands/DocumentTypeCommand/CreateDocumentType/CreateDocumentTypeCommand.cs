@@ -6,13 +6,24 @@ public class CreateDocumentTypeCommand : IRequest<Response<DocumentTypeViewModel
     public bool Required { get; set; }
     public bool HasIssuedBy { get; set; }
     public bool HasIssuedDate { get; set; }
+    public DocumentTypeEnum TypeCode { get; set; }
+    public string Note { get; set; }
 
-    public CreateDocumentTypeCommand(string nameeng, string namealt, bool required, bool hasIssuedBy, bool hasIssuedDate)
+
+    public CreateDocumentTypeCommand(string nameeng,
+        string namealt,
+        bool required,
+        bool hasIssuedBy,
+        bool hasIssuedDate,
+        DocumentTypeEnum typeCode,
+        string note)
     {
         NameEng = nameeng;
         NameAlt = namealt;
         Required = required;
         HasIssuedBy = hasIssuedBy;
         HasIssuedDate = hasIssuedDate;
+        TypeCode = typeCode;
+        Note = note;
     }
 }

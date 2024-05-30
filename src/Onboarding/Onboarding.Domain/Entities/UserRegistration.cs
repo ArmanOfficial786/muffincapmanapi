@@ -14,8 +14,7 @@ public class UserRegistration : AuditableEntity
 
     public int? ReferrerTypeId { get; set; }
 
-    public Status Status { get; set; }
-    public Company Company { get; set; }
+    public Status Status { get; set; } 
     public Scheme Scheme { get; set; }
     public virtual DirtyInstitution? Institution { get; set; }
 
@@ -28,8 +27,7 @@ public class UserRegistration : AuditableEntity
         string? otpContact,
         int? referrerTypeId,
         Status status,
-        VerificationStatus verificationStatus,
-        Company company,
+        VerificationStatus verificationStatus, 
         Scheme scheme)
     {
         SubmissionNo = submissionNo;
@@ -38,8 +36,7 @@ public class UserRegistration : AuditableEntity
         OtpContact = otpContact;
         ReferrerTypeId = referrerTypeId;
         Status = status;
-        VerificationStatus = verificationStatus;
-        Company = company;
+        VerificationStatus = verificationStatus; 
         Scheme = scheme;
     }
 
