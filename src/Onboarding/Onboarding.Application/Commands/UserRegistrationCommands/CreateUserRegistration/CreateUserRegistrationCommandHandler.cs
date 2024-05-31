@@ -21,8 +21,9 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             {
                 return Response<List<UserRegistrationQueryViewModel>>.FailureResponse(Errors.NotFound);
             }
-           // Guid agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
-            var agent = agentRepo.GetById(request.AgentId);
+            //var agent = agentRepo.GetById(request.AgentId);
+            Guid agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
+            var agent = agentRepo.GetById(agentId);
             if (agent == null)
             {
                 return Response<List<UserRegistrationQueryViewModel>>.FailureResponse(Errors.NotFound);

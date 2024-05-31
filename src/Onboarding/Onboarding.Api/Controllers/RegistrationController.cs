@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Api.Controllers;
+﻿using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
+
+namespace Onboarding.Api.Controllers;
 
 [ApiController]
 [Route("onboarding/[controller]")]
@@ -31,5 +33,11 @@ public class RegistrationController : ControllerBase
     public async Task<Response<UserRegistrationQueryViewModel>> Submit([FromBody] SubmitUserRegistrationCommand request)
     {
         return await _sender.Send(request);
+    }
+
+    [HttpPost("{userId}")]
+    public  async Task<ActionResult<Response<string>>> GetOTP(GenerateOTPCommand req)
+    {
+        return await _sender.Send(req);
     }
 }
