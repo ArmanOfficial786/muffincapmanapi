@@ -7,8 +7,8 @@ public class CreateDocumentTypeCommand : IRequest<Response<DocumentTypeViewModel
     public bool HasIssuedBy { get; set; }
     public bool HasIssuedDate { get; set; }
     public DocumentTypeEnum TypeCode { get; set; }
-    public string Note { get; set; }
-
+    public string? Note { get; set; }
+    public string? Sample { get; set; }
 
     public CreateDocumentTypeCommand(string nameeng,
         string namealt,
@@ -16,7 +16,8 @@ public class CreateDocumentTypeCommand : IRequest<Response<DocumentTypeViewModel
         bool hasIssuedBy,
         bool hasIssuedDate,
         DocumentTypeEnum typeCode,
-        string note)
+        string? note,
+        string? sample)
     {
         NameEng = nameeng;
         NameAlt = namealt;
@@ -25,5 +26,6 @@ public class CreateDocumentTypeCommand : IRequest<Response<DocumentTypeViewModel
         HasIssuedDate = hasIssuedDate;
         TypeCode = typeCode;
         Note = note;
+        Sample = sample;
     }
 }

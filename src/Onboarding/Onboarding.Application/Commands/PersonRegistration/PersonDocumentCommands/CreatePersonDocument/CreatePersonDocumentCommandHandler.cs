@@ -1,6 +1,4 @@
-﻿using Shared.Domain.Entities.LookupEntities;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.CreatePersonDocument;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.CreatePersonDocument;
 public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDocumentCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -40,20 +38,10 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
                     var documentType = documentRepo.GetById(document.DocumentTypeId);
                     return documentType.TypeCode == DocumentTypeEnum.ParentCitizenship;
                 });
-                //foreach (var document in request.Documents)
-                //{
-                //    var hasParentCitizenship = false;
-                //    var documentType = documentRepo.GetById(document.DocumentTypeId);
-                //    if (documentType.TypeCode == DocumentTypeEnum.ParentCitizenship)
-                //    {
-                //        hasParentCitizenship = true;
-                //        break;
-                //    }
-                //    if (!hasParentCitizenship)
-                //    {
-                //        return Response<PersonQueryViewModel>.FailureResponse(Errors.Custom("Parent citizenship is required in case of Minor!!"));
-                //    }
-                //}
+                if (!hasParentCitizenship)
+                {
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.ParentCitizenshipRequired);
+                }
             }
             foreach (var document in request.Documents)
             {

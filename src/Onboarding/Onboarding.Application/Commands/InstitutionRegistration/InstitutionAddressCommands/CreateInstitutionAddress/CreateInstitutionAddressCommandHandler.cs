@@ -36,7 +36,6 @@ public class CreateInstitutionAddressCommandHandler : IRequestHandler<CreateInst
             }
             foreach (var address in request.Address)
             {
-
                 var country = countryRepo.GetById(address.CountryId);
                 if (country == null)
                 {
@@ -46,7 +45,7 @@ public class CreateInstitutionAddressCommandHandler : IRequestHandler<CreateInst
                 {
                     if (address.ProvinceId == 0 || address.MunicipalityId == 0)
                     {
-                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.Custom("Province and Municipality is required"));
+                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.ProvinceAndMunicipalityRequired);
                     }
                 }
                 var province = provinceRepo.GetById(address.ProvinceId ?? 0);

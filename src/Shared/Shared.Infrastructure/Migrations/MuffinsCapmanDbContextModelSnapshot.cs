@@ -1428,6 +1428,48 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("institution_documents", "onboarding");
                 });
 
+            modelBuilder.Entity("Onboarding.Domain.Entities.OTP", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<int>("AttemptCount")
+                        .HasColumnType("int")
+                        .HasColumnName("attempt_count");
+
+                    b.Property<DateTime>("ExpiresOn")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("expires_on");
+
+                    b.Property<DateTime>("IssuedOn")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("issued_on");
+
+                    b.Property<string>("Otp")
+                        .IsRequired()
+                        .HasMaxLength(4)
+                        .HasColumnType("nvarchar(4)")
+                        .HasColumnName("otp");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int")
+                        .HasColumnName("status");
+
+                    b.Property<Guid>("UserRegistrationId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_registration_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_otps");
+
+                    b.HasIndex("UserRegistrationId")
+                        .HasDatabaseName("ix_otps_user_registration_id");
+
+                    b.ToTable("otps", "onboarding");
+                });
+
             modelBuilder.Entity("Onboarding.Domain.Entities.PersonEntities.DirtyPerson", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1853,9 +1895,9 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("source_type");
 
                     b.HasKey("Id")
-                        .HasName("pk_source_of_fund");
+                        .HasName("pk_source_of_funds");
 
-                    b.ToTable("source_of_fund", "onboarding");
+                    b.ToTable("source_of_funds", "onboarding");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
@@ -6715,9 +6757,9 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("source_type");
 
                     b.HasKey("Id")
-                        .HasName("pk_source_of_fund");
+                        .HasName("pk_source_of_funds");
 
-                    b.ToTable("source_of_fund", "lookup");
+                    b.ToTable("source_of_funds", "lookup");
                 });
 
             modelBuilder.Entity("Workflow.Domain.Entities.Request.ModuleRequest", b =>
@@ -7631,6 +7673,18 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_institution_documents_institutions_institution_id");
 
                     b.Navigation("DocumentType");
+                });
+
+            modelBuilder.Entity("Onboarding.Domain.Entities.OTP", b =>
+                {
+                    b.HasOne("Onboarding.Domain.Entities.UserRegistration", "UserRegistration")
+                        .WithMany()
+                        .HasForeignKey("UserRegistrationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_otps_user_registrations_user_registration_id");
+
+                    b.Navigation("UserRegistration");
                 });
 
             modelBuilder.Entity("Onboarding.Domain.Entities.PersonEntities.DirtyPersonAddress", b =>

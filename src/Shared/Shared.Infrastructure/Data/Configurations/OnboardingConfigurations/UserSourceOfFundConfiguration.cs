@@ -3,6 +3,6 @@ public class UserSourceOfFundConfiguration:IEntityTypeConfiguration<UserSourceOf
 {
     public void Configure(EntityTypeBuilder<UserSourceOfFund> builder)
     {
-        builder.ToTable("source_of_fund", Schemas.Onboarding);
+        builder.ToTable("source_of_funds", Schemas.Onboarding);
     }
 }

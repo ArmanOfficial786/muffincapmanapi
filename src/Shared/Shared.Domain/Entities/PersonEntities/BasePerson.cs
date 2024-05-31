@@ -47,7 +47,7 @@ public abstract class BasePerson : BaseEntity
             var personDob = dob.Value;
             var currentDate = DateTime.UtcNow;
             DateOnly today = DateOnly.FromDateTime(currentDate);
-            int age = today.Year - personDob.Year;//today.CompareTo(dob);
+            int age = today.Year - personDob.Year;
             if (today.Month < personDob.Month || (today.Month == personDob.Month && today.Day < personDob.Day))
             {
                 age--;

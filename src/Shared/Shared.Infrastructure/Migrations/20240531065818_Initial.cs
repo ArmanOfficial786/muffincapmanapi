@@ -176,7 +176,7 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "source_of_fund",
+            name: "source_of_funds",
             schema: "lookup",
             columns: table => new
             {
@@ -186,11 +186,11 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_source_of_fund", x => x.id);
+                table.PrimaryKey("pk_source_of_funds", x => x.id);
             });
 
         migrationBuilder.CreateTable(
-            name: "source_of_fund",
+            name: "source_of_funds",
             schema: "onboarding",
             columns: table => new
             {
@@ -200,7 +200,7 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_source_of_fund", x => x.id);
+                table.PrimaryKey("pk_source_of_funds", x => x.id);
             });
 
         migrationBuilder.CreateTable(
@@ -1841,6 +1841,31 @@ public partial class Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "otps",
+            schema: "onboarding",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                otp = table.Column<string>(type: "nvarchar(4)", maxLength: 4, nullable: false),
+                status = table.Column<int>(type: "int", nullable: false),
+                attempt_count = table.Column<int>(type: "int", nullable: false),
+                issued_on = table.Column<DateTime>(type: "datetime2", nullable: false),
+                expires_on = table.Column<DateTime>(type: "datetime2", nullable: false),
+                user_registration_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_otps", x => x.id);
+                table.ForeignKey(
+                    name: "fk_otps_user_registrations_user_registration_id",
+                    column: x => x.user_registration_id,
+                    principalSchema: "onboarding",
+                    principalTable: "user_registrations",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
             name: "branch_roles",
             schema: "security",
             columns: table => new
@@ -3454,6 +3479,12 @@ public partial class Initial : Migration
             column: "company_id");
 
         migrationBuilder.CreateIndex(
+            name: "ix_otps_user_registration_id",
+            schema: "onboarding",
+            table: "otps",
+            column: "user_registration_id");
+
+        migrationBuilder.CreateIndex(
             name: "ix_person_addresses_country_id",
             schema: "common",
             table: "person_addresses",
@@ -4161,6 +4192,10 @@ public partial class Initial : Migration
             schema: "workflow");
 
         migrationBuilder.DropTable(
+            name: "otps",
+            schema: "onboarding");
+
+        migrationBuilder.DropTable(
             name: "person_addresses",
             schema: "common");
 
@@ -4249,11 +4284,11 @@ public partial class Initial : Migration
             schema: "open_end");
 
         migrationBuilder.DropTable(
-            name: "source_of_fund",
+            name: "source_of_funds",
             schema: "lookup");
 
         migrationBuilder.DropTable(
-            name: "source_of_fund",
+            name: "source_of_funds",
             schema: "onboarding");
 
         migrationBuilder.DropTable(
@@ -4267,10 +4302,6 @@ public partial class Initial : Migration
         migrationBuilder.DropTable(
             name: "user_module_permissions",
             schema: "security");
-
-        migrationBuilder.DropTable(
-            name: "user_registrations",
-            schema: "onboarding");
 
         migrationBuilder.DropTable(
             name: "user_roles",
@@ -4299,6 +4330,10 @@ public partial class Initial : Migration
         migrationBuilder.DropTable(
             name: "step_actions",
             schema: "workflow");
+
+        migrationBuilder.DropTable(
+            name: "user_registrations",
+            schema: "onboarding");
 
         migrationBuilder.DropTable(
             name: "municipalities",
@@ -4333,16 +4368,16 @@ public partial class Initial : Migration
             schema: "security");
 
         migrationBuilder.DropTable(
+            name: "steps",
+            schema: "workflow");
+
+        migrationBuilder.DropTable(
             name: "institutions",
             schema: "onboarding");
 
         migrationBuilder.DropTable(
             name: "persons",
             schema: "onboarding");
-
-        migrationBuilder.DropTable(
-            name: "steps",
-            schema: "workflow");
 
         migrationBuilder.DropTable(
             name: "provinces",

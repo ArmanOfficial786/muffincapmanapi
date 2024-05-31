@@ -6,6 +6,7 @@ public record CreateUserRegistrationCommand : IRequest<Response<List<UserRegistr
     public OtpType? OtpType { get; set; }
     public string? OtpContact { get; set; }
     public Guid SchemeId { get; set; }
+    public Guid AgentId { get; set; }
 
     public CreateUserRegistrationCommand(string boid, OtpType otpType, string otpContact, Guid schemeId)
     {

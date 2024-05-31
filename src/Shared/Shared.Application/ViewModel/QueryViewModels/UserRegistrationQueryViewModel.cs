@@ -7,11 +7,11 @@ public record UserRegistrationQueryViewModel
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public OtpType OtpType { get; set; }
     public string OtpContact { get; set; }
-
     public int ReferrerTypeId { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public Status Status { get; set; } 
     public Guid SchemeId { get; set; }
+    public Guid AgentId { get; set; }
     public InstitutionQueryViewModel? Institution { get; set; }
 
     public PersonQueryViewModel? Person { get; set; }
@@ -25,7 +25,9 @@ public record UserRegistrationQueryViewModel
         Status status,
         InstitutionQueryViewModel? institution,
         PersonQueryViewModel? person, 
-        Guid schemeId)
+        Guid schemeId,
+        Guid agentId
+        )
     {
         Id = id;
         SubmissionNo = submissionNo;
@@ -37,6 +39,7 @@ public record UserRegistrationQueryViewModel
         Institution = institution;
         Person = person; 
         SchemeId = schemeId;
+        AgentId = agentId;
     }
 
     public class Mapping : Profile
@@ -44,8 +47,6 @@ public record UserRegistrationQueryViewModel
         public Mapping()
         {
             CreateMap<UserRegistration, UserRegistrationQueryViewModel>();
-
-
         }
     }
 
