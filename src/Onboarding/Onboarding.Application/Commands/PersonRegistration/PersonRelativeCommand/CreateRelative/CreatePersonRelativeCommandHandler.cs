@@ -41,7 +41,7 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                 //Address
                 foreach (var address in personToadd.Addresses)
                 {
-                    var country = countryRepo.GetById(address.CountryId);
+                    var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode);
                     if (country == null)
                     {
                         return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);

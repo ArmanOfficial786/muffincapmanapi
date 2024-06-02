@@ -37,7 +37,7 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
                 request.Pan,
                 request.RegNo);
 
-            Agent agent = new("Main Agent", "प्रमुख एजेन्ट", request.EngAddress, request.NepAddress, request.Pan, request.RegNo, true, null);
+            Agent agent = new("Main Agent", "प्रमुख एजेन्ट", request.EngAddress, request.NepAddress, request.Pan, request.RegNo, true, "main-agent", null);
             Branch branch = new("Main Branch", "मु्ख्य शाखा", request.EngAddress, request.NepAddress, agent, true, null);
 
             agent.AddBranch(branch);
@@ -56,7 +56,7 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
         }
         catch (Exception ex)
         {
-            _logger.LogError ("An Error Occured on {} with Request {}",nameof(CreateCompanyCommand), request.ToString());
+            _logger.LogError("An Error Occured on {} with Request {}", nameof(CreateCompanyCommand), request.ToString());
             return Response<CompanyViewModel>.FailureResponse(Errors.Exception(ex));
         }
     }

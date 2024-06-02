@@ -21,7 +21,7 @@ public class GetUserRegistrationByIdQueryHandler : IRequestHandler<GetUserRegist
             var companyRepo = _unitOfWork.Repository<Company>();
             var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
             var userReg = await userRepo
-               .GetSingleOrDefaultAsync<UserRegistrationQueryViewModel>(x => x.SubmissionNo == request.submissionNo
+               .GetSingleOrDefaultAsync<UserRegistrationQueryViewModel>(x => x.SubmissionNo == request.submissionNo 
                && x.ToDate == null, true, cancellationToken);
             if (userReg == null)
                 return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);

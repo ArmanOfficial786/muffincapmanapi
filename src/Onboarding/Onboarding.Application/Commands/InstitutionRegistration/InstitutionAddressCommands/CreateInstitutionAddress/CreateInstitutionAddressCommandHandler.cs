@@ -36,17 +36,10 @@ public class CreateInstitutionAddressCommandHandler : IRequestHandler<CreateInst
             }
             foreach (var address in request.Address)
             {
-                var country = countryRepo.GetById(address.CountryId);
+                var country =await countryRepo.GetSingleOrDefaultAsync(x=>x.Cd2== address.CountryCode);
                 if (country == null)
                 {
                     return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
-                }
-                if (country.Cd2 == "NP")
-                {
-                    if (address.ProvinceId == 0 || address.MunicipalityId == 0)
-                    {
-                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.ProvinceAndMunicipalityRequired);
-                    }
                 }
                 var province = provinceRepo.GetById(address.ProvinceId ?? 0);
                 var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);

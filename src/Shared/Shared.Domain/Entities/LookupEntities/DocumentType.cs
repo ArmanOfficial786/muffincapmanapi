@@ -6,7 +6,9 @@ public class DocumentType : BaseLookup
     public bool HasIssuedBy { get; set; }
     public bool HasIssuedDate { get; set; }
     public DocumentTypeEnum TypeCode { get; set; }
+    [MaxLength(1000)]
     public string? Note { get; set; }
+    [MaxLength(50)]
     public string? Sample { get; set; }
     public DocumentType(Company company, string nameEng,
         string nameAlt,

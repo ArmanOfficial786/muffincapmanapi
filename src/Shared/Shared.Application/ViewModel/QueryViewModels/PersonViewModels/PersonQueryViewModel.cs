@@ -3,7 +3,7 @@ public record PersonQueryViewModel
 {
     public Guid Id { get; set; }
     public string FirstName { get; set; }
-    public string MiddleName { get; set; }
+    public string? MiddleName { get; set; }
     public string LastName { get; set; }
     public Gender Gender { get; set; }
     public DateOnly Dob { get; set; }
@@ -18,7 +18,7 @@ public record PersonQueryViewModel
 
     public PersonQueryViewModel(Guid id,
         string firstName,
-        string middleName,
+        string? middleName,
         string lastName,
         Gender gender,
         DateOnly dob,

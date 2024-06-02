@@ -3,12 +3,12 @@ namespace Shared.Application.ViewModel.CommandViewModels.PersonViewModels;
 public record RelativePersonViewModel
 {
     public string FirstName { get; set; }
-    public string MiddleName { get; set; }
+    public string? MiddleName { get; set; }
     public string LastName { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public Gender Gender { get; set; }
     public DateOnly Dob { get; set; }
-    public string Photo { get; set; }
+    public string? Photo { get; set; }
      public Guid RelativeTypeId { get; set; }
      public bool Nominee { get; set; }
 
@@ -18,11 +18,11 @@ public record RelativePersonViewModel
     public List<PersonOccupationViewModel> Occupations { get; set; } = new List<PersonOccupationViewModel>();
 
     public RelativePersonViewModel(string firstName,
-        string middleName,
+        string? middleName,
         string lastName,
         Gender gender,
         DateOnly dob,
-        string photo,
+        string? photo,
         Guid relativeTypeId,
         bool nominee=false)
     {

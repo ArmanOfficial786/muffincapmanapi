@@ -2,11 +2,12 @@
 public class SourceOfFund : BaseEntity
 {
     public SourceType SourceType { get; set; }
-    public string? Names { get; set; }
-    public SourceOfFund(SourceType sourceType, string? names)
+    [MaxLength(100)]
+    public string? Other { get; set; }
+    public SourceOfFund(SourceType sourceType, string? other)
     {
         SourceType = sourceType;
-        Names = names;
+        Other = other;
     }
     public SourceOfFund() { }
 }

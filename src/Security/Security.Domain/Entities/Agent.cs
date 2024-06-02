@@ -15,6 +15,8 @@ public class Agent : AuditableEntity
     [MaxLength(20)]
     public string RegNo { get; private set; }
     public bool IsParent { get; private set; }
+    [MaxLength(50)]
+    public string ReferralCode { get; private set; }
     private readonly List<Branch> _branches = new();
     public IReadOnlyCollection<Branch> Branches => _branches.AsReadOnly();
     private readonly List<AgentRole> _rolesForBranch = new();
@@ -34,6 +36,7 @@ public class Agent : AuditableEntity
         string pan,
         string regNo,
         bool isParent,
+        string referralCode,
         CompanyRole? role
     )
     {
@@ -44,6 +47,7 @@ public class Agent : AuditableEntity
         Pan = pan;
         RegNo = regNo;
         IsParent = isParent;
+        ReferralCode = referralCode;
         Role = role;
     }
 
@@ -75,4 +79,10 @@ public class Agent : AuditableEntity
     {
         _branches.Add(branch);
     }
+    public string CreateReferralCode(string agentName)
+    {
+        var name = agentName.Replace(" ", "-").ToLower(); 
+        return name;
+    }
+
 }

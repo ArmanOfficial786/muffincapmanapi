@@ -11,8 +11,14 @@ public class CreatePersonContactCommandValidator : AbstractValidator<CreatePerso
 public class PersonContactModelValidator : AbstractValidator<PersonContactModel>
 {
     public PersonContactModelValidator()
-    { 
+    {
         RuleFor(x => x.ContactValue).MaximumLength(50);
+        RuleFor(x => x.ContactType == ContactType.Phone || x.ContactType == ContactType.Mobile)
+            .NotNull()
+            .DependentRules(() =>
+        {
+            RuleFor(x => x.CountryId).NotEqual(0).WithMessage("Country is required!");
+        });
     }
 }
 
