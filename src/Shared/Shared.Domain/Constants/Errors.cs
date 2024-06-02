@@ -19,6 +19,7 @@ public class Errors
 
     public static ErrorDTO ParentCitizenshipRequired = new("4000", "Parent Citizenship is required in case of Minor");
     public static ErrorDTO ProvinceAndMunicipalityRequired = new("4001", "Province and Municipality is required");
+    public static ErrorDTO OTPNotAvailable = new("4002", "OTP not available, Please Request for OTP");
 
     public static ErrorDTO Exception(Exception ex) => new("9998", ex.InnerException?.Message ?? ex.Message);
     public static ErrorDTO Custom(string message) => new("9995", message);

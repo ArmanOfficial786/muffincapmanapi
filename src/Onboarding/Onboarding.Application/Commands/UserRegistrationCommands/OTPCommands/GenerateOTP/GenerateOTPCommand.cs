@@ -16,22 +16,25 @@ public class GenerateOTPCommandHandler : IRequestHandler<GenerateOTPCommand, Res
     {
         try
         {
-
-        var bytes = new byte[4];
-        rng.GetBytes(bytes);
-        var generatedOTP = BitConverter.ToUInt16(bytes, 0).ToString().Substring(0, 4);
-        await Task.Delay(0);
-        var otpRepo = _unitOfWork.Repository<OTP>();
-        var userRepo = _unitOfWork.Repository<UserRegistration>();
-        var user = userRepo.GetById(request.userId);
-        if(user == null)
-        {
-            return Response<string>.FailureResponse(Errors.NotFound);
-        }
-        OTP? entity = new(generatedOTP, 0, 0, DateTime.UtcNow, DateTime.UtcNow.AddMinutes(30), user);
-        otpRepo.Insert(entity);
-        _unitOfWork.SaveChanges();
-        return Response<string>.SuccessResponse(generatedOTP);
+            var otpRepo = _unitOfWork.Repository<OTP>();
+            var userRepo = _unitOfWork.Repository<UserRegistration>();
+            var user = userRepo.GetById(request.userId);
+            var existingUserOTP = await otpRepo.GetSingleOrDefaultAsync(x => x.UserRegistration == user && x.AttemptCount < 5 && x.Status == OTPStatus.Issued, false, cancellationToken);
+            if (existingUserOTP != null)
+            {
+                existingUserOTP.UpdateStatus(OTPStatus.Invalid);
+            }
+            var bytes = new byte[4];
+            rng.GetBytes(bytes);
+            var generatedOTP = BitConverter.ToUInt16(bytes, 0).ToString().Substring(0, 4);
+            if (user == null)
+            {
+                return Response<string>.FailureResponse(Errors.NotFound);
+            }
+            OTP? entity = new(generatedOTP, user);
+            otpRepo.Insert(entity);
+            await _unitOfWork.SaveChangesAsync();
+            return Response<string>.SuccessResponse(generatedOTP);
         }
         catch (Exception ex)
         {
