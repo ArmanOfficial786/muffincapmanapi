@@ -12,7 +12,7 @@ public class SubmitUserRegistrationCommandHandler : IRequestHandler<SubmitUserRe
     {
         var userRegRepo = _unitOfWork.Repository<UserRegistration>();
         await Task.Delay(0);
-        var userReg = userRegRepo.GetAll(x => x.SubmissionNo == request.SubmissionNo).FirstOrDefault();
+        var userReg = userRegRepo.GetAll(x => x.SubmissionNo == request.submissionNo).FirstOrDefault();
         if (userReg == null)
         {
             return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);

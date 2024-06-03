@@ -28,7 +28,6 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
             {
                 return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
             }
-
             Agent agent = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, false,request.ReferralCode, role);
             company.AddAgent(agent);
             companyRepo.Update(company);

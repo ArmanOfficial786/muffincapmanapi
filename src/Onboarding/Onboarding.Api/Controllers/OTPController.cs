@@ -1,5 +1,4 @@
-﻿using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
-namespace Onboarding.Api.Controllers;
+﻿namespace Onboarding.Api.Controllers;
 [ApiController]
 [Route("onboarding/[controller]")]
 [Authorize]

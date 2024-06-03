@@ -182,7 +182,7 @@ public partial class Initial : Migration
             {
                 id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 source_type = table.Column<int>(type: "int", nullable: false),
-                names = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                other = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true)
             },
             constraints: table =>
             {
@@ -196,7 +196,7 @@ public partial class Initial : Migration
             {
                 id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 source_type = table.Column<int>(type: "int", nullable: false),
-                names = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                other = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true)
             },
             constraints: table =>
             {
@@ -213,8 +213,8 @@ public partial class Initial : Migration
                 has_issued_by = table.Column<bool>(type: "bit", nullable: false),
                 has_issued_date = table.Column<bool>(type: "bit", nullable: false),
                 type_code = table.Column<int>(type: "int", nullable: false),
-                note = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                sample = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                note = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
+                sample = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
                 name_eng = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                 name_alt = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                 status = table.Column<int>(type: "int", nullable: false),
@@ -1586,6 +1586,7 @@ public partial class Initial : Migration
                 pan = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 reg_no = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                 is_parent = table.Column<bool>(type: "bit", nullable: false),
+                referral_code = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
                 role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 company_id = table.Column<int>(type: "int", nullable: true),
                 from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -3120,6 +3121,14 @@ public partial class Initial : Migration
             schema: "security",
             table: "agents",
             column: "entry_by_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_agents_referral_code",
+            schema: "security",
+            table: "agents",
+            column: "referral_code",
+            unique: true,
+            filter: "[referral_code] IS NOT NULL");
 
         migrationBuilder.CreateIndex(
             name: "ix_agents_role_id",

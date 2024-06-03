@@ -41,4 +41,6 @@ global using Shared.Application.ViewModel.QueryViewModels;
 global using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
 global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 global using Shared.Domain.DTOs;
+global using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
+global using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.VerifyOTP;
 

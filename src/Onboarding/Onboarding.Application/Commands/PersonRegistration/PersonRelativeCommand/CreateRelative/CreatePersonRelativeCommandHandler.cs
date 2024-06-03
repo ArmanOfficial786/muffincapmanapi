@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.CreateRelative;
+﻿using System.Net;
+
+namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.CreateRelative;
 public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRelativeCommand, Response<PersonQueryViewModel>>
 {
 
@@ -58,7 +60,7 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                 //contacts
                 foreach (var contact in personToadd.ContactInfos)
                 {
-                    var country = countryRepo.GetById(contact.CountryId);
+                    var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
                     if (country == null)
                     {
                         return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);

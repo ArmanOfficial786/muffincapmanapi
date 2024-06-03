@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.CreateInstitutionPersonInfo;
+﻿using System.Net;
+
+namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.CreateInstitutionPersonInfo;
 public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<CreateInstitutionContactPersonInfoCommand, Response<InstitutionQueryViewModel>>
 {
 
@@ -62,7 +64,7 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                 //contacts
                 foreach (var contact in personToadd.ContactInfos)
                 {
-                    var country = countryRepo.GetById(contact.CountryId);
+                    var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
                     if (country == null)
                     {
                         return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);

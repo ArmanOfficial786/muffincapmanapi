@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
+﻿using System.Net;
+
+namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
 public class CreatePersonContactCommandHandler : IRequestHandler<CreatePersonContactCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -37,7 +39,7 @@ public class CreatePersonContactCommandHandler : IRequestHandler<CreatePersonCon
             }
             foreach (var contact in request.Contacts)
             {
-                var country = countryRepo.GetById(contact.CountryId);
+                var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
                 DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                 person.AddContact(contactDetail);
             }

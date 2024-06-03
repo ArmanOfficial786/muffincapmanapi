@@ -5,13 +5,13 @@ public record ContactViewModel
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public ContactType ContactType { get; set; }
     public string? ContactValue { get; set; }
-    public int CountryId { get; set; }
-    public ContactViewModel(int seqNo, ContactType contactType, string? contactValue, int countryId)
+    public string CountryCode { get; set; }
+    public ContactViewModel(int seqNo, ContactType contactType, string? contactValue, string countryCode)
     {
         SeqNo = seqNo;
         ContactType = contactType;
         ContactValue = contactValue;
-        CountryId = countryId;
+        CountryCode = countryCode;
     }
 
     public class Mapping : Profile

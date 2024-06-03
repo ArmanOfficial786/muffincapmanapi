@@ -17,12 +17,11 @@ public class GetUserRegistrationByIdQueryHandler : IRequestHandler<GetUserRegist
         try
         {
             var userRepo = _unitOfWork.Repository<UserRegistration>();
+            var agentRepo = _unitOfWork.Repository<Agent>();
             var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
-            var companyRepo = _unitOfWork.Repository<Company>();
-            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
             var userReg = await userRepo
-               .GetSingleOrDefaultAsync<UserRegistrationQueryViewModel>(x => x.SubmissionNo == request.submissionNo 
-               && x.ToDate == null, true, cancellationToken);
+               .GetSingleOrDefaultAsync<UserRegistrationQueryViewModel>(x => x.SubmissionNo == request.submissionNo
+               && x.ToDate == null && x.Scheme.Company.Id == companyId, true, cancellationToken);
             if (userReg == null)
                 return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
             var view = _mapper.Map<UserRegistrationQueryViewModel>(userReg);

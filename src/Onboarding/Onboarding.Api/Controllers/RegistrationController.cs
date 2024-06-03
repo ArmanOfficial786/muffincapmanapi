@@ -23,14 +23,14 @@ public class RegistrationController : ControllerBase
         return await _sender.Send(new GetUserRegistrationByIdQuery(submissionNo));
     }
     [HttpPost]
-    public async Task<Response<List<UserRegistrationQueryViewModel>>> Save([FromBody] CreateUserRegistrationCommand request)
+    public async Task<Response<UserRegistrationQueryViewModel>> Save([FromBody] CreateUserRegistrationCommand request)
     {
         return await _sender.Send(request);
     }
-    [HttpPut]
-    public async Task<Response<UserRegistrationQueryViewModel>> Submit([FromBody] SubmitUserRegistrationCommand request)
+    [HttpPost("{submissionNo}")]
+    public async Task<Response<UserRegistrationQueryViewModel>> Submit(long submissionNo)
     {
-        return await _sender.Send(request);
+        return await _sender.Send(new SubmitUserRegistrationCommand(submissionNo));
     }
 
 }

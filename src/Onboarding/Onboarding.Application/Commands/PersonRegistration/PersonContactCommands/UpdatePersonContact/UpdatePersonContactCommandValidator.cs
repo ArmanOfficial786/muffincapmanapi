@@ -12,7 +12,12 @@ public class UpdatePersonContactModelValidator : AbstractValidator<UpdatePersonC
 {
     public UpdatePersonContactModelValidator()
     {
-        RuleFor(x => x.CountryId).NotNull();
         RuleFor(x => x.ContactValue).MaximumLength(50);
+        RuleFor(x => x.ContactType == ContactType.Phone || x.ContactType == ContactType.Mobile)
+    .NotNull()
+    .DependentRules(() =>
+    {
+        RuleFor(x => x.CountryCode).NotEmpty().WithMessage("Country is required!");
+    });
     }
 }

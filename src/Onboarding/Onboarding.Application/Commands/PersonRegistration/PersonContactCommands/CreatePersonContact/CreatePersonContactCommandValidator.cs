@@ -17,7 +17,7 @@ public class PersonContactModelValidator : AbstractValidator<PersonContactModel>
             .NotNull()
             .DependentRules(() =>
         {
-            RuleFor(x => x.CountryId).NotEqual(0).WithMessage("Country is required!");
+            RuleFor(x => x.CountryCode).NotEmpty().WithMessage("Country is required!");
         });
     }
 }

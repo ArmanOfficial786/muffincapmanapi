@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.UpdatePersonContact;
+﻿using System.Net;
+
+namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.UpdatePersonContact;
 public class UpdatePersonContactCommandHandler : IRequestHandler<UpdatePersonContactCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -42,7 +44,7 @@ public class UpdatePersonContactCommandHandler : IRequestHandler<UpdatePersonCon
 
             foreach (var contact in request.Contacts)
             {
-                var country = countryRepo.GetById(contact.CountryId);
+                var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
                 if (contact.Id == null)
                 {
                     DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue,

@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionContactCommands.CreateInstitutionContact;
+﻿using System.Net;
+
+namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionContactCommands.CreateInstitutionContact;
 
 public class CreateInstitutionContactCommandHandler : IRequestHandler<CreateInstitutionContactCommand, Response<InstitutionQueryViewModel>>
 {
@@ -38,7 +40,7 @@ public class CreateInstitutionContactCommandHandler : IRequestHandler<CreateInst
             }
             foreach (var contact in request.Contacts)
             {
-                var country = countryRepo.GetById(contact.CountryId);
+                var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
                 DirtyInstitutionContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                 Institution.AddContact(contactDetail);
             }

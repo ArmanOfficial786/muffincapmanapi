@@ -1,4 +1,4 @@
-﻿public record VerifyOTPCommand(string otp) : IRequest<Response<string>>;
+﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.VerifyOTP;
 public class VerifyOTPCommandHandler : IRequestHandler<VerifyOTPCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;

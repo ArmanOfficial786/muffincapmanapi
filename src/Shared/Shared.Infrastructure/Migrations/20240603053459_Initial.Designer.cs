@@ -12,7 +12,7 @@ using Shared.Infrastructure.Data;
 namespace Shared.Infrastructure.Migrations
 {
     [DbContext(typeof(MuffinsCapmanDbContext))]
-    [Migration("20240531065818_Initial")]
+    [Migration("20240603053459_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -1889,9 +1889,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<string>("Names")
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("names");
+                    b.Property<string>("Other")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("other");
 
                     b.Property<int>("SourceType")
                         .HasColumnType("int")
@@ -2339,6 +2340,11 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("pan");
 
+                    b.Property<string>("ReferralCode")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("referral_code");
+
                     b.Property<string>("RegNo")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -2373,6 +2379,11 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_agents_entry_by_id");
+
+                    b.HasIndex("ReferralCode")
+                        .IsUnique()
+                        .HasDatabaseName("ix_agents_referral_code")
+                        .HasFilter("[referral_code] IS NOT NULL");
 
                     b.HasIndex("RoleId")
                         .HasDatabaseName("ix_agents_role_id");
@@ -6609,7 +6620,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("name_eng");
 
                     b.Property<string>("Note")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
                         .HasColumnName("note");
 
                     b.Property<bool>("Required")
@@ -6617,7 +6629,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("required");
 
                     b.Property<string>("Sample")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("sample");
 
                     b.Property<int>("Status")
@@ -6751,9 +6764,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<string>("Names")
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("names");
+                    b.Property<string>("Other")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("other");
 
                     b.Property<int>("SourceType")
                         .HasColumnType("int")
