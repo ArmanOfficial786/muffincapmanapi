@@ -1,7 +1,7 @@
 ﻿namespace Shared.Application.ViewModel.CommandViewModels;
 public record AddressViewModel
 {
-    [JsonConverter(typeof(JsonStringEnumConverter))] 
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public AddressType AddressType { get; set; }
     public string CountryCode { get; set; }
     public int? ProvinceId { get; set; }

@@ -2288,7 +2288,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<int?>("CompanyId")
+                    b.Property<int>("CompanyId")
                         .HasColumnType("int")
                         .HasColumnName("company_id");
 
@@ -7522,7 +7522,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Security.Domain.Entities.Company", "Company")
                         .WithMany()
                         .HasForeignKey("CompanyId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_schemes_company_company_id");
 
@@ -8015,10 +8015,11 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Security.Domain.Entities.Agent", b =>
                 {
-                    b.HasOne("Security.Domain.Entities.Company", null)
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
                         .WithMany("Agents")
                         .HasForeignKey("CompanyId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
                         .HasConstraintName("fk_agents_company_company_id");
 
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
@@ -8036,6 +8037,8 @@ namespace Shared.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("UpdatedById")
                         .HasConstraintName("fk_agents_asp_net_users_updated_by_id");
+
+                    b.Navigation("Company");
 
                     b.Navigation("EntryBy");
 

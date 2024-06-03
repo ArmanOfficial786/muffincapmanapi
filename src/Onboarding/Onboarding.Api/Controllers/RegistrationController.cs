@@ -27,7 +27,7 @@ public class RegistrationController : ControllerBase
     {
         return await _sender.Send(request);
     }
-    [HttpPost("{submissionNo}")]
+    [HttpPost("Submit/{submissionNo}")]
     public async Task<Response<UserRegistrationQueryViewModel>> Submit(long submissionNo)
     {
         return await _sender.Send(new SubmitUserRegistrationCommand(submissionNo));

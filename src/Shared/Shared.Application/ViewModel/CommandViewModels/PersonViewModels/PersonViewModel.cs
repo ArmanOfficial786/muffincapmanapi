@@ -27,8 +27,8 @@ public record PersonViewModel
         FirstName = firstName;
         MiddleName = middleName;
         LastName = lastName;
-         Gender = gender;
-         Dob = dob;
+        Gender = gender;
+        Dob = dob;
         Photo = photo;
         Boid = boid;
     }

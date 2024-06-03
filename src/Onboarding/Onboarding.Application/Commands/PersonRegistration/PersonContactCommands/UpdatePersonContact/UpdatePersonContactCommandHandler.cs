@@ -1,6 +1,4 @@
-﻿using System.Net;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.UpdatePersonContact;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.UpdatePersonContact;
 public class UpdatePersonContactCommandHandler : IRequestHandler<UpdatePersonContactCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;

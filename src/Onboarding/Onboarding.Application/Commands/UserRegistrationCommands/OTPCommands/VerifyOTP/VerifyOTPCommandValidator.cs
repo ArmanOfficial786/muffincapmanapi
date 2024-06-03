@@ -1,5 +1,5 @@
 ﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.VerifyOTP;
-public class VerifyOTPCommandValidator :AbstractValidator<VerifyOTPCommand>
+public class VerifyOTPCommandValidator : AbstractValidator<VerifyOTPCommand>
 {
     public VerifyOTPCommandValidator()
     {

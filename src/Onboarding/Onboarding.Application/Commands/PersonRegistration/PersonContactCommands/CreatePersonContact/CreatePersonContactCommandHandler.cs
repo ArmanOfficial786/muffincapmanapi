@@ -1,6 +1,4 @@
-﻿using System.Net;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
 public class CreatePersonContactCommandHandler : IRequestHandler<CreatePersonContactCommand, Response<PersonQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;

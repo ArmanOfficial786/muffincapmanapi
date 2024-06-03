@@ -11,6 +11,6 @@ public class UpdatePersonCommandValidator : AbstractValidator<UpdatePersonComman
         RuleFor(x => x.LastName).NotEmpty()
             .MaximumLength(30);
         RuleFor(x => x.Boid).NotEmpty()
-            .MaximumLength(16);
+            .Length(16);
     }
 }

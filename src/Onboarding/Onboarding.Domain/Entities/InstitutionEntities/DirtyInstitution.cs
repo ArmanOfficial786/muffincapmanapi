@@ -46,7 +46,7 @@ public class DirtyInstitution : BaseInstitution
     public void AddContact(DirtyInstitutionContact contact)
     {
         _institutionContacts.Add(contact);
-    } 
+    }
     public void AddDocument(DirtyInstitutionDocument document)
     {
         _institutionDocuments.Add(document);

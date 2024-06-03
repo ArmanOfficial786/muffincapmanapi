@@ -24,11 +24,11 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
 
             var companyRoleRepo = _unitOfWork.Repository<CompanyRole>();
             var role = companyRoleRepo.GetAll(x => x.Id == request.RoleId!, null, x => x.Role).SingleOrDefault();
-            if (role == null)
-            {
-                return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
-            }
-            Agent agent = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, false,request.ReferralCode, role);
+            //if (role == null)
+            //{
+            //    return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
+            //}
+            Agent agent = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, false, request.ReferralCode, role, company);
             company.AddAgent(agent);
             companyRepo.Update(company);
             await _unitOfWork.SaveChangesAsync(cancellationToken);

@@ -4,7 +4,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
-    public CreateUserRegistrationCommandHandler(IUnitOfWork unitOfWork,IMapper mapper, ICurrentUserService currentUserService)
+    public CreateUserRegistrationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;

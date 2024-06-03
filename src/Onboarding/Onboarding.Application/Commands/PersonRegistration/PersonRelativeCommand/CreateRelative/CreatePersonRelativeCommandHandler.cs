@@ -1,6 +1,4 @@
-﻿using System.Net;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.CreateRelative;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.CreateRelative;
 public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRelativeCommand, Response<PersonQueryViewModel>>
 {
 

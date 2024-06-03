@@ -1,6 +1,4 @@
-﻿using System.Net;
-
-namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionContactCommands.CreateInstitutionContact;
+﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionContactCommands.CreateInstitutionContact;
 
 public class CreateInstitutionContactCommandHandler : IRequestHandler<CreateInstitutionContactCommand, Response<InstitutionQueryViewModel>>
 {

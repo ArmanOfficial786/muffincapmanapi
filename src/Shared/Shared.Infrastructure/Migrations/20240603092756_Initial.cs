@@ -986,7 +986,7 @@ public partial class Initial : Migration
                     principalSchema: "security",
                     principalTable: "companies",
                     principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
+                    onDelete: ReferentialAction.Restrict);
             });
 
         migrationBuilder.CreateTable(
@@ -1588,7 +1588,7 @@ public partial class Initial : Migration
                 is_parent = table.Column<bool>(type: "bit", nullable: false),
                 referral_code = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
                 role_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                company_id = table.Column<int>(type: "int", nullable: true),
+                company_id = table.Column<int>(type: "int", nullable: false),
                 from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                 to_date = table.Column<DateOnly>(type: "date", nullable: true),
                 entry_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
@@ -1618,7 +1618,7 @@ public partial class Initial : Migration
                     principalSchema: "security",
                     principalTable: "companies",
                     principalColumn: "id",
-                    onDelete: ReferentialAction.Restrict);
+                    onDelete: ReferentialAction.Cascade);
                 table.ForeignKey(
                     name: "fk_agents_company_role_role_id",
                     column: x => x.role_id,

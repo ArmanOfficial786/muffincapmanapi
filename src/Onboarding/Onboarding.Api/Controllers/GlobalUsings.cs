@@ -33,6 +33,8 @@ global using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCo
 global using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.DeletePersonRelative;
 global using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.UpdateRelative;
 global using Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
+global using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
+global using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.VerifyOTP;
 global using Onboarding.Application.Commands.UserRegistrationCommands.SubmitUserRegistration;
 global using Onboarding.Application.Queries.Person.PersonAddress.GetPersonAddressById;
 global using Onboarding.Application.Queries.UserRegistrationQueries.GetAllUserRegistration;
@@ -41,6 +43,4 @@ global using Shared.Application.ViewModel.QueryViewModels;
 global using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
 global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 global using Shared.Domain.DTOs;
-global using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
-global using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.VerifyOTP;
 

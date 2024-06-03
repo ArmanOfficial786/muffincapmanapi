@@ -9,13 +9,16 @@ public record UserRegistrationQueryViewModel
     public string OtpContact { get; set; }
     public int ReferrerTypeId { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public Status Status { get; set; } 
-    public Guid SchemeId { get; set; }
-    public Guid AgentId { get; set; }
+    public Status Status { get; set; }
+    public string SchemeSchemeNameEng { get; set; }
+    public string AgentEngName { get; set; }
     public InstitutionQueryViewModel? Institution { get; set; }
 
     public PersonQueryViewModel? Person { get; set; }
 
+#pragma warning disable CS8618
+
+    public UserRegistrationQueryViewModel() { }
     public UserRegistrationQueryViewModel(Guid id,
         long submissionNo,
         string boid,
@@ -24,9 +27,9 @@ public record UserRegistrationQueryViewModel
         int referrerTypeId,
         Status status,
         InstitutionQueryViewModel? institution,
-        PersonQueryViewModel? person, 
-        Guid schemeId,
-        Guid agentId
+        PersonQueryViewModel? person,
+        string schemeSchemeNameEng,
+        string agentEngName
         )
     {
         Id = id;
@@ -37,9 +40,9 @@ public record UserRegistrationQueryViewModel
         ReferrerTypeId = referrerTypeId;
         Status = status;
         Institution = institution;
-        Person = person; 
-        SchemeId = schemeId;
-        AgentId = agentId;
+        Person = person;
+        SchemeSchemeNameEng = schemeSchemeNameEng;
+        AgentEngName = agentEngName;
     }
 
     public class Mapping : Profile

@@ -14,5 +14,9 @@ public class AgentConfiguration : IEntityTypeConfiguration<Agent>
             .OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => x.ReferralCode)
             .IsUnique();
+
+        builder.HasOne(x => x.Company)
+            .WithMany(x => x.Agents)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

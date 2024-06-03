@@ -5,7 +5,7 @@ public class UserRegistrationConfiguration : IEntityTypeConfiguration<UserRegist
     {
         builder.ToTable("user_registrations", Schemas.Onboarding);
         builder.HasKey(x => x.Id);
-        builder.HasOne(x=>x.Scheme)
+        builder.HasOne(x => x.Scheme)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
     }

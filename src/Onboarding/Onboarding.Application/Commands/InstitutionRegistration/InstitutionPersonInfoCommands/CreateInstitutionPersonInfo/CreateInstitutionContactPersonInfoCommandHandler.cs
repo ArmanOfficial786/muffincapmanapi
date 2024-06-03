@@ -1,6 +1,4 @@
-﻿using System.Net;
-
-namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.CreateInstitutionPersonInfo;
+﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.CreateInstitutionPersonInfo;
 public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<CreateInstitutionContactPersonInfoCommand, Response<InstitutionQueryViewModel>>
 {
 
