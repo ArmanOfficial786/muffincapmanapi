@@ -1,12 +1,9 @@
-﻿using System.Data;
-using AutoMapper;
-using MutualFund.Application.Commands.SchemeCommands.UpdateScheme;
-using MutualFund.Application.ViewModals.SchemeViewModels;
+﻿using MutualFund.Application.ViewModels.SchemeViewModels;
 using Security.Domain.Entities;
 using Shared.Domain.Constants;
 
 namespace MutualFund.Application.Commands.SchemeCommands.UpdateScheme;
-public class UpdateSchemeCommandHandler : IRequestHandler<UpdateSchemeCommand, Response<SchemeViewModal>>
+public class UpdateSchemeCommandHandler : IRequestHandler<UpdateSchemeCommand, Response<SchemeViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -19,28 +16,28 @@ public class UpdateSchemeCommandHandler : IRequestHandler<UpdateSchemeCommand, R
         _currentUserService = currentUserService;
     }
 
-    public async Task<Response<SchemeViewModal>> Handle(UpdateSchemeCommand request, CancellationToken cancellationToken)
+    public async Task<Response<SchemeViewModel>> Handle(UpdateSchemeCommand request, CancellationToken cancellationToken)
     {
-        try 
-        { 
+        try
+        {
+            var companyRepo = _unitOfWork.Repository<Company>();
+            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
             var repo = _unitOfWork.Repository<Scheme>();
-            var scheme = await repo.GetSingleOrDefaultAsync(x => x.Id == request.Id && x.Company.Id == _currentUserService.CompanyId, false, cancellationToken);
+            var scheme = await repo.GetSingleOrDefaultAsync(x => x.Id == request.Id && x.Company.Id == companyId, false, cancellationToken);
             if (scheme == null)
             {
-                return Response<SchemeViewModal>.FailureResponse(Errors.NotFound);
+                return Response<SchemeViewModel>.FailureResponse(Errors.NotFound);
             }
-
-            var newScheme = _mapper.Map<Scheme>(request); 
+            var newScheme = _mapper.Map<Scheme>(request);
             scheme.Update(newScheme);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-
-            return Response<SchemeViewModal>.SuccessResponse(_mapper.Map<SchemeViewModal>(scheme));
+            return Response<SchemeViewModel>.SuccessResponse(_mapper.Map<SchemeViewModel>(scheme));
         }
         catch (Exception ex)
         {
-            return Response<SchemeViewModal>.FailureResponse(Errors.Exception(ex));
+            return Response<SchemeViewModel>.FailureResponse(Errors.Exception(ex));
         }
     }
 
-     
+
 }

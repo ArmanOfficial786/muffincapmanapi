@@ -1,11 +1,7 @@
-﻿
-
-
-
-using MutualFund.Application.ViewModals.SchemeViewModels;
+﻿using MutualFund.Application.ViewModels.SchemeViewModels;
 
 namespace MutualFund.Application.Queries.SchemeQueries.GetSchemeById;
-public class GetSchemeByIdHandler : IRequestHandler<GetSchemeByIdQuery, Response<SchemeViewModal>>
+public class GetSchemeByIdHandler : IRequestHandler<GetSchemeByIdQuery, Response<SchemeViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -16,10 +12,10 @@ public class GetSchemeByIdHandler : IRequestHandler<GetSchemeByIdQuery, Response
         _mapper = mapper;
     }
 
-    public async Task<Response<SchemeViewModal>> Handle(GetSchemeByIdQuery request, CancellationToken cancellationToken)
+    public async Task<Response<SchemeViewModel>> Handle(GetSchemeByIdQuery request, CancellationToken cancellationToken)
     {
         var repo = _unitOfWork.Repository<Scheme>();
         var agent = await repo.GetByIdAsync(request.Id);
-        return Response<SchemeViewModal>.SuccessResponse(_mapper.Map<SchemeViewModal>(agent));
+        return Response<SchemeViewModel>.SuccessResponse(_mapper.Map<SchemeViewModel>(agent));
     }
 }

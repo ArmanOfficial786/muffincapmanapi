@@ -1,10 +1,8 @@
-﻿using AutoMapper.QueryableExtensions;
-using MutualFund.Application.ViewModals.SchemeViewModels;
-using Security.Domain.Entities;
+﻿using MutualFund.Application.ViewModels.SchemeViewModels;
 using Shared.Domain.Constants;
 
 namespace MutualFund.Application.Queries.SchemeQueries.GetAllScheme;
-internal class GetAllSchemeHandler : IRequestHandler<GetAllSchemeQuery, Response<List<SchemeViewModal>>>
+internal class GetAllSchemeHandler : IRequestHandler<GetAllSchemeQuery, Response<List<SchemeViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -15,7 +13,7 @@ internal class GetAllSchemeHandler : IRequestHandler<GetAllSchemeQuery, Response
         _mapper = mapper;
     }
 
-    public async Task<Response<List<SchemeViewModal>>> Handle(GetAllSchemeQuery request, CancellationToken cancellationToken)
+    public async Task<Response<List<SchemeViewModel>>> Handle(GetAllSchemeQuery request, CancellationToken cancellationToken)
     {
         try
         {
@@ -25,12 +23,12 @@ internal class GetAllSchemeHandler : IRequestHandler<GetAllSchemeQuery, Response
             //return Response<List<SchemeViewModal>>.SuccessResponse(agents);
             var repo = _unitOfWork.Repository<Scheme>();
             var scheme = await repo
-                .GetListAsync<SchemeViewModal>(x => x.ToDate == null, null, true, cancellationToken);
-            return Response<List<SchemeViewModal>>.SuccessResponse(scheme);
+                .GetListAsync<SchemeViewModel>(x => x.ToDate == null, null, true, cancellationToken);
+            return Response<List<SchemeViewModel>>.SuccessResponse(scheme);
         }
         catch (Exception ex)
         {
-            return Response<List<SchemeViewModal>>.FailureResponse(Errors.Exception(ex));
+            return Response<List<SchemeViewModel>>.FailureResponse(Errors.Exception(ex));
         }
     }
 }

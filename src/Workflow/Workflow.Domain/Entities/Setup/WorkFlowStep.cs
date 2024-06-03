@@ -3,17 +3,45 @@ public class WorkFlowStep : AuditableEntity
 {
     public int Order { get; private set; }
     public string Name { get; private set; }
-    public bool Terminal { get; private set; }
-    public List<WorkFlowStepAction> Actions { get; private set; }
-    public WorkFlowStep(Guid id, int order, string name, bool terminal, List<WorkFlowStepAction> actions)
+    public bool Terminal { get; private set; } 
+    private readonly List<WorkFlowStepAction> _actions= new(); 
+    public IReadOnlyCollection<WorkFlowStepAction> Actions => _actions.AsReadOnly();
+
+    private readonly List<StepUser> _users = new();
+    public IReadOnlyCollection<StepUser> Users => _users.AsReadOnly();
+    private readonly List<StepRole> _roles = new();
+    public IReadOnlyCollection<StepRole> Roles => _roles.AsReadOnly();
+
+
+    public WorkFlowStep(int order, string name, bool terminal)
+    { 
+        Order = order;
+        Name = name;
+        Terminal = terminal; 
+    }
+
+    public void UpdateStep(int order, string name, bool terminal)
     {
-        Id = id;
         Order = order;
         Name = name;
         Terminal = terminal;
-        Actions = actions;
     }
 #pragma warning disable CS8618
     private WorkFlowStep() { }
+
+    public void AddAction(WorkFlowStepAction action)
+    {
+        _actions.Add(action);
+    }
+
+    public void AddUser(StepUser user)
+    {
+        _users.Add(user);
+    }
+     public void AddRole(StepRole role)
+    {
+        _roles.Add(role);
+    }
+    
 
 }

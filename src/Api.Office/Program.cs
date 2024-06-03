@@ -13,6 +13,7 @@ using System.Text.Json.Serialization;
 using Shared.Application.Interfaces;
 using Onboarding.Infrastructure.Services;
 using Shared.Infrastructure.Services;
+using Workflow.Application;
 namespace Api.Office;
 
 public static class Program
@@ -59,8 +60,9 @@ public static class Program
         builder.Services.AddInfrastructure(builder.Configuration);
         builder.Services.AddOnboarding();
         builder.Services.AddSharedApplicationService();
+        builder.Services.AddMutualFund();
         builder.Services.AddCommonApplicationService();
-        builder.Services.MutualFund();
+        builder.Services.WorkFlow();
 
         builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
         {

@@ -1,6 +1,4 @@
-﻿
-
-namespace MutualFund.Domain.Enums;
+﻿namespace MutualFund.Domain.Enums;
 public enum SchemeChargeType
 {
     [Description("Entry Load")]

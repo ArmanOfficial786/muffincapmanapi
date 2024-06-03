@@ -1,5 +1,4 @@
-﻿
-namespace Workflow.Domain.Entities.Setup;
+﻿namespace Workflow.Domain.Entities.Setup;
 public class WorkFlowStepAction : AuditableEntity
 {
     public string Name { get; private set; }
@@ -10,12 +9,33 @@ public class WorkFlowStepAction : AuditableEntity
 
     public ActionType ActionType { get; private set; }
 
-    public WorkFlowStepAction(Guid id, string name, WorkFlowStep nextStep)
+    public WorkFlowStepAction(
+        string name,
+        bool hasRemarks,
+        bool hasdocument,
+        WorkFlowStep nextStep,
+        ActionType actionType)
     {
-        Id = id;
         Name = name;
+        HasRemarks = hasRemarks;
+        HasDocument = hasdocument;
         NextStep = nextStep;
+        ActionType = actionType;
     }
 #pragma warning disable CS8618
     private WorkFlowStepAction() { }
+
+    public void UpdateStepAction(
+        string name,
+        bool hasRemarks,
+        bool hasdocument,
+        WorkFlowStep nextStep,
+        ActionType actionType)
+    {
+        Name = name;
+        HasRemarks = hasRemarks;
+        HasDocument = hasdocument;
+        NextStep = nextStep;
+        ActionType = actionType;
+    }
 }

@@ -1,11 +1,9 @@
-﻿using MutualFund.Application.Commands.SchemeCommands.UpdateScheme;
-
-namespace Security.Application.Commands.SchemeCommands.UpdateScheme;
+﻿namespace MutualFund.Application.Commands.SchemeCommands.UpdateScheme;
 public class UpdateSchemeCommandValidator : AbstractValidator<UpdateSchemeCommand>
 {
     public UpdateSchemeCommandValidator()
     {
-        RuleFor(x => x.schemeNameEng).NotEmpty().MaximumLength(250);
+        RuleFor(x => x.schemeNameEng).NotEmpty().MaximumLength(256);
         RuleFor(x => x.addressEng1).NotEmpty().MaximumLength(500);
         RuleFor(x => x.addressEng2).NotEmpty().MaximumLength(500);
         RuleFor(x => x.phoneNumberEng).NotEmpty().MaximumLength(20);

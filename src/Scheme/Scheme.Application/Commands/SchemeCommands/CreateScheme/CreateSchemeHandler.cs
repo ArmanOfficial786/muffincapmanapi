@@ -1,11 +1,10 @@
-﻿using MutualFund.Application.ViewModals.SchemeViewModels;
-using Shared.Application.ViewModel.CommonViewModels;
+﻿using MutualFund.Application.ViewModels.SchemeViewModels;
+using Security.Domain.Entities;
 using Shared.Domain.Constants;
-using Shared.Domain.Entities.LookupEntities;
 
 namespace MutualFund.Application.Commands.SchemeCommands.CreateScheme;
 
-public class CreateSchemeHandler : IRequestHandler<CreateSchemeCommand, Response<SchemeViewModal>>
+public class CreateSchemeHandler : IRequestHandler<CreateSchemeCommand, Response<SchemeViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -17,23 +16,30 @@ public class CreateSchemeHandler : IRequestHandler<CreateSchemeCommand, Response
         _currentUserService = currentUserService;
     }
 
-    public async Task<Response<SchemeViewModal>> Handle(CreateSchemeCommand request, CancellationToken cancellationToken)
+    public async Task<Response<SchemeViewModel>> Handle(CreateSchemeCommand request, CancellationToken cancellationToken)
     {
         try
         {
+            var companyRepo = _unitOfWork.Repository<Company>();
+            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
 
+            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
             var repo = _unitOfWork.Repository<Scheme>();
-          
-            Scheme entity = new(request.company, request.schemeNameEng, request.addressEng1, request.addressEng2, request.phoneNumberEng, request.schemeNameNp, request.addressNp1, request.addressNp2, request.phoneNumberNp, request.email, request.image);
+            if (repo == null)
+            {
+                return Response<SchemeViewModel>.FailureResponse(Errors.NotFound);
+            }
+
+            Scheme entity = new(company, request.schemeNameEng, request.addressEng1, request.addressEng2, request.phoneNumberEng, request.schemeNameNp, request.addressNp1, request.addressNp2, request.phoneNumberNp, request.email, request.image);
             await repo.InsertAsync(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-            var resp = _mapper.Map<SchemeViewModal>(entity);
-            return Response<SchemeViewModal>.SuccessResponse(resp, Messages.SavedSuccessfully);
+            var resp = _mapper.Map<SchemeViewModel>(entity);
+            return Response<SchemeViewModel>.SuccessResponse(resp, Messages.SavedSuccessfully);
         }
 
         catch (Exception ex)
         {
-            return Response<SchemeViewModal>.FailureResponse(Errors.Exception(ex));
+            return Response<SchemeViewModel>.FailureResponse(Errors.Exception(ex));
         }
     }
 }

@@ -4,7 +4,7 @@ namespace Onboarding.Api.Controllers;
 
 [ApiController]
 [Route("onboarding/[controller]")]
-[Authorize]
+//[Authorize]
 public class RegistrationController : ControllerBase
 {
     private ISender _sender;

@@ -1,8 +1,5 @@
-﻿using MutualFund.Application.Commands.SchemeCommands.CreateScheme;
-using Security.Domain.Entities;
-using MutualFund.Domain.Entities.SchemeEntities;
-namespace MutualFund.Application.ViewModals.SchemeViewModels;
-public class SchemeViewModal
+﻿namespace MutualFund.Application.ViewModels.SchemeViewModels;
+public class SchemeViewModel
 {
     public Guid Id { get; set; }
     //public Company? Company { get; private set; }
@@ -20,14 +17,14 @@ public class SchemeViewModal
     public string? Image { get; private set; }
 
 
-    public SchemeViewModal() { }
+    public SchemeViewModel() { }
 
     public class Mapping : Profile
     {
 
         public Mapping()
         {
-            CreateMap<Scheme, SchemeViewModal>();  
+            CreateMap<Scheme, SchemeViewModel>();
             //.ForMember(x => x.SchemeCharge, option => option.Ignore())
             //.ForMember(x => x.SchemeParameter, option => option.Ignore());
 
