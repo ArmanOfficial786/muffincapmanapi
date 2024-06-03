@@ -1,13 +1,13 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.UpdatePersonAddress;
-public record UpdatePersonAddressCommand : IRequest<Response<PersonQueryViewModel>>
+public class UpdatePersonAddressCommand : IRequest<Response<PersonQueryViewModel>>
 {
-
     public long SubmissionNo { get; set; }
-    public List<UpdatePersonAddressModel> Address { get; set; } = new();
+    public List<UpdatePersonAddressModel> Address { get; set; }
 
-    public UpdatePersonAddressCommand(long submissionNo)
+    public UpdatePersonAddressCommand(long submissionNo, List<UpdatePersonAddressModel> address)
     {
         SubmissionNo = submissionNo;
+        Address = address;
     }
 }
 
@@ -25,7 +25,7 @@ public class UpdatePersonAddressModel
     public string AddressLine1 { get; set; }
     public string? AddressLine2 { get; set; }
 
-    public UpdatePersonAddressModel(Guid id, AddressType addressType, int countryId,
+    public UpdatePersonAddressModel(Guid? id, AddressType addressType, int countryId,
                               int? provinceId, string? stateName,
                               string? city, int? municipalityId,
                               int? wardNo, string addressLine1, string? addressLine2)
