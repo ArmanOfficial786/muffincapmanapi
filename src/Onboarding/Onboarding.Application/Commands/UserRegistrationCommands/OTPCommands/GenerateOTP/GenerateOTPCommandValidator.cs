@@ -4,9 +4,7 @@ public class GenerateOTPCommandValidator : AbstractValidator<GenerateOTPCommand>
     public GenerateOTPCommandValidator()
     {
         RuleFor(x => x.UserId).NotNull();
-        //RuleFor(x => x.OtpType == OtpType.Email).NotEqual().DependentRules(() =>
-        //{
-        //    RuleFor(x => x.OtpContact).EmailAddress();
-        //});
+        RuleFor(x => x.OtpType).NotNull();
+        RuleFor(x => x.OtpContact).EmailAddress().When(x => x.OtpType == OtpType.Email);
     }
 }
