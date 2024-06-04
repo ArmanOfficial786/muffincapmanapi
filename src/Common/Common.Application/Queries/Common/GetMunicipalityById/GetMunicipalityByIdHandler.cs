@@ -11,6 +11,7 @@ public class GetMunicipalityByIdHandler : IRequestHandler<GetMunicipalityByIdQue
     }
     public async Task<Response<List<MunicipalityViewModel>>> Handle(GetMunicipalityByIdQuery request, CancellationToken cancellationToken)
     {
+        try
         {
             var repo = _unitOfWork.Repository<Municipality>();
             var municipalitites = await repo.GetListAsync<MunicipalityViewModel>(x => x.ProvinceId == request.provinceId);
@@ -19,6 +20,9 @@ public class GetMunicipalityByIdHandler : IRequestHandler<GetMunicipalityByIdQue
             else
                 return Response<List<MunicipalityViewModel>>.SuccessResponse(municipalitites);
         }
-
+        catch (Exception ex)
+        {
+            return Response<List<MunicipalityViewModel>>.FailureResponse(Errors.Exception(ex));
+        }
     }
 }

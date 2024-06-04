@@ -1,7 +1,9 @@
-﻿namespace Common.Application.Queries.Common;
-public record GetProvinceQuery : IRequest<List<ProvinceViewModel>>;
+﻿using AutoMapper.Execution;
 
-public class GetProvinceHandler : IRequestHandler<GetProvinceQuery, List<ProvinceViewModel>>
+namespace Common.Application.Queries.Common;
+public record GetProvinceQuery : IRequest<Response<List<ProvinceViewModel>>>;
+
+public class GetProvinceHandler : IRequestHandler<GetProvinceQuery, Response<List<ProvinceViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -12,10 +14,23 @@ public class GetProvinceHandler : IRequestHandler<GetProvinceQuery, List<Provinc
         _mapper = mapper;
     }
 
-    public async Task<List<ProvinceViewModel>> Handle(GetProvinceQuery request, CancellationToken cancellationtoken)
+    public async Task<Response<List<ProvinceViewModel>>> Handle(GetProvinceQuery request, CancellationToken cancellationtoken)
     {
+        try
+        {
         var repo = _unitOfWork.Repository<Province>();
         await Task.Delay(0, cancellationtoken);
-        return repo.GetAll().ProjectTo<ProvinceViewModel>(_mapper.ConfigurationProvider).ToList();
+            var provinces = repo.GetAll();
+            var provinceVM = _mapper.Map<List<ProvinceViewModel>>(provinces);
+            if(provinceVM == null) {
+                return Response<List<ProvinceViewModel>>.FailureResponse(Errors.NotFound);
+            }
+            return Response<List<ProvinceViewModel>>.SuccessResponse(provinceVM);
+
+        }
+        catch (Exception ex)
+        {
+            return Response<List<ProvinceViewModel>>.FailureResponse(Errors.Exception(ex));
+        }
     }
 }
