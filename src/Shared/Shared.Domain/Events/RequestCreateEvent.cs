@@ -1,12 +1,14 @@
-﻿namespace Shared.Domain.Events;
+﻿using Security.Domain.Enums;
+
+namespace Shared.Domain.Events;
 public class RequestCreateEvent : BaseEvent
 {
     public Guid RefId { get; private set; }
-    public ModuleEnum Application { get; private set; }
+    public ModuleEnum Module { get; private set; }
 
-    public RequestCreateEvent(Guid refId, string moduleName)
+    public RequestCreateEvent(ModuleEnum module, Guid refId)
     {
+        Module = module;
         RefId = refId;
-        ModuleName = moduleName;
     }
 }
