@@ -30,9 +30,10 @@ public class UserRegistration : AuditableEntity
         Status = status;
         VerificationStatus = verificationStatus;
     }
-    public void submitUserRegistration(VerificationStatus verificationStatus)
+
+    public void Submit()
     {
-        VerificationStatus=verificationStatus;
+        VerificationStatus = VerificationStatus.Submitted;
     }
 
     public void SetPerson(DirtyPerson person)

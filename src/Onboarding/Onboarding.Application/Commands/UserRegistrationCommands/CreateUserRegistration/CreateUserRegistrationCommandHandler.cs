@@ -1,7 +1,6 @@
 ﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
 public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRegistrationCommand, Response<List<UserRegistrationQueryViewModel>>>
 {
-
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
     public CreateUserRegistrationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
