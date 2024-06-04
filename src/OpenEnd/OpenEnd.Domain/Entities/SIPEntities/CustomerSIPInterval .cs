@@ -17,10 +17,7 @@ public class CustomerSIPInterval : BaseDatedEntity
         ReceivedAmount = receivedAmount;
         IntervalDate = intervalDate;
         TransactionDetail = transactionDetail;
-
     }
-
-
 #pragma warning disable CS8618
     private CustomerSIPInterval() { }
 }

@@ -15,7 +15,6 @@ public class SchemeCustomer : AuditableEntity
 
     private readonly List<CustomerSIP> _customerSIPs = new();
 
-    [NotMapped]
     public IReadOnlyCollection<CustomerSIP> CutomerSIPs => _customerSIPs.AsReadOnly();
     public SchemeCustomer(Branch branch,
                           Scheme scheme,
