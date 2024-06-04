@@ -1,7 +1,7 @@
 ﻿namespace MutualFund.Application.ViewModels.MutualScheme;
 public class SchemeChargeViewModel
 {
-
+    public Guid Id { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public SchemeChargeType ChargeType { get; private set; }
     //public string ChargeTypeName => ChargeType.ToString();

@@ -1,18 +1,39 @@
 ﻿namespace OpenEnd.Domain.Entities.SIPEntities;
-public class CustomerSIPParameters : BaseDatedEntity
-{
-    public CustomerSIP CustomerSIP { get; private set; }
-    SIPParameter SIPParameter { get; set; }
-    public string value { get; set; }
+//public class CustomerSIPParameters : BaseDatedEntity
+//{
 
-    public CustomerSIPParameters(CustomerSIP customerSIP, SIPParameter parameterType, string val)
+    ////    public CustomerSIP CustomerSIP { get; private set; }
+    ////    public SIPParameter SIPParameter { get; set; }
+    ////    public string Value { get; set; }
+
+    ////    public CustomerSIPParameters(CustomerSIP customerSIP, SIPParameter sIPParameter, string value)
+    ////    {
+    ////        CustomerSIP = customerSIP;
+    ////        SIPParameter = sIPParameter;
+    ////        Value = value;
+    ////    }
+
+
+    ////#pragma warning disable CS8618
+    ////    private CustomerSIPParameters() { }
+    ///
+    public class CustomerSIPParameters : BaseDatedEntity
     {
-        CustomerSIP = customerSIP;
-        SIPParameter = parameterType;
-        value = val;
+        public Guid CustomerSIPId { get; private set; } 
+        public CustomerSIP CustomerSIP { get; private set; }
+        public SIPParameter SIPParameter { get; set; }
+        public string Value { get; set; }
+
+        public CustomerSIPParameters(CustomerSIP customerSIP, SIPParameter sIPParameter, string value)
+        {
+            CustomerSIP = customerSIP;
+            CustomerSIPId = customerSIP.Id; 
+            SIPParameter = sIPParameter;
+            Value = value;
+        }
+
+#pragma warning disable CS8618
+        private CustomerSIPParameters() { }
     }
 
 
-#pragma warning disable CS8618
-    private CustomerSIPParameters() { }
-}
