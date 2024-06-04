@@ -32,5 +32,10 @@ public class RegistrationController : ControllerBase
     {
         return await _sender.Send(new SubmitUserRegistrationCommand(submissionNo));
     }
+    [HttpGet("verifyOTP/{otp}")]
+    public async Task<ActionResult<Response<string>>> VerifyOTP(string otp)
+    {
+        return await _sender.Send(new VerifyOTPCommand(otp));
+    }
 
 }

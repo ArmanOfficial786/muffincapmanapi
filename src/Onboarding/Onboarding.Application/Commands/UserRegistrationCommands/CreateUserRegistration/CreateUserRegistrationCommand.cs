@@ -6,14 +6,15 @@ public record CreateUserRegistrationCommand : IRequest<Response<UserRegistration
     public OtpType? OtpType { get; set; }
     public string? OtpContact { get; set; }
     public Guid SchemeId { get; set; }
-    public Guid AgentId { get; set; }
+    public string ReferralCode { get; set; }
 
-    public CreateUserRegistrationCommand(string boid, OtpType otpType, string otpContact, Guid schemeId)
+    public CreateUserRegistrationCommand(string boid, OtpType otpType, string otpContact, Guid schemeId, string referralCode)
     {
         Boid = boid;
         OtpType = otpType;
         OtpContact = otpContact;
         SchemeId = schemeId;
+        ReferralCode = referralCode;
     }
 #pragma warning disable CS8618
     public CreateUserRegistrationCommand() { }
