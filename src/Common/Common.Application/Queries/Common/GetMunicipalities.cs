@@ -1,6 +1,6 @@
 ﻿namespace Common.Application.Queries.Common;
-public record GetMunicipalityQuery : IRequest<List<MunicipalityViewModel>>;
-public class GetMunicipalitiesHandler : IRequestHandler<GetMunicipalityQuery, List<MunicipalityViewModel>>
+public record GetMunicipalityQuery : IRequest<Response<List<MunicipalityViewModel>>>;
+public class GetMunicipalitiesHandler : IRequestHandler<GetMunicipalityQuery, Response<List<MunicipalityViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -11,10 +11,24 @@ public class GetMunicipalitiesHandler : IRequestHandler<GetMunicipalityQuery, Li
     }
 
 
-    public async Task<List<MunicipalityViewModel>> Handle(GetMunicipalityQuery request, CancellationToken cancellationToken)
+    public async Task<Response<List<MunicipalityViewModel>>> Handle(GetMunicipalityQuery request, CancellationToken cancellationToken)
     {
-        var repo = _unitOfWork.Repository<Municipality>();
-        await Task.Delay(0, cancellationToken);
-        return repo.GetAll().ProjectTo<MunicipalityViewModel>(_mapper.ConfigurationProvider).ToList();
+        try
+        {
+            var repo = _unitOfWork.Repository<Municipality>();
+            await Task.Delay(0, cancellationToken);
+            var municipalities = repo.GetAll();
+            var municipalitiesVM = _mapper.Map<List<MunicipalityViewModel>>(municipalities);
+            if (municipalitiesVM == null)
+            {
+                return Response<List<MunicipalityViewModel>>.FailureResponse(Errors.NotFound);
+            }
+            return Response<List<MunicipalityViewModel>>.SuccessResponse(municipalitiesVM);
+
+        }
+        catch (Exception ex)
+        {
+            return Response<List<MunicipalityViewModel>>.FailureResponse(Errors.Exception(ex));
+        }
     }
 }

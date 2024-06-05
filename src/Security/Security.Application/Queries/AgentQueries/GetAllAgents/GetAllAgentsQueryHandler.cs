@@ -18,8 +18,8 @@ internal class GetAllAgentsQueryHandler : IRequestHandler<GetAllAgentsQuery, Res
         {
             var agentRepo = _unitOfWork.Repository<Agent>();
 
-            Filter filter = _mapper.Map<Filter>(request);
-            PaginatedData<AgentViewModel> agents = await agentRepo
+            var filter = _mapper.Map<Filter>(request);
+            var agents = await agentRepo
                 .GetPaginatedListAsync<AgentViewModel>(filter, x => x.ToDate == null, cancellationToken);
             return Response<PaginatedData<AgentViewModel>>.SuccessResponse(agents);
         }

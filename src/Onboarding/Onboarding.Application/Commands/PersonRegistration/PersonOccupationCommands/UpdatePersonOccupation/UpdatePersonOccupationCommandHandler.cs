@@ -56,8 +56,8 @@ public class UpdatePersonOccupationCommandHandler : IRequestHandler<UpdatePerson
                 }
                 else
                 {
-                var occupationToUpdate = personOccupations.FirstOrDefault(x => x.Id == occupation.Id);
-                occupationToUpdate.UpdatePersonOccupation(0, occupation.AnnualIncome, occupationType);
+                    var occupationToUpdate = personOccupations.FirstOrDefault(x => x.Id == occupation.Id);
+                    occupationToUpdate.UpdatePersonOccupation(0, occupation.AnnualIncome, occupationType);
                 }
             }
             await _unitOfWork.SaveChangesAsync();

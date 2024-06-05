@@ -6,6 +6,9 @@ public class UpdateInstitutionDocumentCommandValidator : AbstractValidator<Updat
         RuleFor(x => x.SubmissionNo)
             .NotNull()
             .NotEmpty();
+        RuleForEach(x => x.Documents).NotEmpty();
+        RuleForEach(x => x.Documents)
+           .SetValidator(new UpdateDocumentModelValidator());
     }
 }
 

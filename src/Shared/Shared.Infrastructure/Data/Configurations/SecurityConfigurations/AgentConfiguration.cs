@@ -12,5 +12,11 @@ public class AgentConfiguration : IEntityTypeConfiguration<Agent>
         builder.HasMany(x => x.RolesForBranch)
             .WithOne()
             .OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(x => x.ReferralCode)
+            .IsUnique();
+
+        builder.HasOne(x => x.Company)
+            .WithMany(x => x.Agents)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

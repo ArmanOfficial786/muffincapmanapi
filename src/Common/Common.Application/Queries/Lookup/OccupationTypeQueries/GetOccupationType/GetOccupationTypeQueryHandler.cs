@@ -1,6 +1,4 @@
-﻿using Shared.Application.ViewModel.CommonViewModels;
-
-namespace Common.Application.Queries.Lookup.OccupationTypeQueries.GetOccupationType;
+﻿namespace Common.Application.Queries.Lookup.OccupationTypeQueries.GetOccupationType;
 public class GetOccupationTypeQueryHandler : IRequestHandler<GetOccupationTypeQuery, Response<List<LookupViewModel>>>
 {
     private IUnitOfWork _unitOfWork;

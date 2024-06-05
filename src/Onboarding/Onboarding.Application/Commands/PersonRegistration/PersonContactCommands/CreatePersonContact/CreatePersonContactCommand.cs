@@ -18,13 +18,13 @@ public class PersonContactModel
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public ContactType ContactType { get; set; }
     public string? ContactValue { get; set; }
-    public int CountryId { get; set; }
+    public string CountryCode { get; set; }
 
-    public PersonContactModel(int seqNo, ContactType contactType, string? contactValue, int countryId)
+    public PersonContactModel(int seqNo, ContactType contactType, string? contactValue, string countryCode)
     {
         SeqNo = seqNo;
         ContactType = contactType;
         ContactValue = contactValue;
-        CountryId = countryId;
+        CountryCode = countryCode;
     }
 }

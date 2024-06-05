@@ -4,9 +4,5 @@ public class InstitutionContactConfiguration : IEntityTypeConfiguration<DirtyIns
     public void Configure(EntityTypeBuilder<DirtyInstitutionContact> builder)
     {
         builder.ToTable("institution_contacts", Schemas.Onboarding);
-
-        builder.HasOne(x => x.Country)
-            .WithMany()
-            .HasForeignKey("CountryId");
     }
 }

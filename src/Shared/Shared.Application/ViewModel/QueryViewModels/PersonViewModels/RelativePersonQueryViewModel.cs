@@ -3,11 +3,11 @@ public record RelativePersonQueryViewModel
 {
 
     public string FirstName { get; set; }
-    public string MiddleName { get; set; }
+    public string? MiddleName { get; set; }
     public string LastName { get; set; }
     public Gender Gender { get; set; }
     public DateOnly Dob { get; set; }
-    public string Photo { get; set; }
+    public string? Photo { get; set; }
 
     public List<AddressQueryViewModel> Addresses { get; set; } = new List<AddressQueryViewModel>();
     public List<ContactQueryViewModel> ContactInfos { get; set; } = new List<ContactQueryViewModel>();
@@ -15,11 +15,11 @@ public record RelativePersonQueryViewModel
     public List<PersonOccupationQueryViewModel> Occupations { get; set; } = new List<PersonOccupationQueryViewModel>();
 
     public RelativePersonQueryViewModel(string firstName,
-        string middleName,
+        string? middleName,
         string lastName,
         Gender gender,
         DateOnly dob,
-        string photo)
+        string? photo)
     {
 
         FirstName = firstName;

@@ -8,7 +8,7 @@ public class CreateInstitutionCommandValidator : AbstractValidator<CreateInstitu
         RuleFor(x => x.Name)
             .MaximumLength(500);
         RuleFor(x => x.Boid)
-            .MaximumLength(16);
+            .Length(16);
         RuleFor(x => x.TelNo)
             .MaximumLength(25);
         RuleFor(x => x.Pan)

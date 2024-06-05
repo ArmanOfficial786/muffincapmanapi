@@ -10,7 +10,7 @@ public class ProvinceController : ControllerBase
         _sender = sender;
     }
     [HttpGet]
-    public async Task<ActionResult<List<ProvinceViewModel>>> GetProvince()
+    public async Task<ActionResult<Response<List<ProvinceViewModel>>>> GetProvince()
     {
         return await _sender.Send(new GetProvinceQuery());
     }
