@@ -23,7 +23,6 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             var agentRepo = _unitOfWork.Repository<Agent>();
             var otpRepo = _unitOfWork.Repository<OTP>();
             var scheme = schemeRepo.GetById(request.SchemeId);
-            //otp generate
             var bytes = new byte[4];
             rng.GetBytes(bytes);
             var generatedOTP = BitConverter.ToUInt16(bytes, 0).ToString().Substring(0, 4);
@@ -48,8 +47,9 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                     existingUserOTP.UpdateStatus(OTPStatus.Invalid);
                 }
                 OTP? otpEntity = new(generatedOTP, existingUser);
+                var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);
+                existingUser.AddDomainEvent(evnt);
                 existingUser.saveOTP(otpEntity);
-                //call otpeventHandler
                 _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(existingUser);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, "OTP has been sent!");
@@ -61,7 +61,8 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 userRepo.Insert(entity);
                 OTP? otpEntity = new(generatedOTP, entity);
                 entity.saveOTP(otpEntity);
-                //call otpeventHandler
+                var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);
+                entity.AddDomainEvent(evnt);
                 _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(entity);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, Messages.SavedSuccessfully);
