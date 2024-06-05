@@ -16,15 +16,15 @@ public class Scheme : AuditableEntity
     public string AddressEng2 { get; private set; }
     [MaxLength(20)]
     public string PhoneNumberEng { get; private set; }
+    [MaxLength(256)]
+    public string SchemeNameNep { get; private set; }
     [MaxLength(500)]
-    public string SchemeNameNp { get; private set; }
+    public string AddressNep1 { get; private set; }
     [MaxLength(500)]
-    public string AddressNp1 { get; private set; }
-    [MaxLength(500)]
-    public string AddressNp2 { get; private set; }
+    public string AddressNep2 { get; private set; }
     [MaxLength(20)]
-    public string PhoneNumberNp { get; private set; }
-    [MaxLength(20)]
+    public string PhoneNumberNep { get; private set; }
+    [MaxLength(256)]
     public string Email { get; private set; }
     [MaxLength(500)]
     public string Image { get; private set; }
