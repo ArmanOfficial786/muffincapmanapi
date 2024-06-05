@@ -18,6 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Onboarding\Onboarding.Api\Onboarding.Api.csproj" />
     <ProjectReference Include="..\Common\Common.Api\Common.Api.csproj" />
+    <ProjectReference Include="..\Scheme\Scheme.Api\MutualFund.Api.csproj" />
     <ProjectReference Include="..\Security\Security.Api\Security.Api.csproj" />
     <ProjectReference Include="..\Shared\Shared.Infrastructure\Shared.Infrastructure.csproj" />
   </ItemGroup>

@@ -10,6 +10,7 @@ using Shared.Application.Configuration;
 using Shared.Application.Interfaces;
 using Shared.Infrastructure.Services;
 using System.Text.Json.Serialization;
+using MutualFund.Application;
 namespace Api.Client;
 
 public static class Program
@@ -56,6 +57,7 @@ public static class Program
         builder.Services.AddCommonApplicationService();
         builder.Services.AddOnboarding();
         builder.Services.AddOnboardingInfrastructure();
+        builder.Services.AddMutualFund();
 
         builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
         {

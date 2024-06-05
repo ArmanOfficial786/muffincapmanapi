@@ -34,7 +34,6 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
 
             foreach (var document in request.Documents)
             {
-
                 var documentType = documentRepo.GetById(document.DocumentTypeId);
                 if (documentType == null)
                 {

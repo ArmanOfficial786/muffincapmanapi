@@ -62,7 +62,7 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                 //contacts
                 foreach (var contact in personToadd.ContactInfos)
                 {
-                    var country = countryRepo.GetById(contact.CountryId);
+                    var country = countryRepo.GetById(contact.CountryId) ?? countryRepo.GetById(147);
                     if (country == null)
                     {
                         return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
