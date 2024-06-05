@@ -5,6 +5,6 @@ internal class CustomerSIPConfiguration : IEntityTypeConfiguration<CustomerSIP>
     public void Configure(EntityTypeBuilder<CustomerSIP> builder)
     {
         builder.ToTable("scheme_customer_sips", Schemas.OpenEnd);
-        builder.HasIndex(x => x.RegistrationNumber).IsUnique();
+        //builder.HasIndex(x => x.RegistrationNumber).IsUnique();
     }
 }

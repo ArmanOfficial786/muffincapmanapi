@@ -11,7 +11,7 @@ public record UserViewModel
     public string? LastName { get; private set; }
     public string? FullName { get; private set; }
     public string? Email { get; private set; }
-    public string? Contact {  get; private set; }
+    public string? Contact { get; private set; }
     public Guid BranchId { get; private set; }
     public string? BranchName { get; private set; }
     public bool EmailConfirmed { get; private set; }

@@ -45,7 +45,7 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                 //Address
                 foreach (var address in personToadd.Addresses)
                 {
-                    var country = countryRepo.GetById(address.CountryId);
+                    var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode);
                     if (country == null)
                     {
                         return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -62,7 +62,7 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                 //contacts
                 foreach (var contact in personToadd.ContactInfos)
                 {
-                    var country = countryRepo.GetById(contact.CountryId) ?? countryRepo.GetById(147);
+                    var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
                     if (country == null)
                     {
                         return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);

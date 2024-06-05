@@ -21,9 +21,7 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
                 .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Documents)
                 .FirstOrDefault();
 
-            if (userReg == null)
-                return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
-            else if (userReg.Person == null)
+            if (userReg == null || userReg.Person == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             var person = userReg.Person;
 
@@ -31,7 +29,20 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
             {
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             }
+            var personAge = person.GetAge();
 
+            if (personAge < 18)
+            {
+                var hasParentCitizenship = request.Documents.Any(document =>
+                {
+                    var documentType = documentRepo.GetById(document.DocumentTypeId);
+                    return documentType.TypeCode == DocumentTypeEnum.ParentCitizenship;
+                });
+                if (!hasParentCitizenship)
+                {
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.ParentCitizenshipRequired);
+                }
+            }
             foreach (var document in request.Documents)
             {
                 var documentType = documentRepo.GetById(document.DocumentTypeId);
@@ -39,6 +50,7 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
                 {
                     return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
                 }
+
                 DirtyPersonDocument? documentDetail = new(document.DocumentNo,
                                     document.IssuedBy, null, document.File, documentType);
                 person.AddDocument(documentDetail);

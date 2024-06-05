@@ -4,7 +4,7 @@ namespace Onboarding.Api.Controllers;
 
 [ApiController]
 [Route("onboarding/[controller]")]
-//[Authorize]
+[Authorize]
 public class RegistrationController : ControllerBase
 {
     private ISender _sender;
@@ -26,13 +26,19 @@ public class RegistrationController : ControllerBase
     }
     [HttpPost]
     [AllowAnonymous]
-    public async Task<Response<UserRegistrationViewModel>> Save([FromBody] CreateUserRegistrationCommand request)
+    public async Task<Response<UserRegistrationQueryViewModel>> Save([FromBody] CreateUserRegistrationCommand request)
     {
         return await _sender.Send(request);
     }
-    [HttpPut]
-    public async Task<Response<UserRegistrationQueryViewModel>> Submit([FromBody] SubmitUserRegistrationCommand request)
+    [HttpPost("Submit/{submissionNo}")]
+    public async Task<Response<UserRegistrationQueryViewModel>> Submit(long submissionNo)
     {
-        return await _sender.Send(request);
+        return await _sender.Send(new SubmitUserRegistrationCommand(submissionNo));
     }
+    [HttpGet("verifyOTP/{otp}")]
+    public async Task<ActionResult<Response<string>>> VerifyOTP(string otp)
+    {
+        return await _sender.Send(new VerifyOTPCommand(otp));
+    }
+
 }

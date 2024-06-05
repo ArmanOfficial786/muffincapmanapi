@@ -3,6 +3,7 @@ public class UpdatePersonCommandValidator : AbstractValidator<UpdatePersonComman
 {
     public UpdatePersonCommandValidator()
     {
+        RuleFor(x => x.Id).NotNull();
         RuleFor(x => x.FirstName).NotEmpty()
             .MaximumLength(30);
         RuleFor(x => x.MiddleName)
@@ -10,6 +11,6 @@ public class UpdatePersonCommandValidator : AbstractValidator<UpdatePersonComman
         RuleFor(x => x.LastName).NotEmpty()
             .MaximumLength(30);
         RuleFor(x => x.Boid).NotEmpty()
-            .MaximumLength(16);
+            .Length(16);
     }
 }

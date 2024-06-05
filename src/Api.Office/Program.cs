@@ -5,6 +5,7 @@ using Microsoft.OpenApi.Models;
 using Onboarding.Application;
 using Security.Application;
 using MutualFund.Application;
+using OpenEnd.Application;
 using Security.Infrastructure;
 using Shared.Application;
 using Shared.Application.Configuration;
@@ -63,6 +64,7 @@ public static class Program
         builder.Services.AddMutualFund();
         builder.Services.AddCommonApplicationService();
         builder.Services.WorkFlow();
+        builder.Services.AddOpenEndSIP();
 
         builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
         {

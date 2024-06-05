@@ -5,5 +5,6 @@ public class CreateUserRegistrationCommandValidator : AbstractValidator<CreateUs
     public CreateUserRegistrationCommandValidator()
     {
         //RuleFor(x => x.OtpContact).NotNull();
+        RuleFor(x => x.OtpContact).MaximumLength(320);
     }
 }

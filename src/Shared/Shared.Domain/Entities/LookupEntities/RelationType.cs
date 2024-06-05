@@ -1,11 +1,10 @@
-﻿using Shared.Domain.Enums;
-
-namespace Shared.Domain.Entities.LookupEntities;
+﻿namespace Shared.Domain.Entities.LookupEntities;
 
 #pragma warning disable S2094
 public class RelationType : BaseLookup
 {
-    public RelationType(string nameEng, string nameAlt, Status? status = null) : base(nameEng, nameAlt, status)
+    public RelationType(Company company, string nameEng, string nameAlt, Status? status = null) 
+        : base(company, nameEng, nameAlt, status)
     {
     }
 

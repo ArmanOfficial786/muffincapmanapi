@@ -3,7 +3,8 @@ public class UpdatePersonAddressCommandValidator : AbstractValidator<UpdatePerso
 {
     public UpdatePersonAddressCommandValidator()
     {
-        RuleFor(x => x.SubmissionNo).NotEmpty();
+        RuleFor(x => x.SubmissionNo).NotEmpty().NotNull();
+        RuleForEach(x => x.Address).SetValidator(new UpdatePersonAddressModelValidator());
     }
 }
 
@@ -11,11 +12,16 @@ public class UpdatePersonAddressModelValidator : AbstractValidator<UpdatePersonA
 {
     public UpdatePersonAddressModelValidator()
     {
-        RuleFor(x => x.CountryId).NotNull();
+        RuleFor(x => x.CountryCode).NotNull().NotEmpty();
+        RuleFor(x => x.CountryCode == "NP").NotNull().DependentRules(() =>
+        {
+            RuleFor(x => x.ProvinceId).NotEqual(0).WithMessage("Province is required!!");
+            RuleFor(x => x.MunicipalityId).NotEqual(0).WithMessage("Municipality is required!!");
+
+        });
         RuleFor(x => x.StateName).MaximumLength(50);
         RuleFor(x => x.City).MaximumLength(50);
         RuleFor(x => x.AddressLine1).MaximumLength(250);
         RuleFor(x => x.AddressLine2).MaximumLength(250);
     }
 }
-

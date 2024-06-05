@@ -23,6 +23,8 @@
     <ProjectReference Include="..\Common\Common.Api\Common.Api.csproj" />
     <ProjectReference Include="..\Common\Common.Application\Common.Application.csproj" />
     <ProjectReference Include="..\Onboarding\Onboarding.Api\Onboarding.Api.csproj" />
+    <ProjectReference Include="..\OpenEnd\OpenEnd.Api\OpenEnd.Api.csproj" />
+    <ProjectReference Include="..\OpenEnd\OpenEnd.Application\OpenEnd.Application.csproj" />
     <ProjectReference Include="..\Scheme\Scheme.Application\MutualFund.Application.csproj" />
     <ProjectReference Include="..\Scheme\Scheme.Infrastructure\MutualFund.Infrastructure.csproj" />
     <ProjectReference Include="..\Security\Security.Api\Security.Api.csproj" />

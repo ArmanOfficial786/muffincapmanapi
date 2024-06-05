@@ -6,5 +6,7 @@ public enum SIPParameter
     StartDate,
     EndDate,
     Amount,
+    [Description("R2P,Emandate,StandingInstruction")]
+    SIPPaymentType
 
 }

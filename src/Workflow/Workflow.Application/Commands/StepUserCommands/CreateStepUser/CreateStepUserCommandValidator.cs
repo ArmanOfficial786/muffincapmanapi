@@ -3,6 +3,7 @@ public class CreateStepUserCommandValidator : AbstractValidator<CreateStepUserCo
 {
     public CreateStepUserCommandValidator()
     {
+        RuleFor(x => x.StepId).NotEmpty();
         RuleFor(x => x.UserId).NotEmpty();
     }
 
