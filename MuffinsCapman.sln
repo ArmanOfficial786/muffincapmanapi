@@ -121,6 +121,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OpenEnd.Domain", "src\OpenE
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OpenEnd.Application", "src\OpenEnd\OpenEnd.Application\OpenEnd.Application.csproj", "{37D24047-4E39-4430-8345-BDB88C7E66A0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenEnd.Api", "src\OpenEnd\OpenEnd.Api\OpenEnd.Api.csproj", "{315DB7C6-2A15-4223-B04F-F42B08303655}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -299,6 +301,10 @@ Global
 		{37D24047-4E39-4430-8345-BDB88C7E66A0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{37D24047-4E39-4430-8345-BDB88C7E66A0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{37D24047-4E39-4430-8345-BDB88C7E66A0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{315DB7C6-2A15-4223-B04F-F42B08303655}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{315DB7C6-2A15-4223-B04F-F42B08303655}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{315DB7C6-2A15-4223-B04F-F42B08303655}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{315DB7C6-2A15-4223-B04F-F42B08303655}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -358,6 +364,7 @@ Global
 		{9E9A7FC3-FFA9-4660-A2D5-9A9238ABAC09} = {57AACC5E-8314-46F6-AEB7-D2FAEA442A24}
 		{C3A0FFDA-7123-403F-85D3-A30AD9F9C72B} = {9E9A7FC3-FFA9-4660-A2D5-9A9238ABAC09}
 		{37D24047-4E39-4430-8345-BDB88C7E66A0} = {9E9A7FC3-FFA9-4660-A2D5-9A9238ABAC09}
+		{315DB7C6-2A15-4223-B04F-F42B08303655} = {9E9A7FC3-FFA9-4660-A2D5-9A9238ABAC09}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A4BFFB3E-5DB7-481F-AA65-D2D28B130C44}

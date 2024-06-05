@@ -1928,13 +1928,9 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("institution_id");
 
-                    b.Property<bool>("IsDERP")
+                    b.Property<bool>("IsDREP")
                         .HasColumnType("bit")
-                        .HasColumnName("is_derp");
-
-                    b.Property<bool>("IsSIP")
-                        .HasColumnType("bit")
-                        .HasColumnName("is_sip");
+                        .HasColumnName("is_drep");
 
                     b.Property<Guid?>("PersonId")
                         .HasColumnType("uniqueidentifier")
@@ -2065,7 +2061,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<DateOnly>("EndDate")
+                    b.Property<DateOnly?>("EndDate")
                         .HasColumnType("date")
                         .HasColumnName("end_date");
 
@@ -2080,11 +2076,6 @@ namespace Shared.Infrastructure.Migrations
                     b.Property<DateTime>("FromDate")
                         .HasColumnType("datetime2")
                         .HasColumnName("from_date");
-
-                    b.Property<string>("RegistrationNumber")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)")
-                        .HasColumnName("registration_number");
 
                     b.Property<int>("SIPType")
                         .HasColumnType("int")
@@ -2120,10 +2111,6 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_scheme_customer_sips_entry_by_id");
 
-                    b.HasIndex("RegistrationNumber")
-                        .IsUnique()
-                        .HasDatabaseName("ix_scheme_customer_sips_registration_number");
-
                     b.HasIndex("SchemeCustomerId")
                         .HasDatabaseName("ix_scheme_customer_sips_scheme_customer_id");
 
@@ -2131,6 +2118,61 @@ namespace Shared.Infrastructure.Migrations
                         .HasDatabaseName("ix_scheme_customer_sips_updated_by_id");
 
                     b.ToTable("scheme_customer_sips", "open_end");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPInterval", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("amount");
+
+                    b.Property<Guid>("CustomerSIPId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("customer_sip_id");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<DateOnly>("IntervalDate")
+                        .HasColumnType("date")
+                        .HasColumnName("interval_date");
+
+                    b.Property<decimal>("ReceivedAmount")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("received_amount");
+
+                    b.Property<int>("SeqNo")
+                        .HasColumnType("int")
+                        .HasColumnName("seq_no");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid>("TransactionDetailId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("transaction_detail_id");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int")
+                        .HasColumnName("year");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_customer_sips_intervals");
+
+                    b.HasIndex("CustomerSIPId")
+                        .HasDatabaseName("ix_scheme_customer_sips_intervals_customer_sip_id");
+
+                    b.HasIndex("TransactionDetailId")
+                        .HasDatabaseName("ix_scheme_customer_sips_intervals_transaction_detail_id");
+
+                    b.ToTable("scheme_customer_sips_intervals", "open_end");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPParameters", b =>
@@ -2148,11 +2190,15 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("from_date");
 
+                    b.Property<int>("SIPParameter")
+                        .HasColumnType("int")
+                        .HasColumnName("sip_parameter");
+
                     b.Property<DateOnly?>("ToDate")
                         .HasColumnType("date")
                         .HasColumnName("to_date");
 
-                    b.Property<string>("value")
+                    b.Property<string>("Value")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("value");
@@ -7947,7 +7993,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_scheme_customer_sips_asp_net_users_entry_by_id");
 
                     b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", "SchemeCustomer")
-                        .WithMany()
+                        .WithMany("CutomerSIPs")
                         .HasForeignKey("SchemeCustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -7965,10 +8011,31 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPParameters", b =>
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPInterval", b =>
                 {
                     b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", "CustomerSIP")
                         .WithMany()
+                        .HasForeignKey("CustomerSIPId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_customer_sips_intervals_scheme_customer_sips_customer_sip_id");
+
+                    b.HasOne("OpenEnd.Domain.Entities.TransactionEntities.UnitTransactionDetail", "TransactionDetail")
+                        .WithMany()
+                        .HasForeignKey("TransactionDetailId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_customer_sips_intervals_unit_transaction_detail_transaction_detail_id");
+
+                    b.Navigation("CustomerSIP");
+
+                    b.Navigation("TransactionDetail");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPParameters", b =>
+                {
+                    b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", "CustomerSIP")
+                        .WithMany("CutomerSIPs")
                         .HasForeignKey("CustomerSIPId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -8693,6 +8760,16 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Occupations");
 
                     b.Navigation("Relatives");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
+                {
+                    b.Navigation("CutomerSIPs");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", b =>
+                {
+                    b.Navigation("CutomerSIPs");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransaction", b =>
