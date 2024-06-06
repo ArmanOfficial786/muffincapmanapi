@@ -9,7 +9,6 @@ public class RegistrationController : ControllerBase
 {
     private ISender _sender;
 
-
     public RegistrationController(ISender sender)
     {
         _sender = sender;
@@ -35,10 +34,10 @@ public class RegistrationController : ControllerBase
     {
         return await _sender.Send(new SubmitUserRegistrationCommand(submissionNo));
     }
-    [HttpGet("verifyOTP/{otp}")]
-    public async Task<ActionResult<Response<string>>> VerifyOTP(string otp)
+    [HttpGet("verifyOTP")]
+    public async Task<ActionResult<Response<string>>> VerifyOTP([FromQuery] VerifyOTPCommand request)
     {
-        return await _sender.Send(new VerifyOTPCommand(otp));
+        return await _sender.Send(request);
     }
 
 }

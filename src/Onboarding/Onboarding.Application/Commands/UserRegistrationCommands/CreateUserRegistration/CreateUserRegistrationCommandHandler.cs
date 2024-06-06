@@ -1,3 +1,4 @@
+﻿using System.Text.RegularExpressions;
 using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
 
 namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
@@ -5,13 +6,13 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    private readonly ICurrentUserService _currentUserService;
+    private readonly ITokenClaimsService _tokenClaimsService;
     private readonly ISender _sender;
-    public CreateUserRegistrationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService, ISender sender)
+    public CreateUserRegistrationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, TokenClaimServiceResolver resolver, ISender sender)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
-        _currentUserService = currentUserService;
+        _tokenClaimsService = resolver("onboarding");
         _sender = sender;
     }
 
@@ -27,7 +28,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             {
                 return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
             }
-            var agent = agentRepo.GetAll(x=>x.ReferralCode==request.ReferralCode).SingleOrDefault();
+            var agent = agentRepo.GetAll(x => x.ReferralCode == request.ReferralCode).SingleOrDefault();
             if (agent == null)
             {
                 return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -35,10 +36,12 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, 0,
                 0, scheme, agent);
             userRepo.Insert(entity);
-            await _sender.Send(new GenerateOTPCommand(entity.Id, request.OtpType!, request.OtpContact??"null"));
+            await _sender.Send(new GenerateOTPCommand(entity.Id, request.OtpType!, request.OtpContact ?? "null"));
             _unitOfWork.SaveChanges();
             await Task.Delay(0, cancellationToken);
             var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(entity);
+            string token = await _tokenClaimsService.GetTokenAsync(null!);
+            usersVM.AccessToken = token;
             return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, Messages.SavedSuccessfully);
 
         }

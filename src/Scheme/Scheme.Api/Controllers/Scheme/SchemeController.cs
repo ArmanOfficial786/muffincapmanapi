@@ -18,6 +18,7 @@ public class SchemeController : ControllerBase
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<Response<List<SchemeViewModel>>>> GetScheme()
     {
         return await _sender.Send(new GetAllSchemeQuery());
