@@ -26,6 +26,7 @@ public class personVMValidator : AbstractValidator<PersonViewModel>
             .MaximumLength(30);
         RuleFor(x => x.LastName).NotEmpty()
             .MaximumLength(30);
+
     }
 }
 

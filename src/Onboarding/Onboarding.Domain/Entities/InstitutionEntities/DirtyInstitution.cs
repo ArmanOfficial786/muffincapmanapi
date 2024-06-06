@@ -57,5 +57,9 @@ public class DirtyInstitution : BaseInstitution
         var contactPersonInfo = new DirtyInstitutionContactPerson(seqNo, person, designation);
         _institutionContactPersons.Add(contactPersonInfo);
     }
+    public void RemoveInstitutionContactPerson(DirtyInstitutionContactPerson person)
+    {
+        _institutionContactPersons.Remove(person);
+    }
 
 }

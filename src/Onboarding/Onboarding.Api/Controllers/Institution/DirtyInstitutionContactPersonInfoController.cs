@@ -17,9 +17,14 @@ public class DirtyInstitutionContactPersonInfoController : ControllerBase
     {
         return await _sender.Send(request);
     }
-    [HttpDelete("{ContactId}")]
-    public async Task<Response<string>> DeleteInstitutionContact(Guid contactId)
+    [HttpDelete("{InstitutionContactPersonId}")]
+    public async Task<Response<string>> DeleteInstitutionContactPersonInfo(Guid institutionContactPersonId)
     {
-        return await _sender.Send(new DeleteInstitutionContactCommand(contactId));
+        return await _sender.Send(new DeleteInstitutionContactPersonInfoCommand(institutionContactPersonId));
+    }
+    [HttpPut]
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> UpdateInstitutionContactPerson([FromBody] UpdateInstitutionPersonInfoCommand request)
+    {
+        return await _sender.Send(request);
     }
 }

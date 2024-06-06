@@ -36,7 +36,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             {
                 return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
             }
-            UserRegistration? existingUser = userRepo.GetAll(x => x.Boid == request.Boid, null, x => x.Otps).SingleOrDefault();
+            var existingUser = userRepo.GetAll(x => x.Boid == request.Boid, null, x => x.Otps).SingleOrDefault();
             if (existingUser != null)
             {
                 var existingUserOTP = await otpRepo

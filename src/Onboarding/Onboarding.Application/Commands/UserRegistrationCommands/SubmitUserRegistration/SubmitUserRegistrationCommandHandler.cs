@@ -14,7 +14,7 @@ public class SubmitUserRegistrationCommandHandler : IRequestHandler<SubmitUserRe
     {
         var userRegRepo = _unitOfWork.Repository<UserRegistration>();
         var userReg = await userRegRepo.GetSingleOrDefaultAsync(x => x.SubmissionNo == request.submissionNo, false, cancellationToken: cancellationToken);
-        if(userReg == null)
+        if (userReg == null)
         {
             return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
         }

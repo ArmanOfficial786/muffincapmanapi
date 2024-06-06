@@ -1,0 +1,2 @@
+﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.DeleteInstitutionContactPersonInfo;
+public record DeleteInstitutionContactPersonInfoCommand(Guid id) : IRequest<Response<string>>;

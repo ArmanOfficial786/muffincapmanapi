@@ -14,7 +14,7 @@ public class VerifyOTPCommandHandler : IRequestHandler<VerifyOTPCommand, Respons
         try
         {
             var otpRepo = _unitOfWork.Repository<OTP>();
-            OTP? CheckOtp = otpRepo.GetAll(x => x.Otp == request.otp && x.AttemptCount < 5
+            var CheckOtp = otpRepo.GetAll(x => x.Otp == request.otp && x.AttemptCount < 5
                 && x.Status == OTPStatus.Issued, null, x => x.UserRegistration).SingleOrDefault();
             if (CheckOtp == null)
             {

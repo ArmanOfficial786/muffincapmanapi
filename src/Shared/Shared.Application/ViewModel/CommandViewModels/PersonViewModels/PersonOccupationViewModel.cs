@@ -13,7 +13,7 @@ public record PersonOccupationViewModel
     {
         public Mapping()
         {
-            CreateMap<DirtyPersonOccupation, PersonDocumentViewModel>();
+            CreateMap<DirtyPersonOccupation, PersonOccupationViewModel>();
         }
     }
 }
