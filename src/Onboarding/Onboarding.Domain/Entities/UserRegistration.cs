@@ -22,7 +22,8 @@ public class UserRegistration : AuditableEntity
     public virtual DirtyPerson? Person { get; set; }
     public readonly List<OTP> _otps = new();
     public IReadOnlyCollection<OTP> Otps => _otps.AsReadOnly();
-
+#pragma warning disable CS8618
+    private UserRegistration() { }
 
     public UserRegistration(long submissionNo,
         string boid,
