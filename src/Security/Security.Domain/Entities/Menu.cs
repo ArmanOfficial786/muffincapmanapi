@@ -1,7 +1,6 @@
 ﻿namespace Security.Domain.Entities;
 public class Menu
 {
-    public Module Module { get; private set; }
     public Guid Id { get; private set; } = Guid.NewGuid();
     public string MenuText { get; private set; }
     public string ToolTip { get; private set; }
@@ -14,7 +13,7 @@ public class Menu
     public List<Menu>? Children { get; private set; }
 
     public Menu(
-        Module module,
+        Guid id,
         string menuText,
         string toolTip,
         int orderNo,
@@ -25,7 +24,7 @@ public class Menu
         bool active = true
 )
     {
-        Module = module;
+        Id = id;
         MenuText = menuText;
         ToolTip = toolTip;
         OrderNo = orderNo;

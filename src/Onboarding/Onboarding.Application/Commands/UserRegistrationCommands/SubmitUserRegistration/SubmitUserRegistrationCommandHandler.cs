@@ -21,7 +21,7 @@ public class SubmitUserRegistrationCommandHandler: IRequestHandler<SubmitUserReg
 
         userReg.Submit();
 
-        var evt = new RequestCreateEvent(VerificationModule.KYC, userReg.Id);
+        var evt = new RequestCreateEvent(ModuleEnum.KYC, userReg.Id);
         userReg.AddDomainEvent(evt);
 
         _unitOfWork.SaveChanges();

@@ -9,5 +9,10 @@ public class MenuConfiguration : IEntityTypeConfiguration<Menu>
             .WithOne()
             .HasForeignKey<Module>("ModuleId")
             .OnDelete(DeleteBehavior.Restrict);
+
+        var seedMenu = new List<Menu>
+        {
+            new()
+        }
     }
 }

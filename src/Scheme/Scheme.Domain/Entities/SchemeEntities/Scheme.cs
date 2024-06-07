@@ -16,7 +16,7 @@ public class Scheme : AuditableEntity
     public string AddressEng2 { get; private set; }
     [MaxLength(20)]
     public string PhoneNumberEng { get; private set; }
-    [MaxLength(256)]
+    [MaxLength(500)]
     public string SchemeNameNep { get; private set; }
     [MaxLength(500)]
     public string AddressNep1 { get; private set; }
@@ -53,10 +53,10 @@ public class Scheme : AuditableEntity
                   string addressEng1,
                   string addressEng2,
                   string phoneNumberEng,
-                  string schemeNameNp,
-                  string addressNp1,
-                  string addressNp2,
-                  string phoneNumberNp,
+                  string schemeNameNep,
+                  string addressNep1,
+                  string addressNep2,
+                  string phoneNumberNep,
                   string email,
                   string image)
     {
@@ -65,10 +65,10 @@ public class Scheme : AuditableEntity
         AddressEng1 = addressEng1;
         AddressEng2 = addressEng2;
         PhoneNumberEng = phoneNumberEng;
-        SchemeNameNp = schemeNameNp;
-        AddressNp1 = addressNp1;
-        AddressNp2 = addressNp2;
-        PhoneNumberNp = phoneNumberNp;
+        SchemeNameNep = schemeNameNep;
+        AddressNep1 = addressNep1;
+        AddressNep2 = addressNep2;
+        PhoneNumberNep = phoneNumberNep;
         Email = email;
         Image = image;
     }
@@ -80,10 +80,10 @@ public class Scheme : AuditableEntity
                   string addressEng1,
                   string addressEng2,
                   string phoneNumberEng,
-                  string schemeNameNp,
-                  string addressNp1,
-                  string addressNp2,
-                  string phoneNumberNp,
+                  string schemeNameNep,
+                  string addressNep1,
+                  string addressNep2,
+                  string phoneNumberNep,
                   string email,
                   string image)
     {
@@ -91,10 +91,10 @@ public class Scheme : AuditableEntity
         AddressEng1 = addressEng1;
         AddressEng2 = addressEng2;
         PhoneNumberEng = phoneNumberEng;
-        SchemeNameNp = schemeNameNp;
-        AddressNp1 = addressNp1;
-        AddressNp2 = addressNp2;
-        PhoneNumberNp = phoneNumberNp;
+        SchemeNameNep = schemeNameNep;
+        AddressNep1 = addressNep1;
+        AddressNep2 = addressNep2;
+        PhoneNumberNep = phoneNumberNep;
         Email = email;
         Image = image;
     }
@@ -104,10 +104,10 @@ public class Scheme : AuditableEntity
         AddressEng1 = other.AddressEng1;
         AddressEng2 = other.AddressEng2;
         PhoneNumberEng = other.PhoneNumberEng;
-        SchemeNameNp = other.SchemeNameNp;
-        AddressNp1 = other.AddressNp1;
-        AddressNp2 = other.AddressNp2;
-        PhoneNumberNp = other.PhoneNumberNp;
+        SchemeNameNep = other.SchemeNameNep;
+        AddressNep1 = other.AddressNep1;
+        AddressNep2 = other.AddressNep2;
+        PhoneNumberNep = other.PhoneNumberNep;
         Email = other.Email;
         Image = other.Image;
 
@@ -118,9 +118,9 @@ public class Scheme : AuditableEntity
         _schemeCharges.Add(schemeCharge);
     }
 
-    public void AddSchemParameter(SchemeParameter schemeparameter)
+    public void AddSchemParameter(SchemeParameter schemeParameter)
     {
-        _schemeParameters.Add(schemeparameter);
+        _schemeParameters.Add(schemeParameter);
     }
 
     public void AddNav(Nav nav)

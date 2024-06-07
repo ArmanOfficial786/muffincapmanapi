@@ -8,8 +8,6 @@ public class SchemeParameter : AuditableEntity
 
     public Scheme Scheme { get; private set; }
     public string ParameterName { get; private set; }
-
-
     public string ParameterValue { get; private set; }
 
     public SchemeParameter(Scheme scheme,
@@ -31,7 +29,6 @@ public class SchemeParameter : AuditableEntity
     (
           string ParamName,
           string ParamValue
-
     )
     {
         ParameterName = ParamName;

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 
 namespace Security.Domain.Enums;
-public enum VerificationModule
+public enum ModuleEnum
 { 
     [Description("Collection Center Role")]
     AgentRole,

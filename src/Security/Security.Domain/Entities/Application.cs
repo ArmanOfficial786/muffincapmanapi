@@ -3,15 +3,18 @@
 public class Application
 {
     public Guid Id { get; private set; }
+    public ApplicationEnum Code {  get; private set; }
     public string Name { get; private set; }
     public string Desc { get; private set; }
 
     private readonly List<Module> _modules = new();
     public IReadOnlyCollection<Module> Modules => _modules.AsReadOnly();
 
-    public Application(string name, string desc)
+    public Application(Guid id, string name, string desc, ApplicationEnum code)
     {
+        Id = id;
         Name = name;
         Desc = desc;
+        Code = code;
     }
 }

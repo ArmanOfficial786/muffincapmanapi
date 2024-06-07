@@ -1,4 +1,5 @@
-﻿using Shared.Domain.Events;
+﻿using Shared.Application.Common.Exceptions;
+using Shared.Domain.Events;
 using Workflow.Domain.Entities.Request;
 
 namespace Workflow.Application.EventHandlers;
@@ -18,14 +19,21 @@ public class RequestCreateEventHandler : INotificationHandler<RequestCreateEvent
         try
         {
             var userRepo = _unitOfWork.Repository<ModuleRequest>();
+            var moduleRepo = _unitOfWork.Repository<Module>();
 
-            ModuleRequest? entity = new(default!, notification.RefId);
+            var module = await moduleRepo.GetSingleOrDefaultAsync(x => x.Code == notification.Module);
+            if (module == null)
+            {
+                throw new RequestCreationException();
+            }
+
+            ModuleRequest? entity = new(module, notification.RefId);
             userRepo.Insert(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
         catch (Exception ex)
         {
-            throw new Exception(ex.Message);
+            throw new RequestCreationException(ex);
         }
     }
 }
