@@ -16,7 +16,7 @@ public class Scheme : AuditableEntity
     public string AddressEng2 { get; private set; }
     [MaxLength(20)]
     public string PhoneNumberEng { get; private set; }
-    [MaxLength(500)]
+    [MaxLength(256)]
     public string SchemeNameNep { get; private set; }
     [MaxLength(500)]
     public string AddressNep1 { get; private set; }
