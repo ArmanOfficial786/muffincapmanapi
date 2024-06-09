@@ -2,7 +2,7 @@
 
 public class DirtyPersonContact : BaseContact
 {
-    public DirtyPersonContact(int seqNo, ContactType contactType, string? contactValue, Country country)
+    public DirtyPersonContact(int seqNo, ContactType contactType, string? contactValue, Country? country)
     : base(seqNo, contactType, contactValue, country)
     {
     }

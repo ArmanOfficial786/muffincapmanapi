@@ -18,10 +18,13 @@ public class CreateInstitutionCommandHandler : IRequestHandler<CreateInstitution
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution)
+                .GetAll(x => x.SubmissionNo == request.SubmissionNo && x.ToDate == null, null, x => x.Institution)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
+            if (userReg.Institution != null)
+                return Response<InstitutionQueryViewModel>.FailureResponse(Errors.Custom("Institution already exist with given submission no!"));
+
             DirtyInstitution? institution = new(request.Name, request.Boid, request.TelNo, request.Pan);
             userReg.SetInstitution(institution);
             await _unitOfWork.SaveChangesAsync();

@@ -6,6 +6,7 @@ public class UserStatus
     public User User { get; private set; }
     public DateTime FromDate { get; private set; } = DateTime.UtcNow;
     public DateTime? ToDate { get; private set; }
+    [MaxLength(500)]
     public string Remarks { get; private set; }
 
     public UserStatus(User user, string remarks)

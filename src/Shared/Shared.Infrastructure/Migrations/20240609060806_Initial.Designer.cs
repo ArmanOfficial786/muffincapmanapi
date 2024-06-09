@@ -12,8 +12,8 @@ using Shared.Infrastructure.Data;
 namespace Shared.Infrastructure.Migrations
 {
     [DbContext(typeof(MuffinsCapmanDbContext))]
-    [Migration("20240521044829_DocumentTypeFix")]
-    partial class DocumentTypeFix
+    [Migration("20240609060806_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -45,7 +45,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("name");
 
                     b.Property<string>("Pan")
-                        .HasColumnType("nvarchar(450)")
+                        .HasMaxLength(9)
+                        .HasColumnType("nvarchar(9)")
                         .HasColumnName("pan");
 
                     b.Property<string>("TelNo")
@@ -162,7 +163,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("contact_value");
 
-                    b.Property<int>("CountryId")
+                    b.Property<int?>("CountryId")
                         .HasColumnType("int")
                         .HasColumnName("country_id");
 
@@ -336,7 +337,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("middle_name");
 
                     b.Property<string>("Photo")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("photo");
 
                     b.HasKey("Id")
@@ -534,7 +536,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("document_type_id");
 
                     b.Property<string>("File")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("file");
 
                     b.Property<DateTime>("FromDate")
@@ -903,6 +906,9 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_scheme_navs_entry_by_id");
 
+                    b.HasIndex("NavDate")
+                        .HasDatabaseName("ix_scheme_navs_nav_date");
+
                     b.HasIndex("SchemeId")
                         .HasDatabaseName("ix_scheme_navs_scheme_id");
 
@@ -921,23 +927,27 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("AddressEng1")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("address_eng1");
 
                     b.Property<string>("AddressEng2")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("address_eng2");
 
-                    b.Property<string>("AddressNp1")
+                    b.Property<string>("AddressNep1")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("address_np1");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("address_nep1");
 
-                    b.Property<string>("AddressNp2")
+                    b.Property<string>("AddressNep2")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("address_np2");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("address_nep2");
 
                     b.Property<int>("CompanyId")
                         .HasColumnType("int")
@@ -945,7 +955,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("email");
 
                     b.Property<Guid?>("EntryById")
@@ -962,28 +973,33 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Image")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("image");
 
                     b.Property<string>("PhoneNumberEng")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
                         .HasColumnName("phone_number_eng");
 
-                    b.Property<string>("PhoneNumberNp")
+                    b.Property<string>("PhoneNumberNep")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("phone_number_np");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("phone_number_nep");
 
                     b.Property<string>("SchemeNameEng")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("scheme_name_eng");
 
-                    b.Property<string>("SchemeNameNp")
+                    b.Property<string>("SchemeNameNep")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("scheme_name_np");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("scheme_name_nep");
 
                     b.Property<DateOnly?>("ToDate")
                         .HasColumnType("date")
@@ -1111,12 +1127,14 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("ParameterName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("parameter_name");
 
                     b.Property<string>("ParameterValue")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
                         .HasColumnName("parameter_value");
 
                     b.Property<Guid>("SchemeId")
@@ -1174,7 +1192,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("name");
 
                     b.Property<string>("Pan")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(9)
+                        .HasColumnType("nvarchar(9)")
                         .HasColumnName("pan");
 
                     b.Property<string>("TelNo")
@@ -1282,7 +1301,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("contact_value");
 
-                    b.Property<int>("CountryId")
+                    b.Property<int?>("CountryId")
                         .HasColumnType("int")
                         .HasColumnName("country_id");
 
@@ -1418,6 +1437,48 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("institution_documents", "onboarding");
                 });
 
+            modelBuilder.Entity("Onboarding.Domain.Entities.OTP", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<int>("AttemptCount")
+                        .HasColumnType("int")
+                        .HasColumnName("attempt_count");
+
+                    b.Property<DateTime>("ExpiresOn")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("expires_on");
+
+                    b.Property<DateTime>("IssuedOn")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("issued_on");
+
+                    b.Property<string>("Otp")
+                        .IsRequired()
+                        .HasMaxLength(4)
+                        .HasColumnType("nvarchar(4)")
+                        .HasColumnName("otp");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int")
+                        .HasColumnName("status");
+
+                    b.Property<Guid>("UserRegistrationId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_registration_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_otps");
+
+                    b.HasIndex("UserRegistrationId")
+                        .HasDatabaseName("ix_otps_user_registration_id");
+
+                    b.ToTable("otps", "onboarding");
+                });
+
             modelBuilder.Entity("Onboarding.Domain.Entities.PersonEntities.DirtyPerson", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1456,7 +1517,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("middle_name");
 
                     b.Property<string>("Photo")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("photo");
 
                     b.HasKey("Id")
@@ -1559,7 +1621,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("contact_value");
 
-                    b.Property<int>("CountryId")
+                    b.Property<int?>("CountryId")
                         .HasColumnType("int")
                         .HasColumnName("country_id");
 
@@ -1608,7 +1670,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("document_type_id");
 
                     b.Property<string>("File")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("file");
 
                     b.Property<DateTime>("FromDate")
@@ -1732,6 +1795,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
+                    b.Property<Guid>("AgentId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("agent_id");
+
                     b.Property<string>("Boid")
                         .IsRequired()
                         .HasMaxLength(16)
@@ -1771,6 +1838,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("referrer_type_id");
 
+                    b.Property<Guid>("SchemeId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("scheme_id");
+
                     b.Property<int>("Status")
                         .HasColumnType("int")
                         .HasColumnName("status");
@@ -1798,6 +1869,9 @@ namespace Shared.Infrastructure.Migrations
                     b.HasKey("Id")
                         .HasName("pk_user_registrations");
 
+                    b.HasIndex("AgentId")
+                        .HasDatabaseName("ix_user_registrations_agent_id");
+
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_user_registrations_entry_by_id");
 
@@ -1807,10 +1881,35 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("PersonId")
                         .HasDatabaseName("ix_user_registrations_person_id");
 
+                    b.HasIndex("SchemeId")
+                        .HasDatabaseName("ix_user_registrations_scheme_id");
+
                     b.HasIndex("UpdatedById")
                         .HasDatabaseName("ix_user_registrations_updated_by_id");
 
                     b.ToTable("user_registrations", "onboarding");
+                });
+
+            modelBuilder.Entity("Onboarding.Domain.Entities.UserSourceOfFund", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Other")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("other");
+
+                    b.Property<int>("SourceType")
+                        .HasColumnType("int")
+                        .HasColumnName("source_type");
+
+                    b.HasKey("Id")
+                        .HasName("pk_source_of_funds");
+
+                    b.ToTable("source_of_funds", "onboarding");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
@@ -1840,13 +1939,9 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("institution_id");
 
-                    b.Property<bool>("IsDERP")
+                    b.Property<bool>("IsDREP")
                         .HasColumnType("bit")
-                        .HasColumnName("is_derp");
-
-                    b.Property<bool>("IsSIP")
-                        .HasColumnType("bit")
-                        .HasColumnName("is_sip");
+                        .HasColumnName("is_drep");
 
                     b.Property<Guid?>("PersonId")
                         .HasColumnType("uniqueidentifier")
@@ -1977,7 +2072,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<DateOnly>("EndDate")
+                    b.Property<DateOnly?>("EndDate")
                         .HasColumnType("date")
                         .HasColumnName("end_date");
 
@@ -1992,11 +2087,6 @@ namespace Shared.Infrastructure.Migrations
                     b.Property<DateTime>("FromDate")
                         .HasColumnType("datetime2")
                         .HasColumnName("from_date");
-
-                    b.Property<string>("RegistrationNumber")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)")
-                        .HasColumnName("registration_number");
 
                     b.Property<int>("SIPType")
                         .HasColumnType("int")
@@ -2032,10 +2122,6 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_scheme_customer_sips_entry_by_id");
 
-                    b.HasIndex("RegistrationNumber")
-                        .IsUnique()
-                        .HasDatabaseName("ix_scheme_customer_sips_registration_number");
-
                     b.HasIndex("SchemeCustomerId")
                         .HasDatabaseName("ix_scheme_customer_sips_scheme_customer_id");
 
@@ -2043,6 +2129,61 @@ namespace Shared.Infrastructure.Migrations
                         .HasDatabaseName("ix_scheme_customer_sips_updated_by_id");
 
                     b.ToTable("scheme_customer_sips", "open_end");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPInterval", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("amount");
+
+                    b.Property<Guid>("CustomerSIPId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("customer_sip_id");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<DateOnly>("IntervalDate")
+                        .HasColumnType("date")
+                        .HasColumnName("interval_date");
+
+                    b.Property<decimal>("ReceivedAmount")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("received_amount");
+
+                    b.Property<int>("SeqNo")
+                        .HasColumnType("int")
+                        .HasColumnName("seq_no");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid>("TransactionDetailId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("transaction_detail_id");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int")
+                        .HasColumnName("year");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheme_customer_sips_intervals");
+
+                    b.HasIndex("CustomerSIPId")
+                        .HasDatabaseName("ix_scheme_customer_sips_intervals_customer_sip_id");
+
+                    b.HasIndex("TransactionDetailId")
+                        .HasDatabaseName("ix_scheme_customer_sips_intervals_transaction_detail_id");
+
+                    b.ToTable("scheme_customer_sips_intervals", "open_end");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPParameters", b =>
@@ -2060,13 +2201,18 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("from_date");
 
+                    b.Property<int>("SIPParameter")
+                        .HasColumnType("int")
+                        .HasColumnName("sip_parameter");
+
                     b.Property<DateOnly?>("ToDate")
                         .HasColumnType("date")
                         .HasColumnName("to_date");
 
-                    b.Property<string>("value")
+                    b.Property<string>("Value")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
                         .HasColumnName("value");
 
                     b.HasKey("Id")
@@ -2155,7 +2301,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("TXNID")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("txnid");
 
                     b.Property<DateTime>("TransactionDate")
@@ -2168,7 +2315,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("TransactionReference")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("transaction_reference");
 
                     b.Property<int>("TransactionStatus")
@@ -2181,7 +2329,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("VendorTXNID")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("vendor_txnid");
 
                     b.HasKey("Id")
@@ -2200,7 +2349,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<int?>("CompanyId")
+                    b.Property<int>("CompanyId")
                         .HasColumnType("int")
                         .HasColumnName("company_id");
 
@@ -2246,8 +2395,14 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Pan")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(9)
+                        .HasColumnType("nvarchar(9)")
                         .HasColumnName("pan");
+
+                    b.Property<string>("ReferralCode")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("referral_code");
 
                     b.Property<string>("RegNo")
                         .IsRequired()
@@ -2283,6 +2438,11 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_agents_entry_by_id");
+
+                    b.HasIndex("ReferralCode")
+                        .IsUnique()
+                        .HasDatabaseName("ix_agents_referral_code")
+                        .HasFilter("[referral_code] IS NOT NULL");
 
                     b.HasIndex("RoleId")
                         .HasDatabaseName("ix_agents_role_id");
@@ -2361,14 +2521,20 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
+                    b.Property<int>("Code")
+                        .HasColumnType("int")
+                        .HasColumnName("code");
+
                     b.Property<string>("Desc")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("desc");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("name");
 
                     b.HasKey("Id")
@@ -2379,6 +2545,85 @@ namespace Shared.Infrastructure.Migrations
                         .HasDatabaseName("ix_applications_name");
 
                     b.ToTable("applications", "security");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("89de1083-5d8b-401c-8914-7f6cc1363fdf"),
+                            Code = 0,
+                            Desc = "Security",
+                            Name = "Security"
+                        },
+                        new
+                        {
+                            Id = new Guid("fdd7c968-47e9-44c8-8380-16be8e7ba2b7"),
+                            Code = 1,
+                            Desc = "Workflow",
+                            Name = "Workflow"
+                        },
+                        new
+                        {
+                            Id = new Guid("360fda3b-b251-4ea1-ae81-a250fdbad0d3"),
+                            Code = 2,
+                            Desc = "Transaction Management",
+                            Name = "TranManagement"
+                        },
+                        new
+                        {
+                            Id = new Guid("08af7fbe-ff9c-4d7a-a495-d96597f4a5da"),
+                            Code = 3,
+                            Desc = "SIP Management",
+                            Name = "SIPManagement"
+                        },
+                        new
+                        {
+                            Id = new Guid("a91d7c3d-170f-4437-8991-e2515cc8dd15"),
+                            Code = 4,
+                            Desc = "Verification",
+                            Name = "Verification"
+                        },
+                        new
+                        {
+                            Id = new Guid("edd2d802-c0a0-4d95-996c-2fd6632e63c9"),
+                            Code = 5,
+                            Desc = "Setup",
+                            Name = "Setup"
+                        },
+                        new
+                        {
+                            Id = new Guid("5ec9bac9-ca34-476f-9199-faa3a4d465d4"),
+                            Code = 6,
+                            Desc = "Report",
+                            Name = "Report"
+                        },
+                        new
+                        {
+                            Id = new Guid("cd9ea7a9-8ed8-4bc5-9387-7de29d3d2a32"),
+                            Code = 7,
+                            Desc = "Utilities",
+                            Name = "Utilities"
+                        },
+                        new
+                        {
+                            Id = new Guid("e19ef3c3-e151-4fc2-b668-790895994598"),
+                            Code = 8,
+                            Desc = "Grievance",
+                            Name = "Grievance"
+                        },
+                        new
+                        {
+                            Id = new Guid("4db85d93-d0f7-4352-bde5-230a04da7a8a"),
+                            Code = 9,
+                            Desc = "Open Ended Mutual Fund",
+                            Name = "OpenEnd"
+                        },
+                        new
+                        {
+                            Id = new Guid("4774e101-4520-4d28-9b89-d211b930ff57"),
+                            Code = 10,
+                            Desc = "Closed Ended Mutual Fund",
+                            Name = "ClosedEnd"
+                        });
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Branch", b =>
@@ -2579,7 +2824,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("email");
 
                     b.Property<string>("EngAddress")
@@ -2608,7 +2854,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Pan")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(9)
+                        .HasColumnType("nvarchar(9)")
                         .HasColumnName("pan");
 
                     b.Property<string>("Phone1")
@@ -2631,7 +2878,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Url")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("url");
 
                     b.HasKey("Id")
@@ -2712,12 +2960,14 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("ClientAgent")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("client_agent");
 
                     b.Property<string>("IpAddress")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(45)
+                        .HasColumnType("nvarchar(45)")
                         .HasColumnName("ip_address");
 
                     b.Property<DateTime>("LoginDate")
@@ -2725,11 +2975,13 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("login_date");
 
                     b.Property<string>("MacAddress")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("mac_address");
 
                     b.Property<string>("OS")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("os");
 
                     b.Property<Guid>("UserId")
@@ -2757,11 +3009,13 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("active");
 
                     b.Property<string>("Color")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
                         .HasColumnName("color");
 
                     b.Property<string>("Icon")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("icon");
 
                     b.Property<Guid?>("MenuId")
@@ -2770,7 +3024,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("MenuText")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("menu_text");
 
                     b.Property<int>("OrderNo")
@@ -2783,11 +3038,13 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("ToolTip")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)")
                         .HasColumnName("tool_tip");
 
                     b.Property<string>("Url")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("url");
 
                     b.HasKey("Id")
@@ -2802,6 +3059,261 @@ namespace Shared.Infrastructure.Migrations
                         .HasDatabaseName("ix_menus_parent_id");
 
                     b.ToTable("menus", "security");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("9a71e39c-1e80-423e-9d87-16586687575f"),
+                            Active = true,
+                            Color = "red",
+                            Icon = "FaShieldHalved",
+                            MenuText = "Security",
+                            OrderNo = 1,
+                            ToolTip = "Security"
+                        },
+                        new
+                        {
+                            Id = new Guid("45bda341-5e70-495c-aecd-075efef1885b"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaUsersGear",
+                            MenuText = "Collection Center Role",
+                            OrderNo = 1,
+                            ParentId = new Guid("9a71e39c-1e80-423e-9d87-16586687575f"),
+                            ToolTip = "Role for Collection and Distribution Center Management",
+                            Url = "/security/agent-role"
+                        },
+                        new
+                        {
+                            Id = new Guid("37878e39-c706-427e-bc86-0e7d13c76665"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaUserGear",
+                            MenuText = "User Role",
+                            OrderNo = 2,
+                            ParentId = new Guid("9a71e39c-1e80-423e-9d87-16586687575f"),
+                            ToolTip = "Role for User Management",
+                            Url = "/security/user-role"
+                        },
+                        new
+                        {
+                            Id = new Guid("5f35399e-05b3-42f1-8548-ab31b8cb731c"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaUser",
+                            MenuText = "User",
+                            OrderNo = 3,
+                            ParentId = new Guid("9a71e39c-1e80-423e-9d87-16586687575f"),
+                            ToolTip = "User Management",
+                            Url = "/security/user"
+                        },
+                        new
+                        {
+                            Id = new Guid("619c4866-af0a-486f-87c8-58dead9af91f"),
+                            Active = true,
+                            Color = "green",
+                            Icon = "FaMoneyCheckDollar",
+                            MenuText = "Transaction Management",
+                            OrderNo = 2,
+                            ToolTip = "Transaction Management"
+                        },
+                        new
+                        {
+                            Id = new Guid("937abe6b-437d-436a-9391-36dc69b21a9c"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaDollarSign",
+                            MenuText = "Unit Purchase",
+                            OrderNo = 1,
+                            ParentId = new Guid("619c4866-af0a-486f-87c8-58dead9af91f"),
+                            ToolTip = "Unit Purchase",
+                            Url = "/tran-management/unit-purchase"
+                        },
+                        new
+                        {
+                            Id = new Guid("4ce7e6ee-322f-4537-98dc-db4eef5d1c82"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaCoins",
+                            MenuText = "SIP Purchase",
+                            OrderNo = 2,
+                            ParentId = new Guid("619c4866-af0a-486f-87c8-58dead9af91f"),
+                            ToolTip = "SIP Installment Payment",
+                            Url = "/tran-management/sip-purchase"
+                        },
+                        new
+                        {
+                            Id = new Guid("36f80f0d-b57f-43ff-b221-3379f5f0e5b9"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaHandHoldingDolalr",
+                            MenuText = "Unit Redemption",
+                            OrderNo = 3,
+                            ParentId = new Guid("619c4866-af0a-486f-87c8-58dead9af91f"),
+                            ToolTip = "Unit Redemption",
+                            Url = "/tran-management/unit-redemption"
+                        },
+                        new
+                        {
+                            Id = new Guid("11cccec7-3515-4d60-99f6-2a1e7a91bfe5"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaUsers",
+                            MenuText = "Customer Management",
+                            OrderNo = 3,
+                            ToolTip = "Customer Management"
+                        },
+                        new
+                        {
+                            Id = new Guid("b8b915d9-0f4f-4782-b476-c00735210d6f"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaIdCard",
+                            MenuText = "KYC",
+                            OrderNo = 1,
+                            ParentId = new Guid("11cccec7-3515-4d60-99f6-2a1e7a91bfe5"),
+                            ToolTip = "KYC",
+                            Url = "/customer-management/kyc"
+                        },
+                        new
+                        {
+                            Id = new Guid("c30b1a5d-008f-4962-9412-98d6545dcb23"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaPiggyBank",
+                            MenuText = "SIP Registration",
+                            OrderNo = 2,
+                            ParentId = new Guid("11cccec7-3515-4d60-99f6-2a1e7a91bfe5"),
+                            ToolTip = "SIP Registration",
+                            Url = "/customer-management/sip-registration"
+                        },
+                        new
+                        {
+                            Id = new Guid("f413d6cf-dc5f-46b5-867f-0cef19b25323"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaUserPen",
+                            MenuText = "SIP Amendment",
+                            OrderNo = 3,
+                            ParentId = new Guid("11cccec7-3515-4d60-99f6-2a1e7a91bfe5"),
+                            ToolTip = "SIP Amendment",
+                            Url = "/customer-management/sip-amendment"
+                        },
+                        new
+                        {
+                            Id = new Guid("e62410ef-7b40-4df1-9b06-2286927b3567"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaSackDollar",
+                            MenuText = "Fund Collection",
+                            OrderNo = 4,
+                            ParentId = new Guid("11cccec7-3515-4d60-99f6-2a1e7a91bfe5"),
+                            ToolTip = "Fund Collection",
+                            Url = "/customer-management/fund-collection"
+                        },
+                        new
+                        {
+                            Id = new Guid("25328828-2c74-4acc-8664-b1be37badf37"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaUserSlash",
+                            MenuText = "SIP Cancellation",
+                            OrderNo = 5,
+                            ParentId = new Guid("11cccec7-3515-4d60-99f6-2a1e7a91bfe5"),
+                            ToolTip = "SIP Cancellation",
+                            Url = "/customer-management/sip-cancellation"
+                        },
+                        new
+                        {
+                            Id = new Guid("b17f7d22-e517-4980-b19d-9fac5fb3120e"),
+                            Active = false,
+                            Color = "blue",
+                            Icon = "FaGears",
+                            MenuText = "Workflow",
+                            OrderNo = 4,
+                            ToolTip = "Workflow"
+                        },
+                        new
+                        {
+                            Id = new Guid("6f19e108-0047-474b-af6e-a061b937540a"),
+                            Active = true,
+                            Color = "green",
+                            Icon = "FaListCheck",
+                            MenuText = "Verification",
+                            OrderNo = 5,
+                            ToolTip = "Verification",
+                            Url = "/verification"
+                        },
+                        new
+                        {
+                            Id = new Guid("bf7aef37-ac82-48c6-a02c-a793fafb34be"),
+                            Active = true,
+                            Color = "orange",
+                            Icon = "FaGears",
+                            MenuText = "Setup",
+                            OrderNo = 6,
+                            ToolTip = "Setup"
+                        },
+                        new
+                        {
+                            Id = new Guid("55c5661b-62b7-425d-97ab-5a85810deca1"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaBuilding",
+                            MenuText = "Company Setup",
+                            OrderNo = 1,
+                            ParentId = new Guid("bf7aef37-ac82-48c6-a02c-a793fafb34be"),
+                            ToolTip = "Company Setup",
+                            Url = "/setup/company-setup"
+                        },
+                        new
+                        {
+                            Id = new Guid("032066f9-8df4-4081-93cf-11dea614ec4d"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaShop",
+                            MenuText = "Collection Center Setup",
+                            OrderNo = 2,
+                            ParentId = new Guid("bf7aef37-ac82-48c6-a02c-a793fafb34be"),
+                            ToolTip = "Collection Center Setup",
+                            Url = "/setup/agent-setup"
+                        },
+                        new
+                        {
+                            Id = new Guid("96a3cd02-9109-4a7e-8307-31a647f5058d"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaCube",
+                            MenuText = "Scheme Setup",
+                            OrderNo = 3,
+                            ParentId = new Guid("bf7aef37-ac82-48c6-a02c-a793fafb34be"),
+                            ToolTip = "Scheme Setup",
+                            Url = "/setup/scheme-setup"
+                        },
+                        new
+                        {
+                            Id = new Guid("d5a888fe-9cba-4cbf-af20-34744c3196da"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaFileInvoiceDollar",
+                            MenuText = "Scheme Charge",
+                            OrderNo = 4,
+                            ParentId = new Guid("bf7aef37-ac82-48c6-a02c-a793fafb34be"),
+                            ToolTip = "Scheme Charge",
+                            Url = "/setup/scheme-charge"
+                        },
+                        new
+                        {
+                            Id = new Guid("a3dfdfe2-614d-4ccd-af89-41371aad2aff"),
+                            Active = true,
+                            Color = "blue",
+                            Icon = "FaSlider",
+                            MenuText = "Scheme Parameter",
+                            OrderNo = 5,
+                            ParentId = new Guid("bf7aef37-ac82-48c6-a02c-a793fafb34be"),
+                            ToolTip = "Scheme Parameter",
+                            Url = "/setup/scheme-parameter"
+                        });
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Module", b =>
@@ -2815,9 +3327,14 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("application_id");
 
+                    b.Property<int>("Code")
+                        .HasColumnType("int")
+                        .HasColumnName("code");
+
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("description");
 
                     b.Property<DateTime>("FromDate")
@@ -2834,7 +3351,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("name");
 
                     b.Property<DateTime?>("ToDate")
@@ -2848,9 +3366,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasDatabaseName("ix_modules_application_id");
 
                     b.HasIndex("MenuId")
-                        .IsUnique()
-                        .HasDatabaseName("ix_modules_menu_id")
-                        .HasFilter("[menu_id] IS NOT NULL");
+                        .HasDatabaseName("ix_modules_menu_id");
 
                     b.HasIndex("ModuleId")
                         .IsUnique()
@@ -2858,6 +3374,178 @@ namespace Shared.Infrastructure.Migrations
                         .HasFilter("[module_id] IS NOT NULL");
 
                     b.ToTable("modules", "security");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("e3c916fb-608f-42b3-87db-1c46ae5b5148"),
+                            ApplicationId = new Guid("89de1083-5d8b-401c-8914-7f6cc1363fdf"),
+                            Code = 0,
+                            Description = "Collection Center Role",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("45bda341-5e70-495c-aecd-075efef1885b"),
+                            Name = "AgentRole"
+                        },
+                        new
+                        {
+                            Id = new Guid("ba51d83f-8c02-4fb5-922f-650b945b79b2"),
+                            ApplicationId = new Guid("89de1083-5d8b-401c-8914-7f6cc1363fdf"),
+                            Code = 1,
+                            Description = "User Role",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("37878e39-c706-427e-bc86-0e7d13c76665"),
+                            Name = "UserRole"
+                        },
+                        new
+                        {
+                            Id = new Guid("65d5de5a-3b73-4e45-8775-1b3d6f144268"),
+                            ApplicationId = new Guid("89de1083-5d8b-401c-8914-7f6cc1363fdf"),
+                            Code = 2,
+                            Description = "User",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("5f35399e-05b3-42f1-8548-ab31b8cb731c"),
+                            Name = "User"
+                        },
+                        new
+                        {
+                            Id = new Guid("9d1f9141-1df7-4b9b-aee4-2452be5ec4af"),
+                            ApplicationId = new Guid("89de1083-5d8b-401c-8914-7f6cc1363fdf"),
+                            Code = 3,
+                            Description = "KYC",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("b8b915d9-0f4f-4782-b476-c00735210d6f"),
+                            Name = "KYC"
+                        },
+                        new
+                        {
+                            Id = new Guid("c58b1b7d-544c-4db4-9e08-fbd4ebe026a8"),
+                            ApplicationId = new Guid("360fda3b-b251-4ea1-ae81-a250fdbad0d3"),
+                            Code = 5,
+                            Description = "Unit Purchase",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("937abe6b-437d-436a-9391-36dc69b21a9c"),
+                            Name = "UnitPurchase"
+                        },
+                        new
+                        {
+                            Id = new Guid("7374d8e1-b27f-4129-976e-4ac6ef3aaca5"),
+                            ApplicationId = new Guid("360fda3b-b251-4ea1-ae81-a250fdbad0d3"),
+                            Code = 6,
+                            Description = "SIP Purchase",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("4ce7e6ee-322f-4537-98dc-db4eef5d1c82"),
+                            Name = "SIPPurchase"
+                        },
+                        new
+                        {
+                            Id = new Guid("0e6a553c-8d8a-4ac8-83b7-0c599b632855"),
+                            ApplicationId = new Guid("360fda3b-b251-4ea1-ae81-a250fdbad0d3"),
+                            Code = 7,
+                            Description = "Unit Redemption",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("36f80f0d-b57f-43ff-b221-3379f5f0e5b9"),
+                            Name = "UnitRedemption"
+                        },
+                        new
+                        {
+                            Id = new Guid("38412364-bbe7-45a1-b7f0-c531b137461f"),
+                            ApplicationId = new Guid("08af7fbe-ff9c-4d7a-a495-d96597f4a5da"),
+                            Code = 8,
+                            Description = "SIP Registration",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("c30b1a5d-008f-4962-9412-98d6545dcb23"),
+                            Name = "SIPRegistration"
+                        },
+                        new
+                        {
+                            Id = new Guid("7b31fc76-ceaf-44aa-9bf0-7f82cbf57795"),
+                            ApplicationId = new Guid("08af7fbe-ff9c-4d7a-a495-d96597f4a5da"),
+                            Code = 9,
+                            Description = "SIP Amendment",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("f413d6cf-dc5f-46b5-867f-0cef19b25323"),
+                            Name = "SIPAmendment"
+                        },
+                        new
+                        {
+                            Id = new Guid("642cfbab-b85b-4bb0-84b3-9e65f31e575f"),
+                            ApplicationId = new Guid("08af7fbe-ff9c-4d7a-a495-d96597f4a5da"),
+                            Code = 10,
+                            Description = "Fund Collection",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("e62410ef-7b40-4df1-9b06-2286927b3567"),
+                            Name = "FundCollection"
+                        },
+                        new
+                        {
+                            Id = new Guid("5dfb5688-89f5-43d6-afa2-678e35d63acd"),
+                            ApplicationId = new Guid("08af7fbe-ff9c-4d7a-a495-d96597f4a5da"),
+                            Code = 11,
+                            Description = "SIP Cancellation",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("25328828-2c74-4acc-8664-b1be37badf37"),
+                            Name = "SIPCancellation"
+                        },
+                        new
+                        {
+                            Id = new Guid("050aec59-e40b-423b-8b66-91d6f7036365"),
+                            ApplicationId = new Guid("a91d7c3d-170f-4437-8991-e2515cc8dd15"),
+                            Code = 12,
+                            Description = "Verification",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("6f19e108-0047-474b-af6e-a061b937540a"),
+                            Name = "Verification"
+                        },
+                        new
+                        {
+                            Id = new Guid("cff04689-d991-44cf-8db7-442804fc04dd"),
+                            ApplicationId = new Guid("edd2d802-c0a0-4d95-996c-2fd6632e63c9"),
+                            Code = 13,
+                            Description = "Company Setup",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("55c5661b-62b7-425d-97ab-5a85810deca1"),
+                            Name = "CompanySetup"
+                        },
+                        new
+                        {
+                            Id = new Guid("bac691df-54d0-43cc-936c-18e973870dff"),
+                            ApplicationId = new Guid("edd2d802-c0a0-4d95-996c-2fd6632e63c9"),
+                            Code = 14,
+                            Description = "Agent Setup",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("032066f9-8df4-4081-93cf-11dea614ec4d"),
+                            Name = "AgentSetup"
+                        },
+                        new
+                        {
+                            Id = new Guid("498f56f2-35ad-4af3-820f-612a9a8c5260"),
+                            ApplicationId = new Guid("edd2d802-c0a0-4d95-996c-2fd6632e63c9"),
+                            Code = 15,
+                            Description = "Scheme Setup",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("96a3cd02-9109-4a7e-8307-31a647f5058d"),
+                            Name = "SchemeSetup"
+                        },
+                        new
+                        {
+                            Id = new Guid("4358afbe-f510-4fd8-a43a-42c4e89ee234"),
+                            ApplicationId = new Guid("edd2d802-c0a0-4d95-996c-2fd6632e63c9"),
+                            Code = 16,
+                            Description = "Scheme Charge Setup",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("d5a888fe-9cba-4cbf-af20-34744c3196da"),
+                            Name = "SchemeChargeSetup"
+                        },
+                        new
+                        {
+                            Id = new Guid("a405fb8c-4ce3-46be-bcbf-afdbf8d2a68c"),
+                            ApplicationId = new Guid("edd2d802-c0a0-4d95-996c-2fd6632e63c9"),
+                            Code = 17,
+                            Description = "Scheme Parameter Setup",
+                            FromDate = new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MenuId = new Guid("a3dfdfe2-614d-4ccd-af89-41371aad2aff"),
+                            Name = "SchemeParamSetup"
+                        });
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.ModulePermission", b =>
@@ -2897,7 +3585,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Desc")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("desc");
 
                     b.Property<Guid?>("EntryById")
@@ -3203,7 +3892,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Remarks")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("remarks");
 
                     b.Property<DateTime?>("ToDate")
@@ -3282,7 +3972,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("cd3");
 
                     b.Property<string>("DialCode")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("dial_code");
 
                     b.Property<string>("Name")
@@ -5230,7 +5921,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)")
                         .HasColumnName("name");
 
                     b.Property<int>("ProvinceId")
@@ -6433,7 +7125,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)")
                         .HasColumnName("name");
 
                     b.HasKey("Id")
@@ -6496,6 +7189,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
+
                     b.Property<bool>("HasIssuedBy")
                         .HasColumnType("bit")
                         .HasColumnName("has_issued_by");
@@ -6514,16 +7211,33 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(256)")
                         .HasColumnName("name_eng");
 
+                    b.Property<string>("Note")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
+                        .HasColumnName("note");
+
                     b.Property<bool>("Required")
                         .HasColumnType("bit")
                         .HasColumnName("required");
+
+                    b.Property<string>("Sample")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("sample");
 
                     b.Property<int>("Status")
                         .HasColumnType("int")
                         .HasColumnName("status");
 
+                    b.Property<int>("TypeCode")
+                        .HasColumnType("int")
+                        .HasColumnName("type_code");
+
                     b.HasKey("Id")
                         .HasName("pk_document_types");
+
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_document_types_company_id");
 
                     b.ToTable("document_types", "lookup");
                 });
@@ -6534,6 +7248,10 @@ namespace Shared.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
 
                     b.Property<string>("Description")
                         .HasMaxLength(1000)
@@ -6557,6 +7275,9 @@ namespace Shared.Infrastructure.Migrations
                     b.HasKey("Id")
                         .HasName("pk_institution_designations");
 
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_institution_designations_company_id");
+
                     b.ToTable("institution_designations", "lookup");
                 });
 
@@ -6566,6 +7287,10 @@ namespace Shared.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
 
                     b.Property<string>("NameAlt")
                         .HasMaxLength(256)
@@ -6584,6 +7309,9 @@ namespace Shared.Infrastructure.Migrations
                     b.HasKey("Id")
                         .HasName("pk_occupation_types");
 
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_occupation_types_company_id");
+
                     b.ToTable("occupation_types", "lookup");
                 });
 
@@ -6593,6 +7321,10 @@ namespace Shared.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
 
                     b.Property<string>("NameAlt")
                         .HasMaxLength(256)
@@ -6611,7 +7343,32 @@ namespace Shared.Infrastructure.Migrations
                     b.HasKey("Id")
                         .HasName("pk_relation_types");
 
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_relation_types_company_id");
+
                     b.ToTable("relation_types", "lookup");
+                });
+
+            modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.SourceOfFund", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Other")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("other");
+
+                    b.Property<int>("SourceType")
+                        .HasColumnType("int")
+                        .HasColumnName("source_type");
+
+                    b.HasKey("Id")
+                        .HasName("pk_source_of_funds");
+
+                    b.ToTable("source_of_funds", "lookup");
                 });
 
             modelBuilder.Entity("Workflow.Domain.Entities.Request.ModuleRequest", b =>
@@ -6621,19 +7378,19 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
+                    b.Property<Guid>("ModuleId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("module_id");
+
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("reference_id");
 
-                    b.Property<Guid>("SetupId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("setup_id");
-
                     b.HasKey("Id")
                         .HasName("pk_module_requests");
 
-                    b.HasIndex("SetupId")
-                        .HasDatabaseName("ix_module_requests_setup_id");
+                    b.HasIndex("ModuleId")
+                        .HasDatabaseName("ix_module_requests_module_id");
 
                     b.ToTable("module_requests", "workflow");
                 });
@@ -6666,7 +7423,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("module_request_id");
 
                     b.Property<string>("Remarks")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
                         .HasColumnName("remarks");
 
                     b.HasKey("Id")
@@ -6710,6 +7468,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("role_id");
 
+                    b.Property<Guid>("StepId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("step_id");
+
                     b.Property<DateOnly?>("ToDate")
                         .HasColumnType("date")
                         .HasColumnName("to_date");
@@ -6734,6 +7496,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("RoleId")
                         .HasDatabaseName("ix_role_steps_role_id");
+
+                    b.HasIndex("StepId")
+                        .HasDatabaseName("ix_role_steps_step_id");
 
                     b.HasIndex("UpdatedById")
                         .HasDatabaseName("ix_role_steps_updated_by_id");
@@ -6760,6 +7525,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("from_date");
 
+                    b.Property<Guid>("StepId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("step_id");
+
                     b.Property<DateOnly?>("ToDate")
                         .HasColumnType("date")
                         .HasColumnName("to_date");
@@ -6785,6 +7554,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_user_steps_entry_by_id");
+
+                    b.HasIndex("StepId")
+                        .HasDatabaseName("ix_user_steps_step_id");
 
                     b.HasIndex("UpdatedById")
                         .HasDatabaseName("ix_user_steps_updated_by_id");
@@ -6870,20 +7642,13 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("name");
 
                     b.Property<int>("Order")
                         .HasColumnType("int")
                         .HasColumnName("order");
-
-                    b.Property<Guid?>("StepRoleId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("step_role_id");
-
-                    b.Property<Guid?>("StepUserId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("step_user_id");
 
                     b.Property<bool>("Terminal")
                         .HasColumnType("bit")
@@ -6914,12 +7679,6 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_steps_entry_by_id");
-
-                    b.HasIndex("StepRoleId")
-                        .HasDatabaseName("ix_steps_step_role_id");
-
-                    b.HasIndex("StepUserId")
-                        .HasDatabaseName("ix_steps_step_user_id");
 
                     b.HasIndex("UpdatedById")
                         .HasDatabaseName("ix_steps_updated_by_id");
@@ -6963,7 +7722,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("name");
 
                     b.Property<Guid>("NextStepId")
@@ -7046,8 +7806,6 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
                         .HasConstraintName("fk_institution_contacts_countries_country_id");
 
                     b.HasOne("Common.Domain.Entities.InstitutionEntities.Institution", null)
@@ -7362,7 +8120,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Security.Domain.Entities.Company", "Company")
                         .WithMany()
                         .HasForeignKey("CompanyId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_schemes_company_company_id");
 
@@ -7470,8 +8228,6 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
                         .HasConstraintName("fk_institution_contacts_countries_country_id");
 
                     b.HasOne("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitution", null)
@@ -7531,6 +8287,18 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("DocumentType");
                 });
 
+            modelBuilder.Entity("Onboarding.Domain.Entities.OTP", b =>
+                {
+                    b.HasOne("Onboarding.Domain.Entities.UserRegistration", "UserRegistration")
+                        .WithMany()
+                        .HasForeignKey("UserRegistrationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_otps_user_registrations_user_registration_id");
+
+                    b.Navigation("UserRegistration");
+                });
+
             modelBuilder.Entity("Onboarding.Domain.Entities.PersonEntities.DirtyPersonAddress", b =>
                 {
                     b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
@@ -7569,8 +8337,6 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
                         .HasConstraintName("fk_person_contacts_countries_country_id");
 
                     b.HasOne("Onboarding.Domain.Entities.PersonEntities.DirtyPerson", null)
@@ -7649,6 +8415,13 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Onboarding.Domain.Entities.UserRegistration", b =>
                 {
+                    b.HasOne("Security.Domain.Entities.Agent", "Agent")
+                        .WithMany()
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_registrations_agent_agent_id");
+
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()
                         .HasForeignKey("EntryById")
@@ -7664,16 +8437,27 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("PersonId")
                         .HasConstraintName("fk_user_registrations_dirty_persons_person_id");
 
+                    b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", "Scheme")
+                        .WithMany()
+                        .HasForeignKey("SchemeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_registrations_scheme_scheme_id");
+
                     b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById")
                         .HasConstraintName("fk_user_registrations_users_updated_by_id");
+
+                    b.Navigation("Agent");
 
                     b.Navigation("EntryBy");
 
                     b.Navigation("Institution");
 
                     b.Navigation("Person");
+
+                    b.Navigation("Scheme");
 
                     b.Navigation("UpdatedBy");
                 });
@@ -7761,7 +8545,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_scheme_customer_sips_asp_net_users_entry_by_id");
 
                     b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", "SchemeCustomer")
-                        .WithMany()
+                        .WithMany("CutomerSIPs")
                         .HasForeignKey("SchemeCustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -7779,10 +8563,31 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPParameters", b =>
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPInterval", b =>
                 {
                     b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", "CustomerSIP")
                         .WithMany()
+                        .HasForeignKey("CustomerSIPId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_customer_sips_intervals_scheme_customer_sips_customer_sip_id");
+
+                    b.HasOne("OpenEnd.Domain.Entities.TransactionEntities.UnitTransactionDetail", "TransactionDetail")
+                        .WithMany()
+                        .HasForeignKey("TransactionDetailId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheme_customer_sips_intervals_unit_transaction_detail_transaction_detail_id");
+
+                    b.Navigation("CustomerSIP");
+
+                    b.Navigation("TransactionDetail");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPParameters", b =>
+                {
+                    b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", "CustomerSIP")
+                        .WithMany("CutomerSIPs")
                         .HasForeignKey("CustomerSIPId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -7829,10 +8634,11 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Security.Domain.Entities.Agent", b =>
                 {
-                    b.HasOne("Security.Domain.Entities.Company", null)
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
                         .WithMany("Agents")
                         .HasForeignKey("CompanyId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
                         .HasConstraintName("fk_agents_company_company_id");
 
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
@@ -7850,6 +8656,8 @@ namespace Shared.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("UpdatedById")
                         .HasConstraintName("fk_agents_asp_net_users_updated_by_id");
+
+                    b.Navigation("Company");
 
                     b.Navigation("EntryBy");
 
@@ -8039,7 +8847,7 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Security.Domain.Entities.Module", b =>
                 {
-                    b.HasOne("Security.Domain.Entities.Application", "Application")
+                    b.HasOne("Security.Domain.Entities.Application", null)
                         .WithMany("Modules")
                         .HasForeignKey("ApplicationId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -8047,8 +8855,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_modules_applications_application_id");
 
                     b.HasOne("Security.Domain.Entities.Menu", "Menu")
-                        .WithOne("Module")
-                        .HasForeignKey("Security.Domain.Entities.Module", "MenuId")
+                        .WithMany()
+                        .HasForeignKey("MenuId")
                         .HasConstraintName("fk_modules_menu_menu_id");
 
                     b.HasOne("Security.Domain.Entities.Menu", null)
@@ -8056,8 +8864,6 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("Security.Domain.Entities.Module", "ModuleId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_modules_menus_module_id");
-
-                    b.Navigation("Application");
 
                     b.Navigation("Menu");
                 });
@@ -8213,16 +9019,64 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Country");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Entities.Request.ModuleRequest", b =>
+            modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.DocumentType", b =>
                 {
-                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowSetup", "Setup")
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
                         .WithMany()
-                        .HasForeignKey("SetupId")
+                        .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_module_requests_work_flow_setup_setup_id");
+                        .HasConstraintName("fk_document_types_company_company_id");
 
-                    b.Navigation("Setup");
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.InstitutionDesignation", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_institution_designations_company_company_id");
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.OccupationType", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_occupation_types_company_company_id");
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Shared.Domain.Entities.LookupEntities.RelationType", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_relation_types_company_company_id");
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Workflow.Domain.Entities.Request.ModuleRequest", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Module", "Module")
+                        .WithMany()
+                        .HasForeignKey("ModuleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_module_requests_modules_module_id");
+
+                    b.Navigation("Module");
                 });
 
             modelBuilder.Entity("Workflow.Domain.Entities.Request.RequestProcessing", b =>
@@ -8272,6 +9126,13 @@ namespace Shared.Infrastructure.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_role_steps_roles_role_id");
 
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowStep", "Step")
+                        .WithMany("Roles")
+                        .HasForeignKey("StepId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_role_steps_work_flow_step_step_id");
+
                     b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById")
@@ -8280,6 +9141,8 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("EntryBy");
 
                     b.Navigation("Role");
+
+                    b.Navigation("Step");
 
                     b.Navigation("UpdatedBy");
                 });
@@ -8290,6 +9153,13 @@ namespace Shared.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("EntryById")
                         .HasConstraintName("fk_user_steps_users_entry_by_id");
+
+                    b.HasOne("Workflow.Domain.Entities.Setup.WorkFlowStep", "Step")
+                        .WithMany("Users")
+                        .HasForeignKey("StepId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_steps_work_flow_step_step_id");
 
                     b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
                         .WithMany()
@@ -8304,6 +9174,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_user_steps_users_user_id");
 
                     b.Navigation("EntryBy");
+
+                    b.Navigation("Step");
 
                     b.Navigation("UpdatedBy");
 
@@ -8342,16 +9214,6 @@ namespace Shared.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("EntryById")
                         .HasConstraintName("fk_steps_users_entry_by_id");
-
-                    b.HasOne("Workflow.Domain.Entities.Setup.StepRole", null)
-                        .WithMany("Steps")
-                        .HasForeignKey("StepRoleId")
-                        .HasConstraintName("fk_steps_role_steps_step_role_id");
-
-                    b.HasOne("Workflow.Domain.Entities.Setup.StepUser", null)
-                        .WithMany("Steps")
-                        .HasForeignKey("StepUserId")
-                        .HasConstraintName("fk_steps_user_steps_step_user_id");
 
                     b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
                         .WithMany()
@@ -8458,6 +9320,16 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Relatives");
                 });
 
+            modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
+                {
+                    b.Navigation("CutomerSIPs");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", b =>
+                {
+                    b.Navigation("CutomerSIPs");
+                });
+
             modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransaction", b =>
                 {
                     b.Navigation("UnitTransactionDetails");
@@ -8490,9 +9362,6 @@ namespace Shared.Infrastructure.Migrations
             modelBuilder.Entity("Security.Domain.Entities.Menu", b =>
                 {
                     b.Navigation("Children");
-
-                    b.Navigation("Module")
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Module", b =>
@@ -8526,16 +9395,6 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Verifications");
                 });
 
-            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepRole", b =>
-                {
-                    b.Navigation("Steps");
-                });
-
-            modelBuilder.Entity("Workflow.Domain.Entities.Setup.StepUser", b =>
-                {
-                    b.Navigation("Steps");
-                });
-
             modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowSetup", b =>
                 {
                     b.Navigation("Steps");
@@ -8544,6 +9403,10 @@ namespace Shared.Infrastructure.Migrations
             modelBuilder.Entity("Workflow.Domain.Entities.Setup.WorkFlowStep", b =>
                 {
                     b.Navigation("Actions");
+
+                    b.Navigation("Roles");
+
+                    b.Navigation("Users");
                 });
 #pragma warning restore 612, 618
         }

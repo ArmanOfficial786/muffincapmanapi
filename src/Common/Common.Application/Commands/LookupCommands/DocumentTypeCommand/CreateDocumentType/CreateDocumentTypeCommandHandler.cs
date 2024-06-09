@@ -3,10 +3,12 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateDocumentTy
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    public CreateDocumentTypeCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    private readonly ICurrentUserService _currentUserService;
+    public CreateDocumentTypeCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _currentUserService = currentUserService;
     }
 
     public async Task<Response<DocumentTypeViewModel>> Handle(CreateDocumentTypeCommand request, CancellationToken cancellationToken)
@@ -14,8 +16,11 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateDocumentTy
         try
         {
             var repo = _unitOfWork.Repository<DocumentType>();
-            DocumentType entity = new(request.NameEng, request.NameAlt, null, request.Required,
-                request.HasIssuedBy, request.HasIssuedDate);
+            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
+            var companyRepo = _unitOfWork.Repository<Company>();
+            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
+            DocumentType entity = new(company, request.NameEng, request.NameAlt, request.TypeCode, null, request.Required,
+                request.HasIssuedBy, request.HasIssuedDate, request.Note, request.Sample);
             await repo.InsertAsync(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<DocumentTypeViewModel>(entity);

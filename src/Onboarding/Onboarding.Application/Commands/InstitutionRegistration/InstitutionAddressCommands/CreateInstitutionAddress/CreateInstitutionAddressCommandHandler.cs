@@ -36,8 +36,7 @@ public class CreateInstitutionAddressCommandHandler : IRequestHandler<CreateInst
             }
             foreach (var address in request.Address)
             {
-
-                var country = countryRepo.GetById(address.CountryId);
+                var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode);
                 if (country == null)
                 {
                     return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);

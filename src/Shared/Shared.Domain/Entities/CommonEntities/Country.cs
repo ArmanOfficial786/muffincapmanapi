@@ -8,6 +8,7 @@ public class Country
     [MaxLength(10)]
     public string? Cd3 { get; set; }
 
+    [MaxLength(50)]
     public string? DialCode { get; set; }
     [MaxLength(100)]
 

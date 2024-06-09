@@ -18,18 +18,18 @@ public class CreateBranchCommandHandler : IRequestHandler<CreateBranchCommand, R
     {
         try
         {
-            Guid agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
+            var agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
             var branchRepo = _unitOfWork.Repository<Branch>();
             var agentRepo = _unitOfWork.Repository<Agent>();
             var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
 
-            Agent? agent = await agentRepo.GetSingleOrDefaultAsync(x => x.Id == agentId, false, cancellationToken);
+            var agent = await agentRepo.GetSingleOrDefaultAsync(x => x.Id == agentId, false, cancellationToken);
             if (agent == null)
             {
                 return Response<BranchViewModel>.FailureResponse(Errors.AgentNotFoundForBranch);
             }
-            AgentRole? agentRole = await agentRoleRepo.GetSingleOrDefaultAsync(x => x.Id == request.AgentRole, false, cancellationToken);
-            if (agentRole == null) 
+            var agentRole = await agentRoleRepo.GetSingleOrDefaultAsync(x => x.Id == request.AgentRole, false, cancellationToken);
+            if (agentRole == null)
             {
                 return Response<BranchViewModel>.FailureResponse(Errors.RoleIsRequired);
             }

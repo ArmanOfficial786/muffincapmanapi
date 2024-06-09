@@ -2,6 +2,7 @@
 
 public class Role : IdentityRole<Guid>
 {
+    [MaxLength(500)]
     public string Desc { get; private set; }
 
     public User? EntryBy { get; private set; }

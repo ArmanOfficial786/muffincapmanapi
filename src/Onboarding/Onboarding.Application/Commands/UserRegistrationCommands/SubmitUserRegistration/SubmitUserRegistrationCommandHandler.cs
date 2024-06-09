@@ -10,7 +10,7 @@ public class SubmitUserRegistrationCommandHandler: IRequestHandler<SubmitUserReg
         _unitOfWork = unitOfWork;
         _mapper = mapper;
     }
-    public async Task<Response<UserRegistrationQueryViewModel>> Handle(SubmitUserRegistrationCommand request,CancellationToken cancellationToken)
+    public async Task<Response<UserRegistrationQueryViewModel>> Handle(SubmitUserRegistrationCommand request, CancellationToken cancellationToken)
     {
         var userRegRepo = _unitOfWork.Repository<UserRegistration>();
         var userReg = await userRegRepo.GetSingleOrDefaultAsync(x => x.SubmissionNo == request.SubmissionNo, false, cancellationToken: cancellationToken);
@@ -25,7 +25,7 @@ public class SubmitUserRegistrationCommandHandler: IRequestHandler<SubmitUserReg
         userReg.AddDomainEvent(evt);
 
         _unitOfWork.SaveChanges();
-        var userVM= _mapper.Map<UserRegistrationQueryViewModel>(userReg);
+        var userVM = _mapper.Map<UserRegistrationQueryViewModel>(userReg);
         return Response<UserRegistrationQueryViewModel>.SuccessResponse(userVM);
     }
 }

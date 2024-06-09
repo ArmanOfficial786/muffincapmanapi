@@ -3,6 +3,7 @@
 public class Province
 {
     public int Id { get; set; }
+    [MaxLength(250)]
     public string Name { get; set; }
     public int CountryId { get; set; }
     public Country Country { get; set; }

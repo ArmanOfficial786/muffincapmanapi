@@ -1,4 +1,9 @@
 ﻿namespace Workflow.Application.Commands.WorkFlowStepCommands.CreateWorkFlowStep;
-internal class CreateWorkFlowStepCommandValidator
+public class CreateWorkFlowStepCommandValidator : AbstractValidator<CreateWorkFlowStepCommand>
 {
+    public CreateWorkFlowStepCommandValidator()
+    {
+        RuleFor(x => x.Name).MaximumLength(50);
+        RuleFor(x => x.ModuleId).NotEmpty();
+    }
 }

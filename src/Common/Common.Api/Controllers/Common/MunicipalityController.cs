@@ -9,7 +9,7 @@ public class MunicipalityController : ControllerBase
         _sender = sender;
     }
     [HttpGet]
-    public async Task<ActionResult<List<MunicipalityViewModel>>> GetMunicipality()
+    public async Task<ActionResult<Response<List<MunicipalityViewModel>>>> GetMunicipality()
     {
         return await _sender.Send(new GetMunicipalityQuery());
     }

@@ -25,13 +25,13 @@ public class SchemeCharge : AuditableEntity
 
 
     public void UpdateSchemeCharge
-        (
-    SchemeChargeType chargeType,
-    CalculationMode calculationMode,
-    decimal rate,
-    decimal rangeFrom,
-    decimal rangeTo
-   )
+    (
+        SchemeChargeType chargeType,
+        CalculationMode calculationMode,
+        decimal rate,
+        decimal rangeFrom,
+        decimal rangeTo
+    )
     {
         chargeType = ChargeType;
         calculationMode = CalculationMode;
