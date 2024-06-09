@@ -11,6 +11,8 @@ public enum ModuleEnum
     User,
     [Description("KYC")]
     KYC,
+    [Description("KYC Update")]
+    KYCUpdate,
     [Description("Unit Purchase")]
     UnitPurchase,
     [Description("SIP Purchase")]

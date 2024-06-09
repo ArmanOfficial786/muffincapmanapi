@@ -15,12 +15,15 @@ public class Company
     [MaxLength(20)]
     public string Phone2 { get; private set; }
     [DataType(DataType.EmailAddress)]
+    [MaxLength(256)]
     public string Email { get; private set; }
-    [Length(9, 9)]
+    [MinLength(9)]
+    [MaxLength(9)]
     public string Pan { get; private set; }
     [MaxLength(20)]
     public string RegNo { get; private set; }
     [DataType(DataType.Url)]
+    [MaxLength(256)]
     public string Url { get; private set; }
 
     private readonly List<CompanyRole> _rolesForAgent = new();

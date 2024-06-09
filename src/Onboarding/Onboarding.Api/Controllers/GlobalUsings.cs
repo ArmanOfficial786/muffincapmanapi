@@ -33,7 +33,6 @@ global using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCo
 global using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.DeletePersonRelative;
 global using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.UpdateRelative;
 global using Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
-global using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
 global using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.VerifyOTP;
 global using Onboarding.Application.Commands.UserRegistrationCommands.SubmitUserRegistration;
 global using Onboarding.Application.Queries.Person.PersonAddress.GetPersonAddressById;

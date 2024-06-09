@@ -49,7 +49,9 @@ public class UserRegistration : AuditableEntity
     public void Submit()
     {
         VerificationStatus = VerificationStatus.Submitted;
-    }
+	}
+#pragma warning disable CS8618
+    public UserRegistration() { }
 
     public void SetPerson(DirtyPerson person)
     {

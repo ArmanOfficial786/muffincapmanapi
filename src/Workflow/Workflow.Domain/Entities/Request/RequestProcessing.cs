@@ -1,4 +1,5 @@
-﻿using Workflow.Domain.Entities.Setup;
+﻿using System.ComponentModel.DataAnnotations;
+using Workflow.Domain.Entities.Setup;
 
 namespace Workflow.Domain.Entities.Request;
 public class RequestProcessing
@@ -8,6 +9,7 @@ public class RequestProcessing
     public DateTime ActionDate { get; set; }
     public WorkFlowStepAction Action { get; set; }
     public User? ForwardUser { get; set; }
+    [MaxLength(1000)]
     public string? Remarks { get; set; }
    public RequestProcessing(Guid id,
        User actionBy,  

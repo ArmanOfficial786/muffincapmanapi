@@ -1,10 +1,12 @@
 ﻿namespace Workflow.Domain.Entities.Setup;
 public class StepUser : AuditableEntity
 {
-    public User User { get; set; }
-    public StepUser(User user)
+    public WorkFlowStep Step { get; private set; }
+    public User User { get; private set; }
+    public StepUser(WorkFlowStep step, User user)
     {
-        User = user; 
+        Step = step;
+        User = user;
     }
     public void UpdateUser(User user)
     {

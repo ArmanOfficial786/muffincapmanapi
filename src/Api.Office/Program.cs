@@ -76,12 +76,12 @@ public static class Program
         {
             app.UseSwagger();
             app.UseSwaggerUI();
+        }
 
-            using (var scope = app.Services.CreateScope())
-            {
-                var db = scope.ServiceProvider.GetRequiredService<MuffinsCapmanDbContext>();
-                db.Database.Migrate();
-            }
+        using (var scope = app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<MuffinsCapmanDbContext>();
+            db.Database.Migrate();
         }
 
         app.UseHttpsRedirection();

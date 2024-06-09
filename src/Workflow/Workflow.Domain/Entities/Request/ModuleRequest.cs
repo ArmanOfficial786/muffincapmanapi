@@ -4,13 +4,13 @@ namespace Workflow.Domain.Entities.Request;
 public class ModuleRequest
 {
     public Guid Id { get; private set; }
-    public WorkFlowSetup Setup { get; private set; }
+    public Module Module { get; private set; }
     public Guid ReferenceId { get; private set; }
     public List<RequestProcessing> Verifications { get; private set; } = [];
 
-    public ModuleRequest(WorkFlowSetup setup, Guid referenceId)
+    public ModuleRequest(Module module, Guid referenceId)
     {
-        Setup = setup;
+        Module = module;
         ReferenceId = referenceId; 
     }
 
