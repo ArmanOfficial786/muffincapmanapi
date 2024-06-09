@@ -32,7 +32,7 @@ public class UpdateAgentCommandHandler : IRequestHandler<UpdateAgentCommand, Res
                 return Response<AgentViewModel>.FailureResponse(Errors.RoleIsRequired);
             }
 
-            agent.Update(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.RegNo, role);
+            agent.Update(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan,request.ReferralCode??"", request.RegNo, role);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 

@@ -66,6 +66,7 @@ public class Agent : AuditableEntity
         string engAddress,
         string nepAddress,
         string pan,
+        string referralCode,
         string regNo,
         CompanyRole? role
     )
@@ -75,6 +76,7 @@ public class Agent : AuditableEntity
         EngAddress = engAddress;
         NepAddress = nepAddress;
         Pan = pan;
+        ReferralCode= referralCode ??CreateReferralCode(engName);
         RegNo = regNo;
         Role = role;
     }
