@@ -63,10 +63,6 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                 foreach (var contact in personToadd.ContactInfos)
                 {
                     var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode, false, cancellationToken);
-                    if (country == null)
-                    {
-                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
-                    }
                     DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                     AddPerson.AddContact(contactDetail);
                 }

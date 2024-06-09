@@ -4,15 +4,16 @@ public record RelativeQueryViewModel
     public Guid Id { get; set; }
     public Guid RelativeId { get; set; }
     public bool? Nominee { get; set; }
-
     public Guid RelationTypeId { get; set; }
+    public RelativePersonQueryViewModel Relative { get; set; }
 
-    public RelativeQueryViewModel(Guid id, Guid relativeId, bool? nominee, Guid relationTypeId)
+    public RelativeQueryViewModel(Guid id, Guid relativeId, bool? nominee, Guid relationTypeId, RelativePersonQueryViewModel relative)
     {
         Id = id;
         RelativeId = relativeId;
         Nominee = nominee;
         RelationTypeId = relationTypeId;
+        Relative = relative;
     }
 
     public class Mapping : Profile

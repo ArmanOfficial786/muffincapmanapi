@@ -27,4 +27,9 @@ public class DirtyInstitutionContactPersonInfoController : ControllerBase
     {
         return await _sender.Send(request);
     }
+    [HttpGet]
+    public async Task<ActionResult<Response<List<InstitutionContactPersonViewModel>>>> GetInstitutionContactPersonInfo([FromBody] InstitutionContactPersonByInstIdQuery request)
+    {
+        return await _sender.Send(request);
+    }
 }

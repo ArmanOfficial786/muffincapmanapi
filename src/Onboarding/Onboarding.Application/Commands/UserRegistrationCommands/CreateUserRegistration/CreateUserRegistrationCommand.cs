@@ -6,9 +6,9 @@ public record CreateUserRegistrationCommand : IRequest<Response<UserRegistration
     public OtpType? OtpType { get; set; }
     public string OtpContact { get; set; }
     public Guid SchemeId { get; set; }
-    public string ReferralCode { get; set; }
+    public string? ReferralCode { get; set; }
 
-    public CreateUserRegistrationCommand(string boid, OtpType otpType, string otpContact, Guid schemeId, string referralCode)
+    public CreateUserRegistrationCommand(string boid, OtpType otpType, string otpContact, Guid schemeId, string? referralCode)
     {
         Boid = boid;
         OtpType = otpType;

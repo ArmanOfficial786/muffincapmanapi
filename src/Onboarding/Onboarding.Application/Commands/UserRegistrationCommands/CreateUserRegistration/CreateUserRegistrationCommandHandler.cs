@@ -32,10 +32,12 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
             }
             var agent = agentRepo.GetAll(x => x.ReferralCode == request.ReferralCode).SingleOrDefault();
-            if (agent == null)
+            var id = _currentUserService.AgentId;
+            if (agent == null && id == null)
             {
                 return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
             }
+            var agentByCurrentService = (await agentRepo.GetSingleOrDefaultAsync(x => x.Id == id, false, cancellationToken))!;
             var existingUser = userRepo.GetAll(x => x.Boid == request.Boid, null, x => x.Otps).SingleOrDefault();
             if (existingUser != null)
             {
@@ -57,7 +59,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             else
             {
                 UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, Status.Active,
-                    VerificationStatus.Saved, scheme, agent);
+                    VerificationStatus.Saved, scheme, agent ?? agentByCurrentService);
                 userRepo.Insert(entity);
                 OTP? otpEntity = new(generatedOTP, entity);
                 entity.saveOTP(otpEntity);
