@@ -2,10 +2,10 @@
 
 [ApiController]
 [Route("common/[controller]")]
-public class DPController : ControllerBase
+public class DepositoryParticipantController : ControllerBase
 {
     private readonly ISender _sender;
-    public DPController(ISender sender)
+    public DepositoryParticipantController(ISender sender)
     {
         _sender = sender;
     }
