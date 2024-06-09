@@ -22,9 +22,6 @@ namespace Shared.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.HasSequence<int>("SubmissionNoSeq", "onboarding")
-                .StartsAt(10000000L);
-
             modelBuilder.Entity("Common.Domain.Entities.InstitutionEntities.Institution", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1839,10 +1836,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("status");
 
                     b.Property<long>("SubmissionNo")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
-                        .HasColumnName("submission_no")
-                        .HasDefaultValueSql("NEXT VALUE FOR onboarding.SubmissionNoSeq");
+                        .HasColumnName("submission_no");
 
                     b.Property<DateOnly?>("ToDate")
                         .HasColumnType("date")
