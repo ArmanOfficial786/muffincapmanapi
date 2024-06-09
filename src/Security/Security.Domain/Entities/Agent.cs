@@ -51,7 +51,7 @@ public class Agent : AuditableEntity
         RegNo = regNo;
         IsParent = isParent;
         Company = company;
-        ReferralCode = referralCode ??CreateReferralCode(engName);
+        ReferralCode = referralCode ?? CreateReferralCode(engName);
         Role = role;
     }
 
@@ -76,7 +76,7 @@ public class Agent : AuditableEntity
         EngAddress = engAddress;
         NepAddress = nepAddress;
         Pan = pan;
-        ReferralCode= referralCode ??CreateReferralCode(engName);
+        ReferralCode = referralCode ?? CreateReferralCode(engName);
         RegNo = regNo;
         Role = role;
     }
