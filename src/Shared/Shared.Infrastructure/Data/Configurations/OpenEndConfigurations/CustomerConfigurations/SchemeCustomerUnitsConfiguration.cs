@@ -5,5 +5,8 @@ internal class SchemeCustomerUnitsConfiguration : IEntityTypeConfiguration<Schem
     public void Configure(EntityTypeBuilder<SchemeCustomerUnits> builder)
     {
         builder.ToTable("scheme_customer_units", Schemas.OpenEnd);
+        builder.Property(x => x.UnitsPurchased).HasPrecision(18, 2);
+        builder.Property(x => x.AvailableUnits).HasPrecision(18, 2);
+        builder.Property(x => x.PurchaseAmount).HasPrecision(18, 2);
     }
 }

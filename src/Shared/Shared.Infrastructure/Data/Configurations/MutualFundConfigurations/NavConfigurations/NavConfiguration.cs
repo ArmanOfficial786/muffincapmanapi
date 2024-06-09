@@ -5,5 +5,7 @@ internal class NavConfiguration : IEntityTypeConfiguration<Nav>
     {
         builder.ToTable("scheme_navs", Schemas.MutualFund);
         builder.HasIndex(nav => nav.NavDate);
+
+        builder.Property(x => x.NavValue).HasPrecision(18, 2);
     }
 }

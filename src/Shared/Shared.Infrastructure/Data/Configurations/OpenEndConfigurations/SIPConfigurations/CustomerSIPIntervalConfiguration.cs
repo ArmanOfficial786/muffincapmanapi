@@ -15,5 +15,8 @@ internal class CustomerSIPIntervalConfiguration : IEntityTypeConfiguration<Custo
             .HasOne(x => x.TransactionDetail)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Property(x => x.Amount).HasPrecision(18, 2);
+        builder.Property(x => x.ReceivedAmount).HasPrecision(18, 2);
     }
 }

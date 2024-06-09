@@ -5,5 +5,9 @@ internal class SchemeChargeConfiguration : IEntityTypeConfiguration<SchemeCharge
     public void Configure(EntityTypeBuilder<SchemeCharge> builder)
     {
         builder.ToTable("scheme_charges", Schemas.MutualFund);
+
+        builder.Property(x => x.Rate).HasPrecision(18, 2);
+        builder.Property(x => x.RangeFrom).HasPrecision(18, 2);
+        builder.Property(x => x.RangeTo).HasPrecision(18, 2);
     }
 }
