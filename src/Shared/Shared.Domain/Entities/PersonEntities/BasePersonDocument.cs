@@ -7,8 +7,9 @@ public abstract class BasePersonDocument : BaseDatedEntity
     [MaxLength(30)]
     public string? IssuedBy { get; set; }
 
-    public DateOnly? IssueDate { get; set; } 
+    public DateOnly? IssueDate { get; set; }
 
+    [MaxLength(256)]
     public string? File { get; set; }
 
     public virtual DocumentType DocumentType { get; set; }

@@ -6,6 +6,5 @@ internal class StepUserConfiguration : IEntityTypeConfiguration<StepUser>
     public void Configure(EntityTypeBuilder<StepUser> builder)
     {
         builder.ToTable("user_steps", Schemas.WorkFlow);
-
     }
 }

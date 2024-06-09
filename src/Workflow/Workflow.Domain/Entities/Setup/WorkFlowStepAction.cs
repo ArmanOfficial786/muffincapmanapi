@@ -1,6 +1,9 @@
-﻿namespace Workflow.Domain.Entities.Setup;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Workflow.Domain.Entities.Setup;
 public class WorkFlowStepAction : AuditableEntity
 {
+    [MaxLength(100)]
     public string Name { get; private set; }
 
     public bool HasRemarks { get; private set; }

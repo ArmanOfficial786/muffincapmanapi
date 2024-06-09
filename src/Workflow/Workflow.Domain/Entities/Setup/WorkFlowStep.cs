@@ -1,7 +1,10 @@
-﻿namespace Workflow.Domain.Entities.Setup;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Workflow.Domain.Entities.Setup;
 public class WorkFlowStep : AuditableEntity
 {
     public int Order { get; private set; }
+    [MaxLength(100)]
     public string Name { get; private set; }
     public bool Terminal { get; private set; } 
     private readonly List<WorkFlowStepAction> _actions= new(); 

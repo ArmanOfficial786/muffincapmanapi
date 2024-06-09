@@ -3,9 +3,11 @@
 public class Module
 {
     public Guid Id { get; private set; }
+    public ModuleEnum Code { get; private set; }
     public Guid ApplicationId { get; private set; }
-    public Application Application { get; private set; }
+    [MaxLength(100)]
     public string Name { get; private set; }
+    [MaxLength(500)]
     public string Description { get; private set; }
     public DateTime FromDate { get; private set; }
     public DateTime? ToDate { get; private set; }
@@ -19,12 +21,15 @@ public class Module
     private readonly List<ModulePermission> _ModulePermissions = new();
     public IReadOnlyCollection<ModulePermission> ModulePermissions => _ModulePermissions.AsReadOnly();
 
-    private Module(Application application, string name, string description, DateTime fromDate)
+    public Module(Guid id, Guid applicationId, string name, string description, ModuleEnum code, DateTime fromDate, Guid? menuId = null)
     {
-        Application = application;
+        Id = id;
+        ApplicationId = applicationId;
         Name = name;
         Description = description;
         FromDate = fromDate;
+        Code = code;
+        MenuId = menuId;
     }
 
 #pragma warning disable CS8618

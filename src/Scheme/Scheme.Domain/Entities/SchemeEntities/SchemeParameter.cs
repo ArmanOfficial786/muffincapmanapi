@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 using Security.Domain.Entities.BaseEntities;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -7,9 +8,9 @@ public class SchemeParameter : AuditableEntity
 {
 
     public Scheme Scheme { get; private set; }
+    [MaxLength(100)]
     public string ParameterName { get; private set; }
-
-
+    [MaxLength(1000)]
     public string ParameterValue { get; private set; }
 
     public SchemeParameter(Scheme scheme,
@@ -31,7 +32,6 @@ public class SchemeParameter : AuditableEntity
     (
           string ParamName,
           string ParamValue
-
     )
     {
         ParameterName = ParamName;

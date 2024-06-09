@@ -10,7 +10,8 @@ public class Agent : AuditableEntity
     public string EngAddress { get; private set; }
     [MaxLength(500)]
     public string NepAddress { get; private set; }
-    [Length(9, 9)]
+    [MinLength(9)]
+    [MaxLength(9)]
     public string Pan { get; private set; }
     [MaxLength(20)]
     public string RegNo { get; private set; }
@@ -51,7 +52,7 @@ public class Agent : AuditableEntity
         RegNo = regNo;
         IsParent = isParent;
         Company = company;
-        ReferralCode = referralCode ??CreateReferralCode(engName);
+        ReferralCode = referralCode ?? CreateReferralCode(engName);
         Role = role;
     }
 
@@ -66,6 +67,7 @@ public class Agent : AuditableEntity
         string engAddress,
         string nepAddress,
         string pan,
+        string referralCode,
         string regNo,
         CompanyRole? role
     )
@@ -75,6 +77,7 @@ public class Agent : AuditableEntity
         EngAddress = engAddress;
         NepAddress = nepAddress;
         Pan = pan;
+        ReferralCode = referralCode ?? CreateReferralCode(engName);
         RegNo = regNo;
         Role = role;
     }

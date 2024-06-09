@@ -1,4 +1,4 @@
-﻿using Api.Office.Configuration;
+using Api.Office.Configuration;
 using Common.Application;
 using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
@@ -11,6 +11,9 @@ using Shared.Application.Interfaces;
 using Shared.Infrastructure.Services;
 using System.Text.Json.Serialization;
 using MutualFund.Application;
+using Microsoft.EntityFrameworkCore;
+using Shared.Infrastructure.Data;
+
 namespace Api.Client;
 
 public static class Program
@@ -68,6 +71,7 @@ public static class Program
             };
         });
 
+
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
@@ -75,6 +79,12 @@ public static class Program
         {
             app.UseSwagger();
             app.UseSwaggerUI();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<MuffinsCapmanDbContext>();
+                db.Database.Migrate();
+            }
         }
 
         app.UseHttpsRedirection();

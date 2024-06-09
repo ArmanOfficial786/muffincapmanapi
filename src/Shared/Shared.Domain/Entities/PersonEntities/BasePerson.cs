@@ -10,6 +10,7 @@ public abstract class BasePerson : BaseEntity
     public string LastName { get; set; }
     public Gender Gender { get; set; }
     public DateOnly? Dob { get; set; }
+    [MaxLength(256)]
     public string? Photo { get; set; }
     [MaxLength(16)]
     public string? Boid { get; set; }

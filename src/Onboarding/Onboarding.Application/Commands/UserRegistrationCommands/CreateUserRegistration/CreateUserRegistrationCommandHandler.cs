@@ -1,4 +1,3 @@
-﻿using System.Text.RegularExpressions;
 using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
 
 namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;

@@ -15,6 +15,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="SeedData\Data\Common\dps.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="SeedData\Data\Common\municipalities.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

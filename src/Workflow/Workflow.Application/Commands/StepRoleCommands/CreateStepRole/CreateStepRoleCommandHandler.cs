@@ -33,7 +33,7 @@ public class CreateStepRoleCommandHandler : IRequestHandler<CreateStepRoleComman
                     return Response<WorkFlowStepViewModel>.FailureResponse(Errors.Custom("Given step is already assigned to this Role!!"));
                 }
             }
-            StepRole? entity = new(role);
+            StepRole? entity = new(step, role);
             step.AddRole(entity);
             await _unitOfWork.SaveChangesAsync();
             var stepRoleVM = _mapper.Map<WorkFlowStepViewModel>(step);
