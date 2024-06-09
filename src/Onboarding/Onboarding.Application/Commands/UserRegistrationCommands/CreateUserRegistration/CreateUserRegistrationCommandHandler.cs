@@ -1,4 +1,4 @@
-﻿using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
+using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
 
 namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
 public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRegistrationCommand, Response<UserRegistrationQueryViewModel>>

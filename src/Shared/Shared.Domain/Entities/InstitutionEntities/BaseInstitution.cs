@@ -12,7 +12,8 @@ public abstract class BaseInstitution : BaseEntity
     [MaxLength(25)]
     public string? TelNo { get; set; }
 
-    [Length(9, 9)]
+    [MinLength(9)]
+    [MaxLength(9)]
     public string? Pan { get; set; }
 
     public BaseInstitution(string name, string boid, string? telNo, string? pan)

@@ -10,7 +10,8 @@ public class Agent : AuditableEntity
     public string EngAddress { get; private set; }
     [MaxLength(500)]
     public string NepAddress { get; private set; }
-    [Length(9, 9)]
+    [MinLength(9)]
+    [MaxLength(9)]
     public string Pan { get; private set; }
     [MaxLength(20)]
     public string RegNo { get; private set; }
