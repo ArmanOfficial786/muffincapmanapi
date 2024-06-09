@@ -8,5 +8,5 @@ public record UpdateAgentCommand(
     string Pan,
     string RegNo,
     string? ReferralCode,
-    Guid RoleId
+    Guid? RoleId
 ) : IRequest<Response<AgentViewModel>>;

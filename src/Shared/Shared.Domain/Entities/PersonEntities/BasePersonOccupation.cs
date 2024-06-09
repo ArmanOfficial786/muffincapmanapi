@@ -5,7 +5,6 @@ namespace Shared.Domain.Entities.PersonEntities;
 public abstract class BasePersonOccupation : BaseDatedEntity
 {
     public int SeqNo { get; set; }
-
     public decimal AnnualIncome { get; set; }
     public virtual OccupationType? Occupation { get; set; }
 

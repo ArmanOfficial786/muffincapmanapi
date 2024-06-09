@@ -578,6 +578,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("id");
 
                     b.Property<decimal>("AnnualIncome")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("annual_income");
 
@@ -870,6 +871,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("nav_date");
 
                     b.Property<decimal>("NavValue")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("nav_value");
 
@@ -1057,14 +1059,17 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("from_date");
 
                     b.Property<decimal>("RangeFrom")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("range_from");
 
                     b.Property<decimal>("RangeTo")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("range_to");
 
                     b.Property<decimal>("Rate")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("rate");
 
@@ -1712,6 +1717,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("id");
 
                     b.Property<decimal>("AnnualIncome")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("annual_income");
 
@@ -1953,6 +1959,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("to_date");
 
                     b.Property<decimal>("TotalUnits")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("total_units");
 
@@ -2000,6 +2007,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("id");
 
                     b.Property<decimal>("AvailableUnits")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("available_units");
 
@@ -2016,6 +2024,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("from_date");
 
                     b.Property<decimal>("PurchaseAmount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("purchase_amount");
 
@@ -2032,6 +2041,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("to_date");
 
                     b.Property<decimal>("UnitsPurchased")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("units_purchased");
 
@@ -2136,6 +2146,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("id");
 
                     b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("amount");
 
@@ -2152,6 +2163,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("interval_date");
 
                     b.Property<decimal>("ReceivedAmount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("received_amount");
 
@@ -2257,6 +2269,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("id");
 
                     b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("amount");
 
@@ -2265,6 +2278,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("transaction_type");
 
                     b.Property<decimal>("Unit")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("unit");
 
@@ -2289,6 +2303,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("id");
 
                     b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("amount");
 
@@ -5904,6 +5919,505 @@ namespace Shared.Infrastructure.Migrations
                             Cd3 = "ZWE",
                             DialCode = "263",
                             Name = "Zimbabwe"
+                        });
+                });
+
+            modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.DP", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(8)
+                        .HasColumnType("nvarchar(8)")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int")
+                        .HasColumnName("status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_dps");
+
+                    b.ToTable("dps", "common");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "13013200",
+                            Name = "ABC SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13012300",
+                            Name = "AGRAWAL SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13017200",
+                            Name = "AGRICULTURAL DEVELOPMENT BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13011900",
+                            Name = "ARYATARA INVESTMENT & SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13015600",
+                            Name = "ASHUTOSH BROKERAGE & SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13017500",
+                            Name = "Asian Capital Limited",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13014700",
+                            Name = "ASIAN SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13011100",
+                            Name = "BANK OF KATHMANDU",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13015000",
+                            Name = "BHRIKUTI STOCK BROKING",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13016000",
+                            Name = "CENTURY COMMERCIAL BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13011700",
+                            Name = "CITIZENS BANK INTERNATIONAL",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13010100",
+                            Name = "CIVIL CAPITAL MARKET",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13013300",
+                            Name = "CREATIVE SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13013400",
+                            Name = "CRYSTAL KANCHANJUNGHA SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13012000",
+                            Name = "DAKSHINKALI INVESTMENT & SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13014500",
+                            Name = "DEEVYAA SECURITIES & STOCK HOUSE",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13011300",
+                            Name = "DIPSHIKHA DHITOPATRA KAROBAR",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13014900",
+                            Name = "DYNAMIC MONEY MANAGERS SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13010800",
+                            Name = "Everest Bank",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13017600",
+                            Name = "GARIMA CAPITAL LIMITED",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13012200",
+                            Name = "GLOBAL IME BANK LTD.",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13011200",
+                            Name = "GLOBAL IME CAPITAL",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13016200",
+                            Name = "GUHESWORI MERCHANT BANKING",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13017700",
+                            Name = "HIMALAYAN CAPITAL",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13017400",
+                            Name = "ICFC FINANCE",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13013100",
+                            Name = "IMPERIAL SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13017900",
+                            Name = "Jyoti Bikas Bank Limited",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13015400",
+                            Name = "KAILASH BIKAS BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13014300",
+                            Name = "KOHINOOR INVESTMENT & SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13014100",
+                            Name = "KRITI CAPITAL & INVESTMENTS",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13016300",
+                            Name = "KUMARI BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13015200",
+                            Name = "KUMARI BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13010700",
+                            Name = "Laxmi Capital",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13013800",
+                            Name = "LINCH STOCK MARKET",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13016100",
+                            Name = "MACHHAPUCHCHHRE BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13016700",
+                            Name = "MAHALAXMI BIKAS BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13013600",
+                            Name = "MARKET SECURITIES EXCHANGE",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13017300",
+                            Name = "MEGA CAPITAL MARKETS",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13012500",
+                            Name = "Muktinath Capital Ltd.",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13015900",
+                            Name = "NAASA SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13010400",
+                            Name = "NABIL INVESTMENT BANKING",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13016400",
+                            Name = "NATIONAL MERCHANT BANKER",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13015100",
+                            Name = "NEPAL BANGLADESH BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13015700",
+                            Name = "NEPAL BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13015500",
+                            Name = "NEPAL DP",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13015300",
+                            Name = "NEPAL SBI BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13011500",
+                            Name = "NEPAL STOCK HOUSE",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13010200",
+                            Name = "NIBL ACE CAPITAL",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13010600",
+                            Name = "NIBL ACE CAPITAL",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13013700",
+                            Name = "NIC ASIA BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13011000",
+                            Name = "NMB CAPITAL",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13011800",
+                            Name = "ONLINE SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13017000",
+                            Name = "OXFORD SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13013900",
+                            Name = "PRABHU BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13012600",
+                            Name = "PRABHU CAPITAL",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13014800",
+                            Name = "PREMIER SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13016900",
+                            Name = "PRIME COMMERCIAL BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13012800",
+                            Name = "PRIMO SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13016600",
+                            Name = "PROVIDENT MERCHANT BANKING",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13016500",
+                            Name = "RBB MERCHANT BANKING",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13018100",
+                            Name = "Sampanna Capital & Advisory Nepal Limited",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13014400",
+                            Name = "SANI SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13015800",
+                            Name = "SANIMA BANK",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13011600",
+                            Name = "SECURED SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13012700",
+                            Name = "SEWA SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13018400",
+                            Name = "SHANGRILA DEVELOPMENT BANK LIMITED",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13018500",
+                            Name = "Shine Resunga Development Bank Ltd.",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13012900",
+                            Name = "SHREE KRISHNA SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13010900",
+                            Name = "Siddhartha Capital",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13014600",
+                            Name = "SIPLA SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13013000",
+                            Name = "SOUTH ASIAN BULLS",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13014000",
+                            Name = "SRI HARI SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13014200",
+                            Name = "SUMERU SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13017800",
+                            Name = "SUNDHARA SECURITIES LIMITED",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13012400",
+                            Name = "SUNRISE CAPITAL",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13011400",
+                            Name = "TRISHAKTI SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13017100",
+                            Name = "TRISHUL SECURITIES",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13016800",
+                            Name = "UNITED FINANCE",
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = "13013500",
+                            Name = "VISION SECURITIES",
+                            Status = 2
                         });
                 });
 
