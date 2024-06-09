@@ -11,11 +11,11 @@ namespace MutualFund.Api.Controllers.Nav;
 [ApiController]
 [Route("MutualFund/[controller]")]
 [Authorize]
-public class NavController : ControllerBase
+public class NetAssetValueController : ControllerBase
 {
     private readonly ISender _sender;
 
-    public NavController(ISender sender)
+    public NetAssetValueController(ISender sender)
     {
         _sender = sender;
     }
