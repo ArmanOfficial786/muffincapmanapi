@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
+﻿using System.Text.Json.Serialization;
+
+namespace Common.Application.Commands.LookupCommands.DocumentTypeCommand.CreateDocumentType;
 public class CreateDocumentTypeCommand : IRequest<Response<DocumentTypeViewModel>>
 {
     public string NameEng { get; private set; }
@@ -6,6 +8,7 @@ public class CreateDocumentTypeCommand : IRequest<Response<DocumentTypeViewModel
     public bool Required { get; set; }
     public bool HasIssuedBy { get; set; }
     public bool HasIssuedDate { get; set; }
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public DocumentTypeEnum TypeCode { get; set; }
     public string? Note { get; set; }
     public string? Sample { get; set; }

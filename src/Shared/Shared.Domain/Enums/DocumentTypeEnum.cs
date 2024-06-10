@@ -4,5 +4,6 @@
     BOID,
     ParentCitizenship,
     PAN,
+    Passport,
     Other,
 }

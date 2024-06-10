@@ -13,6 +13,7 @@ public class RelativeCommandViewModel
     public List<RelativeAddressViewModel> Addresses { get; set; } = new List<RelativeAddressViewModel>();
     public List<RelativeContactViewModel> ContactInfos { get; set; } = new List<RelativeContactViewModel>();
     public List<RelativeDocumentViewModel> Documents { get; set; } = new List<RelativeDocumentViewModel>();
+    public List<RelativeOccupationViewModel> Occupations { get; set; } = new List<RelativeOccupationViewModel>();
 
     public RelativeCommandViewModel(string firstName,
         string? middleName,

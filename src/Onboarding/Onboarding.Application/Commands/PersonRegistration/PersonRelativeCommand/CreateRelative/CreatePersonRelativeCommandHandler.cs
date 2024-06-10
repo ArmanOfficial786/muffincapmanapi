@@ -59,10 +59,6 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                 foreach (var contact in personToadd.ContactInfos)
                 {
                     var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
-                    if (country == null)
-                    {
-                        return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
-                    }
                     DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                     AddPerson.AddContact(contactDetail);
                 }

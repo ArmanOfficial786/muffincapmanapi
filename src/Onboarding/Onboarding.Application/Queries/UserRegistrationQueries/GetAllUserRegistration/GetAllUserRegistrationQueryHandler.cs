@@ -2,12 +2,10 @@
 public class GetAllUserRegistrationQueryHandler : IRequestHandler<GetAllUserRegistrationQuery, Response<List<UserRegistrationQueryViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
-    public GetAllUserRegistrationQueryHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
+    public GetAllUserRegistrationQueryHandler(IUnitOfWork unitOfWork, ICurrentUserService currentUserService)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
         _currentUserService = currentUserService;
     }
 
@@ -22,9 +20,7 @@ public class GetAllUserRegistrationQueryHandler : IRequestHandler<GetAllUserRegi
                .GetListAsync<UserRegistrationQueryViewModel>(x => x.ToDate == null && x.Scheme.Company.Id == companyId, null, true, cancellationToken);
             if (userReg == null)
                 return Response<List<UserRegistrationQueryViewModel>>.FailureResponse(Errors.NotFound);
-            var view = _mapper.Map<List<UserRegistrationQueryViewModel>>(userReg);
-            await Task.Delay(0, cancellationToken);
-            return Response<List<UserRegistrationQueryViewModel>>.SuccessResponse(view);
+            return Response<List<UserRegistrationQueryViewModel>>.SuccessResponse(userReg);
         }
         catch (Exception ex)
         {

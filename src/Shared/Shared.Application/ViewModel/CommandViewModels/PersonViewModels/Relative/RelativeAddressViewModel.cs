@@ -4,7 +4,7 @@ public class RelativeAddressViewModel
     public Guid? Id { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public AddressType AddressType { get; set; }
-    public int CountryId { get; set; }
+    public string CountryCode { get; set; }
     public int? ProvinceId { get; set; }
     public string? StateName { get; set; }
     public string? City { get; set; }
@@ -13,14 +13,14 @@ public class RelativeAddressViewModel
     public string AddressLine1 { get; set; }
     public string? AddressLine2 { get; set; }
 
-    public RelativeAddressViewModel(Guid? id, AddressType addressType, int countryId,
+    public RelativeAddressViewModel(Guid? id, AddressType addressType, string countryCode,
                               int? provinceId, string? stateName,
                               string? city, int? municipalityId,
                               int? wardNo, string addressLine1, string? addressLine2)
     {
         Id = id;
         AddressType = addressType;
-        CountryId = countryId;
+        CountryCode = countryCode;
         ProvinceId = provinceId;
         StateName = stateName;
         City = city;

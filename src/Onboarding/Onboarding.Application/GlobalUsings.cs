@@ -10,6 +10,7 @@ global using Onboarding.Application.Common.Behaviors;
 global using Onboarding.Domain.Entities;
 global using Onboarding.Domain.Entities.InstitutionEntities;
 global using Onboarding.Domain.Entities.PersonEntities;
+global using Onboarding.Domain.Events;
 global using Security.Domain.Entities;
 global using Security.Domain.Enums;
 global using Shared.Application.Interfaces;
@@ -24,4 +25,3 @@ global using Shared.Domain.DTOs;
 global using Shared.Domain.Entities.CommonEntities;
 global using Shared.Domain.Entities.LookupEntities;
 global using Shared.Domain.Enums;
-
