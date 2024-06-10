@@ -5,5 +5,5 @@ public record UpdateBranchCommand(
     string NepName,
     string EngAddress,
     string NepAddress,
-    Guid AgentRole
+    Guid? AgentRole
 ) : IRequest<Response<BranchViewModel>>;

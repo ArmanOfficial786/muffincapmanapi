@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Shared.Infrastructure.Data.Configurations.OpenEndConfigurations.SIPConfigurations;
+﻿namespace Shared.Infrastructure.Data.Configurations.OpenEndConfigurations.SIPConfigurations;
 internal class CustomerSIPIntervalConfiguration : IEntityTypeConfiguration<CustomerSIPInterval>
 {
     public void Configure(EntityTypeBuilder<CustomerSIPInterval> builder)
