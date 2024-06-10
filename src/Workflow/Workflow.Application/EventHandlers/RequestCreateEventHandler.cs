@@ -21,7 +21,7 @@ public class RequestCreateEventHandler : INotificationHandler<RequestCreateEvent
             var userRepo = _unitOfWork.Repository<ModuleRequest>();
             var moduleRepo = _unitOfWork.Repository<Module>();
 
-            var module = await moduleRepo.GetSingleOrDefaultAsync(x => x.Code == notification.Module);
+            var module = await moduleRepo.GetSingleOrDefaultAsync(x => x.Code == notification.Module, false, cancellationToken);
             if (module == null)
             {
                 throw new RequestCreationException();

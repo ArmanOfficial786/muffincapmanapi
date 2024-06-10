@@ -25,3 +25,7 @@ global using Shared.Domain.DTOs;
 global using Shared.Domain.Entities.CommonEntities;
 global using Shared.Domain.Entities.LookupEntities;
 global using Shared.Domain.Enums;
+global using Common.Domain.Entities.InstitutionEntities;
+global using Common.Domain.Entities.PersonEntities;
+global using Shared.Application.Common.Exceptions;
+global using Shared.Domain.Events;
