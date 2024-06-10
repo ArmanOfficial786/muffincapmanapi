@@ -13,7 +13,7 @@ public class SubmitUserRegistrationCommandHandler : IRequestHandler<SubmitUserRe
     public async Task<Response<UserRegistrationQueryViewModel>> Handle(SubmitUserRegistrationCommand request, CancellationToken cancellationToken)
     {
         var userRegRepo = _unitOfWork.Repository<UserRegistration>();
-        var userReg = await userRegRepo.GetSingleOrDefaultAsync(x => x.SubmissionNo == request.submissionNo, false, cancellationToken: cancellationToken);
+        var userReg = await userRegRepo.GetSingleOrDefaultAsync(x => x.SubmissionNo == request.SubmissionNo, false, cancellationToken: cancellationToken);
         if (userReg == null)
         {
             return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
