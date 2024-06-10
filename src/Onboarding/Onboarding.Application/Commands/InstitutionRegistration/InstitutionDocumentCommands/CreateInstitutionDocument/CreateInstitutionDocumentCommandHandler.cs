@@ -35,10 +35,10 @@ public class CreateInstitutionDocumentCommandHandler : IRequestHandler<CreateIns
             foreach (var document in request.Documents)
             {
 
-                var documentType = documentRepo.GetById(document.DocumentTypeId);
+                var documentType = documentRepo.GetById(document.DocumentTypeId);                
                 if (documentType == null)
                 {
-                    return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
+                    return Response<InstitutionQueryViewModel>.FailureResponse(Errors.Invalid);
                 }
                 DirtyInstitutionDocument? documentDetail = new(document.SeqNo, documentType, document.DocumentNo,
                                     document.IssuedBy, document.IssueDate, document.File);

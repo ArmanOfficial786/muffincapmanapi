@@ -74,6 +74,10 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                     foreach (var contact in personToadd.ContactInfos)
                     {
                         var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
+                        if (contact.CountryCode != null && country == null)
+                        {
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
+                        }
                         DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                         AddPerson.AddContact(contactDetail);
                     }
@@ -146,6 +150,10 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                     {
 
                         var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
+                        if (contact.CountryCode != null && country == null)
+                        {
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
+                        }
                         if (contact.Id == null)
                         {
                             DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
@@ -161,7 +169,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                         var documentTyp = documentRepo.GetById(document.DocumentTypeId);
                         if (documentTyp == null)
                         {
-                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
                         }
                         if (document.Id == null)
                         {
@@ -180,7 +188,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                         var occupationTyp = occupationTypeRepo.GetById(occupation.OccupationTypeId);
                         if (occupationTyp == null)
                         {
-                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
                         }
                         if (occupation.Id == null)
                         {

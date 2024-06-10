@@ -5,6 +5,7 @@ public class Errors
 {
     public static ErrorDTO GenericError = new("9999", "Unexpected Error has Occured. Contact your Admin.");
     public static ErrorDTO NotFound = new("9100", "Not Found");
+    public static ErrorDTO Invalid = new("9100", "Invalid Request");
 
     public static ErrorDTO InvalidLogin = new("1000", "Invalid Login");
     public static ErrorDTO UserExists = new("1001", "User Already Exists");

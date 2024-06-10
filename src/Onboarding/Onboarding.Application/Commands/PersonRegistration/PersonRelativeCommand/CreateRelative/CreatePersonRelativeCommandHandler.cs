@@ -44,7 +44,7 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                     var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode);
                     if (country == null)
                     {
-                        return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                        return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
                     }
                     var province = provinceRepo.GetById(address.ProvinceId ?? 0);
                     var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
@@ -59,6 +59,10 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                 foreach (var contact in personToadd.ContactInfos)
                 {
                     var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
+                    if (contact.CountryCode != null && country == null)
+                    {
+                        return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
+                    }
                     DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                     AddPerson.AddContact(contactDetail);
                 }
@@ -69,7 +73,7 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                     var documentType = documentRepo.GetById(document.DocumentTypeId);
                     if (documentType == null)
                     {
-                        return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                        return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
                     }
                     DirtyPersonDocument? documentDetail = new(document.DocumentNo,
                                         document.IssuedBy, document.IssueDate, document.File, documentType);
@@ -81,7 +85,7 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                     var occupationType = occupationTypeRepo.GetById(occupation.OccupationTypeId);
                     if (occupationType == null)
                     {
-                        return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                        return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
                     }
                     DirtyPersonOccupation occupationDetail = new(0, occupation.AnnualIncome, occupationType);
                     AddPerson.AddOccupation(occupationDetail);
