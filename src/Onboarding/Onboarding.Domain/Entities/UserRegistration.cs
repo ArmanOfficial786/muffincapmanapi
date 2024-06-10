@@ -16,7 +16,7 @@ public class UserRegistration : AuditableEntity
 
     public Status Status { get; set; }
     public Scheme Scheme { get; set; }
-    public Agent Agent { get; set; }
+    public Agent? Agent { get; set; }
     public virtual DirtyInstitution? Institution { get; set; }
 
     public virtual DirtyPerson? Person { get; set; }
@@ -30,7 +30,7 @@ public class UserRegistration : AuditableEntity
         Status status,
         VerificationStatus verificationStatus,
         Scheme scheme,
-        Agent agent)
+        Agent? agent)
     {
         SubmissionNo = submissionNo;
         Boid = boid;

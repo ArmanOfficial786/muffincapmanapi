@@ -25,7 +25,7 @@ public class UpdatePersonAddressModel
     public string AddressLine1 { get; set; }
     public string? AddressLine2 { get; set; }
 
-    public UpdatePersonAddressModel(Guid id, AddressType addressType, string countryCode,
+    public UpdatePersonAddressModel(Guid? id, AddressType addressType, string countryCode,
                               int? provinceId, string? stateName,
                               string? city, int? municipalityId,
                               int? wardNo, string addressLine1, string? addressLine2)

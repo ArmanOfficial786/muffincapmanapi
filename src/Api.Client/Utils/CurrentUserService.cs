@@ -27,7 +27,21 @@ public class CurrentUserService : ICurrentUserService
             return string.IsNullOrEmpty(userName) ? null : userName;
         }
     }
-    public int? CompanyId => null;
+    public int? CompanyId
+    {
+        get
+        {
+            var companyId = GetClaimValue("CompanyId");
+            try
+            {
+                return string.IsNullOrEmpty(companyId) ? null : int.Parse(companyId);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+    }
     public Guid? AgentId => null;
     public Guid? BranchId => null;
 

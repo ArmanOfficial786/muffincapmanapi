@@ -1,4 +1,4 @@
-using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
+﻿using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
 
 namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
 public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRegistrationCommand, Response<UserRegistrationQueryViewModel>>
@@ -22,15 +22,15 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             var userRepo = _unitOfWork.Repository<UserRegistration>();
             var schemeRepo = _unitOfWork.Repository<Scheme>();
             var agentRepo = _unitOfWork.Repository<Agent>();
-            var scheme = schemeRepo.GetById(request.SchemeId);
+            Scheme scheme = schemeRepo.GetAll(x => x.Id == request.SchemeId, null, x => x.Company).First();
             if (scheme == null)
             {
                 return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
             }
-            var agent = agentRepo.GetAll(x => x.ReferralCode == request.ReferralCode).SingleOrDefault();
+            Agent? agent = agentRepo.GetAll(x => x.ReferralCode == request.ReferralCode).SingleOrDefault();
             if (agent == null)
             {
-                return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
+                //return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
             }
             UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, 0,
                 0, scheme, agent);
@@ -39,8 +39,10 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             _unitOfWork.SaveChanges();
             await Task.Delay(0, cancellationToken);
             var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(entity);
-            string token = await _tokenClaimsService.GetTokenAsync(null!);
-            usersVM.AccessToken = token;
+
+            // token creation
+            User user = new User(scheme.Company, "", "", null, "", "", null, null);
+            usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(user);
             return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, Messages.SavedSuccessfully);
 
         }
