@@ -1,5 +1,4 @@
-﻿
-global using System.Text.Json.Serialization;
+﻿global using System.Text.Json.Serialization;
 global using AutoMapper;
 global using FluentValidation;
 global using MediatR;
@@ -15,3 +14,4 @@ global using Shared.Application.Common.Exceptions;
 global using Shared.Domain.Events;
 global using Workflow.Domain.Entities.Request;
 global using Onboarding.Domain.Events;
+

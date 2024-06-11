@@ -7,3 +7,5 @@ global using OpenEnd.Domain.Enums.Transaction;
 global using Security.Domain.Entities;
 global using Security.Domain.Entities.BaseEntities;
 global using System.ComponentModel;
+global using Onboarding.Domain.Entities;
+global using OpenEnd.Domain.Entities.SIPEntities;

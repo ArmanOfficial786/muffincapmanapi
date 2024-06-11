@@ -1,6 +1,7 @@
 ﻿namespace Workflow.Application.ViewModels;
 public class WorkFlowStepViewModel
 {
+    public Guid Id { get; set; }
     public int Order { get; private set; }
     public string Name { get; private set; }
     public bool Terminal { get; private set; }
@@ -8,8 +9,9 @@ public class WorkFlowStepViewModel
     public List<StepUserViewModel> Users { get; set; } = new List<StepUserViewModel>();
     public List<StepRoleViewModel> Roles { get; set; } = new List<StepRoleViewModel>();
 
-    public WorkFlowStepViewModel(int order, string name, bool terminal)
+    public WorkFlowStepViewModel(Guid id, int order, string name, bool terminal)
     {
+        Id = id;
         Order = order;
         Name = name;
         Terminal = terminal;

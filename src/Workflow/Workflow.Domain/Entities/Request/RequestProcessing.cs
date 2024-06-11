@@ -1,26 +1,20 @@
-﻿using System.ComponentModel.DataAnnotations;
-using Workflow.Domain.Entities.Setup;
-
-namespace Workflow.Domain.Entities.Request;
+﻿namespace Workflow.Domain.Entities.Request;
 public class RequestProcessing
 {
-    public Guid Id { get; set; } 
+    public Guid Id { get; set; }  = new Guid();
     public User ActionBy { get; set; }
-    public DateTime ActionDate { get; set; }
+    public DateTime ActionDate { get; set; } = DateTime.UtcNow;
     public WorkFlowStepAction Action { get; set; }
     public User? ForwardUser { get; set; }
     [MaxLength(1000)]
     public string? Remarks { get; set; }
-   public RequestProcessing(Guid id,
+   public RequestProcessing(
        User actionBy,  
-       DateTime actionDate,
        WorkFlowStepAction action,
        User? forwardUser, 
        string? remarks)
     {
-        Id = id;
         ActionBy = actionBy;
-        ActionDate = actionDate;
         Action = action;
         ForwardUser = forwardUser;
         Remarks = remarks;

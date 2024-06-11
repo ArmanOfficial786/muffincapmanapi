@@ -10,25 +10,35 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
     }
     public async Task Handle(TransferKYCEvent notification, CancellationToken cancellationToken)
     {
-        var userRegRepo = _unitOfWork.Repository<UserRegistration>();
-        var cleanPersonRepo = _unitOfWork.Repository<Person>();
-        var cleanInstitutionRepo = _unitOfWork.Repository<Institution>();
-        var user = userRegRepo.GetAll(x => x.Id == notification.userRegId, null, x => x.Person, x => x.Institution).SingleOrDefault();
-        if (user == null)
+        try
         {
-            throw new RequestProcessingException();
+
+            var userRegRepo = _unitOfWork.Repository<UserRegistration>();
+            var cleanPersonRepo = _unitOfWork.Repository<Person>();
+            var cleanInstitutionRepo = _unitOfWork.Repository<Institution>();
+            var user = userRegRepo.GetAll(x => x.Id == notification.UserRegId, null, x => x.Person, x => x.Institution).SingleOrDefault();
+            if (user == null)
+            {
+                throw new RequestProcessingException();
+            }
+
+            var verifiedInsitution = _mapper.Map<Institution>(user.Institution);
+            var verifiedPerson = _mapper.Map<Person>(user.Person);
+            if (user.Person == null)
+            {
+                cleanInstitutionRepo.Insert(verifiedInsitution);
+            }
+            else
+            {
+                cleanPersonRepo.Insert(verifiedPerson);
+            }
+            //insert into scheme customer
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
-        var verifiedInsitution = _mapper.Map<Institution>(user.Institution);
-        var verifiedPerson = _mapper.Map<Person>(user.Person);
-        if (user.Person == null)
+        catch (Exception ex)
         {
-            cleanInstitutionRepo.Insert(verifiedInsitution);
+            throw new RequestProcessingException(ex);
         }
-        else
-        {
-            cleanPersonRepo.Insert(verifiedPerson);
-        }
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
 }

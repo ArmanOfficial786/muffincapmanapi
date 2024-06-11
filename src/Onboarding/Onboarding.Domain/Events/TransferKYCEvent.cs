@@ -1,9 +1,9 @@
 ﻿namespace Onboarding.Domain.Events;
 public class TransferKYCEvent : BaseEvent
 {
-    public Guid userRegId { get; set; }
+    public Guid UserRegId { get; set; }
     public TransferKYCEvent(Guid userRegId)
     {
-        this.userRegId = userRegId;
+        UserRegId = userRegId;
     }
 }

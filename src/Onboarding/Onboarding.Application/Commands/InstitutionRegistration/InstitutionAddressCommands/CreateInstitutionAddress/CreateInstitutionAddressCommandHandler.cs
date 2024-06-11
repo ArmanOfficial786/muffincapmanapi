@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionAddressCommands.CreateInstitutionAddress;
+﻿using Security.Domain.Entities;
+
+namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionAddressCommands.CreateInstitutionAddress;
 
 public class CreateInstitutionAddressCommandHandler : IRequestHandler<CreateInstitutionAddressCommand, Response<InstitutionQueryViewModel>>
 {
@@ -23,7 +25,7 @@ public class CreateInstitutionAddressCommandHandler : IRequestHandler<CreateInst
             var userReg = userRepo
                 .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution, x => x.Institution.InstitutionAddresses)
                 .FirstOrDefault();
-
+            var verifiedInsitution = _mapper.Map<Institution>(userReg.Institution);
             if (userReg == null)
                 return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
             else if (userReg.Institution == null)

@@ -16,11 +16,11 @@ public class Person : BasePerson
     private readonly List<PersonOccupation> _occupation = new();
 
     [NotMapped]
-    public IReadOnlyCollection<PersonOccupation> Occupations => _occupation.AsReadOnly();
+    public ICollection<PersonOccupation> Occupations => _occupation.AsReadOnly();
     private readonly List<PersonDocument> _document = new();
 
     [NotMapped]
-    public IReadOnlyCollection<PersonDocument> Documents => _document.AsReadOnly();
+    public ICollection<PersonDocument> Documents => _document.AsReadOnly();
 #pragma warning disable CS8618
     private Person() { }
     public Person(string firstName, string middleName, string lastName, Gender gender, DateOnly? dob, string? photo, string? boid)

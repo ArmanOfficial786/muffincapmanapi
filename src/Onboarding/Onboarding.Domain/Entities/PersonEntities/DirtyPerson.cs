@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Domain.Entities.PersonEntities;
+﻿using AutoMapper;
+
+namespace Onboarding.Domain.Entities.PersonEntities;
 
 public class DirtyPerson : BasePerson
 {
@@ -83,4 +85,5 @@ public class DirtyPerson : BasePerson
     {
         _relatives.Remove(relative);
     }
+
 }
