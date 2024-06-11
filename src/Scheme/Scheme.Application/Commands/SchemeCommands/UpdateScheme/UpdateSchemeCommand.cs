@@ -12,6 +12,7 @@ public class UpdateSchemeCommand : IRequest<Response<SchemeViewModel>>
     public string? addressNp1 { get; set; }
     public string? addressNp2 { get; set; }
     public string? phoneNumberNp { get; set; }
+    public string? pan { get; set; }
     public string? email { get; set; }
     public string? image { get; set; }
 

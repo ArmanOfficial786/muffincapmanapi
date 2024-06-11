@@ -1,6 +1,7 @@
 ﻿using MutualFund.Domain.Entities.AgentEntities;
 using MutualFund.Domain.Entities.NavEntities;
 using Security.Domain.Entities.BaseEntities;
+using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace MutualFund.Domain.Entities.SchemeEntities;
@@ -24,7 +25,10 @@ public class Scheme : AuditableEntity
     public string AddressNp2 { get; private set; }
     [MaxLength(20)]
     public string PhoneNumberNp { get; private set; }
-    [MaxLength(20)]
+    [Length(9, 9)]
+    public string Pan { get; private set; }   
+
+    [MaxLength(20)]  
     public string Email { get; private set; }
     [MaxLength(500)]
     public string Image { get; private set; }
@@ -57,6 +61,7 @@ public class Scheme : AuditableEntity
                   string addressNp1,
                   string addressNp2,
                   string phoneNumberNp,
+                  string pan,
                   string email,
                   string image)
     {
@@ -69,6 +74,7 @@ public class Scheme : AuditableEntity
         AddressNp1 = addressNp1;
         AddressNp2 = addressNp2;
         PhoneNumberNp = phoneNumberNp;
+        Pan = pan;
         Email = email;
         Image = image;
     }
@@ -84,6 +90,7 @@ public class Scheme : AuditableEntity
                   string addressNp1,
                   string addressNp2,
                   string phoneNumberNp,
+                  string pan,
                   string email,
                   string image)
     {
@@ -95,6 +102,7 @@ public class Scheme : AuditableEntity
         AddressNp1 = addressNp1;
         AddressNp2 = addressNp2;
         PhoneNumberNp = phoneNumberNp;
+        Pan = pan;
         Email = email;
         Image = image;
     }
@@ -108,6 +116,7 @@ public class Scheme : AuditableEntity
         AddressNp1 = other.AddressNp1;
         AddressNp2 = other.AddressNp2;
         PhoneNumberNp = other.PhoneNumberNp;
+        Pan = other.Pan;
         Email = other.Email;
         Image = other.Image;
 
