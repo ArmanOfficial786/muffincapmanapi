@@ -48,7 +48,7 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                     var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode, false, cancellationToken);
                     if (country == null)
                     {
-                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.Invalid);
+                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidInstitution);
                     }
                     var province = provinceRepo.GetById(address.ProvinceId ?? 0);
                     var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
@@ -65,7 +65,7 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                     var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode, false, cancellationToken);
                     if (contact.CountryCode != null && country == null)
                     {
-                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.Invalid);
+                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                     }
                     DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                     AddPerson.AddContact(contactDetail);
@@ -77,7 +77,7 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                     var documentType = documentRepo.GetById(document.DocumentTypeId);
                     if (documentType == null)
                     {
-                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.Invalid);
+                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidDocument);
                     }
                     DirtyPersonDocument? documentDetail = new(document.DocumentNo,
                                         document.IssuedBy, null, document.File, documentType);
@@ -89,7 +89,7 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                     var occupationType = occupationTypeRepo.GetById(occupation.OccupationTypeId);
                     if (occupationType == null)
                     {
-                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.Invalid);
+                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidOccupation);
                     }
                     DirtyPersonOccupation occupationDetail = new(0, occupation.AnnualIncome, occupationType);
                     AddPerson.AddOccupation(occupationDetail);

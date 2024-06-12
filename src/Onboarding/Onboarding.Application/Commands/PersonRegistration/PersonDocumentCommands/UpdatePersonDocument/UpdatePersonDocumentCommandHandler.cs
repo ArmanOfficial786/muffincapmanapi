@@ -47,7 +47,7 @@ public class UpdatePersonDocumentCommandHandler : IRequestHandler<Updatenstituti
                 var documentType = documentRepo.GetById(document.DocumentTypeId);
                 if (documentType == null)
                 {
-                    return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidDocument);
                 }
                 if (document.Id == null)
                 {

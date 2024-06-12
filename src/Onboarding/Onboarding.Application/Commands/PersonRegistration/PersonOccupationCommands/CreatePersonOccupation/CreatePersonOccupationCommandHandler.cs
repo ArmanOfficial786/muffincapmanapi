@@ -35,7 +35,7 @@ public class CreatePersonOccupationCommandHandler : IRequestHandler<CreatePerson
                 var occupationType = occupationRepo.GetById(occupation.OccupationTypeId);
                 if (occupationType == null)
                 {
-                    return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidOccupation);
                 }
                 DirtyPersonOccupation occupationDetail = new(0, occupation.AnnualIncome, occupationType);
                 person.AddOccupation(occupationDetail);

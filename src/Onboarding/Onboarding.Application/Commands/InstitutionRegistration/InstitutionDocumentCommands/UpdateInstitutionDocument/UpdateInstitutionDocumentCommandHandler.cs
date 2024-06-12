@@ -47,7 +47,7 @@ public class UpdateInstitutionDocumentCommandHandler : IRequestHandler<UpdateIns
                 var documentType = documentRepo.GetById(document.DocumentTypeId);
                 if (documentType == null)
                 {
-                    return Response<InstitutionQueryViewModel>.FailureResponse(Errors.Invalid);
+                    return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidDocument);
                 }
                 if (document.Id == null)
                 {

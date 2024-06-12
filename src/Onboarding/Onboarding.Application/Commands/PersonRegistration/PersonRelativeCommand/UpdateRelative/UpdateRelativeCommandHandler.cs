@@ -59,7 +59,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                         var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode);
                         if (country == null)
                         {
-                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                         }
                         var province = provinceRepo.GetById(address.ProvinceId ?? 0);
                         var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
@@ -76,7 +76,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                         var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
                         if (contact.CountryCode != null && country == null)
                         {
-                            return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                         }
                         DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                         AddPerson.AddContact(contactDetail);
@@ -88,7 +88,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                         var documentType = documentRepo.GetById(document.DocumentTypeId);
                         if (documentType == null)
                         {
-                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidDocument);
                         }
                         DirtyPersonDocument? documentDetail = new(document.DocumentNo,
                                             document.IssuedBy, document.IssueDate, document.File, documentType);
@@ -152,7 +152,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                         var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
                         if (contact.CountryCode != null && country == null)
                         {
-                            return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                         }
                         if (contact.Id == null)
                         {
@@ -169,7 +169,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                         var documentTyp = documentRepo.GetById(document.DocumentTypeId);
                         if (documentTyp == null)
                         {
-                            return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidDocument);
                         }
                         if (document.Id == null)
                         {
@@ -188,7 +188,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                         var occupationTyp = occupationTypeRepo.GetById(occupation.OccupationTypeId);
                         if (occupationTyp == null)
                         {
-                            return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidOccupation);
                         }
                         if (occupation.Id == null)
                         {

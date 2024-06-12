@@ -38,7 +38,7 @@ public class CreateInstitutionDocumentCommandHandler : IRequestHandler<CreateIns
                 var documentType = documentRepo.GetById(document.DocumentTypeId);                
                 if (documentType == null)
                 {
-                    return Response<InstitutionQueryViewModel>.FailureResponse(Errors.Invalid);
+                    return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidDocument);
                 }
                 DirtyInstitutionDocument? documentDetail = new(document.SeqNo, documentType, document.DocumentNo,
                                     document.IssuedBy, document.IssueDate, document.File);

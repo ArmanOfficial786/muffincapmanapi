@@ -45,7 +45,7 @@ public class UpdateInstitutionContactCommandHandler : IRequestHandler<UpdateInst
                 var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
                 if (contact.CountryCode != null && country == null)
                 {
-                    return Response<InstitutionQueryViewModel>.FailureResponse(Errors.Invalid);
+                    return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                 }
                 if (contact.Id == null)
                 {

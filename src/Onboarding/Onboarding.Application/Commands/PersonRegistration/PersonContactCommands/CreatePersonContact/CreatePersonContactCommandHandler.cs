@@ -40,7 +40,7 @@ public class CreatePersonContactCommandHandler : IRequestHandler<CreatePersonCon
                 var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
                 if (contact.CountryCode != null && country == null)
                 {
-                    return Response<PersonQueryViewModel>.FailureResponse(Errors.Invalid);
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                 }
                 DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                 person.AddContact(contactDetail);
