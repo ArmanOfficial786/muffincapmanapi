@@ -12,8 +12,8 @@ public class DeleteUserCommandHandler : IRequestHandler<DeleteUserCommand, Respo
         {
             var userRepo = _unitOfWork.Repository<User>();
             var userStatusRepo = _unitOfWork.Repository<UserStatus>();
-            User? user = await userRepo.GetSingleOrDefaultAsync(x => x.Id == request.Id, false, cancellationToken);
-            UserStatus? userStatus = await userStatusRepo
+            var user = await userRepo.GetSingleOrDefaultAsync(x => x.Id == request.Id, false, cancellationToken);
+            var userStatus = await userStatusRepo
                 .GetSingleOrDefaultAsync(x => x.User.Id == request.Id, false, cancellationToken);
             if (user == null || userStatus == null)
             {

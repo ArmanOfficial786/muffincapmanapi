@@ -4,5 +4,6 @@ internal class PersonOccupationConfiguration : IEntityTypeConfiguration<DirtyPer
     public void Configure(EntityTypeBuilder<DirtyPersonOccupation> builder)
     {
         builder.ToTable("person_occupations", Schemas.Onboarding);
+        builder.Property(i => i.AnnualIncome).HasPrecision(18, 2); 
     }
 }

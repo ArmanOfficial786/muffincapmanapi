@@ -1,6 +1,4 @@
-﻿using Onboarding.Application.Commands.PersonRegistration.PersonOccupationCommands.DeletePersonOccupation;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.DeletePersonRelative;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.DeletePersonRelative;
 public class DeletePersonRelativeCommandHandler : IRequestHandler<DeletePersonRelativeCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -27,7 +25,7 @@ public class DeletePersonRelativeCommandHandler : IRequestHandler<DeletePersonRe
             {
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
-             person.RemoveRelative(relativeToDelete);
+            person.RemoveRelative(relativeToDelete);
             await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse("Successfully Deleted");
 

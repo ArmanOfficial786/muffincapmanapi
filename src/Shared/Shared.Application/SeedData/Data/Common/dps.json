@@ -1,0 +1,397 @@
+[
+  {
+    "id": "13013200",
+    "name": "ABC SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13012300",
+    "name": "AGRAWAL SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13017200",
+    "name": "AGRICULTURAL DEVELOPMENT BANK",
+    "status": 2
+  },
+  {
+    "id": "13011900",
+    "name": "ARYATARA INVESTMENT & SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13015600",
+    "name": "ASHUTOSH BROKERAGE & SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13017500",
+    "name": "Asian Capital Limited",
+    "status": 2
+  },
+  {
+    "id": "13014700",
+    "name": "ASIAN SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13011100",
+    "name": "BANK OF KATHMANDU",
+    "status": 2
+  },
+  {
+    "id": "13015000",
+    "name": "BHRIKUTI STOCK BROKING",
+    "status": 2
+  },
+  {
+    "id": "13016000",
+    "name": "CENTURY COMMERCIAL BANK",
+    "status": 2
+  },
+  {
+    "id": "13011700",
+    "name": "CITIZENS BANK INTERNATIONAL",
+    "status": 2
+  },
+  {
+    "id": "13010100",
+    "name": "CIVIL CAPITAL MARKET",
+    "status": 2
+  },
+  {
+    "id": "13013300",
+    "name": "CREATIVE SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13013400",
+    "name": "CRYSTAL KANCHANJUNGHA SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13012000",
+    "name": "DAKSHINKALI INVESTMENT & SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13014500",
+    "name": "DEEVYAA SECURITIES & STOCK HOUSE",
+    "status": 2
+  },
+  {
+    "id": "13011300",
+    "name": "DIPSHIKHA DHITOPATRA KAROBAR",
+    "status": 2
+  },
+  {
+    "id": "13014900",
+    "name": "DYNAMIC MONEY MANAGERS SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13010800",
+    "name": "Everest Bank",
+    "status": 2
+  },
+  {
+    "id": "13017600",
+    "name": "GARIMA CAPITAL LIMITED",
+    "status": 2
+  },
+  {
+    "id": "13012200",
+    "name": "GLOBAL IME BANK LTD.",
+    "status": 2
+  },
+  {
+    "id": "13011200",
+    "name": "GLOBAL IME CAPITAL",
+    "status": 2
+  },
+  {
+    "id": "13016200",
+    "name": "GUHESWORI MERCHANT BANKING",
+    "status": 2
+  },
+  {
+    "id": "13017700",
+    "name": "HIMALAYAN CAPITAL",
+    "status": 2
+  },
+  {
+    "id": "13017400",
+    "name": "ICFC FINANCE",
+    "status": 2
+  },
+  {
+    "id": "13013100",
+    "name": "IMPERIAL SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13017900",
+    "name": "Jyoti Bikas Bank Limited",
+    "status": 2
+  },
+  {
+    "id": "13015400",
+    "name": "KAILASH BIKAS BANK",
+    "status": 2
+  },
+  {
+    "id": "13014300",
+    "name": "KOHINOOR INVESTMENT & SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13014100",
+    "name": "KRITI CAPITAL & INVESTMENTS",
+    "status": 2
+  },
+  {
+    "id": "13016300",
+    "name": "KUMARI BANK",
+    "status": 2
+  },
+  {
+    "id": "13015200",
+    "name": "KUMARI BANK",
+    "status": 2
+  },
+  {
+    "id": "13010700",
+    "name": "Laxmi Capital",
+    "status": 2
+  },
+  {
+    "id": "13013800",
+    "name": "LINCH STOCK MARKET",
+    "status": 2
+  },
+  {
+    "id": "13016100",
+    "name": "MACHHAPUCHCHHRE BANK",
+    "status": 2
+  },
+  {
+    "id": "13016700",
+    "name": "MAHALAXMI BIKAS BANK",
+    "status": 2
+  },
+  {
+    "id": "13013600",
+    "name": "MARKET SECURITIES EXCHANGE",
+    "status": 2
+  },
+  {
+    "id": "13017300",
+    "name": "MEGA CAPITAL MARKETS",
+    "status": 2
+  },
+  {
+    "id": "13012500",
+    "name": "Muktinath Capital Ltd.",
+    "status": 2
+  },
+  {
+    "id": "13015900",
+    "name": "NAASA SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13010400",
+    "name": "NABIL INVESTMENT BANKING",
+    "status": 2
+  },
+  {
+    "id": "13016400",
+    "name": "NATIONAL MERCHANT BANKER",
+    "status": 2
+  },
+  {
+    "id": "13015100",
+    "name": "NEPAL BANGLADESH BANK",
+    "status": 2
+  },
+  {
+    "id": "13015700",
+    "name": "NEPAL BANK",
+    "status": 2
+  },
+  {
+    "id": "13015500",
+    "name": "NEPAL DP",
+    "status": 2
+  },
+  {
+    "id": "13015300",
+    "name": "NEPAL SBI BANK",
+    "status": 2
+  },
+  {
+    "id": "13011500",
+    "name": "NEPAL STOCK HOUSE",
+    "status": 2
+  },
+  {
+    "id": "13010200",
+    "name": "NIBL ACE CAPITAL",
+    "status": 2
+  },
+  {
+    "id": "13010600",
+    "name": "NIBL ACE CAPITAL",
+    "status": 2
+  },
+  {
+    "id": "13013700",
+    "name": "NIC ASIA BANK",
+    "status": 2
+  },
+  {
+    "id": "13011000",
+    "name": "NMB CAPITAL",
+    "status": 2
+  },
+  {
+    "id": "13011800",
+    "name": "ONLINE SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13017000",
+    "name": "OXFORD SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13013900",
+    "name": "PRABHU BANK",
+    "status": 2
+  },
+  {
+    "id": "13012600",
+    "name": "PRABHU CAPITAL",
+    "status": 2
+  },
+  {
+    "id": "13014800",
+    "name": "PREMIER SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13016900",
+    "name": "PRIME COMMERCIAL BANK",
+    "status": 2
+  },
+  {
+    "id": "13012800",
+    "name": "PRIMO SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13016600",
+    "name": "PROVIDENT MERCHANT BANKING",
+    "status": 2
+  },
+  {
+    "id": "13016500",
+    "name": "RBB MERCHANT BANKING",
+    "status": 2
+  },
+  {
+    "id": "13018100",
+    "name": "Sampanna Capital & Advisory Nepal Limited",
+    "status": 2
+  },
+  {
+    "id": "13014400",
+    "name": "SANI SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13015800",
+    "name": "SANIMA BANK",
+    "status": 2
+  },
+  {
+    "id": "13011600",
+    "name": "SECURED SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13012700",
+    "name": "SEWA SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13018400",
+    "name": "SHANGRILA DEVELOPMENT BANK LIMITED",
+    "status": 2
+  },
+  {
+    "id": "13018500",
+    "name": "Shine Resunga Development Bank Ltd.",
+    "status": 2
+  },
+  {
+    "id": "13012900",
+    "name": "SHREE KRISHNA SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13010900",
+    "name": "Siddhartha Capital",
+    "status": 2
+  },
+  {
+    "id": "13014600",
+    "name": "SIPLA SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13013000",
+    "name": "SOUTH ASIAN BULLS",
+    "status": 2
+  },
+  {
+    "id": "13014000",
+    "name": "SRI HARI SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13014200",
+    "name": "SUMERU SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13017800",
+    "name": "SUNDHARA SECURITIES LIMITED",
+    "status": 2
+  },
+  {
+    "id": "13012400",
+    "name": "SUNRISE CAPITAL",
+    "status": 2
+  },
+  {
+    "id": "13011400",
+    "name": "TRISHAKTI SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13017100",
+    "name": "TRISHUL SECURITIES",
+    "status": 2
+  },
+  {
+    "id": "13016800",
+    "name": "UNITED FINANCE",
+    "status": 2
+  },
+  {
+    "id": "13013500",
+    "name": "VISION SECURITIES",
+    "status": 2
+  }
+]

@@ -15,7 +15,7 @@ public class PersonAddressModel
 {
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public AddressType AddressType { get; set; }
-    public int CountryId { get; set; }
+    public string CountryCode { get; set; }
     public int? ProvinceId { get; set; }
     public string? StateName { get; set; }
     public string? City { get; set; }
@@ -24,13 +24,13 @@ public class PersonAddressModel
     public string AddressLine1 { get; set; }
     public string? AddressLine2 { get; set; }
 
-    public PersonAddressModel(AddressType addressType, int countryId,
+    public PersonAddressModel(AddressType addressType, string countryCode,
                               int? provinceId, string? stateName,
                               string? city, int? municipalityId,
                               int? wardNo, string addressLine1, string? addressLine2)
     {
         AddressType = addressType;
-        CountryId = countryId;
+        CountryCode = countryCode;
         ProvinceId = provinceId;
         StateName = stateName;
         City = city;

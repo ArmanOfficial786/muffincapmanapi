@@ -17,21 +17,24 @@ public class SchemeCharge : AuditableEntity
         RangeFrom = rangeFrom;
         RangeTo = rangeTo;
     }
-#pragma warning disable CS8618
 
-   public void UpdateSchemeCharge(
-    SchemeChargeType chargeType,
-    CalculationMode calculationMode,
-    decimal rate,
-    decimal rangeFrom,
-    decimal rangeTo)
-   {
-        ChargeType = chargeType;
-        CalculationMode = calculationMode;
-        Rate = rate;
-        RangeFrom = rangeFrom;
-        RangeTo = rangeTo;
-   }   
+    public void UpdateSchemeCharge
+    (
+        SchemeChargeType chargeType,
+        CalculationMode calculationMode,
+        decimal rate,
+        decimal rangeFrom,
+        decimal rangeTo
+    )
+    {
+        chargeType = ChargeType;
+        calculationMode = CalculationMode;
+        rate = Rate;
+        rangeFrom = RangeFrom;
+        rangeTo = RangeTo;
+    }
+    
+#pragma warning disable CS8618
     private SchemeCharge() { }
 
 }

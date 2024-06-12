@@ -22,4 +22,4 @@ public class PersonOccupationQueryViewModel
     }
 #pragma warning disable CS8618
     public PersonOccupationQueryViewModel() { }
-}          
+}

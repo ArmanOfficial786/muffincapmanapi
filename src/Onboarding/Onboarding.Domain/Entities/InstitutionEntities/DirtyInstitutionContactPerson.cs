@@ -9,6 +9,12 @@ public class DirtyInstitutionContactPerson : BaseInstitutionContactPerson
     {
         Person = person;
     }
+
+    public void UpdateInstitutionContactPerson(int seqNo, InstitutionDesignation designation)
+    {
+        SeqNo = seqNo;
+        InstitutionDesignation= designation;
+    }
 #pragma warning disable CS8618
     private DirtyInstitutionContactPerson() { }
 }

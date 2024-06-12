@@ -23,9 +23,9 @@ public class GetAllUsersQueryHandler : IRequestHandler<GetAllUsersQuery, Respons
             var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
             var userRepo = _unitOfWork.Repository<User>();
 
-            Filter filter = _mapper.Map<Filter>(request);
+            var filter = _mapper.Map<Filter>(request);
 
-            PaginatedData<UserListViewModel> users = await userRepo
+            var users = await userRepo
                 .GetPaginatedListAsync<UserListViewModel>(filter, x => x.Company.Id == companyId, cancellationToken);
 
             return Response<PaginatedData<UserListViewModel>>.SuccessResponse(users);

@@ -18,10 +18,10 @@ public class GetAllBranchesQueryHandler : IRequestHandler<GetAllBranchesQuery, R
     {
         try
         {
-            Guid agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
+            var agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
             var branchRepo = _unitOfWork.Repository<Branch>();
-            Filter filter = _mapper.Map<Filter>(request);
-            PaginatedData<BranchListViewModel> branches = await branchRepo
+            var filter = _mapper.Map<Filter>(request);
+            var branches = await branchRepo
                 .GetPaginatedListAsync<BranchListViewModel>(filter, x => x.Agent.Id == agentId && x.ToDate == null, cancellationToken);
 
             return Response<PaginatedData<BranchListViewModel>>.SuccessResponse(branches);

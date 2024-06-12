@@ -2,7 +2,7 @@
 
 [ApiController]
 [Route("onboarding/[controller]")]
-//[Authorize]
+[Authorize]
 public class RegistrationController : ControllerBase
 {
     private ISender _sender;
@@ -23,13 +23,19 @@ public class RegistrationController : ControllerBase
         return await _sender.Send(new GetUserRegistrationByIdQuery(submissionNo));
     }
     [HttpPost]
-    public async Task<Response<List<UserRegistrationQueryViewModel>>> Save([FromBody] CreateUserRegistrationCommand request)
+    public async Task<Response<UserRegistrationQueryViewModel>> Save([FromBody] CreateUserRegistrationCommand request)
     {
         return await _sender.Send(request);
     }
-    [HttpPut]
+    [HttpPost("Submit")]
     public async Task<Response<UserRegistrationQueryViewModel>> Submit([FromBody] SubmitUserRegistrationCommand request)
     {
         return await _sender.Send(request);
     }
+    [HttpPost("verifyOTP")]
+    public async Task<ActionResult<Response<UserRegistrationQueryViewModel>>> VerifyOTP([FromBody] VerifyOTPCommand otp)
+    {
+        return await _sender.Send(otp);
+    }
+
 }

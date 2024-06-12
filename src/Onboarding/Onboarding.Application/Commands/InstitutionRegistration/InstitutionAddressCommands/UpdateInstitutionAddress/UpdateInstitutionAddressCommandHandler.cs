@@ -45,10 +45,10 @@ public class UpdateInstitutionAddressCommandHandler : IRequestHandler<UpdateInst
             }
             foreach (var address in request.Address)
             {
-                var country = countryRepo.GetById(address.CountryId);
+                var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode);
                 if (country == null)
                 {
-                    return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
+                    return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                 }
                 var province = provinceRepo.GetById(address.ProvinceId ?? 0);
                 var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);

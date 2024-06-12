@@ -1,11 +1,4 @@
-﻿using System.Diagnostics.Contracts;
-using System.Reflection.Metadata;
-using System.Security.Cryptography.X509Certificates;
-using System.Xml.Linq;
-using Common.Domain.Entities.PersonEntities;
-using Shared.Domain.Entities.LookupEntities;
-
-namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.UpdateRelative;
+﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.UpdateRelative;
 public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeCommand, Response<PersonQueryViewModel>>
 {
 
@@ -23,7 +16,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
     {
         try
         {
-            var userRepo = _unitOfWork.Repository<UserRegistration>(); 
+            var userRepo = _unitOfWork.Repository<UserRegistration>();
             var relativeRepo = _unitOfWork.Repository<DirtyPersonRelative>();
             var documentRepo = _unitOfWork.Repository<DocumentType>();
             var relationTypeRepo = _unitOfWork.Repository<RelationType>();
@@ -63,10 +56,10 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                     person.AddRelative(AddPerson, relationType, p.Nominee);
                     foreach (var address in personToadd.Addresses)
                     {
-                        var country = countryRepo.GetById(address.CountryId);
+                        var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode);
                         if (country == null)
                         {
-                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                         }
                         var province = provinceRepo.GetById(address.ProvinceId ?? 0);
                         var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
@@ -80,10 +73,10 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                     //contacts
                     foreach (var contact in personToadd.ContactInfos)
                     {
-                        var country = countryRepo.GetById(contact.CountryId);
-                        if (country == null)
+                        var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
+                        if (contact.CountryCode != null && country == null)
                         {
-                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                         }
                         DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                         AddPerson.AddContact(contactDetail);
@@ -95,18 +88,30 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                         var documentType = documentRepo.GetById(document.DocumentTypeId);
                         if (documentType == null)
                         {
-                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidDocument);
                         }
                         DirtyPersonDocument? documentDetail = new(document.DocumentNo,
                                             document.IssuedBy, document.IssueDate, document.File, documentType);
                         AddPerson.AddDocument(documentDetail);
+                    }
+                    //occupation
+                    foreach (var occupation in personToadd.Occupations)
+                    {
+
+                        var occupationType = occupationTypeRepo.GetById(occupation.OccupationTypeId);
+                        if (occupationType == null)
+                        {
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                        }
+                        DirtyPersonOccupation? occupationDetail = new(0, occupation.AnnualIncome, occupationType);
+                        AddPerson.AddOccupation(occupationDetail);
                     }
                 }
                 else
                 {
                     var relativeToUpdate = relativeRepo
                         .GetAll(x => x.Id == p.Id, null, rel => rel.Relative, rel => rel.Relative.Documents
-                        , rel => rel.Relative.Addresses, rel => rel.Relative.Contacts)
+                        , rel => rel.Relative.Addresses, rel => rel.Relative.Contacts, rel => rel.Relative.Occupations)
                         .ToList();
                     var relativeTo = relativeToUpdate.FirstOrDefault(x => x.Id == p.Id);
                     var relationType = relationTypeRepo.GetById(p.RelationTypeId);
@@ -118,7 +123,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                     personToadd.Boid);
                     foreach (var address in personToadd.Addresses)
                     {
-                        var country = countryRepo.GetById(address.CountryId);
+                        var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode);
                         if (country == null)
                         {
                             return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -144,10 +149,10 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                     foreach (var contact in personToadd.ContactInfos)
                     {
 
-                        var country = countryRepo.GetById(contact.CountryId);
-                        if (country == null)
+                        var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
+                        if (contact.CountryCode != null && country == null)
                         {
-                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                         }
                         if (contact.Id == null)
                         {
@@ -164,7 +169,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                         var documentTyp = documentRepo.GetById(document.DocumentTypeId);
                         if (documentTyp == null)
                         {
-                            return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidDocument);
                         }
                         if (document.Id == null)
                         {
@@ -177,11 +182,28 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                         document.File, documentTyp);
 
                     }
+                    foreach (var occupation in personToadd.Occupations)
+                    {
+
+                        var occupationTyp = occupationTypeRepo.GetById(occupation.OccupationTypeId);
+                        if (occupationTyp == null)
+                        {
+                            return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidOccupation);
+                        }
+                        if (occupation.Id == null)
+                        {
+                            DirtyPersonOccupation? occupationDetail = new(0, occupation.AnnualIncome, occupationTyp);
+                            relativeTo.Relative.AddOccupation(occupationDetail);
+                        }
+                        var relAddress = relativeTo.Relative.Occupations.FirstOrDefault(x => x.Id == occupation.Id);
+                        relAddress.UpdatePersonOccupation(0, occupation.AnnualIncome, occupationTyp);
+
+                    }
                 }
             }
             await _unitOfWork.SaveChangesAsync();
             var viewModel = _mapper.Map<PersonQueryViewModel>(person);
-            return Response<PersonQueryViewModel>.SuccessResponse(viewModel, Messages.SavedSuccessfully);
+            return Response<PersonQueryViewModel>.SuccessResponse(viewModel, Messages.UpdatedSuccessfully);
         }
         catch (Exception ex)
         {

@@ -45,10 +45,14 @@ public class UpdatePersonAddressCommandHandler : IRequestHandler<UpdatePersonAdd
             }
             foreach (var address in request.Address)
             {
-                var country = countryRepo.GetById(address.CountryId);
+                var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode);
+                if(country == null)
+                {
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);
+                }
                 var province = provinceRepo.GetById(address.ProvinceId ?? 0);
                 var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
-                if (country == null || person == null)
+                if (person == null)
                 {
                     return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
                 }

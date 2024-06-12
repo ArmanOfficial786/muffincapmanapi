@@ -1,6 +1,4 @@
-﻿using AutoMapper;
-
-namespace Security.Application.Queries.UserQueries.GetUserById;
+﻿namespace Security.Application.Queries.UserQueries.GetUserById;
 public class GetUserByIdQueryHandler : IRequestHandler<GetUserByIdQuery, Response<UserViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;

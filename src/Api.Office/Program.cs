@@ -11,6 +11,9 @@ using Shared.Application;
 using Shared.Application.Configuration;
 using Shared.Infrastructure;
 using Workflow.Application;
+using Shared.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 namespace Api.Office;
 
 public static class Program
@@ -38,7 +41,12 @@ public static class Program
                   });
         });
 
-        builder.Services.AddControllers();
+        builder.Services.AddControllers()
+            .AddJsonOptions(options =>
+            {
+                options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+            });
+
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
 
@@ -64,10 +72,16 @@ public static class Program
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
-        if (app.Environment.IsDevelopment()|| app.Environment.IsStaging())
+        if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
         {
             app.UseSwagger();
             app.UseSwaggerUI();
+        }
+
+        using (var scope = app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<MuffinsCapmanDbContext>();
+            db.Database.Migrate();
         }
 
         app.UseHttpsRedirection();

@@ -107,7 +107,6 @@ public class ModulePermissionForUserRoleViewModel
 
 public class ModuleForUserRoleViewModel
 {
-    public string? ApplicationName { get; private set; }
     public string? Name { get; private set; }
     public MenuViewModel MenuDetail { get; private set; } = new();
 
@@ -118,7 +117,6 @@ public class ModuleForUserRoleViewModel
         public Mapping()
         {
             CreateMap<Module, ModuleForUserRoleViewModel>()
-                .ForMember(x => x.ApplicationName, options => options.MapFrom(prop => prop.Application.Name))
                 .ForMember(x => x.MenuDetail, options => options.MapFrom(prop => prop.Menu));
         }
     }

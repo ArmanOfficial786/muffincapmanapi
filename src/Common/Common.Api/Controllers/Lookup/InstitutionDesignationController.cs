@@ -1,20 +1,10 @@
-﻿using Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.CreateInstitutionDesignation;
-using Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.DelelteInstitutionDesignation;
-using Common.Application.Commands.LookupCommands.InstitutionDesignationCommand.UpdateInstitutionDesignation;
-using Shared.Application.ViewModel.CommonViewModels;
-
-namespace Common.Api.Controllers.Lookup;
+﻿namespace Common.Api.Controllers.Lookup;
 [ApiController]
 [Route("lookup/[controller]")]
 //[Authorize]
 public class InstitutionDesignationController : ControllerBase
 {
     private readonly ISender _sender;
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-    };
-
-
     public InstitutionDesignationController(ISender sender)
     {
         _sender = sender;

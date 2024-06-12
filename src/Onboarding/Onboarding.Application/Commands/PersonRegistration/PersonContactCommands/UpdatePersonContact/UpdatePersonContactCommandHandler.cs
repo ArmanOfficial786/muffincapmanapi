@@ -42,10 +42,10 @@ public class UpdatePersonContactCommandHandler : IRequestHandler<UpdatePersonCon
 
             foreach (var contact in request.Contacts)
             {
-                var country = countryRepo.GetById(contact.CountryId);
-                if (country == null)
+                var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
+                if (contact.CountryCode != null && country == null)
                 {
-                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                 }
                 if (contact.Id == null)
                 {

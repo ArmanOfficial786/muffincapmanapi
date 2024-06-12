@@ -3,11 +3,13 @@ using System.Text;
 using AutoMapper;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Shared.Application.Interfaces;
 using Shared.Infrastructure.Data;
+using Shared.Infrastructure.Data.Interceptors;
 using Shared.Infrastructure.Repositories;
 using Shared.Infrastructure.Services;
 
@@ -17,8 +19,13 @@ public static class DependencyInjection
 {
     public static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDbContext<MuffinsCapmanDbContext>(c =>
-            c.UseSqlServer(configuration.GetConnectionString("DBConnection")));
+
+        services.AddScoped<ISaveChangesInterceptor, DispatchDomainEventsInterceptor>();
+
+        services.AddDbContext<MuffinsCapmanDbContext>((sp, options) => {
+            options.AddInterceptors(sp.GetServices<ISaveChangesInterceptor>());
+            options.UseSqlServer(configuration.GetConnectionString("DBConnection"));
+        });
 
         services.AddIdentity<User, Role>()
             .AddEntityFrameworkStores<MuffinsCapmanDbContext>()
@@ -45,7 +52,6 @@ public static class DependencyInjection
         {
             options.TokenValidationParameters = tokenValidationParameters;
         });
-
 
         services.AddScoped<ITokenClaimsService, IdentityTokenClaimService>();
         services.AddAutoMapper(Assembly.GetExecutingAssembly());

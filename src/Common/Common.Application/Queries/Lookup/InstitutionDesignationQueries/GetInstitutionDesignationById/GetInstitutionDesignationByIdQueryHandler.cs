@@ -1,6 +1,4 @@
-﻿using Shared.Application.ViewModel.CommonViewModels;
-
-namespace Common.Application.Queries.Lookup.InstitutionDesignationQueries.GetInstitutionDesignationById;
+﻿namespace Common.Application.Queries.Lookup.InstitutionDesignationQueries.GetInstitutionDesignationById;
 public class GetInstitutionDesignationByIdQueryHandler : IRequestHandler<GetInstitutionDesignationByIdQuery, Response<List<InstitutionDesignationViewModel>>>
 {
     private IUnitOfWork _unitOfWork;

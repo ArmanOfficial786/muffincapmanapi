@@ -46,7 +46,7 @@ public class DirtyInstitution : BaseInstitution
     public void AddContact(DirtyInstitutionContact contact)
     {
         _institutionContacts.Add(contact);
-    } 
+    }
     public void AddDocument(DirtyInstitutionDocument document)
     {
         _institutionDocuments.Add(document);
@@ -56,6 +56,10 @@ public class DirtyInstitution : BaseInstitution
     {
         var contactPersonInfo = new DirtyInstitutionContactPerson(seqNo, person, designation);
         _institutionContactPersons.Add(contactPersonInfo);
+    }
+    public void RemoveInstitutionContactPerson(DirtyInstitutionContactPerson person)
+    {
+        _institutionContactPersons.Remove(person);
     }
 
 }

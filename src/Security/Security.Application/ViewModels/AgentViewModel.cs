@@ -13,6 +13,7 @@ public class AgentViewModel
     public bool IsParent { get; private set; }
     public Guid? RoleId { get; private set; }
     public string? RoleName { get; private set; }
+    public string? ReferralCode { get; private set; }
 
     public AgentViewModel() { }
 

@@ -10,17 +10,21 @@ public class Agent : AuditableEntity
     public string EngAddress { get; private set; }
     [MaxLength(500)]
     public string NepAddress { get; private set; }
-    [Length(9, 9)]
+    [MinLength(9)]
+    [MaxLength(9)]
     public string Pan { get; private set; }
     [MaxLength(20)]
     public string RegNo { get; private set; }
     public bool IsParent { get; private set; }
+    [MaxLength(50)]
+    public string? ReferralCode { get; private set; }
     private readonly List<Branch> _branches = new();
     public IReadOnlyCollection<Branch> Branches => _branches.AsReadOnly();
     private readonly List<AgentRole> _rolesForBranch = new();
     public IReadOnlyCollection<AgentRole> RolesForBranch => _rolesForBranch.AsReadOnly();
 
     public CompanyRole? Role { get; private set; }
+    public Company Company { get; private set; }
 
 #pragma warning disable CS8618
     public Agent() { }
@@ -34,7 +38,10 @@ public class Agent : AuditableEntity
         string pan,
         string regNo,
         bool isParent,
-        CompanyRole? role
+        string referralCode,
+        CompanyRole? role,
+        Company company
+
     )
     {
         EngName = engName;
@@ -44,6 +51,8 @@ public class Agent : AuditableEntity
         Pan = pan;
         RegNo = regNo;
         IsParent = isParent;
+        Company = company;
+        ReferralCode = referralCode ?? CreateReferralCode(engName);
         Role = role;
     }
 
@@ -58,6 +67,7 @@ public class Agent : AuditableEntity
         string engAddress,
         string nepAddress,
         string pan,
+        string referralCode,
         string regNo,
         CompanyRole? role
     )
@@ -67,6 +77,7 @@ public class Agent : AuditableEntity
         EngAddress = engAddress;
         NepAddress = nepAddress;
         Pan = pan;
+        ReferralCode = referralCode ?? CreateReferralCode(engName);
         RegNo = regNo;
         Role = role;
     }
@@ -75,4 +86,13 @@ public class Agent : AuditableEntity
     {
         _branches.Add(branch);
     }
+    public string CreateReferralCode(string agentName)
+    {
+        var companyId = Company.Id.ToString();
+        var regNo = RegNo.ToString().Substring(0, 4);
+        var name = agentName.Replace(" ", "-").ToLower();
+        var refName = name + companyId + regNo;
+        return refName;
+    }
+
 }

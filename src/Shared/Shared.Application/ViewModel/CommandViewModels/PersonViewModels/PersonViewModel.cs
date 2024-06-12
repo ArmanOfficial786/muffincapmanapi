@@ -2,13 +2,13 @@
 public record PersonViewModel
 {
     public string FirstName { get; set; }
-    public string MiddleName { get; set; }
+    public string? MiddleName { get; set; }
     public string LastName { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public Gender Gender { get; set; }
-    public DateOnly Dob { get; set; }
-    public string Photo { get; set; }
-    public string Boid { get; set; }
+    public DateOnly? Dob { get; set; }
+    public string? Photo { get; set; }
+    public string? Boid { get; set; }
 
     public List<AddressViewModel> Addresses { get; set; } = new List<AddressViewModel>();
     public List<ContactViewModel> ContactInfos { get; set; } = new List<ContactViewModel>();
@@ -16,19 +16,19 @@ public record PersonViewModel
     public List<PersonOccupationViewModel> Occupations { get; set; } = new List<PersonOccupationViewModel>();
 
     public PersonViewModel(string firstName,
-        string middleName,
+        string? middleName,
         string lastName,
         Gender gender,
-        DateOnly dob,
-        string photo,
-        string boid)
+        DateOnly? dob,
+        string? photo,
+        string? boid)
     {
 
         FirstName = firstName;
         MiddleName = middleName;
         LastName = lastName;
-         Gender = gender;
-         Dob = dob;
+        Gender = gender;
+        Dob = dob;
         Photo = photo;
         Boid = boid;
     }

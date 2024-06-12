@@ -15,12 +15,13 @@ public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, R
         try
         {
             var userRepo = _unitOfWork.Repository<UserRegistration>();
-
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person)
+                .GetAll(x => x.SubmissionNo == request.SubmissionNo && x.ToDate == null, null, x => x.Person)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+            if (userReg.Person != null)
+                return Response<PersonQueryViewModel>.FailureResponse(Errors.Custom("Person already exist with given submission no!"));
             DirtyPerson? person = new(request.FirstName, request.MiddleName, request.LastName, request.Gender, request.Dob, request.Photo,
                 request.Boid);
             userReg.SetPerson(person);

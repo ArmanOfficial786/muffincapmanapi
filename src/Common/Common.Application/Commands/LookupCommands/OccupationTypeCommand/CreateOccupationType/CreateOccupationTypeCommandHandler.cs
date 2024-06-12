@@ -1,21 +1,24 @@
-﻿using Shared.Application.ViewModel.CommonViewModels;
-
-namespace Common.Application.Commands.LookupCommands.OccupationTypeCommand.CreateOccupationType;
+﻿namespace Common.Application.Commands.LookupCommands.OccupationTypeCommand.CreateOccupationType;
 public class CreateOccupationTypeCommandHandler : IRequestHandler<CreateOccupationTypeCommand, Response<LookupViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    public CreateOccupationTypeCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    private readonly ICurrentUserService _currentUserService;
+    public CreateOccupationTypeCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _currentUserService = currentUserService;
     }
     public async Task<Response<LookupViewModel>> Handle(CreateOccupationTypeCommand request, CancellationToken cancellationToken)
     {
         try
         {
             var repo = _unitOfWork.Repository<OccupationType>();
-            OccupationType entity = new(request.NameEng, request.NameAlt);
+            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
+            var companyRepo = _unitOfWork.Repository<Company>();
+            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
+            OccupationType entity = new(company, request.NameEng, request.NameAlt);
             await repo.InsertAsync(entity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<LookupViewModel>(entity);

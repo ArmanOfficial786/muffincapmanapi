@@ -17,6 +17,10 @@ public class GetMenuForUserQueryHandler : IRequestHandler<GetMenuForUserQuery, R
 
     public async Task<Response<List<MenuViewModel>>> Handle(GetMenuForUserQuery request, CancellationToken cancellationToken)
     {
+        await Task.CompletedTask;
+        return default!;
+
+        /*
         try
         {
             await Task.Delay(0, cancellationToken);
@@ -63,9 +67,11 @@ public class GetMenuForUserQueryHandler : IRequestHandler<GetMenuForUserQuery, R
             return Response<List<MenuViewModel>>.FailureResponse(Errors.Exception(ex));
         }
         throw new NotImplementedException();
+        */
     }
 }
 
+/*
 public class ModuleForUserRoleComparator : IEqualityComparer<ModuleForUserRoleViewModel>
 {
     public bool Equals(ModuleForUserRoleViewModel? x, ModuleForUserRoleViewModel? y)
@@ -82,3 +88,4 @@ public class ModuleForUserRoleComparator : IEqualityComparer<ModuleForUserRoleVi
         return 1;
     }
 }
+*/

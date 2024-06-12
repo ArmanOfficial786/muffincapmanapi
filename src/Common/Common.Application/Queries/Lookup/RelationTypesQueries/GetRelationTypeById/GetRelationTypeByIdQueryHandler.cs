@@ -1,6 +1,4 @@
-﻿using Shared.Application.ViewModel.CommonViewModels;
-
-namespace Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationTypeById;
+﻿namespace Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationTypeById;
 public class GetRelationTypeByIdQueryHandler : IRequestHandler<GetRelationTypeByIdQuery, Response<List<LookupViewModel>>>
 {
     private IUnitOfWork _unitOfWork;

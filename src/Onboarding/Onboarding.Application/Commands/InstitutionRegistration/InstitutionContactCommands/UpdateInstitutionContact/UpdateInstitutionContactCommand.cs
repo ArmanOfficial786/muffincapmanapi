@@ -15,14 +15,14 @@ public class UpdateInstitutionContactModel
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public ContactType ContactType { get; set; }
     public string? ContactValue { get; set; }
-    public int CountryId { get; set; }
+    public string CountryCode { get; set; }
 
-    public UpdateInstitutionContactModel(Guid? id, int seqNo, ContactType contactType, string? contactValue, int countryId)
+    public UpdateInstitutionContactModel(Guid? id, int seqNo, ContactType contactType, string? contactValue, string countryCode)
     {
         Id = id;
         SeqNo = seqNo;
         ContactType = contactType;
         ContactValue = contactValue;
-        CountryId = countryId;
+        CountryCode = countryCode;
     }
 }
