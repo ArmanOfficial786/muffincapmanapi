@@ -12,6 +12,8 @@ public record UserRegistrationQueryViewModel
     public Status Status { get; set; }
     public string SchemeSchemeNameEng { get; set; }
     public string AgentEngName { get; set; }
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public VerificationStatus VerificationStatus { get; set; }
     public InstitutionQueryViewModel? Institution { get; set; }
 
     public PersonQueryViewModel? Person { get; set; }
@@ -30,7 +32,8 @@ public record UserRegistrationQueryViewModel
         InstitutionQueryViewModel? institution,
         PersonQueryViewModel? person,
         string schemeSchemeNameEng,
-        string agentEngName
+        string agentEngName,
+        VerificationStatus verificationStatus
         )
     {
         Id = id;
@@ -44,6 +47,7 @@ public record UserRegistrationQueryViewModel
         Person = person;
         SchemeSchemeNameEng = schemeSchemeNameEng;
         AgentEngName = agentEngName;
+        VerificationStatus = verificationStatus;
     }
 
     public class Mapping : Profile

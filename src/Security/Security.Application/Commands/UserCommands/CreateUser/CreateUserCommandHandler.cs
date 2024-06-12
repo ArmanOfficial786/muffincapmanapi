@@ -2,13 +2,13 @@
 using Microsoft.AspNetCore.Identity;
 
 namespace Security.Application.Commands.UserCommands.CreateUser;
-public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateUserCommand, Response<UserViewModel>>
+public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Response<UserViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
     private readonly UserManager<User> _userManager;
-    public CreateDocumentTypeCommandHandler(
+    public CreateUserCommandHandler(
         IUnitOfWork unitOfWork,
         IMapper mapper,
         ICurrentUserService currentUserService,

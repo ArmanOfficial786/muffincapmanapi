@@ -1,7 +1,7 @@
 ﻿using Shared.Domain.Events;
 
 namespace Onboarding.Application.Commands.UserRegistrationCommands.SubmitUserRegistration;
-public class SubmitUserRegistrationCommandHandler: IRequestHandler<SubmitUserRegistrationCommand, Response<UserRegistrationQueryViewModel>>
+public class SubmitUserRegistrationCommandHandler : IRequestHandler<SubmitUserRegistrationCommand, Response<UserRegistrationQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -14,7 +14,7 @@ public class SubmitUserRegistrationCommandHandler: IRequestHandler<SubmitUserReg
     {
         var userRegRepo = _unitOfWork.Repository<UserRegistration>();
         var userReg = await userRegRepo.GetSingleOrDefaultAsync(x => x.SubmissionNo == request.SubmissionNo, false, cancellationToken: cancellationToken);
-        if(userReg == null)
+        if (userReg == null)
         {
             return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
         }

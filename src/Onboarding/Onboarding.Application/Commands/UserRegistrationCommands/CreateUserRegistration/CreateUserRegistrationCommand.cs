@@ -4,7 +4,7 @@ public record CreateUserRegistrationCommand : IRequest<Response<UserRegistration
     public string Boid { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public OtpType? OtpType { get; set; }
-    public string? OtpContact { get; set; }
+    public string OtpContact { get; set; }
     public Guid SchemeId { get; set; }
     public string? ReferralCode { get; set; }
 

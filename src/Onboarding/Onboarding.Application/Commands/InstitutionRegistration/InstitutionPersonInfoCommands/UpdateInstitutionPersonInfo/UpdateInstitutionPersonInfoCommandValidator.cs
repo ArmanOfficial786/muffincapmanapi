@@ -1,0 +1,4 @@
+﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.UpdateInstitutionPersonInfo;
+internal class UpdateInstitutionPersonInfoCommandValidator
+{
+}

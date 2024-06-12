@@ -1,24 +1,26 @@
 ﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.VerifyOTP;
-public class VerifyOTPCommandHandler : IRequestHandler<VerifyOTPCommand, Response<string>>
+public class VerifyOTPCommandHandler : IRequestHandler<VerifyOTPCommand, Response<UserRegistrationQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
 
-    public VerifyOTPCommandHandler(IUnitOfWork unitOfWork)
+    public VerifyOTPCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
+        _mapper = mapper;
     }
-    public async Task<Response<string>> Handle(VerifyOTPCommand request, CancellationToken cancellationToken)
+    public async Task<Response<UserRegistrationQueryViewModel>> Handle(VerifyOTPCommand request, CancellationToken cancellationToken)
     {
         try
         {
             bool isOtpValid = true;
             bool forceResend = false;
             var otpRepo = _unitOfWork.Repository<OTP>();
-            OTP? CheckOtp = await otpRepo
-                .GetSingleOrDefaultAsync(x => x.UserRegistration.Id == request.regId, false, cancellationToken);
+            OTP? CheckOtp = otpRepo
+                .GetAll(x => x.UserRegistration.Id == request.regId, null, x => x.UserRegistration).FirstOrDefault();
             if (CheckOtp == null)
             {
-                return Response<string>.FailureResponse(Errors.OTPNotAvailable);
+                return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.OTPNotAvailable);
             }
             if (CheckOtp.Status != OTPStatus.Issued || CheckOtp.AttemptCount >= 5 || CheckOtp.ExpiresOn < DateTime.UtcNow)
             {
@@ -37,13 +39,14 @@ public class VerifyOTPCommandHandler : IRequestHandler<VerifyOTPCommand, Respons
             await _unitOfWork.SaveChangesAsync();
             if (isOtpValid)
             {
-                return Response<string>.SuccessResponse("Verified");
+                var userVM = _mapper.Map<UserRegistrationQueryViewModel>(CheckOtp.UserRegistration);
+                return Response<UserRegistrationQueryViewModel>.SuccessResponse(userVM, "Verified");
             }
-            return Response<string>.FailureResponse(Errors.Custom(forceResend ? "Invalid OTP. Please Resend" : "Invalid OTP"));
+            return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.Custom(forceResend ? "Invalid OTP. Please Resend" : "Invalid OTP"));
         }
         catch (Exception ex)
         {
-            return Response<string>.FailureResponse(Errors.Exception(ex));
+            return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.Exception(ex));
         }
     }
 }

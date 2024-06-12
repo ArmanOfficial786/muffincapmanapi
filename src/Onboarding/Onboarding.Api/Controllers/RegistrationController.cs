@@ -29,15 +29,15 @@ public class RegistrationController : ControllerBase
     {
         return await _sender.Send(request);
     }
-    [HttpPost("Submit/{submissionNo}")]
-    public async Task<Response<UserRegistrationQueryViewModel>> Submit(long submissionNo)
-    {
-        return await _sender.Send(new SubmitUserRegistrationCommand(submissionNo));
-    }
-    [HttpGet("verifyOTP")]
-    public async Task<ActionResult<Response<string>>> VerifyOTP([FromQuery] VerifyOTPCommand request)
+    [HttpPost("Submit")]
+    public async Task<Response<UserRegistrationQueryViewModel>> Submit([FromBody] SubmitUserRegistrationCommand request)
     {
         return await _sender.Send(request);
+    }
+    [HttpPost("verifyOTP")]
+    public async Task<ActionResult<Response<UserRegistrationQueryViewModel>>> VerifyOTP([FromBody] VerifyOTPCommand otp)
+    {
+        return await _sender.Send(otp);
     }
 
 }
