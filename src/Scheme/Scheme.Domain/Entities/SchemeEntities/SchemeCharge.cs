@@ -9,8 +9,6 @@ public class SchemeCharge : AuditableEntity
     public decimal Rate { get; private set; }
     public decimal RangeFrom { get; private set; }
     public decimal RangeTo { get; private set; }
-
-
     public SchemeCharge(SchemeChargeType ChargeType, CalculationMode calculationMode, decimal rate, decimal rangeFrom, decimal rangeTo)
     {
         this.ChargeType = ChargeType;
@@ -18,31 +16,22 @@ public class SchemeCharge : AuditableEntity
         Rate = rate;
         RangeFrom = rangeFrom;
         RangeTo = rangeTo;
-
     }
 #pragma warning disable CS8618
 
-    //public void SchemeCharge();
-
-
-    public void UpdateSchemeCharge
-        (
+   public void UpdateSchemeCharge(
     SchemeChargeType chargeType,
     CalculationMode calculationMode,
     decimal rate,
     decimal rangeFrom,
-    decimal rangeTo
-   )
-    {
-        ChargeType= chargeType;
-        CalculationMode=calculationMode;
+    decimal rangeTo)
+   {
+        ChargeType = chargeType;
+        CalculationMode = calculationMode;
         Rate = rate;
-        RangeFrom= rangeFrom;
-        RangeTo = rangeTo; 
-    }
-
-    
-
+        RangeFrom = rangeFrom;
+        RangeTo = rangeTo;
+   }   
     private SchemeCharge() { }
 
 }

@@ -25,9 +25,9 @@ public class Scheme : AuditableEntity
     public string AddressNp2 { get; private set; }
     [MaxLength(20)]
     public string PhoneNumberNp { get; private set; }
-    [Length(9, 9)]
-    public string Pan { get; private set; }   
-
+    [MaxLength(9)]
+    [MinLength(9)]
+    public string Pan { get; private set; } 
     [MaxLength(20)]  
     public string Email { get; private set; }
     [MaxLength(500)]
