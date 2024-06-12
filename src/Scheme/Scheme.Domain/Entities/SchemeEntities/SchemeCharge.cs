@@ -1,4 +1,5 @@
-﻿using Security.Domain.Entities.BaseEntities;
+﻿using System;
+using Security.Domain.Entities.BaseEntities;
 
 namespace MutualFund.Domain.Entities.SchemeEntities;
 public class SchemeCharge : AuditableEntity
@@ -8,8 +9,6 @@ public class SchemeCharge : AuditableEntity
     public decimal Rate { get; private set; }
     public decimal RangeFrom { get; private set; }
     public decimal RangeTo { get; private set; }
-
-
     public SchemeCharge(SchemeChargeType ChargeType, CalculationMode calculationMode, decimal rate, decimal rangeFrom, decimal rangeTo)
     {
         this.ChargeType = ChargeType;
@@ -17,12 +16,7 @@ public class SchemeCharge : AuditableEntity
         Rate = rate;
         RangeFrom = rangeFrom;
         RangeTo = rangeTo;
-
     }
-#pragma warning disable CS8618
-
-    //public void SchemeCharge();
-
 
     public void UpdateSchemeCharge
     (
@@ -39,9 +33,8 @@ public class SchemeCharge : AuditableEntity
         rangeFrom = RangeFrom;
         rangeTo = RangeTo;
     }
-
-
-
+    
+#pragma warning disable CS8618
     private SchemeCharge() { }
 
 }
