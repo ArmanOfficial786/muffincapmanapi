@@ -42,7 +42,7 @@ public class UpdateInstitutionContactCommandHandler : IRequestHandler<UpdateInst
 
             foreach (var contact in request.Contacts)
             {
-                var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
+                var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode, false, cancellationToken);
                 if (contact.Id == null)
                 {
                     DirtyInstitutionContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue,

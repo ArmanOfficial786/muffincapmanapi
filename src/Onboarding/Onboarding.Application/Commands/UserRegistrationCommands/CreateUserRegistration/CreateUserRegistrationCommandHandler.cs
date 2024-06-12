@@ -46,7 +46,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 //return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
             }
             var agentByCurrentService = (await agentRepo.GetSingleOrDefaultAsync(x => x.Id == id, false, cancellationToken))!;
-            var existingUser = userRepo.GetAll(x => x.Boid == request.Boid, null, x => x.Otps).SingleOrDefault();
+            var existingUser = userRepo.GetAll(x => x.Boid == request.Boid, null, x => x.Otps, x => x.Person, x => x.Institution).SingleOrDefault();
             if (existingUser != null)
             {
                 var existingUserOTP = await otpRepo

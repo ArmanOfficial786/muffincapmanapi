@@ -24,6 +24,7 @@ public class SchemeController : ControllerBase
         return await _sender.Send(new GetAllSchemeQuery());
     }
     [HttpGet("{Id}")]
+    [AllowAnonymous]
     public async Task<ActionResult<Response<SchemeViewModel>>> GetScheme(Guid Id)
     {
         GetSchemeByIdQuery query = new(Id);

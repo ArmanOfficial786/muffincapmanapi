@@ -17,7 +17,7 @@ public class VerifyOTPCommandHandler : IRequestHandler<VerifyOTPCommand, Respons
             bool forceResend = false;
             var otpRepo = _unitOfWork.Repository<OTP>();
             OTP? CheckOtp = otpRepo
-                .GetAll(x => x.UserRegistration.Id == request.regId, null, x => x.UserRegistration).FirstOrDefault();
+                .GetAll(x => x.UserRegistration.Id == request.regId && x.Status == OTPStatus.Issued, null, x => x.UserRegistration, x => x.UserRegistration.Person, x => x.UserRegistration.Institution).FirstOrDefault();
             if (CheckOtp == null)
             {
                 return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.OTPNotAvailable);
