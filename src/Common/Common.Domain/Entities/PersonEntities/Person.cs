@@ -44,6 +44,4 @@ public class Person : BasePerson
         _occupation.Remove(Occupations);
     }
 
-
-
 }
