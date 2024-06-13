@@ -18,8 +18,9 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder
             .HasMany(u => u.UserStatuses)
-            .WithOne(us => us.User)
+            .WithOne()
             .HasForeignKey("UserId")
+            .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
     }
 }

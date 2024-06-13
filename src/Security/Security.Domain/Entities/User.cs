@@ -37,7 +37,6 @@ public class User : IdentityUser<Guid>
     public IReadOnlyCollection<UserRole> UserRoles => _userRoles.AsReadOnly();
 
     private List<UserStatus> _userStatuses = [];
-    [NotMapped]
     public IReadOnlyCollection<UserStatus> UserStatuses => _userStatuses.AsReadOnly();
 
     public User(
@@ -61,10 +60,15 @@ public class User : IdentityUser<Guid>
         Company = company;
         EntryBy = entryBy;
         EntryDate = DateTime.UtcNow;
+        AddStatus(new(null));
     }
 
 #pragma warning disable CS8618
     private User() { }
+
+    private void AddStatus( UserStatus status ) {
+        _userStatuses.Add( status );
+    }
 
     public void AddToBranch(Branch branch)
     {
@@ -93,6 +97,15 @@ public class User : IdentityUser<Guid>
     public void RemoveModulePermission(Guid modulePermissionId)
     {
         _userModulePermissions.Remove(_userModulePermissions.Single(x => x.ModulePermissionId == modulePermissionId));
+    }
+
+    public void Terminate(string? remarks)
+    {
+        var currStatus = _userStatuses.SingleOrDefault(x => x.ToDate == null);
+        if (currStatus != null)
+        {
+            currStatus.Terminate(remarks);
+        }
     }
 
     public void Update(
