@@ -1,8 +1,4 @@
-﻿using Shared.Application.Common.Exceptions;
-using Shared.Domain.Events;
-using Workflow.Domain.Entities.Request;
-
-namespace Workflow.Application.EventHandlers;
+﻿namespace Workflow.Application.EventHandlers;
 public class RequestCreateEventHandler : INotificationHandler<RequestCreateEvent>
 {
     private readonly IUnitOfWork _unitOfWork;

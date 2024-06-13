@@ -1,6 +1,4 @@
-﻿using MediatR;
-
-namespace Workflow.Application.Commands.RequestProcessingCommands;
+﻿namespace Workflow.Application.Commands.RequestProcessingCommands;
 public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProcessingCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -26,28 +24,44 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
             var userId = _currentUserService.UserId!;
             var currentUser = userRepo.GetById(userId)!;
             var forwardUser = await userRepo.GetSingleOrDefaultAsync(x => x.Id == request.ForwardUserId, false, cancellationToken);
+            if (currentUser == forwardUser)
+            {
+                return Response<string>.FailureResponse(Errors.Custom("Cannot Forward Current User"));
+            }
             var action = actionRepo.GetAll(x => x.Id == request.ActionId).SingleOrDefault();
 
             if (action == null)
             {
                 throw new RequestProcessingException();
             }
-            var moduleReq = modulereqRepo.GetAll(x => x.Id == request.RequestId, null, x => x.Verifications ).SingleOrDefault();
+            var moduleReq = modulereqRepo.GetAll(x => x.Id == request.RequestId, null, x => x.Verifications, x => x.Module).SingleOrDefault();
             if (moduleReq == null)
             {
                 return Response<string>.FailureResponse(Errors.InvalidLogin);
             }
-            var step = stepRepo.GetAll(x => x.Actions.Any(a => a == action), null, x => x.Actions ).SingleOrDefault()!;
-            var module = await moduleRepo.GetSingleOrDefaultAsync(x => x.Code == request.ModuleCode, false, cancellationToken);
-            var latest = moduleReq.Verifications.OrderByDescending(x => x.ActionDate).FirstOrDefault();
-            if (latest == null)
+            var step = stepRepo.GetAll(x => x.Actions.Any(a => a == action), null, x => x.Actions).SingleOrDefault();
+            if (step == null)
             {
-                return Response<string>.FailureResponse(Errors.InvalidLogin);
+                return Response<string>.FailureResponse(Errors.NotFound);
             }
-            var latestStep = stepRepo.GetAll(x => x.Actions.Any(a => a == latest.Action), null, x => x.Actions).SingleOrDefault()!;
-            var currentStep = (moduleReq.Module == module && latest!=null) ? latestStep : step;
+            var latest = moduleReq.Verifications.MaxBy(x => x.ActionDate);
+            if (latest == null && !step.Initial)
+            {
+                return Response<string>.FailureResponse(Errors.InvalidAction);
+            }
+            if (latest != null)
+            {
+                var nextstep = reqProcessingRepo
+                    .GetAll(x => x.Id == latest.Id, null, x => x.Action, x => x.Action.NextStep)
+                    .Single()
+                    .Action.NextStep;
+            }
+            if (latest != null && latest.Action.NextStep != step)
+            {
+                return Response<string>.FailureResponse(Errors.InvalidAction);
+            }
             int moduleCode = (int)request.ModuleCode;
-            if (currentStep.Terminal && action.ActionType == ActionType.Approve)
+            if (step.Terminal && action.ActionType == ActionType.Approve)
             {
                 switch (moduleCode)
                 {
