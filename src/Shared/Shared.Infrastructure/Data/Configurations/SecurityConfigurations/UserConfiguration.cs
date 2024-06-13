@@ -13,7 +13,13 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder
             .HasMany(u => u.UserRoles)
             .WithOne()
-            .HasForeignKey("user_id")
+            .HasForeignKey("UserId")
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder
+            .HasMany(u => u.UserStatuses)
+            .WithOne(us => us.User)
+            .HasForeignKey("UserId")
             .OnDelete(DeleteBehavior.Cascade);
     }
 }

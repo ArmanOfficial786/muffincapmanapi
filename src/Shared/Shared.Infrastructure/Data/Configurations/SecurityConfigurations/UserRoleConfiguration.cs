@@ -8,7 +8,13 @@ public class UserRoleConfiguration : IEntityTypeConfiguration<UserRole>
         builder
             .HasOne(ur => ur.EntryBy)
             .WithMany()
-            .HasForeignKey("entry_by_id")
+            .HasForeignKey("EntryById")
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .HasOne(ur => ur.UpdatedBy)
+            .WithMany()
+            .HasForeignKey("UpdatedById")
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

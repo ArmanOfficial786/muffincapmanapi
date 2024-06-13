@@ -36,6 +36,10 @@ public class User : IdentityUser<Guid>
     private List<UserRole> _userRoles = [];
     public IReadOnlyCollection<UserRole> UserRoles => _userRoles.AsReadOnly();
 
+    private List<UserStatus> _userStatuses = [];
+    [NotMapped]
+    public IReadOnlyCollection<UserStatus> UserStatuses => _userStatuses.AsReadOnly();
+
     public User(
         Company company,
         string userName,
