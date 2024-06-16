@@ -19,7 +19,7 @@ public class DirtyPersonAddressController : ControllerBase
     }
 
     [HttpPut]
-    public async Task<ActionResult<Response<PersonQueryViewModel>>> UpdatePersonAddress(long submissionNo, [FromBody] UpdatePersonAddressCommand request)
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> UpdatePersonAddress([FromBody] UpdatePersonAddressCommand request)
     {
         return await _sender.Send(request);
     }
