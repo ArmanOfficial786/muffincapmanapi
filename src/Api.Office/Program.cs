@@ -14,6 +14,7 @@ using Workflow.Application;
 using Shared.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
+using Onboarding.Infrastructure;
 namespace Api.Office;
 
 public static class Program
@@ -63,6 +64,7 @@ public static class Program
         builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddInfrastructure(builder.Configuration);
         builder.Services.AddOnboarding();
+        builder.Services.AddOnboardingInfrastructure();
         builder.Services.AddSharedApplicationService();
         builder.Services.AddMutualFund();
         builder.Services.AddCommonApplicationService();

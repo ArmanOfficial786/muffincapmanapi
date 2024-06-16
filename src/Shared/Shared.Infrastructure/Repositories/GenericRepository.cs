@@ -7,14 +7,13 @@ using Shared.Domain.DTOs;
 namespace Shared.Infrastructure.Repositories;
 public class GenericRepository<T> : IRepository<T> where T : class
 {
-    private DbContext context;
-    internal DbSet<T> dbSet;
-    private bool _disposed;
-    private readonly IConfigurationProvider _mapperConfig;
+    protected DbContext context;
+    protected DbSet<T> dbSet;
+    protected bool _disposed;
+    protected readonly IConfigurationProvider _mapperConfig;
 
     public GenericRepository(DbContext context, IConfigurationProvider mapperConfig)
     {
-
         this.context = context;
         dbSet = context.Set<T>();
         _mapperConfig = mapperConfig;
@@ -332,7 +331,7 @@ public class GenericRepository<T> : IRepository<T> where T : class
 
     public T? GetById(object id) => dbSet.Find(id);
 
-    public async Task<T?> GetByIdAsync(object id, CancellationToken cancellationToken = default)
+    public virtual async Task<T?> GetByIdAsync(object id, CancellationToken cancellationToken = default)
         => await dbSet.FindAsync(id, cancellationToken);
 
     public void Insert(T entity) => dbSet.Add(entity);
