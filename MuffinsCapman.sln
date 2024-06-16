@@ -121,7 +121,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OpenEnd.Domain", "src\OpenE
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OpenEnd.Application", "src\OpenEnd\OpenEnd.Application\OpenEnd.Application.csproj", "{37D24047-4E39-4430-8345-BDB88C7E66A0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenEnd.Api", "src\OpenEnd\OpenEnd.Api\OpenEnd.Api.csproj", "{315DB7C6-2A15-4223-B04F-F42B08303655}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OpenEnd.Api", "src\OpenEnd\OpenEnd.Api\OpenEnd.Api.csproj", "{315DB7C6-2A15-4223-B04F-F42B08303655}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
