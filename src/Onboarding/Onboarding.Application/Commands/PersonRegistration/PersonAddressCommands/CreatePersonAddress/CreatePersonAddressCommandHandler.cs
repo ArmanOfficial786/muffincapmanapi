@@ -39,7 +39,7 @@ public class CreatePersonAddressCommandHandler : IRequestHandler<CreatePersonAdd
                 var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode);
                 if (country == null)
                 {
-                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                 }
                 var province = provinceRepo.GetById(address.ProvinceId ?? 0);
                 var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);

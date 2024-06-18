@@ -1,8 +1,8 @@
 ﻿namespace MutualFund.Application.Commands.SchemeChargeCommand.CreateSchemeCharge;
 
-public class CreateSchemeParameterCommandValidator : AbstractValidator<CreateSchemeChargeCommand>
+public class CreateSchemeChargeCommandValidator : AbstractValidator<CreateSchemeChargeCommand>
 {
-    public CreateSchemeParameterCommandValidator()
+    public CreateSchemeChargeCommandValidator()
     {
 
         RuleFor(x => x.Rate).NotEmpty().GreaterThanOrEqualTo(0);
