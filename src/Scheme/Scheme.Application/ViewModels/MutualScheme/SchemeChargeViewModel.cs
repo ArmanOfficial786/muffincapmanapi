@@ -3,8 +3,7 @@ public class SchemeChargeViewModel
 {
     public Guid Id { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public SchemeChargeType ChargeType { get; private set; }
-    //public string ChargeTypeName => ChargeType.ToString();
+    public SchemeChargeType ChargeType { get; private set; }    
 
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public CalculationMode CalculationMode { get; private set; }
