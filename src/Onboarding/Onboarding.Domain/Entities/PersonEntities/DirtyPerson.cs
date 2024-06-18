@@ -1,4 +1,5 @@
 ﻿using System.Reflection.Metadata;
+using System.Security.Cryptography.X509Certificates;
 using AutoMapper;
 using Common.Domain.Entities.PersonEntities;
 using Shared.Domain.Entities.CommonEntities;
@@ -104,18 +105,22 @@ public static class PersonExtensions
             dirtyPerson.Photo,
             dirtyPerson.Boid
         );
+        return person;
+    }
+    public static Person ChildToClean(this DirtyPerson dirtyPerson, Person cleanPerson)
+    { 
         foreach (var address in dirtyPerson.Addresses)
         {
             var Addresses = new PersonAddress(address.AddressType,
-                address.CountryId,
-                address.ProvinceId,
+                address.Country,
+                address.Province,
                 address.StateName,
                 address.City,
-                address.MunicipalityId,
+                address.Municipality,
                 address.WardNo,
                 address.AddressLine1,
                 address.AddressLine2);
-            person.AddAddresses(Addresses);
+            cleanPerson.AddAddresses(Addresses);
         }
         foreach (var contact in dirtyPerson.Contacts)
         {
@@ -123,7 +128,7 @@ public static class PersonExtensions
                 contact.ContactType,
                 contact.ContactValue,
                 contact.Country);
-            person.AddContact(Contacts);
+            cleanPerson.AddContact(Contacts);
         }
         foreach (var document in dirtyPerson.Documents)
         {
@@ -132,23 +137,23 @@ public static class PersonExtensions
                 document.IssueDate,
                 document.File,
                 document.DocumentType);
-            person.AddDocument(Documents);
+            cleanPerson.AddDocument(Documents);
         }
         foreach (var occupation in dirtyPerson.Occupations)
         {
             var Occupations = new PersonOccupation(occupation.SeqNo,
                 occupation.AnnualIncome,
                 occupation.Occupation);
-            person.AddOccupation(Occupations);
+            cleanPerson.AddOccupation(Occupations);
         }
         foreach (var relative in dirtyPerson.Relatives)
         {
             var Relative = new PersonRelative(relative.Nominee,
                 ToCleanPerson(relative.Relative),
                 relative.RelationType);
-            person.AddRelative(Relative);
+            cleanPerson.AddRelative(Relative);
 
         }
-        return person;
+        return cleanPerson;
     }
 }

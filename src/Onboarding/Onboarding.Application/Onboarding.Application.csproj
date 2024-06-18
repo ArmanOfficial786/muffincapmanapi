@@ -16,6 +16,7 @@
     <ProjectReference Include="..\..\Common\Common.Application\Common.Application.csproj" />
     <ProjectReference Include="..\..\Shared\Shared.Application\Shared.Application.csproj" />
     <ProjectReference Include="..\Onboarding.Domain\Onboarding.Domain.csproj" />
+    <ProjectReference Include="..\Onboarding.Infrastructure\Onboarding.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

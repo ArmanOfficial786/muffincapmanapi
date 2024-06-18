@@ -13,7 +13,7 @@ public class UserRegistrationRepository : GenericRepository<UserRegistration>
     {
     }
 
-    public override async Task<UserRegistration?> GetByIdAsync(object id, CancellationToken cancellationToken = default)
+    public  override  async Task<UserRegistration?> GetByIdAsync(object id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -22,8 +22,10 @@ public class UserRegistrationRepository : GenericRepository<UserRegistration>
                 .Where(x => x.Id == Id)
                 .Include(x => x.Person)
                     .ThenInclude(x => x!.Contacts)
+                    .ThenInclude(x => x.Country)
                 .Include(x => x.Person)
                     .ThenInclude(x => x!.Addresses)
+                    .ThenInclude(x=>x.Country)
                 .Include(x => x.Person)
                     .ThenInclude(x => x!.Documents)
                 .Include(x => x.Person)

@@ -976,6 +976,12 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(500)")
                         .HasColumnName("image");
 
+                    b.Property<string>("Pan")
+                        .IsRequired()
+                        .HasMaxLength(9)
+                        .HasColumnType("nvarchar(9)")
+                        .HasColumnName("pan");
+
                     b.Property<string>("PhoneNumberEng")
                         .IsRequired()
                         .HasMaxLength(20)

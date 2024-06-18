@@ -64,7 +64,7 @@ public static class Program
         builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddInfrastructure(builder.Configuration);
         builder.Services.AddOnboardingApplication();
-       // builder.Services.AddOnboardingInfrastructure();
+        builder.Services.AddOnboardingInfrastructure();
         builder.Services.AddSharedApplicationService();
         builder.Services.AddMutualFund();
         builder.Services.AddCommonApplicationService();
