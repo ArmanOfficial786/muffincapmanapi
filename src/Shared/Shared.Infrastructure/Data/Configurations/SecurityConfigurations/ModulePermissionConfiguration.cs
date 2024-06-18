@@ -84,6 +84,8 @@ public class ModulePermissionConfiguration : IEntityTypeConfiguration<ModulePerm
             SeedModulePermission.SchemeParamSetupUpdate,
             SeedModulePermission.SchemeParamSetupDelete,
         };
+
+        builder.HasData(seedModulePermissions);
     }
 }
 
