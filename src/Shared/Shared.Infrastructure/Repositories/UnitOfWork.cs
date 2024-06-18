@@ -66,7 +66,16 @@ public class UnitOfWork : IUnitOfWork
         else
         {
             var repositoryType = typeof(GenericRepository<>);
-            var newRepo = _serviceProvider.GetRequiredService<IRepository<TEntity>>();
+            IRepository<TEntity>? newRepo = null;
+
+            try
+            {
+                newRepo = _serviceProvider.GetService<IRepository<TEntity>>();
+            } catch(InvalidOperationException)
+            {
+                newRepo = null;
+            }
+
             if (newRepo != null)
                 _repositories.Add(type, newRepo);
             else

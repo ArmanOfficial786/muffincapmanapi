@@ -2,13 +2,14 @@
 using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using Onboarding.Domain.Entities;
+using Shared.Infrastructure.Data;
 using Shared.Infrastructure.Repositories;
 
 namespace Onboarding.Infrastructure.Repositories;
 
 public class UserRegistrationRepository : GenericRepository<UserRegistration>
 {
-    public UserRegistrationRepository(DbContext context, IConfigurationProvider mapperConfig) : base(context, mapperConfig)
+    public UserRegistrationRepository(MuffinsCapmanDbContext context, IConfigurationProvider mapperConfig) : base(context, mapperConfig)
     {
     }
 
@@ -23,7 +24,14 @@ public class UserRegistrationRepository : GenericRepository<UserRegistration>
                     .ThenInclude(x => x!.Contacts)
                 .Include(x => x.Person)
                     .ThenInclude(x => x!.Addresses)
+                .Include(x => x.Person)
+                    .ThenInclude(x => x!.Documents)
+                .Include(x => x.Person)
+                    .ThenInclude(x => x!.Occupations)
+                .Include(x => x.Person)
+                    .ThenInclude(x => x!.Relatives)
                 .SingleOrDefaultAsync();
+
         }
         catch (Exception)
         {
