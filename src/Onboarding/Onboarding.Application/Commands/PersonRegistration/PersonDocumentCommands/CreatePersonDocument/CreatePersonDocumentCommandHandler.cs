@@ -48,7 +48,7 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
                 var documentType = documentRepo.GetById(document.DocumentTypeId);
                 if (documentType == null)
                 {
-                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidDocument);
                 }
 
                 DirtyPersonDocument? documentDetail = new(document.DocumentNo,

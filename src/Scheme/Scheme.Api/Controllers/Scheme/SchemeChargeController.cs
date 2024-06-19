@@ -10,7 +10,7 @@ namespace MutualFund.Api.Controllers.Scheme;
 
 [ApiController]
 [Route("MutualFund/[controller]")]
-//[Authorize]
+[Authorize]
 public class SchemeChargeController : ControllerBase
 {
     private readonly ISender _sender;
@@ -19,7 +19,6 @@ public class SchemeChargeController : ControllerBase
     {
         _sender = sender;
     }
-
 
     [HttpPost]
     public async Task<Response<SchemeChargeViewModel>> SaveSchemeCharge([FromBody] CreateSchemeChargeCommand request)

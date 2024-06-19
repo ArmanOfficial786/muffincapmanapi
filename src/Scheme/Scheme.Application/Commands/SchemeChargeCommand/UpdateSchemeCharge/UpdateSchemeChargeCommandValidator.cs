@@ -1,7 +1,7 @@
 ﻿namespace MutualFund.Application.Commands.SchemeChargeCommand.UpdateSchemeCharge;
-public class UpdateSchemeParameterCommandValidator : AbstractValidator<UpdateSchemeChargeCommand>
+public class UpdateSchemeChargeCommandValidator : AbstractValidator<UpdateSchemeChargeCommand>
 {
-    public UpdateSchemeParameterCommandValidator()
+    public UpdateSchemeChargeCommandValidator()
     {
         RuleFor(x => x.Id).NotEmpty();
         RuleFor(x => x.Rate).NotEmpty().GreaterThanOrEqualTo(0);

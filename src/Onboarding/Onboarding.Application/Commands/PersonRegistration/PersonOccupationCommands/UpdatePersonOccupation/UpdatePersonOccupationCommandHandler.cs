@@ -47,7 +47,7 @@ public class UpdatePersonOccupationCommandHandler : IRequestHandler<UpdatePerson
                 var occupationType = occupationRepo.GetById(occupation.OccupationTypeId);
                 if (occupationType == null)
                 {
-                    return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
+                    return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidOccupation);
                 }
                 if (occupation.Id == null)
                 {
