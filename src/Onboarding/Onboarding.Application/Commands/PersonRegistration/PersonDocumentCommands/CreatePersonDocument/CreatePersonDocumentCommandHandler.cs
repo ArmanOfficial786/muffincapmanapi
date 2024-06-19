@@ -36,7 +36,7 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
                 var hasParentCitizenship = request.Documents.Any(document =>
                 {
                     var documentType = documentRepo.GetById(document.DocumentTypeId);
-                    return documentType.TypeCode == DocumentTypeEnum.ParentCitizenship;
+                    return documentType != null && documentType.TypeCode == DocumentTypeEnum.ParentCitizenship;
                 });
                 if (!hasParentCitizenship)
                 {
