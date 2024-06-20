@@ -1982,6 +1982,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("updated_date");
 
+                    b.Property<Guid?>("UserRegistrationId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_registration_id");
+
                     b.Property<int>("VerificationStatus")
                         .HasColumnType("int")
                         .HasColumnName("verification_status");
@@ -2006,6 +2010,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("UpdatedById")
                         .HasDatabaseName("ix_scheme_customers_updated_by_id");
+
+                    b.HasIndex("UserRegistrationId")
+                        .HasDatabaseName("ix_scheme_customers_user_registration_id");
 
                     b.ToTable("scheme_customers", "open_end");
                 });
@@ -8161,6 +8168,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("from_date");
 
+                    b.Property<bool>("Initial")
+                        .HasColumnType("bit")
+                        .HasColumnName("initial");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -9017,6 +9028,11 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("UpdatedById")
                         .HasConstraintName("fk_scheme_customers_asp_net_users_updated_by_id");
 
+                    b.HasOne("Onboarding.Domain.Entities.UserRegistration", "UserRegistration")
+                        .WithMany()
+                        .HasForeignKey("UserRegistrationId")
+                        .HasConstraintName("fk_scheme_customers_user_registrations_user_registration_id");
+
                     b.Navigation("Branch");
 
                     b.Navigation("EntryBy");
@@ -9028,6 +9044,8 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Scheme");
 
                     b.Navigation("UpdatedBy");
+
+                    b.Navigation("UserRegistration");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomerUnits", b =>
