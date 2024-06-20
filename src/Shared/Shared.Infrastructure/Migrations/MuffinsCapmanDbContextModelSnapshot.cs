@@ -22,6 +22,9 @@ namespace Shared.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.HasSequence<int>("SubmissionNoSeq", "onboarding")
+                .StartsAt(10000000L);
+
             modelBuilder.Entity("Common.Domain.Entities.InstitutionEntities.Institution", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1804,7 +1807,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<Guid>("AgentId")
+                    b.Property<Guid?>("AgentId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("agent_id");
 
@@ -1856,8 +1859,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("status");
 
                     b.Property<long>("SubmissionNo")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
-                        .HasColumnName("submission_no");
+                        .HasColumnName("submission_no")
+                        .HasDefaultValueSql("NEXT VALUE FOR onboarding.SubmissionNoSeq");
 
                     b.Property<DateOnly?>("ToDate")
                         .HasColumnType("date")
@@ -8934,8 +8939,6 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Security.Domain.Entities.Agent", "Agent")
                         .WithMany()
                         .HasForeignKey("AgentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
                         .HasConstraintName("fk_user_registrations_agent_agent_id");
 
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")

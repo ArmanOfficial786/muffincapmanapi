@@ -6,7 +6,9 @@ public record DocumentTypeViewModel : LookupViewModel
     public bool HasIssuedDate { get; set; }
     public DocumentTypeEnum TypeCode { get; set; }
     public string? Note { get; set; }
-    public DocumentTypeViewModel(Guid id,
+    public string? Sample { get; set; }
+    public DocumentTypeViewModel(
+        Guid id,
         string nameEng,
         string nameAlt,
         bool required,
@@ -14,7 +16,8 @@ public record DocumentTypeViewModel : LookupViewModel
         bool hasIssuedDate,
         Status status,
         DocumentTypeEnum typeCode,
-        string? note)
+        string? note,
+        string? sample)
         : base(id, nameEng, nameAlt, status)
     {
         Required = required;
@@ -22,15 +25,13 @@ public record DocumentTypeViewModel : LookupViewModel
         HasIssuedDate = hasIssuedDate;
         TypeCode = typeCode;
         Note = note;
+        Sample = sample;
     }
     private class Mapping : Profile
     {
         public Mapping()
         {
             CreateMap<DocumentType, DocumentTypeViewModel>();
-
         }
     }
-
-
 }

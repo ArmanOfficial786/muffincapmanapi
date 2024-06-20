@@ -17,6 +17,7 @@ public record UserRegistrationQueryViewModel
     public InstitutionQueryViewModel? Institution { get; set; }
 
     public PersonQueryViewModel? Person { get; set; }
+    public string? AccessToken { get; set; }
 
 #pragma warning disable CS8618
 

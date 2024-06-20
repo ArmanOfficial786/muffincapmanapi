@@ -6,7 +6,7 @@ public record PersonQueryViewModel
     public string? MiddleName { get; set; }
     public string LastName { get; set; }
     public Gender Gender { get; set; }
-    public DateOnly Dob { get; set; }
+    public DateOnly? Dob { get; set; }
     public string Photo { get; set; }
     public string Boid { get; set; }
 
@@ -21,7 +21,7 @@ public record PersonQueryViewModel
         string? middleName,
         string lastName,
         Gender gender,
-        DateOnly dob,
+        DateOnly? dob,
         string photo,
         string boid)
     {

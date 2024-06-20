@@ -27,7 +27,21 @@ public class CurrentUserService : ICurrentUserService
             return string.IsNullOrEmpty(userName) ? null : userName;
         }
     }
-    public int? CompanyId => null;
+    public int? CompanyId
+    {
+        get
+        {
+            var companyId = GetClaimValue("CompanyId");
+            try
+            {
+                return string.IsNullOrEmpty(companyId) ? null : int.Parse(companyId);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+    }
     public Guid? AgentId => null;
     public Guid? BranchId => null;
 
@@ -36,16 +50,23 @@ public class CurrentUserService : ICurrentUserService
         get
         {
             if (UserId.HasValue && !string.IsNullOrEmpty(UserName))
-                return new(UserId ?? Guid.Empty, UserName, GetClaimValue("Name"));
+                return new(UserId ?? Guid.Empty, UserName, GetClaimValue("Name")!);
             else
                 return null;
         }
     }
 
-    private string GetClaimValue(string claimType)
+    private string? GetClaimValue(string claimType)
     {
-        return (_httpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated ?? false)
-            ? _httpContextAccessor.HttpContext?.User?.Claims.Single(c => c.Type == claimType).Value ?? string.Empty
-            : string.Empty;
+        try
+        {
+            return (_httpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated ?? false)
+                ? _httpContextAccessor.HttpContext?.User?.Claims.Single(c => c.Type == claimType).Value ?? null
+                : null;
+        }
+        catch
+        {
+            return null;
+        }
     }
 }

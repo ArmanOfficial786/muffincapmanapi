@@ -89,6 +89,7 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
             .HasOne(x => x.Company)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
+        builder.HasSequence<int>("SubmissionNoSeq", Schemas.Onboarding).StartsAt(10000000).IncrementsBy(1);
     }
 
     public void BeginTransaction()
