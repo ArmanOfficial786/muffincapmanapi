@@ -1,5 +1,5 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.UpdatePersonAddress;
-public class UpdatePersonAddressCommand : IRequest<Response<PersonQueryViewModel>>
+public record UpdatePersonAddressCommand : IRequest<Response<PersonQueryViewModel>>
 {
     public long SubmissionNo { get; set; }
     public List<UpdatePersonAddressModel> Address { get; set; }
