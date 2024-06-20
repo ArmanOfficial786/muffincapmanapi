@@ -2,20 +2,15 @@
 public class GetProvinceByIdHandler : IRequestHandler<GetProvinceByIdQuery, Response<List<ProvinceViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public GetProvinceByIdHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public GetProvinceByIdHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
     }
 
     public async Task<Response<List<ProvinceViewModel>>> Handle(GetProvinceByIdQuery request, CancellationToken cancellationToken)
     {
         var repo = _unitOfWork.Repository<Province>();
         var provinces = await repo.GetListAsync<ProvinceViewModel>(x => x.CountryId == request.countryId);
-        if (provinces.Count == 0)
-            return Response<List<ProvinceViewModel>>.FailureResponse(Errors.NotFound);
-        else
-            return Response<List<ProvinceViewModel>>.SuccessResponse(provinces);
+        return Response<List<ProvinceViewModel>>.SuccessResponse(provinces);
     }
 }

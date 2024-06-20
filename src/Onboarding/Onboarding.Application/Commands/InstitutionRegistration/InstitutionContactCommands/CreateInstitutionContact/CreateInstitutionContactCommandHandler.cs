@@ -38,7 +38,7 @@ public class CreateInstitutionContactCommandHandler : IRequestHandler<CreateInst
             }
             foreach (var contact in request.Contacts)
             {
-                var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
+                var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode, false, cancellationToken);
                 if (contact.CountryCode != null && country == null)
                 {
                     return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidCountry);

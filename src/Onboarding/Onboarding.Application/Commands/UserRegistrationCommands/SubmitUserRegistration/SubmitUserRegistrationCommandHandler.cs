@@ -26,6 +26,6 @@ public class SubmitUserRegistrationCommandHandler : IRequestHandler<SubmitUserRe
 
         _unitOfWork.SaveChanges();
         var userVM = _mapper.Map<UserRegistrationQueryViewModel>(userReg);
-        return Response<UserRegistrationQueryViewModel>.SuccessResponse(userVM);
+        return Response<UserRegistrationQueryViewModel>.SuccessResponse(userVM, "Successfully Submitted");
     }
 }
