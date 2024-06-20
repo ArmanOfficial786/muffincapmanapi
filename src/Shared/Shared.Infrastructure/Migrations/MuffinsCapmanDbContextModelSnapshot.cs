@@ -976,6 +976,12 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(500)")
                         .HasColumnName("image");
 
+                    b.Property<string>("Pan")
+                        .IsRequired()
+                        .HasMaxLength(9)
+                        .HasColumnType("nvarchar(9)")
+                        .HasColumnName("pan");
+
                     b.Property<string>("PhoneNumberEng")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -996,8 +1002,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("SchemeNameNep")
                         .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("scheme_name_nep");
 
                     b.Property<DateOnly?>("ToDate")
@@ -3837,6 +3843,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
                     b.Property<DateTime>("EntryDate")
                         .HasColumnType("datetime2")
                         .HasColumnName("entry_date");
@@ -3861,20 +3871,19 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("updated_date");
 
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
                     b.Property<int>("VerificationStatus")
                         .HasColumnType("int")
                         .HasColumnName("verification_status");
 
-                    b.Property<Guid?>("entry_by_id")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("entry_by_id");
-
-                    b.Property<Guid?>("user_id")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("user_id");
-
                     b.HasKey("Id")
                         .HasName("pk_user_roles");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_user_roles_entry_by_id");
 
                     b.HasIndex("RoleId")
                         .HasDatabaseName("ix_user_roles_role_id");
@@ -3882,10 +3891,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("UpdatedById")
                         .HasDatabaseName("ix_user_roles_updated_by_id");
 
-                    b.HasIndex("entry_by_id")
-                        .HasDatabaseName("ix_user_roles_entry_by_id");
-
-                    b.HasIndex("user_id")
+                    b.HasIndex("UserId")
                         .HasDatabaseName("ix_user_roles_user_id");
 
                     b.ToTable("user_roles", "security");
@@ -3903,7 +3909,6 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("from_date");
 
                     b.Property<string>("Remarks")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)")
                         .HasColumnName("remarks");
@@ -8801,7 +8806,7 @@ namespace Shared.Infrastructure.Migrations
             modelBuilder.Entity("Onboarding.Domain.Entities.OTP", b =>
                 {
                     b.HasOne("Onboarding.Domain.Entities.UserRegistration", "UserRegistration")
-                        .WithMany()
+                        .WithMany("Otps")
                         .HasForeignKey("UserRegistrationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -9465,6 +9470,12 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Security.Domain.Entities.UserRole", b =>
                 {
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_user_roles_users_entry_by_id");
+
                     b.HasOne("Security.Domain.Entities.Role", "Role")
                         .WithMany("UserRoles")
                         .HasForeignKey("RoleId")
@@ -9475,17 +9486,12 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById")
-                        .HasConstraintName("fk_user_roles_users_updated_by_id");
-
-                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
-                        .WithMany()
-                        .HasForeignKey("entry_by_id")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .HasConstraintName("fk_user_roles_users_entry_by_id");
+                        .HasConstraintName("fk_user_roles_users_updated_by_id");
 
                     b.HasOne("Security.Domain.Entities.User", null)
                         .WithMany("UserRoles")
-                        .HasForeignKey("user_id")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .HasConstraintName("fk_user_roles_users_user_id");
 
@@ -9498,14 +9504,12 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Security.Domain.Entities.UserStatus", b =>
                 {
-                    b.HasOne("Security.Domain.Entities.User", "User")
-                        .WithMany()
+                    b.HasOne("Security.Domain.Entities.User", null)
+                        .WithMany("UserStatuses")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_user_statuses_users_user_id");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Municipality", b =>
@@ -9831,6 +9835,11 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Relatives");
                 });
 
+            modelBuilder.Entity("Onboarding.Domain.Entities.UserRegistration", b =>
+                {
+                    b.Navigation("Otps");
+                });
+
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
                 {
                     b.Navigation("CutomerSIPs");
@@ -9894,6 +9903,8 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("UserModulePermissions");
 
                     b.Navigation("UserRoles");
+
+                    b.Navigation("UserStatuses");
                 });
 
             modelBuilder.Entity("Shared.Domain.Entities.CommonEntities.Province", b =>

@@ -89,10 +89,6 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
             .HasOne(x => x.Company)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
-        builder.Entity<UserStatus>()
-            .HasOne(x => x.User)
-            .WithMany()
-            .OnDelete(DeleteBehavior.Restrict);
     }
 
     public void BeginTransaction()
