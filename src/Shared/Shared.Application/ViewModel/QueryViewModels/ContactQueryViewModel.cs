@@ -6,8 +6,8 @@ public record ContactQueryViewModel
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public ContactType ContactType { get; set; }
     public string? ContactValue { get; set; }
-    public int CountryId { get; set; }
-    public ContactQueryViewModel(Guid id, int seqNo, ContactType contactType, string? contactValue, int countryId)
+    public int? CountryId { get; set; }
+    public ContactQueryViewModel(Guid id, int seqNo, ContactType contactType, string? contactValue, int? countryId)
     {
         Id = id;
         SeqNo = seqNo;

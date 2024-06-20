@@ -7,14 +7,14 @@ public class CountryViewModel
 
     public string? DialCode { get; set; }
 
-    public string CountryName { get; set; }
-    public CountryViewModel(int id, string? cd2, string? cd3, string? dialCode, string countryName)
+    public string Name { get; set; }
+    public CountryViewModel(int id, string? cd2, string? cd3, string? dialCode, string name)
     {
         Id = id;
         Cd2 = cd2;
         Cd3 = cd3;
         DialCode = dialCode;
-        CountryName = countryName;
+        Name = name;
     }
 #pragma warning disable CS8618
     public CountryViewModel() { }

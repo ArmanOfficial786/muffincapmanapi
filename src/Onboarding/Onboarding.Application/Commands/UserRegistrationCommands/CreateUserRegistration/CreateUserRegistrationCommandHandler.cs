@@ -5,12 +5,20 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
+    private readonly ITokenClaimsService _tokenClaimsService;
     private readonly ISender _sender;
-    public CreateUserRegistrationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService, ISender sender)
+    public CreateUserRegistrationCommandHandler(
+        IUnitOfWork unitOfWork, 
+        IMapper mapper,
+        ICurrentUserService currentUserService,
+        TokenClaimServiceResolver resolver, 
+        ISender sender
+    )
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _currentUserService = currentUserService;
+        _tokenClaimsService = resolver("onboarding");
         _sender = sender;
     }
 
@@ -21,8 +29,8 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             var userRepo = _unitOfWork.Repository<UserRegistration>();
             var schemeRepo = _unitOfWork.Repository<Scheme>();
             var agentRepo = _unitOfWork.Repository<Agent>();
+            Scheme scheme = schemeRepo.GetAll(x => x.Id == request.SchemeId, null, x => x.Company).First();
             var otpRepo = _unitOfWork.Repository<OTP>();
-            var scheme = schemeRepo.GetById(request.SchemeId);
             var bytes = new byte[4];
             rng.GetBytes(bytes);
             var generatedOTP = BitConverter.ToUInt16(bytes, 0).ToString().Substring(0, 4);
@@ -31,14 +39,14 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             {
                 return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
             }
-            var agent = agentRepo.GetAll(x => x.ReferralCode == request.ReferralCode).SingleOrDefault();
+            Agent? agent = agentRepo.GetAll(x => x.ReferralCode == request.ReferralCode).SingleOrDefault();
             var id = _currentUserService.AgentId;
             if (agent == null && id == null)
             {
-                return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
+                //return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
             }
             var agentByCurrentService = (await agentRepo.GetSingleOrDefaultAsync(x => x.Id == id, false, cancellationToken))!;
-            var existingUser = userRepo.GetAll(x => x.Boid == request.Boid, null, x => x.Otps).SingleOrDefault();
+            var existingUser = userRepo.GetAll(x => x.Boid == request.Boid, null, x => x.Otps, x => x.Person, x => x.Institution).SingleOrDefault();
             if (existingUser != null)
             {
                 var existingUserOTP = await otpRepo
@@ -54,6 +62,9 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 existingUser.saveOTP(otpEntity);
                 _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(existingUser);
+                // token creation
+                User user = new User(scheme.Company, "", "", null, "", "", null, null);
+                usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(user);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, "OTP has been sent!");
             }
             else
@@ -67,6 +78,9 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 entity.AddDomainEvent(evnt);
                 _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(entity);
+                // token creation
+                User user = new User(scheme.Company, "", "", null, "", "", null, null);
+                usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(user);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, Messages.SavedSuccessfully);
             }
         }

@@ -4,6 +4,7 @@ public record PersonDocumentQueryViewModel
     public Guid Id { get; set; }
     public string DocumentNo { get; set; }
     public string IssuedBy { get; set; }
+    public DateOnly? IssueDate { get; set; }
     public string File { get; set; }
     public LookupViewModel DocumentType { get; set; }
 

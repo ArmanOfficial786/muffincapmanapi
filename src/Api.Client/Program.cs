@@ -1,4 +1,17 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Api.Office.Configuration;
+using Common.Application;
+using Microsoft.OpenApi.Any;
+using Microsoft.OpenApi.Models;
+using Onboarding.Application;
+using Onboarding.Infrastructure;
+using Onboarding.Infrastructure.Services;
+using Shared.Application;
+using Shared.Application.Configuration;
+using Shared.Application.Interfaces;
+using Shared.Infrastructure.Services;
+using System.Text.Json.Serialization;
+using MutualFund.Application;
+using Microsoft.EntityFrameworkCore;
 using Shared.Infrastructure.Data;
 
 namespace Api.Client;
@@ -11,12 +24,52 @@ public static class Program
 
         // Add services to the container.
 
-        builder.Services.AddInfrastructure(builder.Configuration);
+        builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig"));
 
-        builder.Services.AddControllers();
+        var WebURL = builder.Configuration["AppConfig:WebURL"] ?? "";
+        var CORSAllow = builder.Configuration["AppConfig:CORSAllow"] ?? "";
+
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy(name: "AllowMuffinsCapmanWeb",
+                  policy =>
+                  {
+                      policy
+                      .WithOrigins(CORSAllow)
+                      .WithHeaders("Authorization", "Content-Type")
+                      .AllowAnyMethod();
+                  });
+        });
+
+        builder.Services.AddControllers().AddJsonOptions(options =>
+                options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
-        builder.Services.AddSwaggerGen();
+
+        builder.Services.AddSwaggerGen(options =>
+            options.MapType<DateOnly>(() => new OpenApiSchema
+            {
+                Type = "string",
+                Format = "date",
+                Example = new OpenApiString("2024-01-01")
+            })
+        );
+        builder.Services.AddCoreServices(builder.Configuration);
+        builder.Services.AddSharedApplicationService();
+        builder.Services.AddInfrastructure(builder.Configuration);
+        builder.Services.AddCommonApplicationService();
+        builder.Services.AddOnboarding();
+        builder.Services.AddOnboardingInfrastructure();
+        builder.Services.AddMutualFund();
+
+        builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
+        {
+            return key switch
+            {
+                "onboarding" => serviceProvider.GetService<OnboardingTokenClaimService>()!,
+                _ => serviceProvider.GetService<IdentityTokenClaimService>()!,
+            };
+        });
 
 
         var app = builder.Build();
@@ -36,6 +89,9 @@ public static class Program
 
         app.UseHttpsRedirection();
 
+        app.UseExceptionHandler(options => { });
+        app.UseCors("AllowMuffinsCapmanWeb");
+        app.UseAuthentication();
         app.UseAuthorization();
 
         app.MapControllers();

@@ -39,6 +39,7 @@ public record UserListViewModel
     public string? UserName { get; private set; }
     public string? FullName { get; private set; }
     public string? Email { get; private set; }
+    public bool Active { get; private set; }
 
     public UserListViewModel() { }
 
@@ -46,7 +47,8 @@ public record UserListViewModel
     {
         public Mapping()
         {
-            CreateMap<User, UserListViewModel>();
+            CreateMap<User, UserListViewModel>()
+                .ForMember(x => x.Active, options => options.MapFrom(u => u.UserStatuses.Any(us => us.ToDate == null)));
         }
     }
 }
