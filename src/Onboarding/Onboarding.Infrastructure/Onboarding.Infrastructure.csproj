@@ -12,7 +12,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Shared\Shared.Infrastructure\Shared.Infrastructure.csproj" />
-    <ProjectReference Include="..\Onboarding.Domain\Onboarding.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>

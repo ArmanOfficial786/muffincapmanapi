@@ -30,7 +30,8 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
             }
             if (user.Person == null && user.Institution != null)
             {
-                var cleanInstitution = InstitutionExtensions.ToCleanInstitution(user.Institution);
+                var cleanInstitution = user.Institution.ToCleanInstitution();
+
                 var verifiedInstitution = InstitutionExtensions.InstChildToClean(user.Institution, cleanInstitution);
                 cleanInstitutionRepo.Insert(verifiedInstitution);
                 SchemeCustomer? schemeToAdd = new(branch, user.Scheme, null, verifiedInstitution, user, 0, false);

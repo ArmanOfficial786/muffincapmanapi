@@ -49,13 +49,6 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
             {
                 return Response<string>.FailureResponse(Errors.InvalidAction);
             }
-            if (latest != null)
-            {
-                var nextstep = reqProcessingRepo
-                    .GetAll(x => x.Id == latest.Id, null, x => x.Action, x => x.Action.NextStep)
-                    .Single()
-                    .Action.NextStep;
-            }
             if (latest != null && latest.Action.NextStep != step)
             {
                 return Response<string>.FailureResponse(Errors.InvalidAction);
