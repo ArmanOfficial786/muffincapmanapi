@@ -5,8 +5,8 @@ public class InstitutionContactPersonViewModel
     public Guid PersonId { get; set; }
     public int SeqNo { get; set; }
     public string InstitutionDesignationId { get; set; }
-    public RelativePersonQueryViewModel Person { get; set; }
-    public InstitutionContactPersonViewModel(Guid id, Guid personId, int seqNo, string institutionDesignationId, RelativePersonQueryViewModel person)
+    public PersonQueryViewModel Person { get; set; }
+    public InstitutionContactPersonViewModel(Guid id, Guid personId, int seqNo, string institutionDesignationId, PersonQueryViewModel person)
     {
         Id = id;
         PersonId = personId;

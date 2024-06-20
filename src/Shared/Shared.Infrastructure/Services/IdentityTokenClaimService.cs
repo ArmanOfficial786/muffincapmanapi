@@ -20,8 +20,9 @@ public class IdentityTokenClaimService : ITokenClaimsService
         _config = config.Value;
     }
 
-    public async Task<string> GetTokenAsync(User user)
+    public async Task<string> GetTokenAsync(User? user)
     {
+        ArgumentNullException.ThrowIfNull(user);
         var tokenHandler = new JwtSecurityTokenHandler();
         var key = Encoding.ASCII.GetBytes(_config.ApiKey);
         //var user = await _userManager.FindByEmailAsync(email);

@@ -6,3 +6,4 @@ global using Shared.Infrastructure.Repositories;
 global using Microsoft.Extensions.DependencyInjection;
 global using Onboarding.Infrastructure.Repositories;
 global using Shared.Application.Interfaces;
+global using Onboarding.Infrastructure.Services;

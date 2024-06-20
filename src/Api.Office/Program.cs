@@ -3,6 +3,7 @@ using Common.Application;
 using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
 using Onboarding.Application;
+using Onboarding.Infrastructure;
 using Security.Application;
 using MutualFund.Application;
 using OpenEnd.Application;
@@ -10,11 +11,13 @@ using Security.Infrastructure;
 using Shared.Application;
 using Shared.Application.Configuration;
 using Shared.Infrastructure;
+using System.Text.Json.Serialization;
+using Shared.Application.Interfaces;
+using Onboarding.Infrastructure.Services;
+using Shared.Infrastructure.Services;
 using Workflow.Application;
 using Shared.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
-using System.Text.Json.Serialization;
-using Onboarding.Infrastructure;
 namespace Api.Office;
 
 public static class Program
@@ -70,6 +73,15 @@ public static class Program
         builder.Services.AddCommonApplicationService();
         builder.Services.WorkFlow();
         builder.Services.AddOpenEndSIP();
+
+        builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
+        {
+            return key switch
+            {
+                "onboarding" => serviceProvider.GetService<OnboardingTokenClaimService>()!,
+                _ => serviceProvider.GetService<IdentityTokenClaimService>()!,
+            };
+        });
 
         var app = builder.Build();
 

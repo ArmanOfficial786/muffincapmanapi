@@ -5,9 +5,9 @@ public record RelativeQueryViewModel
     public Guid RelativeId { get; set; }
     public bool? Nominee { get; set; }
     public Guid RelationTypeId { get; set; }
-    public RelativePersonQueryViewModel Relative { get; set; }
+    public PersonQueryViewModel Relative { get; set; }
 
-    public RelativeQueryViewModel(Guid id, Guid relativeId, bool? nominee, Guid relationTypeId, RelativePersonQueryViewModel relative)
+    public RelativeQueryViewModel(Guid id, Guid relativeId, bool? nominee, Guid relationTypeId, PersonQueryViewModel relative)
     {
         Id = id;
         RelativeId = relativeId;

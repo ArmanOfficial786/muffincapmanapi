@@ -3,22 +3,20 @@
 public class UserStatus
 {
     public Guid Id { get; private set; }
-    public User User { get; private set; }
     public DateTime FromDate { get; private set; } = DateTime.UtcNow;
     public DateTime? ToDate { get; private set; }
     [MaxLength(500)]
-    public string Remarks { get; private set; }
+    public string? Remarks { get; private set; }
 
-    public UserStatus(User user, string remarks)
+    public UserStatus(string? remarks = null)
     {
-        User = user;
-        Remarks = remarks;
+        Remarks = remarks ?? "User created";
     }
 
-    public void Terminate()
+    public void Terminate(string? remarks = null)
     {
         ToDate = DateTime.UtcNow;
-        Remarks = "user deleted";
+        Remarks = Remarks + "\n" + remarks ?? "User deleted";
     }
 
 #pragma warning disable CS8618
