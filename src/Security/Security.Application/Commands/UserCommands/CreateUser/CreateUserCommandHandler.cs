@@ -68,9 +68,6 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
                 return Response<UserViewModel>.FailureResponse(result.Errors.Select(err => Errors.Custom(err.Code + ": " + err.Description)).ToArray());
             }
 
-            UserStatus userStatus = new(user, "user created");
-            userStatusRepo.Insert(userStatus);
-
             await _unitOfWork.SaveChangesAsync();
 
             var userVM = _mapper.Map<UserViewModel>(user);
