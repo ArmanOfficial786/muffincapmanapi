@@ -7,14 +7,14 @@ public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
     {
         if (notification.OtpType == OtpType.Email)
         {
-            MailMessage mail = new MailMessage()
+            var mail = new MailMessage()
             {
                 Subject = "OTP",
                 Body = $"Your otp is :{notification.Otp}",
                 From = new MailAddress(""),
             };
             mail.To.Add(new MailAddress(notification.OtpContact));
-            SmtpClient smtpClient = new SmtpClient();
+            var smtpClient = new SmtpClient();
             try
             {
                 smtpClient.Send(mail);
@@ -26,7 +26,7 @@ public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
         }
         else
         {
-            
+
         }
         await Task.Delay(1000);
     }

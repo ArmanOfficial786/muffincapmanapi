@@ -63,3 +63,59 @@ public class DirtyInstitution : BaseInstitution
     }
 
 }
+public static class InstitutionExtensions
+{
+    public static Institution ToCleanInstitution(this DirtyInstitution dirtyInstitution)
+    {
+        Institution institution = new(dirtyInstitution.Name,
+            dirtyInstitution.Boid,
+            dirtyInstitution.TelNo,
+            dirtyInstitution.Pan
+        );
+        return institution;
+    }
+    public static Institution InstChildToClean(this DirtyInstitution dirtyInstitution, Institution cleanInstitution)
+    {
+        foreach (var address in dirtyInstitution.InstitutionAddresses)
+        {
+            var Addresses = new InstitutionAddress(address.AddressType,
+                address.Country,
+                address.Province,
+                address.StateName,
+                address.City,
+                address.Municipality,
+                address.WardNo,
+                address.AddressLine1,
+                address.AddressLine2
+                );
+
+            cleanInstitution.AddAddress(Addresses);
+        }
+        foreach (var contact in dirtyInstitution.InstitutionContacts)
+        {
+            var Contacts = new InstitutionContact(contact.SeqNo,
+                contact.ContactType,
+                contact.ContactValue,
+                contact.Country);
+            cleanInstitution.AddContact(Contacts);
+        }
+        foreach (var document in dirtyInstitution.InstitutionDocuments)
+        {
+            var Documents = new InstitutionDocument(document.SeqNo,
+                document.DocumentType,
+                document.DocumentNo,
+                document.IssuedBy,
+                document.IssueDate,
+                document.File);
+            cleanInstitution.AddDocument(Documents);
+        }
+        foreach (var contactPerson in dirtyInstitution.InstitutionContactPersons)
+        {
+            var instContactPerson = new InstitutionContactPerson(contactPerson.SeqNo,
+                PersonExtensions.ToCleanPerson(contactPerson.Person),
+                contactPerson.InstitutionDesignation);
+            cleanInstitution.AddInstitutionContactPerson(instContactPerson);
+        }
+        return cleanInstitution;
+    }
+}

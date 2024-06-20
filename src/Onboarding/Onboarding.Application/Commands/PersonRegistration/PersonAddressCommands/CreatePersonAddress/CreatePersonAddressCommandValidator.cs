@@ -23,7 +23,7 @@ public class PersonAddressModelValidator : AbstractValidator<PersonAddressModel>
         }).When(x => x.CountryCode == "NP");
         RuleFor(x => x.StateName).MaximumLength(50);
         RuleFor(x => x.City).MaximumLength(50);
-        RuleFor(x => x.AddressLine1).MaximumLength(250);
+        RuleFor(x => x.AddressLine1).NotEmpty().MaximumLength(250);
         RuleFor(x => x.AddressLine2).MaximumLength(250);
     }
 }

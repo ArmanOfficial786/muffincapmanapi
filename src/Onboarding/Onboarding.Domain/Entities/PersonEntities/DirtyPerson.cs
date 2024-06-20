@@ -1,11 +1,4 @@
-﻿using System.Reflection.Metadata;
-using System.Security.Cryptography.X509Certificates;
-using AutoMapper;
-using Common.Domain.Entities.PersonEntities;
-using Shared.Domain.Entities.CommonEntities;
-using Shared.Domain.Entities.LookupEntities;
-
-namespace Onboarding.Domain.Entities.PersonEntities;
+﻿namespace Onboarding.Domain.Entities.PersonEntities;
 
 public class DirtyPerson : BasePerson
 {
@@ -108,7 +101,7 @@ public static class PersonExtensions
         return person;
     }
     public static Person ChildToClean(this DirtyPerson dirtyPerson, Person cleanPerson)
-    { 
+    {
         foreach (var address in dirtyPerson.Addresses)
         {
             var Addresses = new PersonAddress(address.AddressType,
@@ -119,7 +112,9 @@ public static class PersonExtensions
                 address.Municipality,
                 address.WardNo,
                 address.AddressLine1,
-                address.AddressLine2);
+                address.AddressLine2
+                );
+
             cleanPerson.AddAddresses(Addresses);
         }
         foreach (var contact in dirtyPerson.Contacts)
