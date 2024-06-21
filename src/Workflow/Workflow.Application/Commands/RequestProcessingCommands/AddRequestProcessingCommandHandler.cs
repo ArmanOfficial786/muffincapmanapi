@@ -26,7 +26,7 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
             var forwardUser = await userRepo.GetSingleOrDefaultAsync(x => x.Id == request.ForwardUserId, false, cancellationToken);
             if (currentUser == forwardUser)
             {
-                //return Response<string>.FailureResponse(Errors.Custom("Cannot Forward Current User"));
+                return Response<string>.FailureResponse(Errors.Custom("Cannot Forward Current User"));
             }
             var action = actionRepo.GetAll(x => x.Id == request.ActionId).SingleOrDefault();
 
@@ -51,7 +51,7 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
             }
             if (latest != null && latest.Action.NextStep != step)
             {
-               // return Response<string>.FailureResponse(Errors.InvalidAction);
+                return Response<string>.FailureResponse(Errors.InvalidAction);
             }
             int moduleCode = (int)moduleReq.Module.Code;
             if (step.Terminal && action.ActionType == ActionType.Approve)
