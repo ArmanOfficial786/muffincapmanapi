@@ -22,7 +22,8 @@ public static class DependencyInjection
 
         services.AddScoped<ISaveChangesInterceptor, DispatchDomainEventsInterceptor>();
 
-        services.AddDbContext<MuffinsCapmanDbContext>((sp, options) => {
+        services.AddDbContext<MuffinsCapmanDbContext>((sp, options) =>
+        {
             options.AddInterceptors(sp.GetServices<ISaveChangesInterceptor>());
             options.UseSqlServer(configuration.GetConnectionString("DBConnection"));
         });
@@ -61,7 +62,7 @@ public static class DependencyInjection
             var context = u.GetService<MuffinsCapmanDbContext>();
             var mapper = u.GetService<IMapper>();
             if (context != null && mapper != null)
-                return new UnitOfWork(context, mapper);
+                return new UnitOfWork(context, mapper, u);
             else
                 throw new Exception("DbContext or Mapper not injected");
         });

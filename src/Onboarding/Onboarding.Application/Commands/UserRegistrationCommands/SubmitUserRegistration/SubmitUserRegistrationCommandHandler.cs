@@ -1,6 +1,4 @@
-﻿using Shared.Domain.Events;
-
-namespace Onboarding.Application.Commands.UserRegistrationCommands.SubmitUserRegistration;
+﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.SubmitUserRegistration;
 public class SubmitUserRegistrationCommandHandler : IRequestHandler<SubmitUserRegistrationCommand, Response<UserRegistrationQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;

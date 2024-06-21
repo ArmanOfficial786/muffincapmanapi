@@ -6,6 +6,7 @@ public class WorkFlowStep : AuditableEntity
     public int Order { get; private set; }
     [MaxLength(100)]
     public string Name { get; private set; }
+    public bool Initial { get; private set; } 
     public bool Terminal { get; private set; } 
     private readonly List<WorkFlowStepAction> _actions= new(); 
     public IReadOnlyCollection<WorkFlowStepAction> Actions => _actions.AsReadOnly();
@@ -16,17 +17,19 @@ public class WorkFlowStep : AuditableEntity
     public IReadOnlyCollection<StepRole> Roles => _roles.AsReadOnly();
 
 
-    public WorkFlowStep(int order, string name, bool terminal)
+    public WorkFlowStep(int order, string name, bool initial, bool terminal)
     { 
         Order = order;
         Name = name;
+        Initial = initial;
         Terminal = terminal; 
     }
 
-    public void UpdateStep(int order, string name, bool terminal)
+    public void UpdateStep(int order, string name, bool initial, bool terminal)
     {
         Order = order;
         Name = name;
+        Initial = initial;
         Terminal = terminal;
     }
 #pragma warning disable CS8618

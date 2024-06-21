@@ -37,7 +37,7 @@ public class CreatePersonOccupationCommandHandler : IRequestHandler<CreatePerson
                 {
                     return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidOccupation);
                 }
-                DirtyPersonOccupation occupationDetail = new(0, occupation.AnnualIncome, occupationType);
+                DirtyPersonOccupation occupationDetail = new(occupation.SeqNo, occupation.AnnualIncome, occupationType);
                 person.AddOccupation(occupationDetail);
             }
             await _unitOfWork.SaveChangesAsync();

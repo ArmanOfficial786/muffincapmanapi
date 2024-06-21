@@ -4,46 +4,55 @@ public class Person : BasePerson
 {
 
 
-    public virtual ICollection<PersonContact> ContactInfos { get; set; } = new List<PersonContact>();
 
     public virtual ICollection<PersonBankAccount> BankAccounts { get; set; } = new List<PersonBankAccount>();
+    private readonly List<PersonContact> _contactInfos = new();
 
-    public ICollection<PersonAddress> Addresses { get; set; } = new List<PersonAddress>();
+    public IReadOnlyCollection<PersonContact> ContactInfos => _contactInfos.AsReadOnly();
 
-    public virtual ICollection<PersonRelative> Relatives { get; set; } = new List<PersonRelative>();
-
-    //readonly
-    private readonly List<PersonOccupation> _occupation = new();
-
+    private readonly List<PersonAddress> _addresses = new();
     [NotMapped]
-    public IReadOnlyCollection<PersonOccupation> Occupations => _occupation.AsReadOnly();
-    private readonly List<PersonDocument> _document = new();
+    public IReadOnlyCollection<PersonAddress> Addresses => _addresses.AsReadOnly();
 
+    public readonly List<PersonRelative> _relatives = new();
     [NotMapped]
-    public IReadOnlyCollection<PersonDocument> Documents => _document.AsReadOnly();
+    public IReadOnlyCollection<PersonRelative> Relatives => _relatives.AsReadOnly();
+
+    private readonly List<PersonOccupation> _occupations = new();
+
+    public IReadOnlyCollection<PersonOccupation> Occupations => _occupations.AsReadOnly();
+
+    private readonly List<PersonDocument> _documents = new();
+    public IReadOnlyCollection<PersonDocument> Documents => _documents.AsReadOnly();
 #pragma warning disable CS8618
     private Person() { }
-    public Person(string firstName, string middleName, string lastName, Gender gender, DateOnly? dob, string? photo, string? boid)
+    public Person(string firstName, string? middleName, string lastName, Gender gender, DateOnly? dob, string? photo, string? boid)
         : base(firstName, middleName, lastName, gender, dob, photo, boid)
     {
 
     }
 
-    public void AddAddress(PersonAddress address)
+    public void AddOccupation(PersonOccupation Occupation)
     {
-        Addresses.Add(address);
+        _occupations.Add(Occupation);
     }
 
-    public void AddOccupation(PersonOccupation Occupations)
+    public void AddContact(PersonContact contact)
     {
-        _occupation.Add(Occupations);
+        _contactInfos.Add(contact);
+    }
+    public void AddDocument(PersonDocument document)
+    {
+        _documents.Add(document);
+    }
+    public void AddAddresses(PersonAddress address)
+    {
+        _addresses.Add(address);
     }
 
-    public void RemoveOccupation(PersonOccupation Occupations)
+    public void AddRelative(PersonRelative relative)
     {
-        _occupation.Remove(Occupations);
+        _relatives.Add(relative);
     }
-
-
 
 }
