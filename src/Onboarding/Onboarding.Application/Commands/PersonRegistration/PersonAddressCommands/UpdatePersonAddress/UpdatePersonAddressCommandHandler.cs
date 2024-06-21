@@ -20,9 +20,8 @@ public class UpdatePersonAddressCommandHandler : IRequestHandler<UpdatePersonAdd
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Addresses)
+                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Addresses, x => x.Person.Documents)
                 .FirstOrDefault();
-
             if (userReg == null || userReg.Person == null || userReg.Person.Addresses == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
 
@@ -46,7 +45,7 @@ public class UpdatePersonAddressCommandHandler : IRequestHandler<UpdatePersonAdd
             foreach (var address in request.Address)
             {
                 var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode);
-                if(country == null)
+                if (country == null)
                 {
                     return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                 }

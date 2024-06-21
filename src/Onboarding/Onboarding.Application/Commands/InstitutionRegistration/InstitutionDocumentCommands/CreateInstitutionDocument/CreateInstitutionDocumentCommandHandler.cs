@@ -35,7 +35,7 @@ public class CreateInstitutionDocumentCommandHandler : IRequestHandler<CreateIns
             foreach (var document in request.Documents)
             {
 
-                var documentType = documentRepo.GetById(document.DocumentTypeId);                
+                var documentType = documentRepo.GetById(document.DocumentTypeId);
                 if (documentType == null)
                 {
                     return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidDocument);

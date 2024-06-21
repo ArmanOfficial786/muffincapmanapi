@@ -3,7 +3,7 @@
 public class PersonContact : BaseContact
 {
 
-    public PersonContact(int seqNo, ContactType contactType, string? contactValue, Country country)
+    public PersonContact(int seqNo, ContactType contactType, string? contactValue, Country? country)
    : base(seqNo, contactType, contactValue, country)
     {
     }

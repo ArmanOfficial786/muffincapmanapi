@@ -10,7 +10,6 @@ public record UpdatePersonAddressCommand : IRequest<Response<PersonQueryViewMode
         Address = address;
     }
 }
-
 public class UpdatePersonAddressModel
 {
     public Guid? Id { get; set; }

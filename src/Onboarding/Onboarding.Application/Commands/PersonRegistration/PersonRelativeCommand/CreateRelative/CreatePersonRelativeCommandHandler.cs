@@ -41,7 +41,7 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                 //Address
                 foreach (var address in personToadd.Addresses)
                 {
-                    var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode);
+                    var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode, false, cancellationToken);
                     if (country == null)
                     {
                         return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);
@@ -58,7 +58,7 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                 //contacts
                 foreach (var contact in personToadd.ContactInfos)
                 {
-                    var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode);
+                    var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode, false, cancellationToken);
                     if (contact.CountryCode != null && country == null)
                     {
                         return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);

@@ -1,7 +1,4 @@
-﻿using Security.Domain.Entities.BaseEntities;
-using Shared.Domain.Enums;
-
-namespace Shared.Domain.Entities.CommonEntities;
+﻿namespace Shared.Domain.Entities.CommonEntities;
 public abstract class BaseAddress : BaseDatedEntity
 {
     public AddressType AddressType { get; set; }
@@ -42,6 +39,28 @@ public abstract class BaseAddress : BaseDatedEntity
         StateName = stateName;
         City = city;
         Municipality = municipality;
+        WardNo = wardNo;
+        AddressLine1 = addressLine1;
+        AddressLine2 = addressLine2;
+    }
+    public BaseAddress(
+       AddressType addressType,
+       int countryId,
+       int? provinceId,
+       string? stateName,
+       string? city,
+       int? municipalityId,
+       int? wardNo,
+       string addressLine1,
+       string? addressLine2
+   )
+    {
+        AddressType = addressType;
+        CountryId = countryId;
+        ProvinceId = provinceId;
+        StateName = stateName;
+        City = city;
+        MunicipalityId = municipalityId;
         WardNo = wardNo;
         AddressLine1 = addressLine1;
         AddressLine2 = addressLine2;

@@ -13,7 +13,7 @@ public class WorkFlowActionController
         _sender = sender;
     }
     [HttpPost]
-    public async Task<ActionResult<Response<WorkFlowStepViewModel>>> SaveStepAction(CreateWorkFlowStepActionCommand request)
+    public async Task<ActionResult<Response<WorkFlowStepActionViewModel>>> SaveStepAction(CreateWorkFlowStepActionCommand request)
     {
         return await _sender.Send(request);
     }

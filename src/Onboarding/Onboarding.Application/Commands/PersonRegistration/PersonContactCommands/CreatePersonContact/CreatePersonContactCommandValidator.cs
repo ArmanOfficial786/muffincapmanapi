@@ -19,6 +19,7 @@ public class PersonContactModelValidator : AbstractValidator<PersonContactModel>
         {
             RuleFor(x => x.CountryCode).NotEmpty().WithMessage("Country is required!");
         });
+        RuleFor(x => x.ContactValue).EmailAddress().When(x => x.ContactType == ContactType.Email);
     }
 }
 

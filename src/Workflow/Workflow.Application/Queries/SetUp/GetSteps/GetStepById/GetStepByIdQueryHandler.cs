@@ -14,13 +14,15 @@ public class GetStepByIdQueryHandler : IRequestHandler<GetStepByIdQuery, Respons
         {
             var moduleRepo = _unitOfWork.Repository<Module>();
             var stepRepo = _unitOfWork.Repository<WorkFlowStep>();
-            var step = await stepRepo.GetSingleOrDefaultAsync<WorkFlowStepViewModel>(x => x.Id == request.setUpId && x.ToDate == null);
+
+            var step = stepRepo.GetAll(x => x.Id == request.setUpId && x.ToDate == null, null, x => x.Actions).SingleOrDefault();
             if (step == null)
             {
                 return Response<WorkFlowStepViewModel>.FailureResponse(Errors.NotFound);
             }
+            await Task.Delay(0);
             var stepVm = _mapper.Map<WorkFlowStepViewModel>(step);
-            return Response<WorkFlowStepViewModel>.SuccessResponse(step);
+            return Response<WorkFlowStepViewModel>.SuccessResponse(stepVm);
         }
         catch (Exception ex)
         {

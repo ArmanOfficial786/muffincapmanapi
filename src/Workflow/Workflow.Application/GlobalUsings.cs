@@ -1,5 +1,4 @@
-﻿
-global using System.Text.Json.Serialization;
+﻿global using System.Text.Json.Serialization;
 global using AutoMapper;
 global using FluentValidation;
 global using MediatR;
@@ -11,3 +10,8 @@ global using Shared.Domain.DTOs;
 global using Workflow.Application.ViewModels;
 global using Workflow.Domain.Entities.Setup;
 global using Workflow.Domain.Enums;
+global using Shared.Application.Common.Exceptions;
+global using Shared.Domain.Events;
+global using Workflow.Domain.Entities.Request;
+global using Onboarding.Domain.Events;
+global using Shared.Application.Extensions;
