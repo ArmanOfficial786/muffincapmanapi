@@ -1,5 +1,6 @@
-﻿using System.Reflection;
-namespace Workflow.Application.Extensions;
+﻿using System.ComponentModel;
+using System.Reflection;
+namespace Shared.Application.Extensions;
 public static class EnumExtention
 {
     public static string GetDescription(this Enum value)

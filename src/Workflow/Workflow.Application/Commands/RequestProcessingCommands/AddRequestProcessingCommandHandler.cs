@@ -69,8 +69,8 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
             RequestProcessing? entity = new(currentUser, action, forwardUser, request.Remarks);
             moduleReq.addVerification(entity);
             await _unitOfWork.SaveChangesAsync();
-            var stringval = action.ActionType.GetDescription();
-            return Response<string>.SuccessResponse(stringval + " Successfully!!");
+            var enumDescription = action.ActionType.GetDescription();
+            return Response<string>.SuccessResponse(enumDescription + " Successfully!!");
         }
         catch (Exception ex)
         {
