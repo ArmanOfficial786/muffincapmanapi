@@ -26,7 +26,7 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
             var forwardUser = await userRepo.GetSingleOrDefaultAsync(x => x.Id == request.ForwardUserId, false, cancellationToken);
             if (currentUser == forwardUser)
             {
-                return Response<string>.FailureResponse(Errors.Custom("Cannot Forward Current User"));
+                //return Response<string>.FailureResponse(Errors.Custom("Cannot Forward Current User"));
             }
             var action = actionRepo.GetAll(x => x.Id == request.ActionId).SingleOrDefault();
 
@@ -37,7 +37,7 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
             var moduleReq = modulereqRepo.GetAll(x => x.Id == request.RequestId, null, x => x.Verifications, x => x.Module).SingleOrDefault();
             if (moduleReq == null)
             {
-                return Response<string>.FailureResponse(Errors.InvalidLogin);
+                return Response<string>.FailureResponse(Errors.InvalidAction);
             }
             var step = stepRepo.GetAll(x => x.Actions.Any(a => a == action), null, x => x.Actions).SingleOrDefault();
             if (step == null)
@@ -51,9 +51,9 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
             }
             if (latest != null && latest.Action.NextStep != step)
             {
-                return Response<string>.FailureResponse(Errors.InvalidAction);
+               // return Response<string>.FailureResponse(Errors.InvalidAction);
             }
-            int moduleCode = (int)request.ModuleCode;
+            int moduleCode = (int)moduleReq.Module.Code;
             if (step.Terminal && action.ActionType == ActionType.Approve)
             {
                 switch (moduleCode)
@@ -69,7 +69,8 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
             RequestProcessing? entity = new(currentUser, action, forwardUser, request.Remarks);
             moduleReq.addVerification(entity);
             await _unitOfWork.SaveChangesAsync();
-            return Response<string>.SuccessResponse("Verified Successfully");
+            var stringval = action.ActionType.GetDescription();
+            return Response<string>.SuccessResponse(stringval + " Successfully!!");
         }
         catch (Exception ex)
         {

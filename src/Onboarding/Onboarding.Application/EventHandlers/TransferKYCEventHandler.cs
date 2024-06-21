@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application.EventHandlers;
+﻿using System.Xml.Linq;
+
+namespace Onboarding.Application.EventHandlers;
 public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -31,18 +33,15 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
             if (user.Person == null && user.Institution != null)
             {
                 var cleanInstitution = user.Institution.ToCleanInstitution();
-
-                var verifiedInstitution = InstitutionExtensions.InstChildToClean(user.Institution, cleanInstitution);
-                cleanInstitutionRepo.Insert(verifiedInstitution);
-                SchemeCustomer? schemeToAdd = new(branch, user.Scheme, null, verifiedInstitution, user, 0, false);
+                cleanInstitutionRepo.Insert(cleanInstitution);
+                SchemeCustomer? schemeToAdd = new(branch, user.Scheme, null, cleanInstitution, user, 0, false);
                 schemeCustomerRepo.Insert(schemeToAdd);
             }
             else if (user.Institution == null && user.Person != null)
             {
-                var cleanPerson = PersonExtensions.ToCleanPerson(user.Person);
-                var verifiedPerson = PersonExtensions.ChildToClean(user.Person, cleanPerson);
+                var cleanPerson = user.Person.ToCleanPerson();
                 cleanPersonRepo.Insert(cleanPerson);
-                SchemeCustomer? schemeToAdd = new(branch, user.Scheme, verifiedPerson, null, user, 0, false);
+                SchemeCustomer? schemeToAdd = new(branch, user.Scheme, cleanPerson, null, user, 0, false);
                 schemeCustomerRepo.Insert(schemeToAdd);
             }
             await _unitOfWork.SaveChangesAsync(cancellationToken);

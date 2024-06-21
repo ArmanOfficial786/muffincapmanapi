@@ -14,4 +14,5 @@ global using Shared.Application.Common.Exceptions;
 global using Shared.Domain.Events;
 global using Workflow.Domain.Entities.Request;
 global using Onboarding.Domain.Events;
-
+global using Workflow.Application.Extensions;
+global using System.ComponentModel;
