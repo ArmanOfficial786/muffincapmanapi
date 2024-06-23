@@ -4,20 +4,21 @@ public class PersonOccupationQueryViewModel
     public Guid Id { get; set; }
     public int SeqNo { get; set; }
     public decimal AnnualIncome { get; set; }
-    public LookupViewModel OccupationType { get; set; }
+    public Guid OccupationTypeId { get; set; }
 
-    public PersonOccupationQueryViewModel(Guid id, int seqNo, decimal annualIncome, LookupViewModel occupationType)
+    public PersonOccupationQueryViewModel(Guid id, int seqNo, decimal annualIncome, Guid occupationTypeId)
     {
         Id = id;
         SeqNo = seqNo;
         AnnualIncome = annualIncome;
-        OccupationType = occupationType;
+        OccupationTypeId = occupationTypeId;
     }
     public class Mapping : Profile
     {
         public Mapping()
         {
-            CreateMap<DirtyPersonOccupation, PersonOccupationQueryViewModel>();
+            CreateMap<DirtyPersonOccupation, PersonOccupationQueryViewModel>()
+                .ForMember(x => x.OccupationTypeId, options => options.MapFrom(source => source.Occupation!.Id));
         }
     }
 #pragma warning disable CS8618

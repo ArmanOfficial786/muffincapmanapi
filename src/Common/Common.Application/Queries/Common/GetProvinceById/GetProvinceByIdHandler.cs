@@ -9,8 +9,15 @@ public class GetProvinceByIdHandler : IRequestHandler<GetProvinceByIdQuery, Resp
 
     public async Task<Response<List<ProvinceViewModel>>> Handle(GetProvinceByIdQuery request, CancellationToken cancellationToken)
     {
-        var repo = _unitOfWork.Repository<Province>();
-        var provinces = await repo.GetListAsync<ProvinceViewModel>(x => x.CountryId == request.countryId);
-        return Response<List<ProvinceViewModel>>.SuccessResponse(provinces);
+        try
+        {
+            var repo = _unitOfWork.Repository<Province>();
+            var provinces = await repo.GetListAsync<ProvinceViewModel>(x => x.CountryId == request.countryId);
+            return Response<List<ProvinceViewModel>>.SuccessResponse(provinces);
+        }
+        catch (Exception ex)
+        {
+            return Response<List<ProvinceViewModel>>.FailureResponse(Errors.Exception(ex));
+        }
     }
 }
