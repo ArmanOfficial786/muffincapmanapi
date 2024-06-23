@@ -73,9 +73,6 @@ public class UserRegistrationRepository : GenericRepository<UserRegistration>
 
                 .Include(x => x.Scheme)
                     .SingleOrDefaultAsync();
-
-
-
         }
         catch (Exception)
         {
