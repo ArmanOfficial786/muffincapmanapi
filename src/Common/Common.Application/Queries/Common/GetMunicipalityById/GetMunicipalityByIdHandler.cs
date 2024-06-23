@@ -15,10 +15,7 @@ public class GetMunicipalityByIdHandler : IRequestHandler<GetMunicipalityByIdQue
         {
             var repo = _unitOfWork.Repository<Municipality>();
             var municipalitites = await repo.GetListAsync<MunicipalityViewModel>(x => x.ProvinceId == request.provinceId);
-            if (municipalitites.Count == 0)
-                return Response<List<MunicipalityViewModel>>.FailureResponse(Errors.NotFound);
-            else
-                return Response<List<MunicipalityViewModel>>.SuccessResponse(municipalitites);
+            return Response<List<MunicipalityViewModel>>.SuccessResponse(municipalitites);
         }
         catch (Exception ex)
         {
