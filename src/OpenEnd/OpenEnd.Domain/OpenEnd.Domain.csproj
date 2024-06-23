@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Common\Common.Domain\Common.Domain.csproj" />
+    <ProjectReference Include="..\..\Onboarding\Onboarding.Domain\Onboarding.Domain.csproj" />
     <ProjectReference Include="..\..\Scheme\Scheme.Domain\MutualFund.Domain.csproj" />
     <ProjectReference Include="..\..\Security\Security.Domain\Security.Domain.csproj" />
     <ProjectReference Include="..\..\Shared\Shared.Domain\Shared.Domain.csproj" />

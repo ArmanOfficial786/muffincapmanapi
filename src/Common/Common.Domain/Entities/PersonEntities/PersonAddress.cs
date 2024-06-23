@@ -17,6 +17,29 @@ public class PersonAddress : BaseAddress
     {
     }
 
+    public PersonAddress(
+       AddressType addressType,
+       int countryId,
+       int? provinceId,
+       string? stateName,
+       string? city,
+       int? municipalityId,
+       int? wardNo,
+       string addressLine1,
+       string? addressLine2
+   )
+    {
+        AddressType = addressType;
+        CountryId = countryId;
+        ProvinceId = provinceId;
+        StateName = stateName;
+        City = city;
+        MunicipalityId = municipalityId;
+        WardNo = wardNo;
+        AddressLine1 = addressLine1;
+        AddressLine2 = addressLine2;
+    }
+
 #pragma warning disable CS8618
     private PersonAddress() { }
 }

@@ -1,6 +1,7 @@
 ﻿namespace Workflow.Application.ViewModels;
 public class WorkFlowStepActionViewModel
 {
+    public Guid Id { get; set; }
     public string Name { get; private set; }
 
     public bool HasRemarks { get; private set; }
@@ -9,8 +10,9 @@ public class WorkFlowStepActionViewModel
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public ActionType ActionType { get; private set; }
 
-    public WorkFlowStepActionViewModel(string name, WorkFlowStepViewModel nextStep)
+    public WorkFlowStepActionViewModel(Guid id, string name, WorkFlowStepViewModel nextStep)
     {
+        Id = id;
         Name = name;
         NextStep = nextStep;
     }

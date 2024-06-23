@@ -19,4 +19,4 @@ global using Workflow.Application.Queries.SetUp.GetWorkflowSetup.GetAllSetup;
 global using Workflow.Application.Queries.SetUp.GetWorkflowSetup.GetSetUpByModuleId;
 global using Workflow.Application.Queries.SetUp.GetWorkflowSetup.GetSetUpBySetupId;
 global using Workflow.Application.ViewModels;
-
+global using Workflow.Application.Commands.RequestProcessingCommands;

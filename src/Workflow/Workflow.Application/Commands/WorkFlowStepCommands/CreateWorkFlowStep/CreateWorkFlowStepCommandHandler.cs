@@ -23,7 +23,7 @@ public class CreateWorkFlowStepCommandHandler : IRequestHandler<CreateWorkFlowSt
             {
                 return Response<WorkFlowStepViewModel>.FailureResponse(Errors.NotFound);
             }
-            WorkFlowStep? entity = new(request.Order, request.Name, false);
+            WorkFlowStep? entity = new(request.Order, request.Name, request.Initial, request.Terminal);
             setup.AddStep(entity);
             await _unitOfWork.SaveChangesAsync();
             var stepVM = _mapper.Map<WorkFlowStepViewModel>(entity);

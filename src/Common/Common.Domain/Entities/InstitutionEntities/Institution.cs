@@ -27,4 +27,25 @@ public class Institution : BaseInstitution
     {
     }
     private Institution() { }
+
+    public void AddAddress(InstitutionAddress address)
+    {
+        _institutionAddresses.Add(address);
+    }
+
+    public void AddContact(InstitutionContact contact)
+    {
+        _institutionContacts.Add(contact);
+    }
+
+    public void AddInstitutionContactPerson(InstitutionContactPerson contactPerson)
+    {
+        _institutionContactPersons.Add(contactPerson);
+    }
+
+    public void AddDocument(InstitutionDocument document)
+    {
+
+        _institutionDocuments.Add(document);
+    }
 }

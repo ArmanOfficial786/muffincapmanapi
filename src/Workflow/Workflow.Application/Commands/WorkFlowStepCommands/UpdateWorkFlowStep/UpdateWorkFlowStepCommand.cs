@@ -4,9 +4,13 @@ public record UpdateWorkFlowStepCommand : IRequest<Response<WorkFlowStepViewMode
     public Guid StepId { get; set; }
     public int Order { get; set; }
     public string Name { get; set; }
-    public UpdateWorkFlowStepCommand(int order, string name)
+    public bool Initial { get; set; }
+    public bool Terminal { get; set; }
+    public UpdateWorkFlowStepCommand(int order, string name, bool initial, bool terminal)
     {
         Order = order;
         Name = name;
+        Initial = initial;
+        Terminal = terminal;
     }
 }

@@ -17,7 +17,6 @@ public class CreatePersonContactCommandHandler : IRequestHandler<CreatePersonCon
             var countryRepo = _unitOfWork.Repository<Country>();
             var userRegRepo = _unitOfWork.Repository<UserRegistration>();
             var personRepo = _unitOfWork.Repository<DirtyPerson>();
-            var userRega = userRegRepo.GetAll().ToList();
 
 #pragma warning disable CS8602
             var userReg = userRegRepo

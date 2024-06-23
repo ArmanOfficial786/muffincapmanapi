@@ -1,4 +1,4 @@
-using Api.Office.Configuration;
+﻿using Api.Office.Configuration;
 using Common.Application;
 using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
@@ -58,7 +58,7 @@ public static class Program
         builder.Services.AddSharedApplicationService();
         builder.Services.AddInfrastructure(builder.Configuration);
         builder.Services.AddCommonApplicationService();
-        builder.Services.AddOnboarding();
+        builder.Services.AddOnboardingApplication();
         builder.Services.AddOnboardingInfrastructure();
         builder.Services.AddMutualFund();
 

@@ -3,6 +3,7 @@ using Common.Application;
 using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
 using Onboarding.Application;
+using Onboarding.Infrastructure;
 using Security.Application;
 using MutualFund.Application;
 using OpenEnd.Application;
@@ -65,7 +66,8 @@ public static class Program
         builder.Services.AddSecurityInfrastructure();
         builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddInfrastructure(builder.Configuration);
-        builder.Services.AddOnboarding();
+        builder.Services.AddOnboardingApplication();
+        builder.Services.AddOnboardingInfrastructure();
         builder.Services.AddSharedApplicationService();
         builder.Services.AddMutualFund();
         builder.Services.AddCommonApplicationService();

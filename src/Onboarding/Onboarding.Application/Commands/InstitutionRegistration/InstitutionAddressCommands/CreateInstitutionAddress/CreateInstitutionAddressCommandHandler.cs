@@ -23,7 +23,6 @@ public class CreateInstitutionAddressCommandHandler : IRequestHandler<CreateInst
             var userReg = userRepo
                 .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution, x => x.Institution.InstitutionAddresses)
                 .FirstOrDefault();
-
             if (userReg == null)
                 return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
             else if (userReg.Institution == null)

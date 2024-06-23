@@ -49,7 +49,7 @@ public class UserRegistration : AuditableEntity
     public void Submit()
     {
         VerificationStatus = VerificationStatus.Submitted;
-	}
+    }
 
     public void SetPerson(DirtyPerson person)
     {
