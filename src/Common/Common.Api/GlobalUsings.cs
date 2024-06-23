@@ -10,6 +10,7 @@ global using Common.Application.Commands.LookupCommands.OccupationTypeCommand.Up
 global using Common.Application.Commands.LookupCommands.RelationTypeCommand.CreateRelationType;
 global using Common.Application.Commands.LookupCommands.RelationTypeCommand.DeleteRelationType;
 global using Common.Application.Commands.LookupCommands.RelationTypeCommand.UpdateRelationType;
+global using Common.Application.Filter.PersonFilter;
 global using Common.Application.Queries.Common;
 global using Common.Application.Queries.Common.GetMunicipalityById;
 global using Common.Application.Queries.Common.GetProvinceById;
@@ -26,4 +27,6 @@ global using MediatR;
 global using Microsoft.AspNetCore.Authorization;
 global using Microsoft.AspNetCore.Mvc;
 global using Shared.Application.ViewModel.CommonViewModels;
+global using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
+global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 global using Shared.Domain.DTOs;

@@ -10,4 +10,5 @@ global using Shared.Domain.Constants;
 global using Shared.Domain.DTOs;
 global using Shared.Domain.Entities.CommonEntities;
 global using Shared.Domain.Entities.LookupEntities;
-
+global using Security.Application.ViewModels;
+global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;

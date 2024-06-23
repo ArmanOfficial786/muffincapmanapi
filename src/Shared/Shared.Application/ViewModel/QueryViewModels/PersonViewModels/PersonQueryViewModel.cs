@@ -45,6 +45,8 @@ public record PersonQueryViewModel
                 .ForMember(x => x.Occupations, options => options.MapFrom(prop => prop.Occupations.Where(p => p.ToDate == null)))
                 ;
 
+            CreateMap<Person, PersonQueryViewModel>();
+
         }
     }
 }

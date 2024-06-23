@@ -18,6 +18,7 @@ public class PersonOccupationQueryViewModel
         public Mapping()
         {
             CreateMap<DirtyPersonOccupation, PersonOccupationQueryViewModel>();
+            CreateMap<PersonOccupation, PersonOccupationQueryViewModel>();
         }
     }
 #pragma warning disable CS8618
