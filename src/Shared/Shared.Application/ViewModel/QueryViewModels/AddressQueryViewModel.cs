@@ -35,7 +35,7 @@ public record AddressQueryViewModel
         {
             CreateMap<DirtyInstitutionAddress, AddressQueryViewModel>();
             CreateMap<DirtyPersonAddress, AddressQueryViewModel>();
-            CreateMap<PersonAddress, PersonQueryViewModel>();
+            CreateMap<PersonAddress, AddressQueryViewModel>();
 
         }
     }

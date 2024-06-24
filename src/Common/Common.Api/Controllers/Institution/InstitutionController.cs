@@ -14,7 +14,7 @@ public class InstitutionController : ControllerBase
         _sender = sender;
     }
     [HttpPost]
-    public async Task<Response<List<InstitutionQueryViewModel>>> GetFilteredPerson([FromBody] FilterInstitutionCommand req)
+    public async Task<Response<List<InstitutionQueryViewModel>>> GetFilteredInstitution([FromBody] FilterInstitutionCommand req)
     {
         return await _sender.Send(req);
     }

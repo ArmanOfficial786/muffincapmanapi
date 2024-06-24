@@ -21,6 +21,7 @@ public record RelativeQueryViewModel
         public Mapping()
         {
             CreateMap<DirtyPersonRelative, RelativeQueryViewModel>();
+            CreateMap<PersonRelative, RelativeQueryViewModel>();
         }
     }
 #pragma warning disable CS8618
