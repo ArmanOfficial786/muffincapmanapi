@@ -1,5 +1,4 @@
-﻿
-namespace Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
+﻿namespace Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
 public record InstitutionDocumentQueryViewModel
 {
     public Guid Id { get; set; }
@@ -22,6 +21,7 @@ public record InstitutionDocumentQueryViewModel
         public Mapping()
         {
             CreateMap<DirtyInstitutionDocument, InstitutionDocumentQueryViewModel>();
+            CreateMap<InstitutionDocument, InstitutionDocumentQueryViewModel>();
         }
     }
 

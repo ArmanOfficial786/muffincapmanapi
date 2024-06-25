@@ -1,4 +1,4 @@
-﻿using Common.Application.Filter.PersonFilter;
+﻿using Common.Application.Queries.Filters.PersonFilter;
 
 namespace Common.Api.Controllers.Person;
 [ApiController]
@@ -12,7 +12,7 @@ public class PersonController : ControllerBase
         _sender = sender;
     }
     [HttpPost]
-    public async Task<Response<List<PersonQueryViewModel>>> GetFilteredPerson([FromBody] FilterKYCCommand req)
+    public async Task<Response<List<PersonQueryViewModel>>> GetFilteredPerson([FromBody] GetPersonSearchQuery req)
     {
         return await _sender.Send(req);
     }

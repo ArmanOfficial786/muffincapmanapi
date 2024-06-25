@@ -23,6 +23,7 @@ public record ContactQueryViewModel
             CreateMap<DirtyPersonContact, ContactQueryViewModel>().ReverseMap();
             CreateMap<PersonContact, ContactQueryViewModel>().ReverseMap();
             CreateMap<DirtyInstitutionContact, ContactQueryViewModel>().ReverseMap();
+            CreateMap<InstitutionContact, ContactQueryViewModel>().ReverseMap();
 
         }
     }

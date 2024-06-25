@@ -10,7 +10,6 @@ global using Common.Application.Commands.LookupCommands.OccupationTypeCommand.Up
 global using Common.Application.Commands.LookupCommands.RelationTypeCommand.CreateRelationType;
 global using Common.Application.Commands.LookupCommands.RelationTypeCommand.DeleteRelationType;
 global using Common.Application.Commands.LookupCommands.RelationTypeCommand.UpdateRelationType;
-global using Common.Application.Filter.PersonFilter;
 global using Common.Application.Queries.Common;
 global using Common.Application.Queries.Common.GetMunicipalityById;
 global using Common.Application.Queries.Common.GetProvinceById;

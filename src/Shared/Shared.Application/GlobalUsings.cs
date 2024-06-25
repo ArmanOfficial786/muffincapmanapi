@@ -11,3 +11,4 @@ global using Shared.Domain.Entities.LookupEntities;
 global using Shared.Domain.Enums;
 global using Security.Domain.Enums;
 global using Common.Domain.Entities.PersonEntities;
+global using Common.Domain.Entities.InstitutionEntities;
