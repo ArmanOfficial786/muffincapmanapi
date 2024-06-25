@@ -21,7 +21,7 @@ public class GetUserRegistrationByIdQueryHandler : IRequestHandler<GetUserRegist
             var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
             var userReg = await userRepo
                .GetSingleOrDefaultAsync<UserRegistrationQueryViewModel>(x => x.SubmissionNo == request.submissionNo
-               && x.ToDate == null && x.Scheme.Company.Id == companyId, true, cancellationToken);
+               && x.ToDate == null, true, cancellationToken);
             if (userReg == null)
                 return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
             var view = _mapper.Map<UserRegistrationQueryViewModel>(userReg);

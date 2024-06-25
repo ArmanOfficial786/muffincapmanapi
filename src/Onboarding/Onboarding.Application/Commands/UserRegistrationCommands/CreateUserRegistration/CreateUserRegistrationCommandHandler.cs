@@ -8,10 +8,10 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
     private readonly ITokenClaimsService _tokenClaimsService;
     private readonly ISender _sender;
     public CreateUserRegistrationCommandHandler(
-        IUnitOfWork unitOfWork, 
+        IUnitOfWork unitOfWork,
         IMapper mapper,
         ICurrentUserService currentUserService,
-        TokenClaimServiceResolver resolver, 
+        TokenClaimServiceResolver resolver,
         ISender sender
     )
     {
@@ -27,24 +27,22 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
         try
         {
             var userRepo = _unitOfWork.Repository<UserRegistration>();
-            var schemeRepo = _unitOfWork.Repository<Scheme>();
             var agentRepo = _unitOfWork.Repository<Agent>();
-            Scheme scheme = schemeRepo.GetAll(x => x.Id == request.SchemeId, null, x => x.Company).First();
+            var companyRepo = _unitOfWork.Repository<Company>();
             var otpRepo = _unitOfWork.Repository<OTP>();
             var bytes = new byte[4];
             rng.GetBytes(bytes);
             var generatedOTP = BitConverter.ToUInt16(bytes, 0).ToString().Substring(0, 4);
 
-            if (scheme == null)
-            {
-                return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
-            }
             Agent? agent = agentRepo.GetAll(x => x.ReferralCode == request.ReferralCode).SingleOrDefault();
             var id = _currentUserService.AgentId;
             if (agent == null && id == null)
             {
                 //return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
             }
+            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException(); ;
+            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
+
             var agentByCurrentService = (await agentRepo.GetSingleOrDefaultAsync(x => x.Id == id, false, cancellationToken))!;
             var existingUser = userRepo.GetAll(x => x.Boid == request.Boid, null, x => x.Otps, x => x.Person, x => x.Institution).SingleOrDefault();
             if (existingUser != null)
@@ -63,14 +61,14 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(existingUser);
                 // token creation
-                User user = new User(scheme.Company, "", "", null, "", "", null, null);
+                User user = new User(company, "", "", null, "", "", null, null);
                 usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(user);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, "OTP has been sent!");
             }
             else
             {
                 UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, Status.Active,
-                    VerificationStatus.Saved, scheme, agent ?? agentByCurrentService);
+                    VerificationStatus.Saved, agent ?? agentByCurrentService);
                 userRepo.Insert(entity);
                 OTP? otpEntity = new(generatedOTP, entity);
                 entity.saveOTP(otpEntity);
@@ -79,7 +77,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(entity);
                 // token creation
-                User user = new User(scheme.Company, "", "", null, "", "", null, null);
+                User user = new User(company, "", "", null, "", "", null, null);
                 usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(user);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, Messages.SavedSuccessfully);
             }

@@ -15,7 +15,6 @@ public class UserRegistration : AuditableEntity
     public int? ReferrerTypeId { get; set; }
 
     public Status Status { get; set; } = Status.Active;
-    public Scheme Scheme { get; set; }
     public Agent? Agent { get; set; }
     public virtual DirtyInstitution? Institution { get; set; }
 
@@ -32,7 +31,6 @@ public class UserRegistration : AuditableEntity
         int? referrerTypeId,
         Status status,
         VerificationStatus verificationStatus,
-        Scheme scheme,
         Agent? agent)
     {
         SubmissionNo = submissionNo;
@@ -42,7 +40,6 @@ public class UserRegistration : AuditableEntity
         ReferrerTypeId = referrerTypeId;
         Status = status;
         VerificationStatus = verificationStatus;
-        Scheme = scheme;
         Agent = agent;
     }
 

@@ -11,7 +11,7 @@ public class CustomerUser : AuditableEntity
     public bool LockoutEnabled { get; private set; }
     public DateTime? LockoutEnd { get; private set; }
     public int AccessFailedCount { get; private set; }
-    public SchemeCustomer? Customer { get; private set; }
+    public Customer? Customer { get; private set; }
 
     public CustomerUser(
         string userName,
@@ -20,7 +20,7 @@ public class CustomerUser : AuditableEntity
         bool lockoutEnabled,
         DateTime? lockoutEnd,
         int accessFailedCount,
-        SchemeCustomer? customer)
+        Customer? customer)
     {
         UserName = userName;
         Email = email;
