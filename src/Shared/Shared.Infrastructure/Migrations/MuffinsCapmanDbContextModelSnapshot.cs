@@ -1926,6 +1926,88 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("source_of_funds", "onboarding");
                 });
 
+            modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.CustomerUser", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int")
+                        .HasColumnName("access_failed_count");
+
+                    b.Property<Guid?>("CustomerId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("customer_id");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnName("email");
+
+                    b.Property<Guid?>("EntryById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("entry_by_id");
+
+                    b.Property<DateTime>("EntryDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("entry_date");
+
+                    b.Property<DateTime>("FromDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("from_date");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit")
+                        .HasColumnName("lockout_enabled");
+
+                    b.Property<DateTime?>("LockoutEnd")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("lockout_end");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("password_hash");
+
+                    b.Property<DateOnly?>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_id");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_date");
+
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnName("user_name");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("verification_status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_cusotmer_user");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_cusotmer_user_customer_id");
+
+                    b.HasIndex("EntryById")
+                        .HasDatabaseName("ix_cusotmer_user_entry_by_id");
+
+                    b.HasIndex("UpdatedById")
+                        .HasDatabaseName("ix_cusotmer_user_updated_by_id");
+
+                    b.ToTable("cusotmer_user", "open_end");
+                });
+
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
                 {
                     b.Property<Guid>("Id")
@@ -8988,6 +9070,30 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("Person");
 
                     b.Navigation("Scheme");
+
+                    b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.CustomerUser", b =>
+                {
+                    b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .HasConstraintName("fk_cusotmer_user_scheme_customer_customer_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "EntryBy")
+                        .WithMany()
+                        .HasForeignKey("EntryById")
+                        .HasConstraintName("fk_cusotmer_user_asp_net_users_entry_by_id");
+
+                    b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
+                        .WithMany()
+                        .HasForeignKey("UpdatedById")
+                        .HasConstraintName("fk_cusotmer_user_asp_net_users_updated_by_id");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("EntryBy");
 
                     b.Navigation("UpdatedBy");
                 });
