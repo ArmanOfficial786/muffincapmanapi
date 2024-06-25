@@ -63,7 +63,6 @@ public static class Program
             })
         );
         builder.Services.AddSecurityApplication();
-        builder.Services.AddSecurityInfrastructure();
         builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddInfrastructure(builder.Configuration);
         builder.Services.AddOnboardingApplication();
@@ -73,6 +72,7 @@ public static class Program
         builder.Services.AddCommonApplicationService();
         builder.Services.WorkFlow();
         builder.Services.AddOpenEndSIP();
+        builder.Services.AddSecurityInfrastructure();
 
         builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
         {
