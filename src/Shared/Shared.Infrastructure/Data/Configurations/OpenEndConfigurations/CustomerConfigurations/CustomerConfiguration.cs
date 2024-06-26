@@ -3,6 +3,9 @@ internal class CustomerConfiguration : IEntityTypeConfiguration<Customer>
 {
     public void Configure(EntityTypeBuilder<Customer> builder)
     {
-        builder.ToTable("customer", Schemas.OpenEnd);
+        builder.ToTable("customers", Schemas.OpenEnd);
+        builder.HasOne(x => x.Company)
+            .WithMany()
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

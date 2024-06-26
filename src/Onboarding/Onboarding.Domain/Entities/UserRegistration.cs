@@ -21,6 +21,7 @@ public class UserRegistration : AuditableEntity
     public virtual DirtyPerson? Person { get; set; }
     public readonly List<OTP> _otps = new();
     public IReadOnlyCollection<OTP> Otps => _otps.AsReadOnly();
+    public Company Company { get; set; }
 #pragma warning disable CS8618
     private UserRegistration() { }
 
@@ -31,7 +32,8 @@ public class UserRegistration : AuditableEntity
         int? referrerTypeId,
         Status status,
         VerificationStatus verificationStatus,
-        Agent? agent)
+        Agent? agent,
+        Company company)
     {
         SubmissionNo = submissionNo;
         Boid = boid;
@@ -41,6 +43,7 @@ public class UserRegistration : AuditableEntity
         Status = status;
         VerificationStatus = verificationStatus;
         Agent = agent;
+        Company = company;
     }
 
     public void Submit()

@@ -1817,6 +1817,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(16)")
                         .HasColumnName("boid");
 
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
+
                     b.Property<Guid?>("EntryById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("entry_by_id");
@@ -1882,6 +1886,9 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("AgentId")
                         .HasDatabaseName("ix_user_registrations_agent_id");
 
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_user_registrations_company_id");
+
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_user_registrations_entry_by_id");
 
@@ -1926,6 +1933,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
+
                     b.Property<Guid?>("InstitutionId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("institution_id");
@@ -1939,18 +1950,21 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("user_registration_id");
 
                     b.HasKey("Id")
-                        .HasName("pk_customer");
+                        .HasName("pk_customers");
+
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_customers_company_id");
 
                     b.HasIndex("InstitutionId")
-                        .HasDatabaseName("ix_customer_institution_id");
+                        .HasDatabaseName("ix_customers_institution_id");
 
                     b.HasIndex("PersonId")
-                        .HasDatabaseName("ix_customer_person_id");
+                        .HasDatabaseName("ix_customers_person_id");
 
                     b.HasIndex("UserRegistrationId")
-                        .HasDatabaseName("ix_customer_user_registration_id");
+                        .HasDatabaseName("ix_customers_user_registration_id");
 
-                    b.ToTable("customer", "open_end");
+                    b.ToTable("customers", "open_end");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.CustomerUser", b =>
@@ -2021,18 +2035,18 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("verification_status");
 
                     b.HasKey("Id")
-                        .HasName("pk_cusotmer_user");
+                        .HasName("pk_customer_users");
 
                     b.HasIndex("CustomerId")
-                        .HasDatabaseName("ix_cusotmer_user_customer_id");
+                        .HasDatabaseName("ix_customer_users_customer_id");
 
                     b.HasIndex("EntryById")
-                        .HasDatabaseName("ix_cusotmer_user_entry_by_id");
+                        .HasDatabaseName("ix_customer_users_entry_by_id");
 
                     b.HasIndex("UpdatedById")
-                        .HasDatabaseName("ix_cusotmer_user_updated_by_id");
+                        .HasDatabaseName("ix_customer_users_updated_by_id");
 
-                    b.ToTable("cusotmer_user", "open_end");
+                    b.ToTable("customer_users", "open_end");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
@@ -9047,6 +9061,13 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("AgentId")
                         .HasConstraintName("fk_user_registrations_agent_agent_id");
 
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_registrations_company_company_id");
+
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()
                         .HasForeignKey("EntryById")
@@ -9069,6 +9090,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Navigation("Agent");
 
+                    b.Navigation("Company");
+
                     b.Navigation("EntryBy");
 
                     b.Navigation("Institution");
@@ -9080,20 +9103,29 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.Customer", b =>
                 {
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_customers_company_company_id");
+
                     b.HasOne("Common.Domain.Entities.InstitutionEntities.Institution", "Institution")
                         .WithMany()
                         .HasForeignKey("InstitutionId")
-                        .HasConstraintName("fk_customer_institutions_institution_id");
+                        .HasConstraintName("fk_customers_institutions_institution_id");
 
                     b.HasOne("Common.Domain.Entities.PersonEntities.Person", "Person")
                         .WithMany()
                         .HasForeignKey("PersonId")
-                        .HasConstraintName("fk_customer_persons_person_id");
+                        .HasConstraintName("fk_customers_persons_person_id");
 
                     b.HasOne("Onboarding.Domain.Entities.UserRegistration", "UserRegistration")
                         .WithMany()
                         .HasForeignKey("UserRegistrationId")
-                        .HasConstraintName("fk_customer_user_registrations_user_registration_id");
+                        .HasConstraintName("fk_customers_user_registrations_user_registration_id");
+
+                    b.Navigation("Company");
 
                     b.Navigation("Institution");
 
@@ -9107,17 +9139,17 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.Customer", "Customer")
                         .WithMany()
                         .HasForeignKey("CustomerId")
-                        .HasConstraintName("fk_cusotmer_user_customer_customer_id");
+                        .HasConstraintName("fk_customer_users_customers_customer_id");
 
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()
                         .HasForeignKey("EntryById")
-                        .HasConstraintName("fk_cusotmer_user_asp_net_users_entry_by_id");
+                        .HasConstraintName("fk_customer_users_asp_net_users_entry_by_id");
 
                     b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById")
-                        .HasConstraintName("fk_cusotmer_user_asp_net_users_updated_by_id");
+                        .HasConstraintName("fk_customer_users_asp_net_users_updated_by_id");
 
                     b.Navigation("Customer");
 
@@ -9138,7 +9170,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.Customer", null)
                         .WithMany("Schemes")
                         .HasForeignKey("CustomerId")
-                        .HasConstraintName("fk_scheme_customers_customer_customer_id");
+                        .HasConstraintName("fk_scheme_customers_customers_customer_id");
 
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()

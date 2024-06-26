@@ -40,8 +40,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             {
                 //return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
             }
-            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException(); ;
-            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
+            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == request.CompanyId, false, cancellationToken))!;
 
             var agentByCurrentService = (await agentRepo.GetSingleOrDefaultAsync(x => x.Id == id, false, cancellationToken))!;
             var existingUser = userRepo.GetAll(x => x.Boid == request.Boid, null, x => x.Otps, x => x.Person, x => x.Institution).SingleOrDefault();
@@ -68,7 +67,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             else
             {
                 UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, Status.Active,
-                    VerificationStatus.Saved, agent ?? agentByCurrentService);
+                    VerificationStatus.Saved, agent ?? agentByCurrentService, company);
                 userRepo.Insert(entity);
                 OTP? otpEntity = new(generatedOTP, entity);
                 entity.saveOTP(otpEntity);

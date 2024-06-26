@@ -6,5 +6,8 @@ public class UserRegistrationConfiguration : IEntityTypeConfiguration<UserRegist
         builder.ToTable("user_registrations", Schemas.Onboarding);
         builder.HasKey(x => x.Id);
         builder.Property(x => x.SubmissionNo).HasDefaultValueSql("NEXT VALUE FOR " + Schemas.Onboarding + ".SubmissionNoSeq");
+        builder.HasOne(x => x.Company)
+            .WithMany()
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

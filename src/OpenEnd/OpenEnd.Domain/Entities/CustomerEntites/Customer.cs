@@ -8,16 +8,21 @@ public class Customer : BaseEntity
     private readonly List<SchemeCustomer> _schemes = new();
     public IReadOnlyCollection<SchemeCustomer> Schemes => _schemes.AsReadOnly();
 
-    public Customer(Person? person, Institution? institution, UserRegistration? userRegistration)
+    public Company Company { get; private set; }
+
+    public Customer(Person? person, Institution? institution, UserRegistration? userRegistration, Company company)
     {
         Person = person;
         Institution = institution;
         UserRegistration = userRegistration;
+        Company = company;
+
     }
 
-    public void AddSchemeCustomer (SchemeCustomer schemeCustomer)
+    public void AddSchemeCustomer(SchemeCustomer schemeCustomer)
     {
         _schemes.Add(schemeCustomer);
     }
+#pragma warning disable CS8618
     public Customer() { }
 }

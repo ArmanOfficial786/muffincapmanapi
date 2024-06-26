@@ -3,6 +3,6 @@ internal class CustomerUserConfiguration : IEntityTypeConfiguration<CustomerUser
 {
     public void Configure(EntityTypeBuilder<CustomerUser> builder)
     {
-        builder.ToTable("cusotmer_user", Schemas.OpenEnd);
+        builder.ToTable("customer_users", Schemas.OpenEnd);
     }
 }
