@@ -1,6 +1,4 @@
-﻿using FilterDTO = Shared.Domain.DTOs.Filter;
-
-namespace Common.Application.Queries.Filters.PersonFilter;
+﻿namespace Common.Application.Queries.Filters.PersonFilter;
 public class GetPersonSearchQueryHandler : IRequestHandler<GetPersonSearchQuery, Response<List<PersonQueryViewModel>>>
 {
     public readonly IUnitOfWork _unitOfWork;
@@ -16,7 +14,7 @@ public class GetPersonSearchQueryHandler : IRequestHandler<GetPersonSearchQuery,
         {
             var personRepo = _unitOfWork.Repository<Person>();
             var personDocRepo = _unitOfWork.Repository<PersonDocument>();
-            var filter = _mapper.Map<FilterDTO>(req);
+            var filter = _mapper.Map<Filter>(req);
             PaginatedData<Person>? filterPerson = null;
             PaginatedData<PersonDocument>? filterPersonWithDoc = null;
             foreach (var filterParam in req.Params)
@@ -48,17 +46,14 @@ public class GetPersonSearchQueryHandler : IRequestHandler<GetPersonSearchQuery,
             }
             if (filterPersonWithDoc != null && filterPersonWithDoc.Rows.Count > 0)
             {
-                if (filterPersonWithDoc.Rows.Count != 0)
+                foreach (var item in filterPersonWithDoc.Rows)
                 {
-                    foreach (var item in filterPersonWithDoc.Rows)
+                    var personDetail = personRepo
+                        .GetAll(x => x.Documents.Any(a => a.Id == item.Id), null, x => x.Addresses, x => x.ContactInfos, x => x.Occupations,
+                        x => x.Documents, x => x.Relatives).SingleOrDefault();
+                    if (personDetail != null)
                     {
-                        var personDetail = personRepo
-                            .GetAll(x => x.Documents.Any(a => a.Id == item.Id), null, x => x.Addresses, x => x.ContactInfos, x => x.Occupations,
-                            x => x.Documents, x => x.Relatives).SingleOrDefault();
-                        if (personDetail != null)
-                        {
-                            personList.Add(personDetail);
-                        }
+                        personList.Add(personDetail);
                     }
                 }
             }
