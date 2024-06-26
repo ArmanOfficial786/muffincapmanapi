@@ -17,7 +17,7 @@ public class GetAllUserRegistrationQueryHandler : IRequestHandler<GetAllUserRegi
 
             var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
             var userReg = await userRepo
-               .GetListAsync<UserRegistrationQueryViewModel>(x => x.ToDate == null && x.Scheme.Company.Id == companyId, null, true, cancellationToken);
+               .GetListAsync<UserRegistrationQueryViewModel>(x => x.ToDate == null && x.Company.Id == companyId, null, true, cancellationToken);
             if (userReg == null)
                 return Response<List<UserRegistrationQueryViewModel>>.FailureResponse(Errors.NotFound);
             return Response<List<UserRegistrationQueryViewModel>>.SuccessResponse(userReg);
