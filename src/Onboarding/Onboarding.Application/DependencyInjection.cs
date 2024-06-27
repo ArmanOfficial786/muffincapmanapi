@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application;
+﻿using Onboarding.Application.Mail;
+
+namespace Onboarding.Application;
 public static class DependencyInjection
 {
 
@@ -9,8 +11,11 @@ public static class DependencyInjection
         services.AddMediatR(cfg =>
         {
             cfg.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly());
-            cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+            cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));   
         });
+        services.AddRazorPages();
+        services.AddTransient<RazorMailToStringRenderer>();
+        services.AddControllersWithViews().AddRazorRuntimeCompilation();
 
     }
 }
