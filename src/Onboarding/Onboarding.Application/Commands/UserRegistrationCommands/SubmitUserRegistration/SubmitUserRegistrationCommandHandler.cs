@@ -21,13 +21,7 @@ public class SubmitUserRegistrationCommandHandler : IRequestHandler<SubmitUserRe
 
         userReg.Submit();
 
-        var evt = new RequestCreateEvent(
-            ModuleEnum.KYC, 
-            userReg.Id, 
-            userReg.Person == null 
-                ? userReg.Institution?.Name! 
-                : userReg.Person.FullName!
-        );
+        var evt = new RequestCreateEvent(ModuleEnum.KYC, userReg.Id);
         userReg.AddDomainEvent(evt);
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);

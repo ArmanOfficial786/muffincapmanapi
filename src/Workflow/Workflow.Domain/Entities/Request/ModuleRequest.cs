@@ -8,13 +8,11 @@ public class ModuleRequest : BaseEntity
     private readonly List<RequestProcessing> _verifications = new();
     public IReadOnlyCollection<RequestProcessing> Verifications => _verifications.AsReadOnly();
     // public List<RequestProcessing> Verifications { get; private set; } = [];
-    public string Remarks { get; private set; }
 
-    public ModuleRequest(Module module, Guid referenceId, string remarks)
+    public ModuleRequest(Module module, Guid referenceId)
     {
         Module = module;
         ReferenceId = referenceId;
-        Remarks = remarks;
     }
 
 #pragma warning disable CS8618
