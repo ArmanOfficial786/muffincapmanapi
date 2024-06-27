@@ -13,11 +13,11 @@ public class GetCustomerByIdQueryHandler : IRequestHandler<GetCustomerByIdQuery,
         _mapper = mapper;
     }
 
-    public async Task<Response<UserRegistrationQueryViewModel>> Handle(GetCustomerByIdQuery request, CancellationToken cancellationToken)
-    {
-        var personRepo = _unitOfWork.Repository<Person>();
-        var institutionRepo = _unitOfWork.Repository<Institution>();
+    //public async Task<Response<UserRegistrationQueryViewModel>> Handle(GetCustomerByIdQuery request, CancellationToken cancellationToken)
+    //{
+    //    var personRepo = _unitOfWork.Repository<Person>();
+    //    var institutionRepo = _unitOfWork.Repository<Institution>();
 
-    }
+    //}
 
 }
