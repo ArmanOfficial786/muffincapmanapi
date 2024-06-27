@@ -11,7 +11,9 @@ public class SubmitUserRegistrationCommandHandler : IRequestHandler<SubmitUserRe
     public async Task<Response<UserRegistrationQueryViewModel>> Handle(SubmitUserRegistrationCommand request, CancellationToken cancellationToken)
     {
         var userRegRepo = _unitOfWork.Repository<UserRegistration>();
-        var userReg = await userRegRepo.GetSingleOrDefaultAsync(x => x.SubmissionNo == request.SubmissionNo, false, cancellationToken: cancellationToken);
+        var userReg = userRegRepo
+            .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution, x => x.Person)
+            .FirstOrDefault();
         if (userReg == null)
         {
             return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -19,10 +21,16 @@ public class SubmitUserRegistrationCommandHandler : IRequestHandler<SubmitUserRe
 
         userReg.Submit();
 
-        var evt = new RequestCreateEvent(ModuleEnum.KYC, userReg.Id);
+        var evt = new RequestCreateEvent(
+            ModuleEnum.KYC, 
+            userReg.Id, 
+            userReg.Person == null 
+                ? userReg.Institution?.Name! 
+                : userReg.Person.FullName!
+        );
         userReg.AddDomainEvent(evt);
 
-        _unitOfWork.SaveChanges();
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
         var userVM = _mapper.Map<UserRegistrationQueryViewModel>(userReg);
         return Response<UserRegistrationQueryViewModel>.SuccessResponse(userVM, "Successfully Submitted");
     }

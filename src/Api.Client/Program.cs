@@ -14,6 +14,7 @@ using MutualFund.Application;
 using Microsoft.EntityFrameworkCore;
 using Shared.Infrastructure.Data;
 using OpenEnd.Application;
+using Workflow.Application;
 
 namespace Api.Client;
 
@@ -63,6 +64,7 @@ public static class Program
         builder.Services.AddOnboardingInfrastructure();
         builder.Services.AddMutualFund();
         builder.Services.AddOpenEndSIP();
+        builder.Services.AddWorkFlowApplication();
 
         builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
         {

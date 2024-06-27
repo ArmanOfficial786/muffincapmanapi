@@ -22,6 +22,7 @@
     <ProjectReference Include="..\Scheme\Scheme.Api\MutualFund.Api.csproj" />
     <ProjectReference Include="..\Security\Security.Api\Security.Api.csproj" />
     <ProjectReference Include="..\Shared\Shared.Infrastructure\Shared.Infrastructure.csproj" />
+    <ProjectReference Include="..\Workflow\Workflow.Api\Workflow.Api.csproj" />
   </ItemGroup>
 
   <ItemGroup>

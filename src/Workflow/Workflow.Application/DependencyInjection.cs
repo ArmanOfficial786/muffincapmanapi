@@ -4,7 +4,7 @@ namespace Workflow.Application;
 public static class DependencyInjection
 {
 
-    public static void WorkFlow(this IServiceCollection services)
+    public static void AddWorkFlowApplication(this IServiceCollection services)
     {
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
         services.AddAutoMapper(Assembly.GetExecutingAssembly());
