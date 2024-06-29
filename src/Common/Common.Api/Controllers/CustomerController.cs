@@ -1,5 +1,5 @@
-﻿using Common.Application.Queries.Customer;
-using Shared.Application.ViewModel.QueryViewModels;
+﻿using Common.Application;
+using Common.Application.Queries.Customer;
 
 namespace Common.Api.Controllers;
 [ApiController]
@@ -13,7 +13,7 @@ public class CustomerController
         _sender = sender;
     }
     [HttpGet("Id")]
-    public async Task<Response<UserRegistrationQueryViewModel>> GetCustomerDetail(Guid id)
+    public async Task<Response<CustomerViewModel>> GetCustomerDetail(Guid id)
     {
         return await _sender.Send(new GetCustomerByIdQuery(id));
     }
