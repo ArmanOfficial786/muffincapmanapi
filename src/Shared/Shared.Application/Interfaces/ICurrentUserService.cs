@@ -10,5 +10,5 @@ public interface ICurrentUserService
     int? CompanyId { get; }
     Guid? AgentId { get; }
     Guid? BranchId { get; }
-    Guid? CustomerId { get; }
+   // Guid? CustomerId { get; }
 }

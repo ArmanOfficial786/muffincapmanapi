@@ -1,4 +1,6 @@
-﻿namespace Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
+﻿using Common.Domain.Entities.PersonEntities;
+
+namespace Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 public record PersonQueryViewModel
 {
     public Guid Id { get; set; }

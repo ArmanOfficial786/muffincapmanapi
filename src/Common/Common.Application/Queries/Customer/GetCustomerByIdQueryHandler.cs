@@ -1,5 +1,6 @@
 ﻿using Common.Domain.Entities.InstitutionEntities;
 using Common.Domain.Entities.PersonEntities;
+using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 
 namespace Common.Application.Queries.Customer;
 public class GetCustomerByIdQueryHandler : IRequestHandler<GetCustomerByIdQuery, Response<CustomerViewModel>>
@@ -14,17 +15,27 @@ public class GetCustomerByIdQueryHandler : IRequestHandler<GetCustomerByIdQuery,
 
     public async Task<Response<CustomerViewModel>> Handle(GetCustomerByIdQuery request, CancellationToken cancellationToken)
     {
-        var personRepo = _unitOfWork.Repository<Person>();
-        var institutionRepo = _unitOfWork.Repository<Institution>();
-        var person =await  personRepo.GetByIdAsync(request.id);
-        var institution = institutionRepo.GetByIdAsync(request.id);
-        if (person != null)
+        try
         {
-            var personvm = _mapper.Map<CustomerViewModel>(person);
-            return Response<CustomerViewModel>.SuccessResponse(personvm);
-        }
 
-        return Response<CustomerViewModel>.FailureResponse(Errors.NotFound);
+            var personRepo = _unitOfWork.Repository<Person>();
+            var institutionRepo = _unitOfWork.Repository<Institution>();
+            var person = await personRepo.GetByIdAsync(request.id);
+            var institution = institutionRepo.GetByIdAsync(request.id);
+            var prsonvm=  _mapper.Map<PersonQueryViewModel>(person);
+            var result = _mapper.Map<CustomerViewModel>(prsonvm);
+            if (person != null)
+            {
+                //var personvm = _mapper.Map<CustomerViewModel>(person);
+                //return Response<CustomerViewModel>.SuccessResponse(personvm);
+            }
+
+            return Response<CustomerViewModel>.FailureResponse(Errors.NotFound);
+        }
+        catch (Exception ex)
+        {
+            return Response<CustomerViewModel>.FailureResponse(Errors.Exception(ex));
+        }
 
     }
 

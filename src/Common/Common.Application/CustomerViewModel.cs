@@ -16,9 +16,14 @@ public class CustomerViewModel
     {
         public AutoMapperProfiles()
         {
-            CreateMap<Person, CustomerViewModel>().ForMember(m=> m.Person,opt=> opt.MapFrom(s=> s));
-            CreateMap<Institution, CustomerViewModel>().ForMember(m=> m.Institution,opt=> opt.MapFrom(s=> s));
-            
+            CreateMap<PersonQueryViewModel, CustomerViewModel>()
+                 .ForMember(dest => dest.Person, opt => opt.MapFrom(src => src))
+                 .ForMember(dest => dest.Institution, opt => opt.Ignore());
+
+            CreateMap<InstitutionQueryViewModel, CustomerViewModel>()
+                .ForMember(dest => dest.Institution, opt => opt.MapFrom(src => src))
+                .ForMember(dest => dest.Person, opt => opt.Ignore());
+
         }
     }
 

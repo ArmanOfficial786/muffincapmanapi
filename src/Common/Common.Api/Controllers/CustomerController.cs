@@ -4,7 +4,7 @@ using Common.Application.Queries.Customer;
 namespace Common.Api.Controllers;
 [ApiController]
 [Route("common/[controller]")]
-[Authorize]
+//[Authorize]
 public class CustomerController
 {
     private readonly ISender _sender;
@@ -12,9 +12,15 @@ public class CustomerController
     {
         _sender = sender;
     }
-    [HttpGet("Id")]
+    [HttpGet("{id}")]
     public async Task<Response<CustomerViewModel>> GetCustomerDetail(Guid id)
     {
         return await _sender.Send(new GetCustomerByIdQuery(id));
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<Response<List<ProvinceViewModel>>>> GetProvince()
+    {
+        return await _sender.Send(new GetProvinceQuery());
     }
 }
