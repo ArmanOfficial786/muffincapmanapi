@@ -218,7 +218,7 @@ public class GenericRepository<T> : IRepository<T> where T : class
                         query = query.Where(x => ApplyComparisonFilter(x, param, (x, value) => ConvertToComparable(x, value) <= 0));
                         break;
                     case FilterOption.IsEqualTo:
-                        query = query.Where(x => ApplyComparisonFilter(x, param, (x, value) => ConvertToComparable(x, value) == 0));
+                        query = query.Where(x => ApplyComparisonFilter(x, param, (x, value) => x == value));
                         break;
                     case FilterOption.IsNotEqualTo:
                         query = query.Where(x => ApplyComparisonFilter(x, param, (x, value) => ConvertToComparable(x, value) != 0));

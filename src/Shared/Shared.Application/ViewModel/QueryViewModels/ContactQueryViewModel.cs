@@ -21,7 +21,9 @@ public record ContactQueryViewModel
         public Mapping()
         {
             CreateMap<DirtyPersonContact, ContactQueryViewModel>().ReverseMap();
+            CreateMap<PersonContact, ContactQueryViewModel>().ReverseMap();
             CreateMap<DirtyInstitutionContact, ContactQueryViewModel>().ReverseMap();
+            CreateMap<InstitutionContact, ContactQueryViewModel>().ReverseMap();
 
         }
     }
