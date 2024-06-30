@@ -71,7 +71,7 @@ public static class Program
         builder.Services.AddSharedApplicationService();
         builder.Services.AddMutualFund();
         builder.Services.AddCommonApplicationService();
-        builder.Services.WorkFlow();
+        builder.Services.AddWorkFlowApplication();
         builder.Services.AddOpenEndSIP();
         builder.Services.AddSecurityInfrastructure();
         builder.Services.AddWorkflowInfrastructure();

@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using Azure.Core;
 using BCrypter = BCrypt.Net.BCrypt;
 
 namespace Onboarding.Application.EventHandlers;
@@ -17,7 +18,9 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
         {
             var userRegRepo = _unitOfWork.Repository<UserRegistration>();
             var schemeCustomerRepo = _unitOfWork.Repository<SchemeCustomer>();
+            var customerRepo = _unitOfWork.Repository<Customer>();
             var branchRepo = _unitOfWork.Repository<Branch>();
+            var companyRepo = _unitOfWork.Repository<Company>();
             IRepository<CustomerUser> customerUserRepo = _unitOfWork.Repository<CustomerUser>();
 
             var user = await userRegRepo.GetByIdAsync(notification.UserRegId, cancellationToken);
@@ -27,6 +30,9 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
             }
             var branchId = _currentUserService.BranchId!;
             var branch = branchRepo.GetById(branchId)!;
+            var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
+            var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
+
             if (user.Person == null && user.Institution == null)
             {
                 throw new RequestProcessingException();
@@ -34,8 +40,8 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
             if (user.Person == null && user.Institution != null)
             {
                 var cleanInstitution = user.Institution.ToCleanInstitution();
-                SchemeCustomer? schemeToAdd = new(branch, user.Scheme, null, cleanInstitution, user, 0, false);
-                schemeCustomerRepo.Insert(schemeToAdd);
+                Customer? customerToadd = new(null, cleanInstitution, user, company);
+                customerRepo.Insert(customerToadd);
 
                 //user creation
                 string name = cleanInstitution.Name;
@@ -51,7 +57,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                     false,
                     null,
                     0,
-                    schemeToAdd);
+                    customerToadd);
                 CustomerUserCreatedEvent createdEvent = new(userName, password, name, email, mobile);
                 customerUser.AddDomainEvent(createdEvent);
                 customerUserRepo.Insert(customerUser);
@@ -59,8 +65,8 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
             else if (user.Institution == null && user.Person != null)
             {
                 var cleanPerson = user.Person.ToCleanPerson();
-                SchemeCustomer? schemeToAdd = new(branch, user.Scheme, cleanPerson, null, user, 0, false);
-                schemeCustomerRepo.Insert(schemeToAdd);
+                Customer? customerToadd = new(cleanPerson, null, user, company);
+                customerRepo.Insert(customerToadd);
 
                 //user creation
                 string name = $"{cleanPerson.FirstName} {cleanPerson.LastName}";
@@ -76,7 +82,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                     false,
                     null,
                     0,
-                    schemeToAdd);
+                    customerToadd);
                 CustomerUserCreatedEvent createdEvent = new(userName, password, name, email, mobile);
                 customerUser.AddDomainEvent(createdEvent);
                 customerUserRepo.Insert(customerUser);

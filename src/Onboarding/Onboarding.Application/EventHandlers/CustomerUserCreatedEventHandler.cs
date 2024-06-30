@@ -5,17 +5,17 @@ public class CustomerUserCreatedEventHandler : INotificationHandler<CustomerUser
 {
     public async Task Handle(CustomerUserCreatedEvent notification, CancellationToken cancellationToken)
     {
-        var mail = new MailMessage()
-        {
-            Subject = "User Created",
-            Body = $"User created with username: {notification.Username} and password: {notification.Password}",
-            From = new MailAddress(""),
-        };
-        mail.To.Add(new MailAddress(notification.Email!));
-        var smtpClient = new SmtpClient();
+        //var mail = new MailMessage()
+        //{
+        //    Subject = "User Created",
+        //    Body = $"User created with username: {notification.Username} and password: {notification.Password}",
+        //    From = new MailAddress(""),
+        //};
+        //mail.To.Add(new MailAddress(notification.Email!));
+        //var smtpClient = new SmtpClient();
         try
         {
-            smtpClient.Send(mail);
+            //smtpClient.Send(mail);
         }
         catch (Exception ex)
         {

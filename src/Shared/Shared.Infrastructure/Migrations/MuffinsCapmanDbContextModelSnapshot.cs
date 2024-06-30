@@ -1817,6 +1817,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(16)")
                         .HasColumnName("boid");
 
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
+
                     b.Property<Guid?>("EntryById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("entry_by_id");
@@ -1850,10 +1854,6 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("referrer_type_id");
 
-                    b.Property<Guid>("SchemeId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("scheme_id");
-
                     b.Property<int>("Status")
                         .HasColumnType("int")
                         .HasColumnName("status");
@@ -1886,6 +1886,9 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("AgentId")
                         .HasDatabaseName("ix_user_registrations_agent_id");
 
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_user_registrations_company_id");
+
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_user_registrations_entry_by_id");
 
@@ -1894,9 +1897,6 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("PersonId")
                         .HasDatabaseName("ix_user_registrations_person_id");
-
-                    b.HasIndex("SchemeId")
-                        .HasDatabaseName("ix_user_registrations_scheme_id");
 
                     b.HasIndex("UpdatedById")
                         .HasDatabaseName("ix_user_registrations_updated_by_id");
@@ -1924,6 +1924,47 @@ namespace Shared.Infrastructure.Migrations
                         .HasName("pk_source_of_funds");
 
                     b.ToTable("source_of_funds", "onboarding");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.Customer", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
+
+                    b.Property<Guid?>("InstitutionId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("institution_id");
+
+                    b.Property<Guid?>("PersonId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("person_id");
+
+                    b.Property<Guid?>("UserRegistrationId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_registration_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_customers");
+
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_customers_company_id");
+
+                    b.HasIndex("InstitutionId")
+                        .HasDatabaseName("ix_customers_institution_id");
+
+                    b.HasIndex("PersonId")
+                        .HasDatabaseName("ix_customers_person_id");
+
+                    b.HasIndex("UserRegistrationId")
+                        .HasDatabaseName("ix_customers_user_registration_id");
+
+                    b.ToTable("customers", "open_end");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.CustomerUser", b =>
@@ -1994,18 +2035,18 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("verification_status");
 
                     b.HasKey("Id")
-                        .HasName("pk_cusotmer_user");
+                        .HasName("pk_customer_users");
 
                     b.HasIndex("CustomerId")
-                        .HasDatabaseName("ix_cusotmer_user_customer_id");
+                        .HasDatabaseName("ix_customer_users_customer_id");
 
                     b.HasIndex("EntryById")
-                        .HasDatabaseName("ix_cusotmer_user_entry_by_id");
+                        .HasDatabaseName("ix_customer_users_entry_by_id");
 
                     b.HasIndex("UpdatedById")
-                        .HasDatabaseName("ix_cusotmer_user_updated_by_id");
+                        .HasDatabaseName("ix_customer_users_updated_by_id");
 
-                    b.ToTable("cusotmer_user", "open_end");
+                    b.ToTable("customer_users", "open_end");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
@@ -2019,6 +2060,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("branch_id");
 
+                    b.Property<Guid?>("CustomerId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("customer_id");
+
                     b.Property<Guid?>("EntryById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("entry_by_id");
@@ -2031,17 +2076,9 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("from_date");
 
-                    b.Property<Guid?>("InstitutionId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("institution_id");
-
                     b.Property<bool>("IsDREP")
                         .HasColumnType("bit")
                         .HasColumnName("is_drep");
-
-                    b.Property<Guid?>("PersonId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("person_id");
 
                     b.Property<Guid>("SchemeId")
                         .HasColumnType("uniqueidentifier")
@@ -2064,10 +2101,6 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("updated_date");
 
-                    b.Property<Guid?>("UserRegistrationId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("user_registration_id");
-
                     b.Property<int>("VerificationStatus")
                         .HasColumnType("int")
                         .HasColumnName("verification_status");
@@ -2078,23 +2111,17 @@ namespace Shared.Infrastructure.Migrations
                     b.HasIndex("BranchId")
                         .HasDatabaseName("ix_scheme_customers_branch_id");
 
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_scheme_customers_customer_id");
+
                     b.HasIndex("EntryById")
                         .HasDatabaseName("ix_scheme_customers_entry_by_id");
-
-                    b.HasIndex("InstitutionId")
-                        .HasDatabaseName("ix_scheme_customers_institution_id");
-
-                    b.HasIndex("PersonId")
-                        .HasDatabaseName("ix_scheme_customers_person_id");
 
                     b.HasIndex("SchemeId")
                         .HasDatabaseName("ix_scheme_customers_scheme_id");
 
                     b.HasIndex("UpdatedById")
                         .HasDatabaseName("ix_scheme_customers_updated_by_id");
-
-                    b.HasIndex("UserRegistrationId")
-                        .HasDatabaseName("ix_scheme_customers_user_registration_id");
 
                     b.ToTable("scheme_customers", "open_end");
                 });
@@ -9034,6 +9061,13 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("AgentId")
                         .HasConstraintName("fk_user_registrations_agent_agent_id");
 
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_registrations_company_company_id");
+
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()
                         .HasForeignKey("EntryById")
@@ -9049,13 +9083,6 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("PersonId")
                         .HasConstraintName("fk_user_registrations_dirty_persons_person_id");
 
-                    b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", "Scheme")
-                        .WithMany()
-                        .HasForeignKey("SchemeId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_user_registrations_scheme_scheme_id");
-
                     b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById")
@@ -9063,33 +9090,66 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Navigation("Agent");
 
+                    b.Navigation("Company");
+
                     b.Navigation("EntryBy");
 
                     b.Navigation("Institution");
 
                     b.Navigation("Person");
 
-                    b.Navigation("Scheme");
-
                     b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.Customer", b =>
+                {
+                    b.HasOne("Security.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_customers_company_company_id");
+
+                    b.HasOne("Common.Domain.Entities.InstitutionEntities.Institution", "Institution")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .HasConstraintName("fk_customers_institutions_institution_id");
+
+                    b.HasOne("Common.Domain.Entities.PersonEntities.Person", "Person")
+                        .WithMany()
+                        .HasForeignKey("PersonId")
+                        .HasConstraintName("fk_customers_persons_person_id");
+
+                    b.HasOne("Onboarding.Domain.Entities.UserRegistration", "UserRegistration")
+                        .WithMany()
+                        .HasForeignKey("UserRegistrationId")
+                        .HasConstraintName("fk_customers_user_registrations_user_registration_id");
+
+                    b.Navigation("Company");
+
+                    b.Navigation("Institution");
+
+                    b.Navigation("Person");
+
+                    b.Navigation("UserRegistration");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.CustomerUser", b =>
                 {
-                    b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", "Customer")
+                    b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.Customer", "Customer")
                         .WithMany()
                         .HasForeignKey("CustomerId")
-                        .HasConstraintName("fk_cusotmer_user_scheme_customer_customer_id");
+                        .HasConstraintName("fk_customer_users_customers_customer_id");
 
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()
                         .HasForeignKey("EntryById")
-                        .HasConstraintName("fk_cusotmer_user_asp_net_users_entry_by_id");
+                        .HasConstraintName("fk_customer_users_asp_net_users_entry_by_id");
 
                     b.HasOne("Security.Domain.Entities.User", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById")
-                        .HasConstraintName("fk_cusotmer_user_asp_net_users_updated_by_id");
+                        .HasConstraintName("fk_customer_users_asp_net_users_updated_by_id");
 
                     b.Navigation("Customer");
 
@@ -9107,20 +9167,15 @@ namespace Shared.Infrastructure.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_scheme_customers_branch_branch_id");
 
+                    b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.Customer", null)
+                        .WithMany("Schemes")
+                        .HasForeignKey("CustomerId")
+                        .HasConstraintName("fk_scheme_customers_customers_customer_id");
+
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()
                         .HasForeignKey("EntryById")
                         .HasConstraintName("fk_scheme_customers_asp_net_users_entry_by_id");
-
-                    b.HasOne("Common.Domain.Entities.InstitutionEntities.Institution", "Institution")
-                        .WithMany()
-                        .HasForeignKey("InstitutionId")
-                        .HasConstraintName("fk_scheme_customers_institutions_institution_id");
-
-                    b.HasOne("Common.Domain.Entities.PersonEntities.Person", "Person")
-                        .WithMany()
-                        .HasForeignKey("PersonId")
-                        .HasConstraintName("fk_scheme_customers_persons_person_id");
 
                     b.HasOne("MutualFund.Domain.Entities.SchemeEntities.Scheme", "Scheme")
                         .WithMany()
@@ -9134,24 +9189,13 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("UpdatedById")
                         .HasConstraintName("fk_scheme_customers_asp_net_users_updated_by_id");
 
-                    b.HasOne("Onboarding.Domain.Entities.UserRegistration", "UserRegistration")
-                        .WithMany()
-                        .HasForeignKey("UserRegistrationId")
-                        .HasConstraintName("fk_scheme_customers_user_registrations_user_registration_id");
-
                     b.Navigation("Branch");
 
                     b.Navigation("EntryBy");
 
-                    b.Navigation("Institution");
-
-                    b.Navigation("Person");
-
                     b.Navigation("Scheme");
 
                     b.Navigation("UpdatedBy");
-
-                    b.Navigation("UserRegistration");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomerUnits", b =>
@@ -9965,6 +10009,11 @@ namespace Shared.Infrastructure.Migrations
             modelBuilder.Entity("Onboarding.Domain.Entities.UserRegistration", b =>
                 {
                     b.Navigation("Otps");
+                });
+
+            modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.Customer", b =>
+                {
+                    b.Navigation("Schemes");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
