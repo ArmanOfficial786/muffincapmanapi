@@ -17,10 +17,4 @@ public class CustomerController
     {
         return await _sender.Send(new GetCustomerByIdQuery(id));
     }
-
-    [HttpPost]
-    public async Task<ActionResult<Response<List<ProvinceViewModel>>>> GetProvince()
-    {
-        return await _sender.Send(new GetProvinceQuery());
-    }
 }
