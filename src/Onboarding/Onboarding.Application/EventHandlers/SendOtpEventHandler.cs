@@ -1,17 +1,20 @@
 ﻿using System.Net.Mail;
 using Microsoft.Extensions.Logging;
 using Onboarding.Application.Mail;
+using Shared.Application.Configuration;
 
 namespace Onboarding.Application.EventHandlers;
 public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
 {
     private readonly IServiceProvider _serviceProvider;
     private readonly ILogger<SendOtpEventHandler> _logger;
+    private readonly MailConfig _mailConfig;
 
-    public SendOtpEventHandler(IServiceProvider serviceProvider, ILogger<SendOtpEventHandler> logger)
+    public SendOtpEventHandler(IServiceProvider serviceProvider, ILogger<SendOtpEventHandler> logger, MailConfig mailConfig)
     {
         _serviceProvider = serviceProvider;
         _logger = logger;
+        _mailConfig = mailConfig;
     }
     public async Task Handle(SendOtpEvent notification, CancellationToken cancellationToken)
     {
@@ -28,6 +31,8 @@ public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
 
                 string templatePath = Path.Combine(Directory.GetCurrentDirectory(), "..\\Onboarding\\Onboarding.Application", "Mail", "EmailFormat.cshtml");
                 var emailBody = await templateRenderer.RenderTemplateToStringAsync(templatePath, model);
+
+
 
                 var mail = new MailMessage()
                 {
