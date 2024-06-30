@@ -1,5 +1,5 @@
-﻿using Common.Application;
-using Common.Application.Queries.Customer;
+﻿using Common.Application.Queries.Customer;
+using Common.Application.ViewModel;
 
 namespace Common.Api.Controllers;
 [ApiController]

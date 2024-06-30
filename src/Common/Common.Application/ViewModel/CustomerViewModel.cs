@@ -1,15 +1,12 @@
-﻿using Common.Domain.Entities.InstitutionEntities;
-using Common.Domain.Entities.PersonEntities;
-using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
-using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
-
-namespace Common.Application;
+﻿namespace Common.Application.ViewModel;
 public class CustomerViewModel
 {
 
     public InstitutionQueryViewModel? Institution { get; init; }
 
     public PersonQueryViewModel? Person { get; init; }
+
+    //public CompanyViewModel Company { get; init; }
 
 
     public class AutoMapperProfiles : Profile

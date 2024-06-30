@@ -1,4 +1,6 @@
-﻿namespace Common.Application.Queries.Customer;
+﻿using Common.Application.ViewModel;
+
+namespace Common.Application.Queries.Customer;
 public class GetCustomerByIdQueryHandler : IRequestHandler<GetCustomerByIdQuery, Response<CustomerViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
