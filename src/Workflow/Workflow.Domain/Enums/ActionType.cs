@@ -15,8 +15,8 @@ public enum ActionType
     Approve,
     [Description("Rejected")]
     Reject,
-    [Description("Canclled")]
+    [Description("Cancelled")]
     Cancel,
-    [Description("Hold")]
+    [Description("On Hold")]
     Hold
 }

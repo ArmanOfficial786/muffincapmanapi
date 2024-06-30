@@ -17,10 +17,6 @@ internal class GetAllSchemeHandler : IRequestHandler<GetAllSchemeQuery, Response
     {
         try
         {
-            //var repo = _unitOfWork.Repository<Agent>();
-            //var agents = repo.GetAll().ProjectTo<SchemeViewModal>(_mapper.ConfigurationProvider).ToList();
-            //await Task.Delay(0, cancellationToken);
-            //return Response<List<SchemeViewModal>>.SuccessResponse(agents);
             var repo = _unitOfWork.Repository<Scheme>();
             var scheme = await repo
                 .GetListAsync<SchemeViewModel>(x => x.ToDate == null, null, true, cancellationToken);

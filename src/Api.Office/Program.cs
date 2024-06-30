@@ -18,6 +18,7 @@ using Shared.Infrastructure.Services;
 using Workflow.Application;
 using Shared.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Workflow.Infrastructure;
 namespace Api.Office;
 
 public static class Program
@@ -73,6 +74,7 @@ public static class Program
         builder.Services.WorkFlow();
         builder.Services.AddOpenEndSIP();
         builder.Services.AddSecurityInfrastructure();
+        builder.Services.AddWorkflowInfrastructure();
 
         builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
         {
