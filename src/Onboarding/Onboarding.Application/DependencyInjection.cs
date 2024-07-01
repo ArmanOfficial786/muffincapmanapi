@@ -1,4 +1,4 @@
-﻿using Onboarding.Application.Mail;
+﻿using Shared.Infrastructure.Services;
 
 namespace Onboarding.Application;
 public static class DependencyInjection

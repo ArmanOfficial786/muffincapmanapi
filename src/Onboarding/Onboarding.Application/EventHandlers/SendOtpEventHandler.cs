@@ -1,20 +1,13 @@
-﻿using System.Net.Mail;
-using Microsoft.Extensions.Logging;
-using Onboarding.Application.Mail;
-using Shared.Application.Configuration;
-
-namespace Onboarding.Application.EventHandlers;
+﻿namespace Onboarding.Application.EventHandlers;
 public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
 {
     private readonly IServiceProvider _serviceProvider;
-    private readonly ILogger<SendOtpEventHandler> _logger;
-    private readonly MailConfig _mailConfig;
+    private readonly IEmailService _emailSender;
 
-    public SendOtpEventHandler(IServiceProvider serviceProvider, ILogger<SendOtpEventHandler> logger, MailConfig mailConfig)
+    public SendOtpEventHandler(IServiceProvider serviceProvider, IEmailService emailSender)
     {
         _serviceProvider = serviceProvider;
-        _logger = logger;
-        _mailConfig = mailConfig;
+        _emailSender = emailSender;
     }
     public async Task Handle(SendOtpEvent notification, CancellationToken cancellationToken)
     {
@@ -31,53 +24,14 @@ public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
 
                 string templatePath = Path.Combine(Directory.GetCurrentDirectory(), "..\\Onboarding\\Onboarding.Application", "Mail", "EmailFormat.cshtml");
                 var emailBody = await templateRenderer.RenderTemplateToStringAsync(templatePath, model);
-
-
-
-                var mail = new MailMessage()
-                {
-                    Subject = "OTP",
-                    Body = emailBody,
-                    IsBodyHtml = true,
-                    From = new MailAddress("address@gmail.com")
-                };
-
-                mail.To.Add(new MailAddress(notification.OtpContact));
-
-                using (var smtpClient = new SmtpClient())
-                {
-                    try
-                    {
-                        await smtpClient.SendMailAsync(mail);
-                    }
-                    catch (Exception ex)
-                    {
-                        _logger.LogError(ex, "Error sending OTP email.");
-                        throw new OTPException(ex);
-                    }
-                }
+                string subject = "OTP";
+                _emailSender.SendEmail(notification.OtpContact, emailBody, subject);
             }
-            //var mail = new MailMessage()
-            //{
-            //    Subject = "OTP",
-            //    Body = $"Your otp is :{notification.Otp}",
-            //    From = new MailAddress(""),
-            //};
-            //mail.To.Add(new MailAddress(notification.OtpContact));
-            //var smtpClient = new SmtpClient();
-            //try
-            //{
-            //    smtpClient.Send(mail);
-            //}
-            //catch (Exception ex)
-            //{
-            //    throw new OTPException(ex);
-            //}
         }
         else
         {
 
         }
-        await Task.Delay(1000);
+        await Task.Delay(0);
     }
 }

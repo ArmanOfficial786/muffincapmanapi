@@ -31,3 +31,6 @@ global using Shared.Domain.Entities.LookupEntities;
 global using Shared.Domain.Enums;
 global using Shared.Domain.Events;
 global using Onboarding.Application.Extensions;
+global using Microsoft.Extensions.Logging;
+global using Onboarding.Application.Mail;
+global using Shared.Application.Configuration;
