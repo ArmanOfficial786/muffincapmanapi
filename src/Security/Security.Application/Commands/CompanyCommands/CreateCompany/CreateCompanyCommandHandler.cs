@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
+using Security.Application.EventHandler;
 
 namespace Security.Application.Commands.CompanyCommands.CreateCompany;
 public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand, Response<CompanyViewModel>>
@@ -47,6 +48,9 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
 
             User user = new(company, request.MainUserUsername, "Main", null, "User", request.MainUserEmail, request.MainUserContact, null);
             user.AddToBranch(branch);
+            
+            var evt = new UserMailEvent(user.FullName, user.Email!);
+
             await _userManager.CreateAsync(user, "Test@123");
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
