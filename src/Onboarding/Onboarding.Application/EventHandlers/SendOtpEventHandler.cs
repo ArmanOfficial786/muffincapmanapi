@@ -17,15 +17,14 @@ public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
             {
                 var templateRenderer = scope.ServiceProvider.GetRequiredService<RazorMailToStringRenderer>();
 
-                var model = new OtpMailViewModel(notification.OtpContact,
-                    notification.Otp);
+                var model = new OtpMailViewModel(notification.Otp);
 
                 string basePath = AppDomain.CurrentDomain.BaseDirectory;
 
-                string templatePath = Path.Combine(Directory.GetCurrentDirectory(), "..\\Onboarding\\Onboarding.Application", "Mail", "EmailFormat.cshtml");
+                string templatePath = Path.Combine(Directory.GetCurrentDirectory(), "..\\Onboarding\\Onboarding.Application", "Templates", "EmailFormat.cshtml");
                 var emailBody = await templateRenderer.RenderTemplateToStringAsync(templatePath, model);
                 string subject = "OTP";
-                _emailSender.SendEmail(notification.OtpContact, emailBody, subject);
+                await _emailSender.SendEmail(notification.OtpContact, emailBody, subject);
             }
         }
         else

@@ -1,11 +1,10 @@
-@model OtpMailViewModel
 @{
     Layout = null;
 }
 
 <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333;">
     <h2>One-Time Password (OTP)</h2>
-    <p>Dear @Model.RecipientName,</p>
+    <p>Dear User,</p>
     <p>Your OTP is: <strong>@Model.Otp</strong></p>
     <p>Please use this OTP to complete your verification process. This OTP is valid for a limited time only.</p>
     <p>Best regards,<br />Your Company</p>

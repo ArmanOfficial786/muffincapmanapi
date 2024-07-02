@@ -1,10 +1,9 @@
-﻿using Microsoft.Extensions.Logging;
-using Shared.Application.Interfaces;
-using MimeKit;
-using Shared.Application.Configuration;
-using MailKit.Net.Smtp;
+﻿using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Options;
+using MimeKit;
+using Shared.Application.Configuration;
+using Shared.Application.Interfaces;
 
 namespace Shared.Infrastructure.Services;
 public class EmailService : IEmailService
@@ -14,7 +13,7 @@ public class EmailService : IEmailService
     {
         _mailConfig = mailConfig.Value;
     }
-    public void SendEmail(MimeMessage message)
+    private async Task SendEmail(MimeMessage message)
     {
         message.From.Add(new MailboxAddress("HR Manager", _mailConfig.EmailUserName));
         using (var client = new SmtpClient())
@@ -24,7 +23,7 @@ public class EmailService : IEmailService
                 client.ServerCertificateValidationCallback = (s, c, h, e) => true;
                 client.Connect(_mailConfig.EmailHost, _mailConfig.EmailPort, SecureSocketOptions.Auto);
                 client.Authenticate(_mailConfig.EmailUserName, _mailConfig.EmailPassword);
-                client.Send(message);
+                await client.SendAsync(message);
                 client.Disconnect(true);
             }
             catch (Exception ex)
@@ -33,7 +32,7 @@ public class EmailService : IEmailService
             }
         }
     }
-    public void SendEmail(string Email, string msgBodyHtml, string Subject, string[]? attachmentsPath = null)
+    public async Task SendEmail(string Email, string msgBodyHtml, string Subject, string[]? attachmentsPath = null)
     {
         var message = new MimeMessage();
         message.To.Add(new MailboxAddress("", Email));
@@ -51,6 +50,6 @@ public class EmailService : IEmailService
 
         }
         message.Body = builder.ToMessageBody();
-        SendEmail(message);
+        await SendEmail(message);
     }
 }
