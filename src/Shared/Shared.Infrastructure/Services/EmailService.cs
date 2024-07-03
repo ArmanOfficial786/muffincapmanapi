@@ -1,17 +1,16 @@
-﻿using MailKit.Net.Smtp;
-using MailKit.Security;
-using Microsoft.Extensions.Options;
-using MimeKit;
-using Shared.Application.Configuration;
-using Shared.Application.Interfaces;
-
-namespace Shared.Infrastructure.Services;
+﻿namespace Shared.Infrastructure.Services;
 public class EmailService : IEmailService
 {
     private readonly MailConfig _mailConfig;
+    private readonly RazorLightEngine _engine;
     public EmailService(IOptions<MailConfig> mailConfig)
     {
         _mailConfig = mailConfig.Value;
+        _engine = new RazorLightEngineBuilder()
+    .UseFileSystemProject(Directory.GetCurrentDirectory())
+    .UseMemoryCachingProvider()
+    .Build();
+
     }
     private async Task SendEmail(MimeMessage message)
     {
@@ -51,5 +50,13 @@ public class EmailService : IEmailService
         }
         message.Body = builder.ToMessageBody();
         await SendEmail(message);
+    }
+
+    public async Task<string> RenderTemplateToStringAsync<TModel>(string templatePath, TModel model)
+    {
+        string templateKey = Path.GetFileName(templatePath);
+        string templateContent = await File.ReadAllTextAsync(templatePath);
+        string result = await _engine.CompileRenderStringAsync(templateKey, templateContent, model);
+        return result;
     }
 }

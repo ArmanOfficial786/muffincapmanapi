@@ -1,31 +1,21 @@
 ﻿namespace Onboarding.Application.EventHandlers;
 public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
 {
-    private readonly IServiceProvider _serviceProvider;
     private readonly IEmailService _emailSender;
 
-    public SendOtpEventHandler(IServiceProvider serviceProvider, IEmailService emailSender)
+    public SendOtpEventHandler(IEmailService emailSender)
     {
-        _serviceProvider = serviceProvider;
         _emailSender = emailSender;
     }
     public async Task Handle(SendOtpEvent notification, CancellationToken cancellationToken)
     {
         if (notification.OtpType == OtpType.Email)
         {
-            using (var scope = _serviceProvider.CreateScope())
-            {
-                var templateRenderer = scope.ServiceProvider.GetRequiredService<RazorMailToStringRenderer>();
-
-                var model = new OtpMailViewModel(notification.Otp);
-
-                string basePath = AppDomain.CurrentDomain.BaseDirectory;
-
-                string templatePath = Path.Combine(Directory.GetCurrentDirectory(), "..\\Onboarding\\Onboarding.Application", "Templates", "EmailFormat.cshtml");
-                var emailBody = await templateRenderer.RenderTemplateToStringAsync(templatePath, model);
-                string subject = "OTP";
-                await _emailSender.SendEmail(notification.OtpContact, emailBody, subject);
-            }
+            var model = new OtpMailViewModel(notification.Otp);
+            string templatePath = Path.Combine(Directory.GetCurrentDirectory(), "..\\Onboarding\\Onboarding.Application", "Templates", "EmailFormat.cshtml");
+            var emailBody = await _emailSender.RenderTemplateToStringAsync(templatePath, model);
+            string subject = "OTP";
+            await _emailSender.SendEmail(notification.OtpContact, emailBody, subject);
         }
         else
         {
