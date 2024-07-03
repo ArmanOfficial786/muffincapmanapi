@@ -7,17 +7,17 @@ public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
     {
         if (notification.OtpType == OtpType.Email)
         {
-            var mail = new MailMessage()
-            {
-                Subject = "OTP",
-                Body = $"Your otp is :{notification.Otp}",
-                From = new MailAddress(""),
-            };
-            mail.To.Add(new MailAddress(notification.OtpContact));
-            var smtpClient = new SmtpClient();
+            //var mail = new MailMessage()
+            //{
+            //    Subject = "OTP",
+            //    Body = $"Your otp is :{notification.Otp}",
+            //    From = new MailAddress(""),
+            //};
+            //mail.To.Add(new MailAddress(notification.OtpContact));
+            //var smtpClient = new SmtpClient();
             try
             {
-                smtpClient.Send(mail);
+                //smtpClient.Send(mail);
             }
             catch (Exception ex)
             {
