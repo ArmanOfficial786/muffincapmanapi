@@ -15,13 +15,13 @@ public class UserRegistration : AuditableEntity
     public int? ReferrerTypeId { get; set; }
 
     public Status Status { get; set; } = Status.Active;
-    public Scheme Scheme { get; set; }
     public Agent? Agent { get; set; }
     public virtual DirtyInstitution? Institution { get; set; }
 
     public virtual DirtyPerson? Person { get; set; }
     public readonly List<OTP> _otps = new();
     public IReadOnlyCollection<OTP> Otps => _otps.AsReadOnly();
+    public Company Company { get; set; }
 #pragma warning disable CS8618
     private UserRegistration() { }
 
@@ -32,8 +32,8 @@ public class UserRegistration : AuditableEntity
         int? referrerTypeId,
         Status status,
         VerificationStatus verificationStatus,
-        Scheme scheme,
-        Agent? agent)
+        Agent? agent,
+        Company company)
     {
         SubmissionNo = submissionNo;
         Boid = boid;
@@ -42,8 +42,8 @@ public class UserRegistration : AuditableEntity
         ReferrerTypeId = referrerTypeId;
         Status = status;
         VerificationStatus = verificationStatus;
-        Scheme = scheme;
         Agent = agent;
+        Company = company;
     }
 
     public void Submit()

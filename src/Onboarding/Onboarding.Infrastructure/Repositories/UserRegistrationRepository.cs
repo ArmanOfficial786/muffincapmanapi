@@ -70,8 +70,6 @@ public class UserRegistrationRepository : GenericRepository<UserRegistration>
                 .Include(x => x.Institution)
                     .ThenInclude(x => x!.InstitutionContactPersons)
                     .ThenInclude(x => x.InstitutionDesignation)
-
-                .Include(x => x.Scheme)
                     .SingleOrDefaultAsync();
         }
         catch (Exception)

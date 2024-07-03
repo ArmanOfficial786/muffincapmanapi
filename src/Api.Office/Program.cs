@@ -18,6 +18,7 @@ using Shared.Infrastructure.Services;
 using Workflow.Application;
 using Shared.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Workflow.Infrastructure;
 namespace Api.Office;
 
 public static class Program
@@ -63,7 +64,6 @@ public static class Program
             })
         );
         builder.Services.AddSecurityApplication();
-        builder.Services.AddSecurityInfrastructure();
         builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddInfrastructure(builder.Configuration);
         builder.Services.AddOnboardingApplication();
@@ -71,8 +71,10 @@ public static class Program
         builder.Services.AddSharedApplicationService();
         builder.Services.AddMutualFund();
         builder.Services.AddCommonApplicationService();
-        builder.Services.WorkFlow();
+        builder.Services.AddWorkFlowApplication();
         builder.Services.AddOpenEndSIP();
+        builder.Services.AddSecurityInfrastructure();
+        builder.Services.AddWorkflowInfrastructure();
 
         builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
         {
