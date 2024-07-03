@@ -5,6 +5,5 @@ public class AddRequestProcessingCommandValidator :AbstractValidator<AddRequestP
     {
         RuleFor(x => x.ActionId).NotNull();
         RuleFor(x => x.RequestId).NotNull();
-        RuleFor(x => x.ForwardUserId).NotNull();
     }
 }

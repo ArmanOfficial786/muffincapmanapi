@@ -28,7 +28,7 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
             {
                 return Response<string>.FailureResponse(Errors.Custom("Cannot Forward Current User"));
             }
-            var action = actionRepo.GetAll(x => x.Id == request.ActionId).SingleOrDefault();
+            var action = actionRepo.GetAll(x => x.Id == request.ActionId, null, x => x.NextStep).SingleOrDefault();
 
             if (action == null)
             {
@@ -54,7 +54,7 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
                 return Response<string>.FailureResponse(Errors.InvalidAction);
             }
             int moduleCode = (int)moduleReq.Module.Code;
-            if (step.Terminal && action.ActionType == ActionType.Approve)
+            if (action.NextStep.Terminal && action.ActionType == ActionType.Approve)
             {
                 switch (moduleCode)
                 {
