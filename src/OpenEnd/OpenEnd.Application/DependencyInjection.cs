@@ -1,6 +1,8 @@
 ﻿using System.Reflection;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using Onboarding.Infrastructure.Services;
+using Security.Application.Interfaces;
 
 namespace OpenEnd.Application;
 public static class DependencyInjection
@@ -13,5 +15,6 @@ public static class DependencyInjection
         {
             cfg.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly());
         });
+        services.AddScoped<IAuthService, AuthService>();
     }
 }
