@@ -35,7 +35,7 @@ public class IdentityTokenClaimService : ITokenClaimsService
             new Claim("Name", user.FullName ?? string.Empty),
             new Claim("CompanyId", user.Company.Id.ToString()),
             new Claim("BranchId", user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Id.ToString()),
-            new Claim("AgentId", user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Agent.Id.ToString())
+            new Claim("AgentId", user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Agent.Id.ToString())           
         };
 
         foreach (var role in roles)

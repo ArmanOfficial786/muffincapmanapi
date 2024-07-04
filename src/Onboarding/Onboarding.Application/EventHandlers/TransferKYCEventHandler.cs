@@ -37,6 +37,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
             {
                 throw new RequestProcessingException();
             }
+            user.Approved();
             if (user.Person == null && user.Institution != null)
             {
                 var cleanInstitution = user.Institution.ToCleanInstitution();

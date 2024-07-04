@@ -29,3 +29,4 @@ global using Shared.Application.ViewModel.CommonViewModels;
 global using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
 global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 global using Shared.Domain.DTOs;
+global using Common.Application.ViewModel;
