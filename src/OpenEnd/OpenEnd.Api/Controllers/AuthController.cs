@@ -1,5 +1,6 @@
 ﻿using Security.Application.Interfaces;
 using Security.Application.ViewModels;
+using Shared.Domain.DTOs;
 
 namespace Onboarding.Api.Controllers;
 
@@ -19,5 +20,21 @@ public class AuthController : ControllerBase
         var result = await _authService.Login(credentials.Username, credentials.Password);
 
         return result.Success ? Ok(result) : Unauthorized(result);
+    }
+
+    [HttpPost("resetPassword")]
+    public async Task<ActionResult<Response<string>>> ResetPassword([FromBody] ResetPasswordViewModel resetPassword)
+    {
+        var result = await _authService.ResetPassword(resetPassword.Token, resetPassword.Password);
+
+        return result.Success ? Ok(result) : BadRequest(result);
+    }
+
+    [HttpPost("forgotPassword")]
+    public async Task<ActionResult<Response<string>>> ForgotPassword([FromBody] string username)
+    {
+        var result = await _authService.ForgotPassword(username);
+
+        return result.Success ? Ok(result) : BadRequest(result);
     }
 }

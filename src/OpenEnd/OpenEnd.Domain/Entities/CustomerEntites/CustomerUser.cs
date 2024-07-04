@@ -7,19 +7,24 @@ public class CustomerUser : AuditableEntity
     public string UserName { get; private set; }
     [MaxLength(256)]
     public string? Email { get; private set; }
-    public string PasswordHash { get; private set; }
+    public string? PasswordHash { get; private set; }
     public bool LockoutEnabled { get; private set; }
     public DateTime? LockoutEnd { get; private set; }
     public int AccessFailedCount { get; private set; }
+    [MaxLength(64)]
+    public string? PasswordResetToken { get; private set; }
+    public DateTime? PasswordResetTokenExpiry { get; private set; }
     public Customer? Customer { get; private set; }
 
     public CustomerUser(
         string userName,
         string? email,
-        string passwordHash,
+        string? passwordHash,
         bool lockoutEnabled,
         DateTime? lockoutEnd,
         int accessFailedCount,
+        string? passwordResetToken,
+        DateTime? passwordResetTokenExpiry,
         Customer? customer)
     {
         UserName = userName;
@@ -28,6 +33,8 @@ public class CustomerUser : AuditableEntity
         LockoutEnabled = lockoutEnabled;
         LockoutEnd = lockoutEnd;
         AccessFailedCount = accessFailedCount;
+        PasswordResetToken = passwordResetToken;
+        PasswordResetTokenExpiry = passwordResetTokenExpiry;
         Customer = customer;
     }
 
@@ -39,5 +46,15 @@ public class CustomerUser : AuditableEntity
     {
         UserName = username;
         PasswordHash = passwordHash;
+    }
+    public void AddPasswordResetToken(string token, DateTime expiry)
+    {
+        PasswordResetToken = token;
+        PasswordResetTokenExpiry = expiry;
+    }
+    public void RemovePasswordResetToken()
+    {
+        PasswordResetToken = null;
+        PasswordResetTokenExpiry = null;
     }
 }
