@@ -139,32 +139,6 @@ public class VerificationService : IVerificationService
     {
         var userId = _currentUserService.UserId;
 
-        /*
-        var allowedStepsQuery = (
-            from setup in _context.Set<WorkFlowSetup>()
-            from step in setup.Steps
-            from stepUser in step.Users
-            where stepUser.User.Id == userId
-                && stepUser.ToDate == null
-                && setup.Module.Id == moduleId
-            select stepUser.Step.Id)
-            .Union(
-                from setup in _context.Set<WorkFlowSetup>()
-                from step in setup.Steps
-                from user in _context.Set<User>()
-                from userRole in user.UserRoles
-                from stepRole in step.Roles
-                where userRole.Role == stepRole.Role
-                where user.Id == userId
-                    && stepRole.ToDate == null
-                    && userRole.ToDate == null
-                    && setup.Module.Id == moduleId
-                select stepRole.Step.Id
-            );
-        */
-
-        // var allowedSteps = await allowedStepsQuery.ToListAsync();
-
         var query =
             from req in _context.Set<ModuleRequest>()
             where req.Id == requestId
