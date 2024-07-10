@@ -1,4 +1,5 @@
 ﻿using Workflow.Application.Queries.VerificationQueries.GetVerification;
+using Workflow.Application.Queries.VerificationQueries.GetVerificationList;
 using Workflow.Application.Queries.VerificationQueries.GetVerificationModuleCount;
 
 namespace Workflow.Api.Controllers.Verification;
@@ -23,10 +24,16 @@ public class VerificationController
         return await _sender.Send(new GetVerificationModuleCountQuery());
     }
 
-    [HttpGet("{moduleId}")]
-    public async Task<Response<List<VerificationListViewModel>>> Get(Guid moduleId)
+    [HttpGet("{reqId}")]
+    public async Task<Response<VerificationListViewModel>> Get(Guid reqId)
     {
-        return await _sender.Send(new GetVerificationQuery(moduleId));
+        return await _sender.Send(new GetVerificationRequestQuery(reqId));
+    }
+
+    [HttpGet("modules/{moduleId}")]
+    public async Task<Response<List<VerificationListViewModel>>> GetByModule(Guid moduleId)
+    {
+        return await _sender.Send(new GetVerificationListQuery(moduleId));
     }
 
     [HttpPost]
