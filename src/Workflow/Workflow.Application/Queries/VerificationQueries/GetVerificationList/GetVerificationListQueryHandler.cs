@@ -1,16 +1,17 @@
 ﻿using Workflow.Application.Interfaces;
 
-namespace Workflow.Application.Queries.VerificationQueries.GetVerification;
-public class GetVerificationQueryHandler : IRequestHandler<GetVerificationQuery, Response<List<VerificationListViewModel>>>
+namespace Workflow.Application.Queries.VerificationQueries.GetVerificationList;
+
+public class GetVerificationListQueryHandler : IRequestHandler<GetVerificationListQuery, Response<List<VerificationListViewModel>>>
 {
     private readonly IVerificationService _verificationService;
 
-    public GetVerificationQueryHandler(IVerificationService verificationService)
+    public GetVerificationListQueryHandler(IVerificationService verificationService)
     {
         _verificationService = verificationService;
     }
 
-    public async Task<Response<List<VerificationListViewModel>>> Handle(GetVerificationQuery request, CancellationToken cancellationToken)
+    public async Task<Response<List<VerificationListViewModel>>> Handle(GetVerificationListQuery request, CancellationToken cancellationToken)
     {
         try
         {

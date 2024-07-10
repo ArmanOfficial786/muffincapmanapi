@@ -5,11 +5,6 @@ public class MenuConfiguration : IEntityTypeConfiguration<Menu>
     {
         builder.ToTable("menus", Schemas.Security);
 
-        builder.HasOne<Module>()
-            .WithOne()
-            .HasForeignKey<Module>("ModuleId")
-            .OnDelete(DeleteBehavior.Restrict);
-
         var seedMenu = new List<Menu>
         {
             SeedMenu.Security,

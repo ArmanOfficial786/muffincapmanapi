@@ -134,4 +134,68 @@ public class VerificationService : IVerificationService
                 )).ToList()
         )).ToList();
     }
+
+    public async Task<VerificationListViewModel?> VerificationRequest(Guid requestId)
+    {
+        var userId = _currentUserService.UserId;
+
+        var query =
+            from req in _context.Set<ModuleRequest>()
+            where req.Id == requestId
+            join setup in _context.Set<WorkFlowSetup>() on req.Module equals setup.Module
+            from initialStep in setup.Steps
+            where initialStep.Users.Any(u => u.ToDate == null && u.User.Id == userId)
+            where initialStep.Initial
+            let initActions = initialStep.Actions
+            join ur in _context.Set<UserRegistration>().Include(x => x.Person).Include(x => x.Institution)
+                on new { Mod = req.Module.Code, RefId = req.ReferenceId }
+                    equals new { Mod = ModuleEnum.KYC, RefId = ur.Id } into userReg
+            from ur in userReg.DefaultIfEmpty()
+            let person = ur != null ? ur.Person : null
+            let inst = ur != null ? ur.Institution : null
+            let latestProcess = req.Verifications
+                .OrderByDescending(v => v.ActionDate)
+                .Select(v => new { v.Action.NextStep, v.Action })
+                .FirstOrDefault()
+            let nextActions = latestProcess.NextStep.Actions
+            let nextStep = latestProcess != null ? latestProcess.NextStep : initialStep
+            let actions = latestProcess != null ? nextActions : initActions
+            let remarks = ur != null && ur.Person != null
+                ? ur.Person!.FirstName
+                : ur != null && ur.Institution != null
+                    ? ur.Institution!.Name
+                    : ""
+            select new
+            {
+                req.Id,
+                RefId = req.ReferenceId,
+                SubNo = ur.SubmissionNo,
+                NextStep = nextStep,
+                Actions = actions,
+                Remarks = remarks,
+                Per = person,
+                Inst = inst,
+                UR = ur,
+            };
+
+        var request = await query.SingleOrDefaultAsync()!;
+        if (request == null)
+        {
+            return null;
+        }
+        return new VerificationListViewModel(
+            request.Id,
+            request.RefId,
+            request.SubNo,
+            request.Remarks,
+            request.Actions
+                .Select(action => new ActionViewModel(
+                    action.Id,
+                    action.Name,
+                    action.ActionType,
+                    action.HasRemarks,
+                    action.HasDocument
+                )).ToList()
+       ); 
+    }
 }
