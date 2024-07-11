@@ -1,6 +1,4 @@
 ﻿using System.Text;
-using Azure.Core;
-using Microsoft.Data.SqlClient;
 using BCrypter = BCrypt.Net.BCrypt;
 
 namespace Onboarding.Application.EventHandlers;
