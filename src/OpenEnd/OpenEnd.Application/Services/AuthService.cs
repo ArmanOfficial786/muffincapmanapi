@@ -77,7 +77,28 @@ public class AuthService : IAuthService
         {
             var customerUserRepo = _unitOfWork.Repository<CustomerUser>();
             CustomerUser? customerUser = await customerUserRepo.GetSingleOrDefaultAsync(x => x.PasswordResetToken == token, false);
-            if (customerUser == null || customerUser.PasswordHash != null || customerUser.PasswordResetTokenExpiry <= DateTime.UtcNow)
+            if (customerUser == null || customerUser.PasswordResetTokenExpiry < DateTime.UtcNow)
+            {
+                return Response<string>.FailureResponse(Errors.PasswordResetFailed);
+            }
+            customerUser.Update(customerUser.UserName, BCrypter.HashPassword(password));
+            customerUser.RemovePasswordResetToken();
+            await _unitOfWork.SaveChangesAsync();
+            return Response<string>.SuccessResponse(Messages.UpdatedSuccessfully);
+        }
+        catch (Exception ex)
+        {
+            return Response<string>.FailureResponse(Errors.Exception(ex));
+        }
+    }
+
+    public async Task<Response<string>> SetPassword(string token, string password)
+    {
+        try
+        {
+            var customerUserRepo = _unitOfWork.Repository<CustomerUser>();
+            CustomerUser? customerUser = await customerUserRepo.GetSingleOrDefaultAsync(x => x.PasswordResetToken == token, false);
+            if (customerUser == null || customerUser.PasswordHash != null || customerUser.PasswordResetTokenExpiry < DateTime.UtcNow)
             {
                 return Response<string>.FailureResponse(Errors.PasswordResetFailed);
             }

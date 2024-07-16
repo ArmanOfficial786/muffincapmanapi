@@ -6,6 +6,7 @@ public class ApplicationViewModel
 {
     public Guid Id { get; private set; }
     public string? Name { get; private set; }
+    public string? Desc { get; private set; }
     public List<ModuleViewModule>? Modules { get; private set; }
 
     public class Mapping : Profile

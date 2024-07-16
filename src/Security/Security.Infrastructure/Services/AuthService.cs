@@ -63,4 +63,9 @@ public class AuthService : IAuthService
     {
         throw new NotImplementedException();
     }
+
+    public Task<Response<string>> SetPassword(string token, string password)
+    {
+        throw new NotImplementedException();
+    }
 }
