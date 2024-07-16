@@ -28,11 +28,13 @@ public class VerificationService : IVerificationService
         var modules =
             from wfSetup in _context.Set<WorkFlowSetup>()
             join request in _context.Set<ModuleRequest>() on wfSetup.Module equals request.Module
+            let lastStep = request.Verifications.OrderByDescending(v => v.ActionDate)
+                .FirstOrDefault()
+            where lastStep == null || !lastStep.Action.NextStep.Terminal
             let nextStep = request.Verifications.OrderByDescending(v => v.ActionDate)
                 .Where(v => v.Action.NextStep.Users.Any(u => u.User.Id == userId && u.ToDate != null))
                 .Select(v => v.Action.NextStep)
                 .FirstOrDefault() ?? wfSetup.Steps.FirstOrDefault(s => s.Initial && s.Users.Any(u => u.User.Id == userId && u.ToDate != null))
-            // where nextStep != null
             group request by wfSetup.Module into g
             select new VerificationModuleCountViewModel(
                 g.Key.Id,
@@ -95,6 +97,7 @@ public class VerificationService : IVerificationService
             let nextActions = latestProcess.NextStep.Actions
             let nextStep = latestProcess != null ? latestProcess.NextStep : initialStep
             let actions = latestProcess != null ? nextActions : initActions
+            where latestProcess == null || !latestProcess.NextStep.Terminal
             let remarks = ur != null && ur.Person != null
                 ? ur.Person!.FirstName
                 : ur != null && ur.Institution != null
