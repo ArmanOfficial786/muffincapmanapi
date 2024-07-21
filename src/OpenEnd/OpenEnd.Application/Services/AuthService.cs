@@ -2,6 +2,7 @@
 using Security.Application.Interfaces;
 using Security.Application.ViewModels;
 using Security.Domain.Entities;
+using Shared.Application;
 using Shared.Application.Interfaces;
 using BCrypter = BCrypt.Net.BCrypt;
 
@@ -31,7 +32,11 @@ public class AuthService : IAuthService
                 //TODO implement company later
                 Company? company = await companyRepo.GetSingleOrDefaultAsync(x => x.Id == 1, false);
                 User userForToken = new(company!, username, "", null, "", "", null, null);
-                return AuthResponse.SuccessResponse(new(null, user.Email, user.UserName), await _tokenClaimsService.GetTokenAsync(userForToken));
+                string branchId = userForToken.BranchUsers.Single(bu => bu.ToDate == null).Branch.Agent.Id.ToString();
+                TokenInfo tokenInfo = new(userForToken.Id, userForToken.UserName, userForToken.FullName, userForToken.Email,
+                    userForToken.Company.Id, userForToken.BranchUsers.Single(bu => bu.ToDate == null).Branch.Agent.Id.ToString(),
+                    userForToken.BranchUsers.Single(bu => bu.ToDate == null).Branch.Id.ToString(), user.Customer!.Id);
+                return AuthResponse.SuccessResponse(new(null, user.Email, user.UserName), await _tokenClaimsService.GetTokenAsync(tokenInfo));
             }
             return AuthResponse.Failure();
         }

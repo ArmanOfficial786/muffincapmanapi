@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using Shared.Application;
 using Shared.Application.Configuration;
 using Shared.Application.Interfaces;
 
@@ -20,22 +21,26 @@ public class IdentityTokenClaimService : ITokenClaimsService
         _config = config.Value;
     }
 
-    public async Task<string> GetTokenAsync(User? user)
+
+    public async Task<string> GetTokenAsync(TokenInfo? info)
     {
-        ArgumentNullException.ThrowIfNull(user);
+        ArgumentNullException.ThrowIfNull(info);
+        ArgumentNullException.ThrowIfNull(info.Email);
         var tokenHandler = new JwtSecurityTokenHandler();
         var key = Encoding.ASCII.GetBytes(_config.ApiKey);
-        //var user = await _userManager.FindByEmailAsync(email);
+        var user = await _userManager.FindByEmailAsync(info.Email);
+        ArgumentNullException.ThrowIfNull(user);
         var roles = await _userManager.GetRolesAsync(user);
         var claims = new List<Claim>
         {
-            new Claim(ClaimTypes.Email, user.Email ?? string.Empty),
-            new Claim("UserId", user.Id.ToString()),
-            new Claim("UserName", user.UserName ?? string.Empty),
-            new Claim("Name", user.FullName ?? string.Empty),
-            new Claim("CompanyId", user.Company.Id.ToString()),
-            new Claim("BranchId", user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Id.ToString()),
-            new Claim("AgentId", user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Agent.Id.ToString())           
+            new Claim(ClaimTypes.Email, info.Email ?? string.Empty),
+            new Claim("UserId", info.UserId.ToString()?? string.Empty),
+            new Claim("UserName", info.UserName ?? string.Empty),
+            new Claim("Name", info.FullName ?? string.Empty),
+            new Claim("CompanyId", info.CompanyId.ToString()?? string.Empty),
+            new Claim("BranchId", info.BranchId?? string.Empty),
+            new Claim("AgentId", info.AgentId?? string.Empty),
+            new Claim("CustomerId", info.CustomerId.ToString()?? string.Empty),
         };
 
         foreach (var role in roles)

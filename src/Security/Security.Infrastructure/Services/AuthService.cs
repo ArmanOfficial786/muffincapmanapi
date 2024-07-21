@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Security.Application.Interfaces;
 using Security.Application.ViewModels;
 using Security.Domain.Entities;
+using Shared.Application;
 using Shared.Application.Interfaces;
 using UserVM = Security.Application.ViewModels.AuthUser;
 
@@ -39,8 +40,15 @@ public class AuthService : IAuthService
             var user = await _userManager.Users.Include(user => user.Company)
                 .Include(user => user.BranchUsers).ThenInclude(bu => bu.Branch).ThenInclude(b => b.Agent)
                 .SingleOrDefaultAsync(user => user.UserName == username);
+            if (user == null)
+            {
+                return AuthResponse.Failure();
+            }
+            TokenInfo tokenInfo = new(user.Id, user.UserName, user.FullName, user.Email, user.Company.Id,
+                    user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Agent.Id.ToString(),
+                    user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Id.ToString(), null);
 
-            var token = await _tokenClaimService.GetTokenAsync(user!);
+            var token = await _tokenClaimService.GetTokenAsync(tokenInfo);
 
             var userVM = new UserVM(user!.FullName, user.Email, user.UserName);
 
