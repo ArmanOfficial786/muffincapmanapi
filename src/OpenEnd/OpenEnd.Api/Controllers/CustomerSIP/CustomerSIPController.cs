@@ -7,7 +7,7 @@ namespace OpenEnd.Api.Controllers.CustomerSIP;
 
 [ApiController]
 [Route("OpenEndSIP/[controller]")]
-[Authorize]
+//[Authorize]
 public class CustomerSIPController : ControllerBase
 {
     private readonly ISender _sender;

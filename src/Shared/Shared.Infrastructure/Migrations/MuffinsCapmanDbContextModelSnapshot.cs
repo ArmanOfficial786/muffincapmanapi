@@ -2056,11 +2056,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<Guid>("BranchId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("branch_id");
-
-                    b.Property<Guid?>("CustomerId")
+                    b.Property<Guid>("CustomerId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("customer_id");
 
@@ -2107,9 +2103,6 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_scheme_customers");
-
-                    b.HasIndex("BranchId")
-                        .HasDatabaseName("ix_scheme_customers_branch_id");
 
                     b.HasIndex("CustomerId")
                         .HasDatabaseName("ix_scheme_customers_customer_id");
@@ -9160,16 +9153,11 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
                 {
-                    b.HasOne("Security.Domain.Entities.Branch", "Branch")
-                        .WithMany()
-                        .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_scheme_customers_branch_branch_id");
-
                     b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.Customer", null)
                         .WithMany("Schemes")
                         .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
                         .HasConstraintName("fk_scheme_customers_customers_customer_id");
 
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
@@ -9188,8 +9176,6 @@ namespace Shared.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("UpdatedById")
                         .HasConstraintName("fk_scheme_customers_asp_net_users_updated_by_id");
-
-                    b.Navigation("Branch");
 
                     b.Navigation("EntryBy");
 

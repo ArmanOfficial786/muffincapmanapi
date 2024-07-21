@@ -7,10 +7,13 @@ using MutualFund.Domain.Entities.SchemeEntities;
 using Onboarding.Domain.Entities.PersonEntities;
 using OpenEnd.Domain.Entities.CustomerEntites;
 using OpenEnd.Domain.Entities.SIPEntities;
+using OpenEnd.Domain.Enums.SIP;
 using Security.Domain.Entities;
 using Shared.Application.Interfaces;
 using Shared.Domain.Constants;
+using Shared.Domain.DTOs;
 using Shared.Domain.Entities.CommonEntities;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace OpenEnd.Application.Commands.SIPCommands.CreateCustomerSIP;
 public class CreateCustomerSIPHandler : IRequestHandler<CreateCustomerSIPCommand, Response<CustomerSIPViewModal>>
@@ -23,32 +26,85 @@ public class CreateCustomerSIPHandler : IRequestHandler<CreateCustomerSIPCommand
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _currentUserService = currentUserService;
-    }   
+    }
+
     public async Task<Response<CustomerSIPViewModal>> Handle(CreateCustomerSIPCommand request, CancellationToken cancellationToken)
     {
-        try
+        var schemeRepo = _unitOfWork.Repository<Scheme>();
+        var scheme = await schemeRepo.GetByIdAsync(request.SchemeId);
+        if (scheme == null)
         {
-            var schemeCustomerRepo = _unitOfWork.Repository<SchemeCustomer>();
-            var schemeCustomerReg = await schemeCustomerRepo.GetByIdAsync(request.SchemeCustomerId);
-            if (schemeCustomerReg == null)
-            {
-                return Response<CustomerSIPViewModal>.FailureResponse(Errors.NotFound);
-            }
-            var customerSipRepo = _unitOfWork.Repository<CustomerSIP>();
-            CustomerSIP customerSIP = new CustomerSIP(schemeCustomerReg, request.StartDate, request.EndDate, request.SIPType);
-            foreach (var param in request.Parameters)
-            {
-                CustomerSIPParameters customerSIPParameter = new CustomerSIPParameters(customerSIP, param.SIPParameter, param.Value);
-                customerSIP.AddCustomerParameterSIP(customerSIPParameter);
-            }
-            schemeCustomerReg.AddCustomerSIP(customerSIP);
+            return Response<CustomerSIPViewModal>.FailureResponse(Errors.NotFound);
+        }
+
+        var schemeCustomerRepo = _unitOfWork.Repository<SchemeCustomer>();
+        var existingSchemeCustomer = await schemeCustomerRepo
+            .GetSingleOrDefaultAsync(sc => sc.Scheme.Id == request.SchemeId && sc.CustomerId == request.CustomerId);
+
+        if (existingSchemeCustomer == null)
+        {
+            var schemeCustomer = new SchemeCustomer(
+                scheme,
+                request.TotalUnits,
+                request.IsDREP,
+                request.CustomerId);
+
+            await schemeCustomerRepo.InsertAsync(schemeCustomer);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-            var resp = _mapper.Map<CustomerSIPViewModal>(customerSIP);
-            return Response<CustomerSIPViewModal>.SuccessResponse(resp, Messages.SavedSuccessfully);
+
+            existingSchemeCustomer = schemeCustomer;
         }
-        catch (Exception ex)
+
+        var schemeCustomerId = existingSchemeCustomer.Id;
+
+        var customerSipRepo = _unitOfWork.Repository<CustomerSIP>();
+        var customerSIPParametersRepo = _unitOfWork.Repository<CustomerSIPParameters>();
+
+        foreach (var sipDto in request.CustomerSIPs)
         {
-            return Response<CustomerSIPViewModal>.FailureResponse(Errors.Exception(ex));
+            var existingCustomerSIP = await customerSipRepo
+                .GetSingleOrDefaultAsync(csip => csip.SchemeCustomerId == schemeCustomerId &&
+                                                  csip.StartDate == sipDto.StartDate &&
+                                                  csip.SIPType == sipDto.SIPType);
+
+            if (existingCustomerSIP == null)
+            {
+                var customerSIP = _mapper.Map<CustomerSIP>(sipDto);
+                customerSIP.SchemeCustomerId = schemeCustomerId;
+                await customerSipRepo.InsertAsync(customerSIP);
+                existingCustomerSIP = customerSIP;
+            }
+
+            foreach (var paramDto in sipDto.Parameters)
+            {
+                var existingParam = await customerSIPParametersRepo
+                    .GetSingleOrDefaultAsync(param => param.CustomerSIPId == existingCustomerSIP.Id &&
+                                                      param.SIPParameter == paramDto.SIPParameter);
+
+                if (existingParam == null)
+                {
+                    var customerSIPParameter = _mapper.Map<CustomerSIPParameters>(paramDto);
+                    customerSIPParameter.CustomerSIPId = existingCustomerSIP.Id;
+                    await customerSIPParametersRepo.InsertAsync(customerSIPParameter);
+                }
+            }
         }
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
+        var result = await schemeCustomerRepo
+            .GetSingleOrDefaultAsync(sc => sc.Id == schemeCustomerId);
+
+        var response = _mapper.Map<CustomerSIPViewModal>(result);
+        return Response<CustomerSIPViewModal>.SuccessResponse(response);
     }
+
 }
+
+
+
+
+
+
+
+
+
+
