@@ -1,5 +1,4 @@
 ﻿using System.Text;
-using Azure.Core;
 using BCrypter = BCrypt.Net.BCrypt;
 
 namespace Onboarding.Application.EventHandlers;
@@ -67,7 +66,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
             {
                 var cleanPerson = user.Person.ToCleanPerson();
                 Customer? customerToadd = new(cleanPerson, null, user, company);
-                customerRepo.Insert(customerToadd);
+                // customerRepo.Insert(customerToadd);
 
                 //user creation
                 string name = $"{cleanPerson.FirstName} {cleanPerson.LastName}";
@@ -92,6 +91,10 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
         }
         catch (Exception ex)
         {
+            if (ex.InnerException != null && ex.InnerException.Message.Contains("duplicate") && ex.InnerException.Message.Contains("boid"))
+            {
+                throw new RequestProcessingException("This BOID is already a customer");
+            }
             throw new RequestProcessingException(ex);
         }
     }
