@@ -30,7 +30,6 @@ public class IdentityTokenClaimService : ITokenClaimsService
         var key = Encoding.ASCII.GetBytes(_config.ApiKey);
         var user = await _userManager.FindByEmailAsync(info.Email);
         ArgumentNullException.ThrowIfNull(user);
-        var roles = await _userManager.GetRolesAsync(user);
         var claims = new List<Claim>
         {
             new Claim(ClaimTypes.Email, info.Email ?? string.Empty),
@@ -43,9 +42,12 @@ public class IdentityTokenClaimService : ITokenClaimsService
             new Claim("CustomerId", info.CustomerId.ToString()?? string.Empty),
         };
 
+        if(info.CustomerId  == null) {
+        var roles = await _userManager.GetRolesAsync(user);
         foreach (var role in roles)
         {
             claims.Add(new Claim(ClaimTypes.Role, role));
+        }
         }
 
         var tokenDescriptor = new SecurityTokenDescriptor
