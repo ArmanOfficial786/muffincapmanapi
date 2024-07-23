@@ -63,9 +63,10 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(existingUser);
                 // token creation
                 User user = new User(company, "", "", null, "", "", null, null);
-                TokenInfo tokenInfo = new(user.Id, user.UserName, user.FullName, user.Email, user.Company.Id,
-                    user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Agent.Id.ToString(),
-                    user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Id.ToString(), null);
+                string branchId = user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Id.ToString();
+                string agentid = user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Agent.Id.ToString();
+                TokenInfo tokenInfo = new(user.Id, user.UserName, user.FullName, user.Email, company.Id,
+                    null, null, null);
                 usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(tokenInfo);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, "OTP has been sent!");
             }
@@ -83,8 +84,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 // token creation
                 User user = new User(company, "", "", null, "", "", null, null);
                 TokenInfo tokenInfo = new(user.Id, user.UserName, user.FullName, user.Email, user.Company.Id,
-                    user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Agent.Id.ToString(),
-                    user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Id.ToString(), null);
+                    null, null, null);
                 usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(tokenInfo);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, Messages.SavedSuccessfully);
             }
