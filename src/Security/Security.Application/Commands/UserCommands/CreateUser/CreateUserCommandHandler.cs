@@ -8,17 +8,21 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
     private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
     private readonly UserManager<User> _userManager;
+    private readonly IMediator _mediator;
     public CreateUserCommandHandler(
         IUnitOfWork unitOfWork,
         IMapper mapper,
         ICurrentUserService currentUserService,
-        UserManager<User> userManager
+        UserManager<User> userManager,
+        IMediator mediator
+
     )
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _currentUserService = currentUserService;
         _userManager = userManager;
+        _mediator = mediator;
     }
 
     public async Task<Response<UserViewModel>> Handle(CreateUserCommand request, CancellationToken cancellationToken)
@@ -50,6 +54,8 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
             }
 
             User user = new(company, request.UserName, request.FirstName, request.MiddleName, request.LastName, request.Email, request.Contact, entryBy);
+            var evt = new UserCreatedEvent(request.FirstName, request.Email!, "click");
+            await _mediator.Publish(evt);
             user.AddToBranch(branch);
 
             var branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
