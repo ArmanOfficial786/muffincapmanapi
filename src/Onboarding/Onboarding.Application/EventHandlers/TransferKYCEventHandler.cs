@@ -49,7 +49,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
 
                 //user creation
                 string name = cleanInstitution.Name;
-                string userName = GetUsername(name);
+                string userName = cleanInstitution.Boid;
                 string? email = cleanInstitution.InstitutionContacts.First(x => x.SeqNo == 2).ContactValue;
                 string? mobile = cleanInstitution.InstitutionContacts.First(x => x.SeqNo == 1).ContactValue;
                 CustomerUser customerUser = new(
@@ -77,7 +77,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
 
                 //user creation
                 string name = $"{cleanPerson.FirstName} {cleanPerson.LastName}";
-                string userName = GetUsername(name);
+                string userName = cleanPerson.Boid!;
                 string? email = cleanPerson.ContactInfos.First(x => x.SeqNo == 2).ContactValue;
                 string? mobile = cleanPerson.ContactInfos.First(x => x.SeqNo == 1).ContactValue;
                 CustomerUser customerUser = new(
@@ -124,13 +124,5 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
         }
 
         return result.ToString();
-    }
-
-    private string GetUsername(string name)
-    {
-        string userName = string.Join(string.Empty, name.Replace(" ", string.Empty));
-        Random random = new();
-        userName += random.Next(1000, 9999);
-        return userName;
     }
 }
