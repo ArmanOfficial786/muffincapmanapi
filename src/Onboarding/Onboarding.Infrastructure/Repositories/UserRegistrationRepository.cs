@@ -71,9 +71,6 @@ public class UserRegistrationRepository : GenericRepository<UserRegistration>
                     .ThenInclude(x => x!.InstitutionContactPersons)
                     .ThenInclude(x => x.InstitutionDesignation)
                     .SingleOrDefaultAsync();
-
-
-
         }
         catch (Exception)
         {
