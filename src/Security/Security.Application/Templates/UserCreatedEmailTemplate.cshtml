@@ -1,0 +1,16 @@
+@{
+    Layout = null;
+}
+<body>
+    <div style="font-family: Arial, sans-serif; margin: 0; padding: 0;">
+        <div width="500" style="border-collapse: collapse; margin: 80px auto; padding-left: 50px;">
+
+            <h3>User created Successfully!</h3>
+            <p style="line-height: 1.8;">
+                Dear @Model.FirstName,<br>
+                Click link below to set your <strong> Password</strong> <br>
+                <a href="@Model.PasswordLink"> @Model.PasswordLink</a>
+            </p>
+        </div>
+    </div>
+</body>

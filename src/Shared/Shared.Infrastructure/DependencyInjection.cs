@@ -56,6 +56,7 @@ public static class DependencyInjection
 
         services.AddScoped<ITokenClaimsService, IdentityTokenClaimService>();
         services.AddAutoMapper(Assembly.GetExecutingAssembly());
+        services.AddTransient<IEmailService, EmailService>();
 
         services.AddScoped(typeof(IUnitOfWork), u =>
         {

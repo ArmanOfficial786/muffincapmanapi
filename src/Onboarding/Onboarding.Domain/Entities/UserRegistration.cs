@@ -50,6 +50,10 @@ public class UserRegistration : AuditableEntity
     {
         VerificationStatus = VerificationStatus.Submitted;
     }
+    public void Approved()
+    {
+        VerificationStatus = VerificationStatus.Approved;
+    }
 
     public void SetPerson(DirtyPerson person)
     {
