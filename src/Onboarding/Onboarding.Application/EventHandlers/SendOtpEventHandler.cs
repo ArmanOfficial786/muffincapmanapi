@@ -21,6 +21,5 @@ public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
         {
 
         }
-        await Task.Delay(0);
     }
 }
