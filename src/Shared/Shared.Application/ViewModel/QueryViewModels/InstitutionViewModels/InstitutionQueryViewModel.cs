@@ -31,6 +31,12 @@ public record InstitutionQueryViewModel
                 .ForMember(x => x.InstitutionDocuments, options => options.MapFrom(prop => prop.InstitutionDocuments.Where(p => p.ToDate == null)))
                 .ForMember(x => x.InstitutionContactPersons, options => options.MapFrom(prop => prop.InstitutionContactPersons.Where(p => p.ToDate == null)))
                  ;
+            CreateMap<Institution, InstitutionQueryViewModel>()
+               .ForMember(x => x.institutionAddresses, options => options.MapFrom(prop => prop.InstitutionAddresses.Where(p => p.ToDate == null)))
+               .ForMember(x => x.InstitutionContacts, options => options.MapFrom(prop => prop.InstitutionContacts.Where(p => p.ToDate == null)))
+               .ForMember(x => x.InstitutionDocuments, options => options.MapFrom(prop => prop.InstitutionDocuments.Where(p => p.ToDate == null)))
+               .ForMember(x => x.InstitutionContactPersons, options => options.MapFrom(prop => prop.InstitutionContactPersons.Where(p => p.ToDate == null)))
+                ;
         }
     }
 

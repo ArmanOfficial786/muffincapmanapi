@@ -26,4 +26,7 @@ global using MediatR;
 global using Microsoft.AspNetCore.Authorization;
 global using Microsoft.AspNetCore.Mvc;
 global using Shared.Application.ViewModel.CommonViewModels;
+global using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
+global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 global using Shared.Domain.DTOs;
+global using Common.Application.ViewModel;

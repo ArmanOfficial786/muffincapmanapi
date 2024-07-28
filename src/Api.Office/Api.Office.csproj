@@ -33,7 +33,8 @@
     <ProjectReference Include="..\Shared\Shared.Domain\Shared.Domain.csproj" />
     <ProjectReference Include="..\Shared\Shared.Infrastructure\Shared.Infrastructure.csproj" />
     <ProjectReference Include="..\Scheme\Scheme.Api\MutualFund.Api.csproj" />
-    <ProjectReference Include="..\Workflow\Workflow.Api\Workflow.Api.csproj" /> 
+    <ProjectReference Include="..\Workflow\Workflow.Api\Workflow.Api.csproj" />
+    <ProjectReference Include="..\Workflow\Workflow.Infrastructure\Workflow.Infrastructure.csproj" /> 
   </ItemGroup>
   <ItemGroup>
     <Folder Include="DTOs\" />

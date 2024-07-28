@@ -1,4 +1,5 @@
-﻿
+﻿using Common.Application.Queries.Filters.InstitutionFilter;
+
 namespace Common.Api.Controllers.Institution;
 
 [ApiController]
@@ -7,38 +8,14 @@ namespace Common.Api.Controllers.Institution;
 
 public class InstitutionController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-};
-
-
-    public InstitutionController()
+    private readonly ISender _sender;
+    public InstitutionController(ISender sender)
     {
-
+        _sender = sender;
     }
-
-
-
-    [HttpGet("{id}")]
-    public IEnumerable<string> Get(int id)
-    {
-        return s;
-    }
-
     [HttpPost]
-    public IEnumerable<string> save()
+    public async Task<Response<List<InstitutionQueryViewModel>>> GetFilteredInstitution([FromBody] GetInstitutionSearchQuery req)
     {
-        return s;
-    }
-
-    [HttpPut]
-    public IEnumerable<string> Update()
-    {
-        return s;
-    }
-    [HttpDelete]
-    public IEnumerable<string> Delete()
-    {
-        return s;
+        return await _sender.Send(req);
     }
 }

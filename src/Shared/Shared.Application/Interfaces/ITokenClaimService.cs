@@ -3,5 +3,5 @@
 namespace Shared.Application.Interfaces;
 public interface ITokenClaimsService
 {
-    Task<string> GetTokenAsync(User? user);
+    Task<string> GetTokenAsync(TokenInfo? info);
 }

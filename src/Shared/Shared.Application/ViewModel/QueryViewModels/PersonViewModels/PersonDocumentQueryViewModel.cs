@@ -22,6 +22,7 @@ public record PersonDocumentQueryViewModel
         public Mapping()
         {
             CreateMap<DirtyPersonDocument, PersonDocumentQueryViewModel>();
+            CreateMap<PersonDocument, PersonDocumentQueryViewModel>();
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
+using Security.Application.EventHandler;
 
 namespace Security.Application.Commands.CompanyCommands.CreateCompany;
 public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand, Response<CompanyViewModel>>
@@ -9,13 +10,16 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
     private readonly IMapper _mapper;
     private readonly UserManager<User> _userManager;
     private readonly ILogger<CreateCompanyCommand> _logger;
+    private readonly IMediator _mediator;
 
-    public CreateCompanyCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, UserManager<User> userManager, ILogger<CreateCompanyCommand> logger)
+    public CreateCompanyCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, UserManager<User> userManager,
+        ILogger<CreateCompanyCommand> logger, IMediator mediator)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _userManager = userManager;
         _logger = logger;
+        _mediator = mediator;
     }
 
     public async Task<Response<CompanyViewModel>> Handle(CreateCompanyCommand request, CancellationToken cancellationToken)
@@ -47,6 +51,9 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
 
             User user = new(company, request.MainUserUsername, "Main", null, "User", request.MainUserEmail, request.MainUserContact, null);
             user.AddToBranch(branch);
+
+            var evt = new UserCreatedEvent(user.FullName, user.Email!, "");
+            await _mediator.Publish(evt);
             await _userManager.CreateAsync(user, "Test@123");
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 

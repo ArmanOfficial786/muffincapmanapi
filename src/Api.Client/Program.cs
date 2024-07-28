@@ -15,6 +15,7 @@ using Microsoft.EntityFrameworkCore;
 using Shared.Infrastructure.Data;
 using OpenEnd.Application;
 using Workflow.Application;
+using Workflow.Infrastructure;
 
 namespace Api.Client;
 
@@ -65,6 +66,7 @@ public static class Program
         builder.Services.AddMutualFund();
         builder.Services.AddOpenEndSIP();
         builder.Services.AddWorkFlowApplication();
+        builder.Services.AddWorkflowInfrastructure();
 
         builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
         {

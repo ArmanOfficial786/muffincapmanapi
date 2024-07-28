@@ -1,4 +1,6 @@
-﻿namespace Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
+﻿using Common.Domain.Entities.PersonEntities;
+
+namespace Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
 public record PersonQueryViewModel
 {
     public Guid Id { get; set; }
@@ -44,6 +46,8 @@ public record PersonQueryViewModel
                 .ForMember(x => x.Documents, options => options.MapFrom(prop => prop.Documents.Where(p => p.ToDate == null)))
                 .ForMember(x => x.Occupations, options => options.MapFrom(prop => prop.Occupations.Where(p => p.ToDate == null)))
                 ;
+
+            CreateMap<Person, PersonQueryViewModel>();
 
         }
     }

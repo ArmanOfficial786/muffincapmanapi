@@ -5,16 +5,17 @@ public class ModulePermission
 {
     public Guid Id { get; private set; }
     public Guid ModuleId { get; private set; }
-    public Module Module { get; private set; }
+    public Module Module { get; private set; } = null!;
     public Permission Permission { get; private set; }
 
     private readonly List<Role> _roles = new();
     [NotMapped]
     public IReadOnlyCollection<Role> Roles => _roles.AsReadOnly();
 
-    public ModulePermission(Module module, Permission permission)
+    public ModulePermission(Guid id, Guid moduleId, Permission permission)
     {
-        Module = module;
+        Id = id;
+        ModuleId = moduleId;
         Permission = permission;
     }
 

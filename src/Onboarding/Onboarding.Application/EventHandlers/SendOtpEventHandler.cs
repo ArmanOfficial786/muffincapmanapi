@@ -1,33 +1,25 @@
-﻿using System.Net.Mail;
-
-namespace Onboarding.Application.EventHandlers;
+﻿namespace Onboarding.Application.EventHandlers;
 public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
 {
+    private readonly IEmailService _emailSender;
+
+    public SendOtpEventHandler(IEmailService emailSender)
+    {
+        _emailSender = emailSender;
+    }
     public async Task Handle(SendOtpEvent notification, CancellationToken cancellationToken)
     {
         if (notification.OtpType == OtpType.Email)
         {
-            //var mail = new MailMessage()
-            //{
-            //    Subject = "OTP",
-            //    Body = $"Your otp is :{notification.Otp}",
-            //    From = new MailAddress(""),
-            //};
-            //mail.To.Add(new MailAddress(notification.OtpContact));
-            //var smtpClient = new SmtpClient();
-            try
-            {
-                //smtpClient.Send(mail);
-            }
-            catch (Exception ex)
-            {
-                throw new OTPException(ex);
-            }
+            var model = new OtpMailViewModel(notification.Otp);
+            string templatePath = Path.Combine(Directory.GetCurrentDirectory(), "..\\Onboarding\\Onboarding.Application", "Templates", "EmailFormat.cshtml");
+            var emailBody = await _emailSender.RenderTemplateToStringAsync(templatePath, model);
+            string subject = "OTP";
+            await _emailSender.SendEmail(notification.OtpContact, emailBody, subject);
         }
         else
         {
 
         }
-        await Task.Delay(1000);
     }
 }

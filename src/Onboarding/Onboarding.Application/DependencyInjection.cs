@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application;
+﻿using Shared.Infrastructure.Services;
+
+namespace Onboarding.Application;
 public static class DependencyInjection
 {
 
@@ -11,6 +13,8 @@ public static class DependencyInjection
             cfg.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly());
             cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
         });
+        services.AddRazorPages();
+        services.AddControllersWithViews().AddRazorRuntimeCompilation();
 
     }
 }

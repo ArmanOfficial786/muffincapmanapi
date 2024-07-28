@@ -115,7 +115,7 @@ public class GenericRepository<T> : IRepository<T> where T : class
     /// <param name="disableTracking"><c>True</c> to disable changing tracking; otherwise, <c>false</c>. Default to <c>true</c>.</param>
     /// <returns>An <see cref="IPagedList{T}"/> that contains elements that satisfy the condition specified by <paramref name="predicate"/>.</returns>
     /// <remarks>This method default no-tracking query.</remarks>
-    public async Task<List<TResult>> GetListAsync<TResult>(
+    public virtual async Task<List<TResult>> GetListAsync<TResult>(
         Expression<Func<T, bool>> predicate,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
         bool disableTracking = true,
@@ -218,7 +218,7 @@ public class GenericRepository<T> : IRepository<T> where T : class
                         query = query.Where(x => ApplyComparisonFilter(x, param, (x, value) => ConvertToComparable(x, value) <= 0));
                         break;
                     case FilterOption.IsEqualTo:
-                        query = query.Where(x => ApplyComparisonFilter(x, param, (x, value) => ConvertToComparable(x, value) == 0));
+                        query = query.Where(x => ApplyComparisonFilter(x, param, (x, value) => x == value));
                         break;
                     case FilterOption.IsNotEqualTo:
                         query = query.Where(x => ApplyComparisonFilter(x, param, (x, value) => ConvertToComparable(x, value) != 0));
