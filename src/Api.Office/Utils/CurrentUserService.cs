@@ -1,4 +1,5 @@
-﻿using Shared.Application.Interfaces;
+﻿using Security.Domain.Entities;
+using Shared.Application.Interfaces;
 using Shared.Domain.DTOs;
 
 namespace Api.Office.Utils;
@@ -67,6 +68,21 @@ public class CurrentUserService : ICurrentUserService
             try
             {
                 return string.IsNullOrEmpty(branchId) ? null : Guid.Parse(branchId);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+    }
+    public Guid? CustomerId
+    {
+        get
+        {
+            var customerId = GetClaimValue("CustomerId");
+            try
+            {
+                return string.IsNullOrEmpty(customerId) ? null : Guid.Parse(customerId);
             }
             catch
             {

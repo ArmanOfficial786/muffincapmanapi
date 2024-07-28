@@ -10,6 +10,7 @@ public class Errors
     public static ErrorDTO InvalidDocument = new("9103", "Please provide Valid Document Type");
     public static ErrorDTO InvalidRelationType = new("9104", "Please provide Valid Relation Type");
     public static ErrorDTO InvalidInstitution = new("9105", "Please provide Valid Institution Designation");
+    public static ErrorDTO PasswordResetFailed = new("9106", "Password Reset Failed");
 
     public static ErrorDTO InvalidLogin = new("1000", "Invalid Login");
     public static ErrorDTO UserExists = new("1001", "User Already Exists");

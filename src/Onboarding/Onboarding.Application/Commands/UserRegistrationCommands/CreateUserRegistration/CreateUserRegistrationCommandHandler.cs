@@ -1,4 +1,6 @@
-﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
+﻿using Shared.Application;
+
+namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
 public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRegistrationCommand, Response<UserRegistrationQueryViewModel>>
 {
     private readonly RandomNumberGenerator rng = RandomNumberGenerator.Create();
@@ -61,7 +63,9 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(existingUser);
                 // token creation
                 User user = new User(company, "", "", null, "", "", null, null);
-                usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(user);
+                TokenInfo tokenInfo = new(user.Id, user.UserName, user.FullName, user.Email, company.Id,
+                    null, null, null);
+                usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(tokenInfo);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, "OTP has been sent!");
             }
             else
@@ -77,7 +81,9 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(entity);
                 // token creation
                 User user = new User(company, "", "", null, "", "", null, null);
-                usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(user);
+                TokenInfo tokenInfo = new(user.Id, user.UserName, user.FullName, user.Email, user.Company.Id,
+                    null, null, null);
+                usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(tokenInfo);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, Messages.SavedSuccessfully);
             }
         }

@@ -34,6 +34,8 @@ public record RelativePersonQueryViewModel
         public Mapping()
         {
             CreateMap<DirtyPerson, RelativePersonQueryViewModel>();
+            CreateMap<Person, RelativePersonQueryViewModel>();
+
         }
     }
 }

@@ -19,6 +19,8 @@ public class PersonOccupationQueryViewModel
         {
             CreateMap<DirtyPersonOccupation, PersonOccupationQueryViewModel>()
                 .ForMember(x => x.OccupationTypeId, options => options.MapFrom(source => source.Occupation!.Id));
+            CreateMap<DirtyPersonOccupation, PersonOccupationQueryViewModel>();
+            CreateMap<PersonOccupation, PersonOccupationQueryViewModel>();
         }
     }
 #pragma warning disable CS8618

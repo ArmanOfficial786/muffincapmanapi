@@ -19,6 +19,7 @@ public class InstitutionContactPersonViewModel
         public Mapping()
         {
             CreateMap<DirtyInstitutionContactPerson, InstitutionContactPersonViewModel>();
+            CreateMap<InstitutionContactPerson, InstitutionContactPersonViewModel>();
         }
     }
 }

@@ -29,6 +29,7 @@ public static class Program
 
         // Add services to the container.
 
+        builder.Services.Configure<MailConfig>(builder.Configuration.GetSection("SMTPConfig"));
         builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig"));
 
         var WebURL = builder.Configuration["AppConfig:WebURL"] ?? "";
