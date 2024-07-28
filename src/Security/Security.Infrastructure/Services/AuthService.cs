@@ -5,6 +5,7 @@ using Security.Application.ViewModels;
 using Security.Domain.Entities;
 using Shared.Application;
 using Shared.Application.Interfaces;
+using Shared.Domain.DTOs;
 using UserVM = Security.Application.ViewModels.AuthUser;
 
 namespace Security.Infrastructure.Services;
@@ -27,6 +28,12 @@ public class AuthService : IAuthService
         _signInManager = signInManager;
         _tokenClaimService = tokenClaimService;
     }
+
+    public Task<Response<string>> ForgotPassword(string username)
+    {
+        throw new NotImplementedException();
+    }
+
     public async Task<AuthResponse> Login(string username, string password)
     {
         try
@@ -58,5 +65,15 @@ public class AuthService : IAuthService
         {
             return AuthResponse.Failure();
         }
+    }
+
+    public Task<Response<string>> ResetPassword(string token, string password)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<Response<string>> SetPassword(string token, string password)
+    {
+        throw new NotImplementedException();
     }
 }

@@ -52,7 +52,7 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
                 }
 
                 DirtyPersonDocument? documentDetail = new(document.DocumentNo,
-                                    document.IssuedBy, null, document.File, documentType);
+                                    document.IssuedBy, document.IssueDate, document.File, documentType);
                 person.AddDocument(documentDetail);
             }
             await _unitOfWork.SaveChangesAsync();

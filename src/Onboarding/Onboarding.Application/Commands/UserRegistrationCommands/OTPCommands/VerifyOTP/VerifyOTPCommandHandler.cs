@@ -30,6 +30,10 @@ public class VerifyOTPCommandHandler : IRequestHandler<VerifyOTPCommand, Respons
             else if (CheckOtp.Otp != request.otp)
             {
                 CheckOtp.AttemptCount++;
+                if(CheckOtp.AttemptCount >= 5)
+                {
+                    CheckOtp.UpdateStatus(OTPStatus.Invalid);
+                }
                 isOtpValid = false;
             }
             else
