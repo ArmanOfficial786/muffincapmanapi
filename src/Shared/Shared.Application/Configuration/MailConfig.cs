@@ -5,4 +5,7 @@ public class MailConfig
     public int EmailPort { get; set; } = 0;
     public string EmailUserName { get; set; } = "";
     public string EmailPassword { get; set; } = "";
+    public string TemplatePath { get; set; } = "";
+    public string ClientURL { get; set; } = "";
+    public string OfficeURL { get; set; } = "";
 }

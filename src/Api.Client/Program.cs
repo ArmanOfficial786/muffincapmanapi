@@ -27,7 +27,8 @@ public static class Program
 
         // Add services to the container.
 
-        builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig"));
+        builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig")); 
+        builder.Services.Configure<MailConfig>(builder.Configuration.GetSection("SMTPConfig"));
 
         var WebURL = builder.Configuration["AppConfig:WebURL"] ?? "";
         var CORSAllow = builder.Configuration["AppConfig:CORSAllow"] ?? "";

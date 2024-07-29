@@ -9,6 +9,10 @@ using Shared.Application.Configuration;
 using Shared.Application;
 using Shared.Application.Interfaces;
 using BCrypter = BCrypt.Net.BCrypt;
+using Common.Domain.Entities.PersonEntities;
+using Common.Domain.Entities.InstitutionEntities;
+using Shared.Domain.Enums;
+using OpenEnd.Domain.Events;
 
 namespace Onboarding.Infrastructure.Services;
 public class AuthService : IAuthService
@@ -26,19 +30,48 @@ public class AuthService : IAuthService
     public async Task<Response<string>> ForgotPassword(string username)
     {
         try
-        {
+         {
             var customerUserRepo = _unitOfWork.Repository<CustomerUser>();
+            var personRepo = _unitOfWork.Repository<Person>();
+            var institutionRepo = _unitOfWork.Repository<Institution>();
 
-            CustomerUser? customerUser = await customerUserRepo.GetSingleOrDefaultAsync(x => x.UserName == username, false);
-            if(customerUser != null) {
-                customerUser.AddPasswordResetToken(GetPasswordResetToken(),
+            string? name = "", mobile = "", email = "", token = "";
+
+            CustomerUser? customerUser = customerUserRepo
+                .GetAll(x => x.UserName == username, null, x => x.Customer.Person, x => x.Customer.Institution)
+                .SingleOrDefault();
+            if (customerUser != null) {
+                if(customerUser.Customer.Person != null)
+                {
+                    Person person = personRepo
+                        .GetAll(x => x.Id == customerUser.Customer.Person.Id, null, x => x.ContactInfos)
+                        .SingleOrDefault()!;
+                    name = $"{person.FirstName} {person.MiddleName} {person.LastName}";
+                    mobile = person.ContactInfos.Single(x => x.ContactType == ContactType.Mobile).ContactValue;
+                    email = person.ContactInfos.Single(x => x.ContactType == ContactType.Email).ContactValue;
+                }
+                else if(customerUser.Customer.Institution != null)
+                {
+                    Institution inst = institutionRepo
+                        .GetAll(x => x.Id == customerUser.Customer.Institution.Id, null, x => x.InstitutionContacts)
+                        .SingleOrDefault()!;
+                    name = inst.Name;
+                    mobile = inst.InstitutionContacts.Single(x => x.ContactType == ContactType.Mobile).ContactValue;
+                    email = inst.InstitutionContacts.Single(x => x.ContactType == ContactType.Email).ContactValue;
+                }
+                token = GetPasswordResetToken();
+                customerUser.AddPasswordResetToken(token,
                     DateTime.UtcNow
                         .AddDays(_appConfig.FormattedPasswordSetTokenLifeTime.Day)
                         .AddHours(_appConfig.FormattedPasswordSetTokenLifeTime.Hour)
                         .AddMinutes(_appConfig.FormattedPasswordSetTokenLifeTime.Minute));
+
+                CustomerUserPasswordResetTokenCreatedEvent _event = new(username, name, email, mobile, token);
+                customerUser.AddDomainEvent(_event);
             }
-            //TODO add event to send password resend link
+
             await _unitOfWork.SaveChangesAsync();
+
             return Response<string>.SuccessResponse("Password reset link sent.");
         }
         catch(Exception ex)

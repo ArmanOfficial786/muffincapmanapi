@@ -19,6 +19,7 @@ using Workflow.Application;
 using Shared.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Workflow.Infrastructure;
+using Microsoft.AspNetCore.Identity;
 namespace Api.Office;
 
 public static class Program
@@ -85,6 +86,8 @@ public static class Program
                 _ => serviceProvider.GetService<IdentityTokenClaimService>()!,
             };
         });
+        builder.Services.Configure<DataProtectionTokenProviderOptions>(options => 
+            options.TokenLifespan = TimeSpan.FromMinutes(30));
 
         var app = builder.Build();
 

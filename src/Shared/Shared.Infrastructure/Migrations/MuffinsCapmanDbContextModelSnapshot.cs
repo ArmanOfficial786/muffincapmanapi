@@ -2008,9 +2008,17 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("lockout_end");
 
                     b.Property<string>("PasswordHash")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("password_hash");
+
+                    b.Property<string>("PasswordResetToken")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)")
+                        .HasColumnName("password_reset_token");
+
+                    b.Property<DateTime?>("PasswordResetTokenExpiry")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("password_reset_token_expiry");
 
                     b.Property<DateOnly?>("ToDate")
                         .HasColumnType("date")

@@ -1,27 +1,30 @@
-﻿using System.Net.Mail;
+﻿using Microsoft.Extensions.Options;
+using Shared.Application.Configuration;
 
 namespace Onboarding.Application.EventHandlers;
 public class CustomerUserCreatedEventHandler : INotificationHandler<CustomerUserCreatedEvent>
 {
+    private readonly IEmailService _emailSender;
+    private readonly MailConfig _mailConfig;
+    public CustomerUserCreatedEventHandler(IEmailService emailSender, IOptions<MailConfig> options)
+    {
+        _emailSender = emailSender;
+        _mailConfig = options.Value;
+    }
     public async Task Handle(CustomerUserCreatedEvent notification, CancellationToken cancellationToken)
     {
-        //var mail = new MailMessage()
-        //{
-        //    Subject = "User Created",
-        //    Body = $"User created with username: {notification.Username} and password: {notification.Password}",
-        //    From = new MailAddress(""),
-        //};
-        //mail.To.Add(new MailAddress(notification.Email!));
-        //var smtpClient = new SmtpClient();
-        try
+        if (notification.Email != null)
         {
-            //smtpClient.Send(mail);
+            var model = new CustomerUserCreatedMailModel(notification.Token, notification.Username, notification.FullName, _mailConfig.ClientURL);
+            string templatePath = Path.Combine(Directory.GetCurrentDirectory(), "..\\Onboarding\\Onboarding.Application", "Templates", "CustomerUserCreatedEmail.cshtml");
+            var emailBody = await _emailSender.RenderTemplateToStringAsync(templatePath, model);
+            string subject = "Account Created";
+            await _emailSender.SendEmail(notification.Email, emailBody, subject);
         }
-        catch (Exception ex)
+        else
         {
-            throw new OTPException(ex);
+
         }
-        await Task.Delay(1000);
     }
 }
 

@@ -16,6 +16,7 @@ public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
             var emailBody = await _emailSender.RenderTemplateToStringAsync(templatePath, model);
             string subject = "OTP";
             await _emailSender.SendEmail(notification.OtpContact, emailBody, subject);
+
         }
         else
         {

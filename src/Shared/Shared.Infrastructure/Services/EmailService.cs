@@ -7,7 +7,8 @@ public class EmailService : IEmailService
     {
         _mailConfig = mailConfig.Value;
         _engine = new RazorLightEngineBuilder()
-    .UseFileSystemProject(Directory.GetCurrentDirectory())
+    //.UseFileSystemProject(Directory.GetCurrentDirectory())
+    .UseFileSystemProject(_mailConfig.TemplatePath)
     .UseMemoryCachingProvider()
     .Build();
 
