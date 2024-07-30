@@ -12,7 +12,7 @@ public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
         if (notification.OtpType == OtpType.Email)
         {
             var model = new OtpMailViewModel(notification.Otp);
-            string templatePath = Path.Combine(Directory.GetCurrentDirectory(), "..\\Onboarding\\Onboarding.Application", "Templates", "EmailFormat.cshtml");
+            string templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "EmailFormat.cshtml");
             var emailBody = await _emailSender.RenderTemplateToStringAsync(templatePath, model);
             string subject = "OTP";
             await _emailSender.SendEmail(notification.OtpContact, emailBody, subject);
