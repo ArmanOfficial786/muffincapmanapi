@@ -7,5 +7,11 @@ internal class CustomerConfiguration : IEntityTypeConfiguration<Customer>
         builder.HasOne(x => x.Company)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasMany(c => c.Schemes)
+            .WithOne()
+            .IsRequired()
+            .HasForeignKey("CustomerId")
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

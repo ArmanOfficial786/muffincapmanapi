@@ -35,10 +35,8 @@ namespace OpenEnd.Application.ViewModals;
     {
         public MappingProfile()
         {
-            CreateMap<CustomerSIPDto, CustomerSIP>();
-            CreateMap<CustomerSIPParameterDto, CustomerSIPParameters>();
+            CreateMap<CustomerSIPParameterDTO, CustomerSIPParameters>();
             CreateMap<SchemeCustomer, CustomerSIPViewModal>();
-
         }
     }
 

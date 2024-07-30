@@ -12,8 +12,8 @@ using Shared.Infrastructure.Data;
 namespace Shared.Infrastructure.Migrations
 {
     [DbContext(typeof(MuffinsCapmanDbContext))]
-    [Migration("20240708062901_Initialmigrationsipregistion")]
-    partial class Initialmigrationsipregistion
+    [Migration("20240729092603_SchemeCustomer")]
+    partial class SchemeCustomer
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -1981,7 +1981,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("access_failed_count");
 
-                    b.Property<Guid?>("CustomerId")
+                    b.Property<Guid>("CustomerId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("customer_id");
 
@@ -2011,9 +2011,17 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("lockout_end");
 
                     b.Property<string>("PasswordHash")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("password_hash");
+
+                    b.Property<string>("PasswordResetToken")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)")
+                        .HasColumnName("password_reset_token");
+
+                    b.Property<DateTime?>("PasswordResetTokenExpiry")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("password_reset_token_expiry");
 
                     b.Property<DateOnly?>("ToDate")
                         .HasColumnType("date")
@@ -2325,7 +2333,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<Guid>("CustomerSIPId")
+                    b.Property<Guid>("CustomerSipId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("customer_sip_id");
 
@@ -2350,7 +2358,7 @@ namespace Shared.Infrastructure.Migrations
                     b.HasKey("Id")
                         .HasName("pk_scheme_customer_sip_parameters");
 
-                    b.HasIndex("CustomerSIPId")
+                    b.HasIndex("CustomerSipId")
                         .HasDatabaseName("ix_scheme_customer_sip_parameters_customer_sip_id");
 
                     b.ToTable("scheme_customer_sip_parameters", "open_end");
@@ -3153,10 +3161,6 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("icon");
 
-                    b.Property<Guid?>("MenuId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("menu_id");
-
                     b.Property<string>("MenuText")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -3184,11 +3188,6 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_menus");
-
-                    b.HasIndex("MenuId")
-                        .IsUnique()
-                        .HasDatabaseName("ix_menus_menu_id")
-                        .HasFilter("[menu_id] IS NOT NULL");
 
                     b.HasIndex("ParentId")
                         .HasDatabaseName("ix_menus_parent_id");
@@ -3480,10 +3479,6 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("menu_id");
 
-                    b.Property<Guid?>("ModuleId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("module_id");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -3502,11 +3497,6 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("MenuId")
                         .HasDatabaseName("ix_modules_menu_id");
-
-                    b.HasIndex("ModuleId")
-                        .IsUnique()
-                        .HasDatabaseName("ix_modules_module_id")
-                        .HasFilter("[module_id] IS NOT NULL");
 
                     b.ToTable("modules", "security");
 
@@ -3704,6 +3694,416 @@ namespace Shared.Infrastructure.Migrations
                         .HasDatabaseName("ix_module_permissions_module_id");
 
                     b.ToTable("module_permissions", "security");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("d3bb78e5-3794-4011-835b-4a2fb8b2f5f9"),
+                            Permission = 0,
+                            ModuleId = new Guid("e3c916fb-608f-42b3-87db-1c46ae5b5148")
+                        },
+                        new
+                        {
+                            Id = new Guid("4e95cdd9-c5ea-4058-9f51-f95749069d0f"),
+                            Permission = 1,
+                            ModuleId = new Guid("e3c916fb-608f-42b3-87db-1c46ae5b5148")
+                        },
+                        new
+                        {
+                            Id = new Guid("5e42c685-2aa4-4493-8df0-f363b92c78f8"),
+                            Permission = 2,
+                            ModuleId = new Guid("e3c916fb-608f-42b3-87db-1c46ae5b5148")
+                        },
+                        new
+                        {
+                            Id = new Guid("9e9e3c40-ed8e-4d1b-bc5c-06b22848a4e9"),
+                            Permission = 3,
+                            ModuleId = new Guid("e3c916fb-608f-42b3-87db-1c46ae5b5148")
+                        },
+                        new
+                        {
+                            Id = new Guid("e36b2ffe-d62d-4d0b-9f83-af4f98680d23"),
+                            Permission = 0,
+                            ModuleId = new Guid("ba51d83f-8c02-4fb5-922f-650b945b79b2")
+                        },
+                        new
+                        {
+                            Id = new Guid("a6e473f5-6ee9-4169-988a-56a9709476c0"),
+                            Permission = 1,
+                            ModuleId = new Guid("ba51d83f-8c02-4fb5-922f-650b945b79b2")
+                        },
+                        new
+                        {
+                            Id = new Guid("2480df30-6774-4fda-b3d2-badbc5533747"),
+                            Permission = 2,
+                            ModuleId = new Guid("ba51d83f-8c02-4fb5-922f-650b945b79b2")
+                        },
+                        new
+                        {
+                            Id = new Guid("b3929a99-9370-40fe-ad4b-15cc5805d912"),
+                            Permission = 3,
+                            ModuleId = new Guid("ba51d83f-8c02-4fb5-922f-650b945b79b2")
+                        },
+                        new
+                        {
+                            Id = new Guid("1fd57058-c21b-45fd-b041-a6acd567dadd"),
+                            Permission = 0,
+                            ModuleId = new Guid("65d5de5a-3b73-4e45-8775-1b3d6f144268")
+                        },
+                        new
+                        {
+                            Id = new Guid("85f46e4d-4c71-40bd-9e95-332c6e5fac48"),
+                            Permission = 1,
+                            ModuleId = new Guid("65d5de5a-3b73-4e45-8775-1b3d6f144268")
+                        },
+                        new
+                        {
+                            Id = new Guid("7b42bc10-b660-47c5-9d20-efea95228f33"),
+                            Permission = 2,
+                            ModuleId = new Guid("65d5de5a-3b73-4e45-8775-1b3d6f144268")
+                        },
+                        new
+                        {
+                            Id = new Guid("20932684-0299-4fa3-b0cb-19e89506b1f4"),
+                            Permission = 3,
+                            ModuleId = new Guid("65d5de5a-3b73-4e45-8775-1b3d6f144268")
+                        },
+                        new
+                        {
+                            Id = new Guid("1cc56c53-0e92-4e69-b799-ac115d9c6074"),
+                            Permission = 0,
+                            ModuleId = new Guid("9d1f9141-1df7-4b9b-aee4-2452be5ec4af")
+                        },
+                        new
+                        {
+                            Id = new Guid("8b793b88-d34b-4593-a3f8-7a3e4c47fb01"),
+                            Permission = 1,
+                            ModuleId = new Guid("9d1f9141-1df7-4b9b-aee4-2452be5ec4af")
+                        },
+                        new
+                        {
+                            Id = new Guid("cb3d49c9-cfbc-4623-8866-5dabcab8f665"),
+                            Permission = 2,
+                            ModuleId = new Guid("9d1f9141-1df7-4b9b-aee4-2452be5ec4af")
+                        },
+                        new
+                        {
+                            Id = new Guid("40636053-2f69-4971-b698-87addd7bb646"),
+                            Permission = 3,
+                            ModuleId = new Guid("9d1f9141-1df7-4b9b-aee4-2452be5ec4af")
+                        },
+                        new
+                        {
+                            Id = new Guid("fc4ec871-2ffa-4a26-a784-3552e4f546a0"),
+                            Permission = 0,
+                            ModuleId = new Guid("c58b1b7d-544c-4db4-9e08-fbd4ebe026a8")
+                        },
+                        new
+                        {
+                            Id = new Guid("c2642f30-7ce4-44c7-b3bf-367e1e8bcaad"),
+                            Permission = 1,
+                            ModuleId = new Guid("c58b1b7d-544c-4db4-9e08-fbd4ebe026a8")
+                        },
+                        new
+                        {
+                            Id = new Guid("08d152e4-5373-48d6-98d6-7ce1bebfdeac"),
+                            Permission = 2,
+                            ModuleId = new Guid("c58b1b7d-544c-4db4-9e08-fbd4ebe026a8")
+                        },
+                        new
+                        {
+                            Id = new Guid("80d2d536-b620-4ba9-ae90-19bcd7ecfd0f"),
+                            Permission = 3,
+                            ModuleId = new Guid("c58b1b7d-544c-4db4-9e08-fbd4ebe026a8")
+                        },
+                        new
+                        {
+                            Id = new Guid("fa956520-21ef-4fbd-8648-fa484ea9da49"),
+                            Permission = 0,
+                            ModuleId = new Guid("7374d8e1-b27f-4129-976e-4ac6ef3aaca5")
+                        },
+                        new
+                        {
+                            Id = new Guid("68a328eb-1f17-41cb-a46b-36d770e56d71"),
+                            Permission = 1,
+                            ModuleId = new Guid("7374d8e1-b27f-4129-976e-4ac6ef3aaca5")
+                        },
+                        new
+                        {
+                            Id = new Guid("72cb2854-a02b-4e2e-871d-77edef3f9934"),
+                            Permission = 2,
+                            ModuleId = new Guid("7374d8e1-b27f-4129-976e-4ac6ef3aaca5")
+                        },
+                        new
+                        {
+                            Id = new Guid("84f5d4a3-3e45-4144-a323-4e34151573ba"),
+                            Permission = 3,
+                            ModuleId = new Guid("7374d8e1-b27f-4129-976e-4ac6ef3aaca5")
+                        },
+                        new
+                        {
+                            Id = new Guid("40dd3b9a-5ce9-47e9-b0b7-38babc248c82"),
+                            Permission = 0,
+                            ModuleId = new Guid("0e6a553c-8d8a-4ac8-83b7-0c599b632855")
+                        },
+                        new
+                        {
+                            Id = new Guid("823a933d-00ef-4ab7-b783-095ace6de1aa"),
+                            Permission = 1,
+                            ModuleId = new Guid("0e6a553c-8d8a-4ac8-83b7-0c599b632855")
+                        },
+                        new
+                        {
+                            Id = new Guid("97a2adce-362f-430f-a513-2ba1cdb428a4"),
+                            Permission = 2,
+                            ModuleId = new Guid("0e6a553c-8d8a-4ac8-83b7-0c599b632855")
+                        },
+                        new
+                        {
+                            Id = new Guid("535ab203-b017-42ee-9bb3-fcd00bad22fe"),
+                            Permission = 3,
+                            ModuleId = new Guid("0e6a553c-8d8a-4ac8-83b7-0c599b632855")
+                        },
+                        new
+                        {
+                            Id = new Guid("35980bc5-ccb9-428c-8152-90129fedf4db"),
+                            Permission = 0,
+                            ModuleId = new Guid("38412364-bbe7-45a1-b7f0-c531b137461f")
+                        },
+                        new
+                        {
+                            Id = new Guid("d0438a6d-576b-40d7-bed6-36578d6aa15b"),
+                            Permission = 1,
+                            ModuleId = new Guid("38412364-bbe7-45a1-b7f0-c531b137461f")
+                        },
+                        new
+                        {
+                            Id = new Guid("f6563701-85d5-4824-8910-047730e7d9f2"),
+                            Permission = 2,
+                            ModuleId = new Guid("38412364-bbe7-45a1-b7f0-c531b137461f")
+                        },
+                        new
+                        {
+                            Id = new Guid("e63b11fe-5b4b-4229-92dd-b392751365e8"),
+                            Permission = 3,
+                            ModuleId = new Guid("38412364-bbe7-45a1-b7f0-c531b137461f")
+                        },
+                        new
+                        {
+                            Id = new Guid("a4e9d88b-ded6-43ab-bba6-40e3d56bd0d0"),
+                            Permission = 0,
+                            ModuleId = new Guid("7b31fc76-ceaf-44aa-9bf0-7f82cbf57795")
+                        },
+                        new
+                        {
+                            Id = new Guid("23dc3acf-9364-4413-aa1e-e7ce6d367793"),
+                            Permission = 1,
+                            ModuleId = new Guid("7b31fc76-ceaf-44aa-9bf0-7f82cbf57795")
+                        },
+                        new
+                        {
+                            Id = new Guid("ae0333e2-0b57-40be-8a0b-48c5d9debf3b"),
+                            Permission = 2,
+                            ModuleId = new Guid("7b31fc76-ceaf-44aa-9bf0-7f82cbf57795")
+                        },
+                        new
+                        {
+                            Id = new Guid("c5b2a003-cafc-4b38-8c2b-b820d3b348f7"),
+                            Permission = 3,
+                            ModuleId = new Guid("7b31fc76-ceaf-44aa-9bf0-7f82cbf57795")
+                        },
+                        new
+                        {
+                            Id = new Guid("6026a9b3-4835-4fe5-a078-639f6d83332f"),
+                            Permission = 0,
+                            ModuleId = new Guid("642cfbab-b85b-4bb0-84b3-9e65f31e575f")
+                        },
+                        new
+                        {
+                            Id = new Guid("6892ad98-e442-4a07-98f2-c081aa83cf02"),
+                            Permission = 1,
+                            ModuleId = new Guid("642cfbab-b85b-4bb0-84b3-9e65f31e575f")
+                        },
+                        new
+                        {
+                            Id = new Guid("2eb88380-0f2f-43b4-8fc0-60cac91af921"),
+                            Permission = 2,
+                            ModuleId = new Guid("642cfbab-b85b-4bb0-84b3-9e65f31e575f")
+                        },
+                        new
+                        {
+                            Id = new Guid("94fe1057-1e1a-4347-9baa-f48ea224ff62"),
+                            Permission = 3,
+                            ModuleId = new Guid("642cfbab-b85b-4bb0-84b3-9e65f31e575f")
+                        },
+                        new
+                        {
+                            Id = new Guid("1a38772e-8627-4ba5-bacc-f1c4d50890b3"),
+                            Permission = 0,
+                            ModuleId = new Guid("5dfb5688-89f5-43d6-afa2-678e35d63acd")
+                        },
+                        new
+                        {
+                            Id = new Guid("65b6adec-ef72-493c-bb89-a63ca043c588"),
+                            Permission = 1,
+                            ModuleId = new Guid("5dfb5688-89f5-43d6-afa2-678e35d63acd")
+                        },
+                        new
+                        {
+                            Id = new Guid("ca7d6caa-9776-4078-9e0e-07f69e3d10e2"),
+                            Permission = 2,
+                            ModuleId = new Guid("5dfb5688-89f5-43d6-afa2-678e35d63acd")
+                        },
+                        new
+                        {
+                            Id = new Guid("58ae713d-9984-4602-8313-ebae84f45e00"),
+                            Permission = 3,
+                            ModuleId = new Guid("5dfb5688-89f5-43d6-afa2-678e35d63acd")
+                        },
+                        new
+                        {
+                            Id = new Guid("54da5069-5d76-4832-82af-911c55ee0c4f"),
+                            Permission = 0,
+                            ModuleId = new Guid("050aec59-e40b-423b-8b66-91d6f7036365")
+                        },
+                        new
+                        {
+                            Id = new Guid("a3fe37f2-bb48-4308-9675-875c91ca31f3"),
+                            Permission = 1,
+                            ModuleId = new Guid("050aec59-e40b-423b-8b66-91d6f7036365")
+                        },
+                        new
+                        {
+                            Id = new Guid("bff54b14-e102-41b3-9309-1d1e673e16c8"),
+                            Permission = 2,
+                            ModuleId = new Guid("050aec59-e40b-423b-8b66-91d6f7036365")
+                        },
+                        new
+                        {
+                            Id = new Guid("ace7384c-f3c3-46d5-bcec-d484ba1ea1fe"),
+                            Permission = 3,
+                            ModuleId = new Guid("050aec59-e40b-423b-8b66-91d6f7036365")
+                        },
+                        new
+                        {
+                            Id = new Guid("d6e7b21f-d863-41ab-b226-ef61dd14cec9"),
+                            Permission = 0,
+                            ModuleId = new Guid("cff04689-d991-44cf-8db7-442804fc04dd")
+                        },
+                        new
+                        {
+                            Id = new Guid("d32f470b-f328-440b-ae97-2ded72c41f0d"),
+                            Permission = 1,
+                            ModuleId = new Guid("cff04689-d991-44cf-8db7-442804fc04dd")
+                        },
+                        new
+                        {
+                            Id = new Guid("c1a3ddc4-5408-44eb-872c-3a41fbc02881"),
+                            Permission = 2,
+                            ModuleId = new Guid("cff04689-d991-44cf-8db7-442804fc04dd")
+                        },
+                        new
+                        {
+                            Id = new Guid("858d02d7-e675-4d30-8c79-915387f54800"),
+                            Permission = 3,
+                            ModuleId = new Guid("cff04689-d991-44cf-8db7-442804fc04dd")
+                        },
+                        new
+                        {
+                            Id = new Guid("65d68751-be45-4997-92f4-ecec0467486e"),
+                            Permission = 0,
+                            ModuleId = new Guid("bac691df-54d0-43cc-936c-18e973870dff")
+                        },
+                        new
+                        {
+                            Id = new Guid("e002fba4-44fd-4114-be3a-e8df4b74b7a6"),
+                            Permission = 1,
+                            ModuleId = new Guid("bac691df-54d0-43cc-936c-18e973870dff")
+                        },
+                        new
+                        {
+                            Id = new Guid("a1971301-0aaa-43b5-8223-0c6395a80fb8"),
+                            Permission = 2,
+                            ModuleId = new Guid("bac691df-54d0-43cc-936c-18e973870dff")
+                        },
+                        new
+                        {
+                            Id = new Guid("3394168e-d491-408c-8ed2-e3188e637df5"),
+                            Permission = 3,
+                            ModuleId = new Guid("bac691df-54d0-43cc-936c-18e973870dff")
+                        },
+                        new
+                        {
+                            Id = new Guid("eebc74ce-9454-4edc-a799-a13468fbfd84"),
+                            Permission = 0,
+                            ModuleId = new Guid("498f56f2-35ad-4af3-820f-612a9a8c5260")
+                        },
+                        new
+                        {
+                            Id = new Guid("46c5b5d6-21c0-4085-8fbb-1d0c8ddf9c18"),
+                            Permission = 1,
+                            ModuleId = new Guid("498f56f2-35ad-4af3-820f-612a9a8c5260")
+                        },
+                        new
+                        {
+                            Id = new Guid("90766acf-0ba2-48c2-8cc5-eb2bab3f2591"),
+                            Permission = 2,
+                            ModuleId = new Guid("498f56f2-35ad-4af3-820f-612a9a8c5260")
+                        },
+                        new
+                        {
+                            Id = new Guid("0f8709c0-8866-4316-b698-ddcbd04a8979"),
+                            Permission = 3,
+                            ModuleId = new Guid("498f56f2-35ad-4af3-820f-612a9a8c5260")
+                        },
+                        new
+                        {
+                            Id = new Guid("cfee65bf-9c80-43a5-b961-c04dac01560c"),
+                            Permission = 0,
+                            ModuleId = new Guid("4358afbe-f510-4fd8-a43a-42c4e89ee234")
+                        },
+                        new
+                        {
+                            Id = new Guid("8271152b-a6c1-44c7-88da-84dee9164024"),
+                            Permission = 1,
+                            ModuleId = new Guid("4358afbe-f510-4fd8-a43a-42c4e89ee234")
+                        },
+                        new
+                        {
+                            Id = new Guid("7b8d85db-31e7-4b32-9241-5fd47dc8bd3d"),
+                            Permission = 2,
+                            ModuleId = new Guid("4358afbe-f510-4fd8-a43a-42c4e89ee234")
+                        },
+                        new
+                        {
+                            Id = new Guid("80e047ac-9f65-4bcc-b842-e99ff772cb96"),
+                            Permission = 3,
+                            ModuleId = new Guid("4358afbe-f510-4fd8-a43a-42c4e89ee234")
+                        },
+                        new
+                        {
+                            Id = new Guid("d6001bd0-5606-4767-838c-9fba06dad78b"),
+                            Permission = 0,
+                            ModuleId = new Guid("a405fb8c-4ce3-46be-bcbf-afdbf8d2a68c")
+                        },
+                        new
+                        {
+                            Id = new Guid("efd4da99-3f86-431f-8956-91c60ce9e63b"),
+                            Permission = 1,
+                            ModuleId = new Guid("a405fb8c-4ce3-46be-bcbf-afdbf8d2a68c")
+                        },
+                        new
+                        {
+                            Id = new Guid("eebb9272-8022-452e-ad1c-bd6e565f61b9"),
+                            Permission = 2,
+                            ModuleId = new Guid("a405fb8c-4ce3-46be-bcbf-afdbf8d2a68c")
+                        },
+                        new
+                        {
+                            Id = new Guid("fa75095c-5f3f-4240-8adb-7c8f016fcda6"),
+                            Permission = 3,
+                            ModuleId = new Guid("a405fb8c-4ce3-46be-bcbf-afdbf8d2a68c")
+                        });
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Role", b =>
@@ -9135,6 +9535,8 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.Customer", "Customer")
                         .WithMany()
                         .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
                         .HasConstraintName("fk_customer_users_customers_customer_id");
 
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
@@ -9220,8 +9622,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("EntryById")
                         .HasConstraintName("fk_scheme_customer_sips_asp_net_users_entry_by_id");
 
-                    b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", "SchemeCustomer")
-                        .WithMany("CutomerSIPs")
+                    b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", null)
+                        .WithMany("CustomerSIPs")
                         .HasForeignKey("SchemeCustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -9233,8 +9635,6 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_scheme_customer_sips_asp_net_users_updated_by_id");
 
                     b.Navigation("EntryBy");
-
-                    b.Navigation("SchemeCustomer");
 
                     b.Navigation("UpdatedBy");
                 });
@@ -9262,14 +9662,12 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPParameters", b =>
                 {
-                    b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", "CustomerSIP")
-                        .WithMany("CutomerSIPs")
-                        .HasForeignKey("CustomerSIPId")
+                    b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", null)
+                        .WithMany("Parameters")
+                        .HasForeignKey("CustomerSipId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_scheme_customer_sip_parameters_scheme_customer_sips_customer_sip_id");
-
-                    b.Navigation("CustomerSIP");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransaction", b =>
@@ -9507,12 +9905,6 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("Security.Domain.Entities.Menu", b =>
                 {
-                    b.HasOne("Security.Domain.Entities.Module", null)
-                        .WithOne()
-                        .HasForeignKey("Security.Domain.Entities.Menu", "MenuId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .HasConstraintName("fk_menus_modules_menu_id");
-
                     b.HasOne("Security.Domain.Entities.Menu", "Parent")
                         .WithMany("Children")
                         .HasForeignKey("ParentId")
@@ -9534,12 +9926,6 @@ namespace Shared.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("MenuId")
                         .HasConstraintName("fk_modules_menu_menu_id");
-
-                    b.HasOne("Security.Domain.Entities.Menu", null)
-                        .WithOne()
-                        .HasForeignKey("Security.Domain.Entities.Module", "ModuleId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .HasConstraintName("fk_modules_menus_module_id");
 
                     b.Navigation("Menu");
                 });
@@ -10007,12 +10393,12 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
                 {
-                    b.Navigation("CutomerSIPs");
+                    b.Navigation("CustomerSIPs");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", b =>
                 {
-                    b.Navigation("CutomerSIPs");
+                    b.Navigation("Parameters");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransaction", b =>

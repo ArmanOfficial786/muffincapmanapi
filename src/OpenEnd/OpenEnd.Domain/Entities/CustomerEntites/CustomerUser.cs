@@ -14,7 +14,7 @@ public class CustomerUser : AuditableEntity
     [MaxLength(64)]
     public string? PasswordResetToken { get; private set; }
     public DateTime? PasswordResetTokenExpiry { get; private set; }
-    public Customer? Customer { get; private set; }
+    public Customer Customer { get; private set; }
 
     public CustomerUser(
         string userName,
@@ -25,7 +25,7 @@ public class CustomerUser : AuditableEntity
         int accessFailedCount,
         string? passwordResetToken,
         DateTime? passwordResetTokenExpiry,
-        Customer? customer)
+        Customer customer)
     {
         UserName = userName;
         Email = email;

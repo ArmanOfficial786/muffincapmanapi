@@ -3,15 +3,11 @@
 namespace OpenEnd.Domain.Entities.SIPEntities;
 public class CustomerSIPParameters : BaseDatedEntity
 {
-    public Guid CustomerSIPId { get; set; }
-    public CustomerSIP CustomerSIP { get; set; }
     public SIPParameter SIPParameter { get; set; }
     [MaxLength(1000)]
     public string Value { get; set; }
-    public CustomerSIPParameters(CustomerSIP customerSIP, SIPParameter sIPParameter, string value)
+    public CustomerSIPParameters(SIPParameter sIPParameter, string value)
     {
-        CustomerSIP = customerSIP;
-        CustomerSIPId = customerSIP.Id;
         SIPParameter = sIPParameter;
         Value = value;
     }
