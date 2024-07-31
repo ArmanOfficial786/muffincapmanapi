@@ -65,30 +65,28 @@ public static class Program
                 Example = new OpenApiString("2024-01-01")
             })
         );
+
+        /* Shared infrastructure (AddInfrastructure) must be injected below 
+         * Onboarding infrastructure (AddOnboardingInfrastructure) as 
+         * JWT creating service implementation for OFFICE
+         * is injected in Shared infrastructure
+         */
         builder.Services.AddSecurityApplication();
         builder.Services.AddCoreServices(builder.Configuration);
+        builder.Services.AddOnboardingInfrastructure();
         builder.Services.AddInfrastructure(builder.Configuration);
         builder.Services.AddOnboardingApplication();
-        builder.Services.AddOnboardingInfrastructure();
         builder.Services.AddSharedApplicationService();
         builder.Services.AddMutualFund();
         builder.Services.AddCommonApplicationService();
         builder.Services.AddWorkFlowApplication();
-        builder.Services.AddOpenEndSIP();
+        builder.Services.AddOpenEndApplication();
         builder.Services.AddSecurityInfrastructure();
         builder.Services.AddWorkflowInfrastructure();
 
-        builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
-        {
-            return key switch
-            {
-                "onboarding" => serviceProvider.GetService<OnboardingTokenClaimService>()!,
-                _ => serviceProvider.GetService<IdentityTokenClaimService>()!,
-            };
-        });
         builder.Services.Configure<DataProtectionTokenProviderOptions>(options => 
-            options.TokenLifespan = TimeSpan.FromMinutes(30));
-
+            options.TokenLifespan = TimeSpan.FromMinutes(10));
+                         
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.

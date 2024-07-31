@@ -4,11 +4,8 @@ using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
 using Onboarding.Application;
 using Onboarding.Infrastructure;
-using Onboarding.Infrastructure.Services;
 using Shared.Application;
 using Shared.Application.Configuration;
-using Shared.Application.Interfaces;
-using Shared.Infrastructure.Services;
 using System.Text.Json.Serialization;
 using MutualFund.Application;
 using Microsoft.EntityFrameworkCore;
@@ -16,6 +13,8 @@ using Shared.Infrastructure.Data;
 using OpenEnd.Application;
 using Workflow.Application;
 using Workflow.Infrastructure;
+using Microsoft.AspNetCore.Identity;
+using OpenEnd.Infrastructure;
 
 namespace Api.Client;
 
@@ -58,6 +57,11 @@ public static class Program
                 Example = new OpenApiString("2024-01-01")
             })
         );
+
+        /* Onboarding infrastructure (AddOnboardingInfrastructure) must be injected below 
+         * Shared infrastructure (AddInfrastructure) as JWT creating service implementation for CLIENT
+         * is injected in Onboarding infrastructure
+         */
         builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddSharedApplicationService();
         builder.Services.AddInfrastructure(builder.Configuration);
@@ -65,19 +69,13 @@ public static class Program
         builder.Services.AddOnboardingApplication();
         builder.Services.AddOnboardingInfrastructure();
         builder.Services.AddMutualFund();
-        builder.Services.AddOpenEndSIP();
+        builder.Services.AddOpenEndApplication();
         builder.Services.AddWorkFlowApplication();
         builder.Services.AddWorkflowInfrastructure();
+        builder.Services.AddOpenEndInfrastructure();
 
-        builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
-        {
-            return key switch
-            {
-                "onboarding" => serviceProvider.GetService<OnboardingTokenClaimService>()!,
-                _ => serviceProvider.GetService<IdentityTokenClaimService>()!,
-            };
-        });
-
+        builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
+            options.TokenLifespan = TimeSpan.FromMinutes(20));
 
         var app = builder.Build();
 

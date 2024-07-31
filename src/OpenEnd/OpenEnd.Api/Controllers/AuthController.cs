@@ -25,7 +25,7 @@ public class AuthController : ControllerBase
     [HttpPost("resetPassword")]
     public async Task<ActionResult<Response<string>>> ResetPassword([FromBody] ResetPasswordViewModel resetPassword)
     {
-        var result = await _authService.ResetPassword(resetPassword.Token, resetPassword.Password);
+        var result = await _authService.ResetPassword(resetPassword.Token, resetPassword.Password, null);
 
         return result.Success ? Ok(result) : BadRequest(result);
     }
@@ -33,15 +33,15 @@ public class AuthController : ControllerBase
     [HttpPost("setPassword")]
     public async Task<ActionResult<Response<string>>> SetPassword([FromBody] ResetPasswordViewModel resetPassword)
     {
-        var result = await _authService.SetPassword(resetPassword.Token, resetPassword.Password);
+        var result = await _authService.SetPassword(resetPassword.Token, resetPassword.Password, null);
 
         return result.Success ? Ok(result) : BadRequest(result);
     }
 
     [HttpPost("forgotPassword")]
-    public async Task<ActionResult<Response<string>>> ForgotPassword([FromBody] string username)
+    public async Task<ActionResult<Response<string>>> ForgotPassword([FromBody] ForgotPasswordViewModel forgotPassword)
     {
-        var result = await _authService.ForgotPassword(username);
+        var result = await _authService.ForgotPassword(forgotPassword.Username);
 
         return result.Success ? Ok(result) : BadRequest(result);
     }
