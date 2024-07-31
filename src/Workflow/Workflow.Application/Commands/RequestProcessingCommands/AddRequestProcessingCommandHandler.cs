@@ -1,4 +1,6 @@
-﻿namespace Workflow.Application.Commands.RequestProcessingCommands;
+﻿using Security.Domain.Enums;
+
+namespace Workflow.Application.Commands.RequestProcessingCommands;
 public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProcessingCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -57,12 +59,12 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
             {
                 return Response<string>.FailureResponse(Errors.InvalidAction);
             }
-            int moduleCode = (int)moduleReq.Module.Code;
+            ModuleEnum moduleCode = moduleReq.Module.Code;
             if (action.NextStep.Terminal && action.ActionType == ActionType.Approve)
             {
                 switch (moduleCode)
                 {
-                    case 3: //KYC
+                    case ModuleEnum.KYC:
                         var evt = new TransferKYCEvent(moduleReq.ReferenceId);
                         moduleReq.AddDomainEvent(evt);
                         break;
