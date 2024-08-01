@@ -1,4 +1,6 @@
-﻿namespace Security.Application.EventHandler;
+﻿using Shared.Application.Templates;
+
+namespace Security.Application.EventHandler;
 public class UserCreatedEventHandler : INotificationHandler<UserCreatedEvent>
 {
     private readonly IEmailService _emailService;
@@ -10,9 +12,8 @@ public class UserCreatedEventHandler : INotificationHandler<UserCreatedEvent>
     {
         try
         {
-            var templatePath = Path.Combine(Directory.GetCurrentDirectory(), "..\\Security\\Security.Application", "Templates", "UserCreatedEmailTemplate.cshtml");
-            var model = new UserCreatedMailModel(notification.UserName, notification.PasswordLink);
-            var template = await _emailService.RenderTemplateToStringAsync(templatePath, model);
+            var model = new UserCreatedMailModel(notification.Name.Split(" ")[0], notification.UserName!, notification.PasswordLink);
+            var template = await _emailService.RenderTemplateToStringAsync(TemplatesList.UserCreatedEmail, model);
             string Subject = "User Created";
             await _emailService.SendEmail(notification.Email, template, Subject);
         }

@@ -56,7 +56,7 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
             user.AddToBranch(branch);
             await _userManager.CreateAsync(user);
             string token = await _userManager.GeneratePasswordResetTokenAsync(user);
-            var evt = new UserCreatedEvent(user.FullName, user.Email!, _mailConfig.OfficeURL + $"/newuser?token={token}&user={request.MainUserEmail}");
+            var evt = new UserCreatedEvent(user.FullName!, user.UserName, user.Email!, _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeNewUserUrl, token, request.Email));
             await _mediator.Publish(evt);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 

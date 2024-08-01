@@ -8,4 +8,8 @@ public class MailConfig
     public string TemplatePath { get; set; } = "";
     public string ClientURL { get; set; } = "";
     public string OfficeURL { get; set; } = "";
+    public string ClientNewUserUrl { get; set; } = "";
+    public string ClientResetPasswordUrl { get; set; } = "";
+    public string OfficeNewUserUrl { get; set; } = "";
+    public string OfficeResetPasswordUrl { get; set; } = "";
 }

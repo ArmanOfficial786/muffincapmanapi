@@ -59,7 +59,7 @@ public static class Program
         );
 
         /* Onboarding infrastructure (AddOnboardingInfrastructure) must be injected below 
-         * Shared infrastructure (AddInfrastructure) as JWT creating service implementation for CLIENT
+         * Shared infrastructure (AddInfrastructure) as JWT service implementation for CLIENT
          * is injected in Onboarding infrastructure
          */
         builder.Services.AddCoreServices(builder.Configuration);

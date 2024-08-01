@@ -39,7 +39,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             var otpRepo = _unitOfWork.Repository<OTP>();
             var bytes = new byte[4];
             rng.GetBytes(bytes);
-            string generatedOTP = BitConverter.ToUInt16(bytes, 0).ToString().Substring(0, _appConfig.OTPLength);
+            string generatedOTP = BitConverter.ToUInt32(bytes, 0).ToString().Substring(0, _appConfig.OTPLength);
             string hashedOTP = _hashService.GetSHA256Hash(generatedOTP);
 
             Agent? agent = agentRepo.GetAll(x => x.ReferralCode == request.ReferralCode).SingleOrDefault();

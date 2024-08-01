@@ -1,16 +1,13 @@
 ﻿namespace Shared.Application.MailModels;
 public class CustomerUserCreatedMailModel
 {
-    public string Token { get; set; }
     public string UserName { get; set; }
     public string Name { get; set; }
-    public string ClientURL { get; set; }
-    public Uri Link => new (ClientURL + $"/newuser?token={Token}");
-    public CustomerUserCreatedMailModel(string token, string userName, string name, string clientUrl)
+    public Uri Link { get; set; }
+    public CustomerUserCreatedMailModel( string userName, string name, Uri link)
     {
-        Token = token;
         UserName = userName;
         Name = name;
-        ClientURL = clientUrl;
+        Link = link;
     }
 }

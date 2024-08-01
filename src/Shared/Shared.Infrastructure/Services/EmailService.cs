@@ -7,8 +7,7 @@ public class EmailService : IEmailService
     {
         _mailConfig = mailConfig.Value;
         _engine = new RazorLightEngineBuilder()
-    //.UseFileSystemProject(Directory.GetCurrentDirectory())
-    .UseFileSystemProject(_mailConfig.TemplatePath)
+    .UseFileSystemProject(Path.Combine(Directory.GetCurrentDirectory(), _mailConfig.TemplatePath))
     .UseMemoryCachingProvider()
     .Build();
 
@@ -55,9 +54,7 @@ public class EmailService : IEmailService
 
     public async Task<string> RenderTemplateToStringAsync<TModel>(string templatePath, TModel model)
     {
-        string templateKey = Path.GetFileName(templatePath);
-        string templateContent = await File.ReadAllTextAsync(templatePath);
-        string result = await _engine.CompileRenderStringAsync(templateKey, templateContent, model);
+        string result = await _engine.CompileRenderAsync(templatePath, model);
         return result;
     }
 }

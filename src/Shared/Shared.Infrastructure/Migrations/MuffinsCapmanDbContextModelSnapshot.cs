@@ -1469,8 +1469,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Otp")
                         .IsRequired()
-                        .HasMaxLength(4)
-                        .HasColumnType("nvarchar(4)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("otp");
 
                     b.Property<int>("Status")
@@ -1978,7 +1978,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("access_failed_count");
 
-                    b.Property<Guid?>("CustomerId")
+                    b.Property<Guid>("CustomerId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("customer_id");
 
@@ -2008,9 +2008,17 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("lockout_end");
 
                     b.Property<string>("PasswordHash")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("password_hash");
+
+                    b.Property<string>("PasswordResetToken")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnName("password_reset_token");
+
+                    b.Property<DateTime?>("PasswordResetTokenExpiry")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("password_reset_token_expiry");
 
                     b.Property<DateOnly?>("ToDate")
                         .HasColumnType("date")
@@ -9531,6 +9539,8 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.Customer", "Customer")
                         .WithMany()
                         .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
                         .HasConstraintName("fk_customer_users_customers_customer_id");
 
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")

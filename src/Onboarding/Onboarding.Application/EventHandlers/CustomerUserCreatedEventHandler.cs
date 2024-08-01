@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Options;
 using Shared.Application.Configuration;
+using Shared.Application.Templates;
 
 namespace Onboarding.Application.EventHandlers;
 public class CustomerUserCreatedEventHandler : INotificationHandler<CustomerUserCreatedEvent>
@@ -15,9 +16,12 @@ public class CustomerUserCreatedEventHandler : INotificationHandler<CustomerUser
     {
         if (notification.Email != null)
         {
-            var model = new CustomerUserCreatedMailModel(notification.Token, notification.Username, notification.FullName, _mailConfig.ClientURL);
-            string templatePath = Path.Combine(Directory.GetCurrentDirectory(), "..\\Onboarding\\Onboarding.Application", "Templates", "CustomerUserCreatedEmail.cshtml");
-            var emailBody = await _emailSender.RenderTemplateToStringAsync(templatePath, model);
+            CustomerUserCreatedMailModel model = new(
+                notification.Username,
+                notification.FullName,
+                new Uri(_mailConfig.ClientURL + string.Format(_mailConfig.ClientNewUserUrl, notification.Token))
+            );
+            string emailBody = await _emailSender.RenderTemplateToStringAsync(TemplatesList.CustomerUserCreatedEmail, model);
             string subject = "Account Created";
             await _emailSender.SendEmail(notification.Email, emailBody, subject);
         }

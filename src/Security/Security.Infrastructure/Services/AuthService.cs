@@ -46,7 +46,7 @@ public class AuthService : IAuthService
             if(user != null)
             {
                 string token = await _userManager.GeneratePasswordResetTokenAsync(user);
-                var evt = new UserCreatedEvent(user.FirstName, user.Email!, _mailConfig.OfficeURL + $"/newuser?token={token}&user={user.UserName}");
+                var evt = new PasswordResetEvent(user.FullName!, user.UserName, user.Email!, _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeResetPasswordUrl, token, user.Email));
                 await _mediator.Publish(evt);
             }
             return Response<string>.SuccessResponse("Password reset link sent.");
@@ -79,9 +79,7 @@ public class AuthService : IAuthService
                     user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Id.ToString(), null);
 
             var token = await _tokenClaimService.GetTokenAsync(tokenInfo);
-
             var userVM = new UserVM(user!.FullName, user.Email, user.UserName);
-
             return AuthResponse.SuccessResponse(userVM, token);
         }
         catch
@@ -99,9 +97,12 @@ public class AuthService : IAuthService
     {
         try
         {
-            User? user = await _userManager.FindByEmailAsync(username!);
-            
-            if (user == null)
+            if(username == null)
+            {
+                return Response<string>.FailureResponse(Errors.PasswordResetFailed);
+            }
+            User? user = await _userManager.FindByEmailAsync(username);
+            if (user == null || await _userManager.HasPasswordAsync(user))
             {
                 return Response<string>.FailureResponse(Errors.PasswordResetFailed);
             }

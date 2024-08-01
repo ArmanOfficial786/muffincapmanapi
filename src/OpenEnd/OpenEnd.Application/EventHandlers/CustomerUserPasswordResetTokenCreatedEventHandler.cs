@@ -3,6 +3,7 @@ using OpenEnd.Domain.Events;
 using Shared.Application.Configuration;
 using Shared.Application.Interfaces;
 using Shared.Application.MailModels;
+using Shared.Application.Templates;
 
 namespace OpenEnd.Application.EventHandlers;
 public class CustomerUserPasswordResetTokenCreatedEventHandler : INotificationHandler<CustomerUserPasswordResetTokenCreatedEvent>
@@ -18,22 +19,14 @@ public class CustomerUserPasswordResetTokenCreatedEventHandler : INotificationHa
     {
         if (notification.Email != null)
         {
-            try
-            {
-                var u = new Uri(_mailConfig.ClientURL + $"/reset-password?token={notification.Token}");
-                var model = new PasswordResetMailModel(
-                    notification.FullName,
-                    notification.Username,
-                    new Uri(_mailConfig.ClientURL + $"/reset-password?token={notification.Token}")
-                );
-                string templatePath = Path.Combine(Directory.GetCurrentDirectory(), "..\\OpenEnd\\OpenEnd.Application", "Templates", "CustomerUserForgotPasswordEmail.cshtml");
-                var emailBody = await _emailSender.RenderTemplateToStringAsync(templatePath, model);
-                string subject = "Reset Password";
-                await _emailSender.SendEmail(notification.Email, emailBody, subject);
-            } catch (Exception ex)
-            {
-                string msg = ex.Message;
-            }
+            var model = new PasswordResetMailModel(
+                notification.FullName,
+                notification.Username,
+                new Uri(_mailConfig.ClientURL + string.Format(_mailConfig.ClientResetPasswordUrl, notification.Token))
+            );
+            var emailBody = await _emailSender.RenderTemplateToStringAsync(TemplatesList.CustomerUserForgotPasswordEmail, model);
+            string subject = "Reset Password";
+            await _emailSender.SendEmail(notification.Email, emailBody, subject);
         }
         else
         {

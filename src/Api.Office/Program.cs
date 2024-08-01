@@ -68,8 +68,7 @@ public static class Program
 
         /* Shared infrastructure (AddInfrastructure) must be injected below 
          * Onboarding infrastructure (AddOnboardingInfrastructure) as 
-         * JWT creating service implementation for OFFICE
-         * is injected in Shared infrastructure
+         * JWT service implementation for OFFICE is injected in Shared infrastructure
          */
         builder.Services.AddSecurityApplication();
         builder.Services.AddCoreServices(builder.Configuration);
