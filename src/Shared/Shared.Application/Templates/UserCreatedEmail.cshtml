@@ -14,7 +14,7 @@
                             text-align: center;
                             padding: 10px 0;
                         ">
-                <h1 style="margin: 0">Reset Password</h1>
+                <h1 style="margin: 0">Account Created</h1>
             </td>
         </tr>
     </thead>
@@ -23,12 +23,13 @@
             <td style="padding: 20px; text-align: left">
                 <p style="font-size: 16px">Hello @Model.FirstName,</p>
                 <p style="font-size: 16px">
-                    User has been successfully created with username <>>@Model.Username</em using
+                    User has been successfully created with username <em>@Model.Username</em> using
                     this email. To create a new password for your account, use the button below.
                 </p>
                 <a href="@Model.PasswordLink"
                    style="
                                 display: block;
+                                text-decoration: none;
                                 width: fit-content;
                                 margin: 10px auto;
                                 background: hsl(210, 100%, 65%);

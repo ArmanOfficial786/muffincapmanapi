@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using System.Web;
+using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -56,7 +57,13 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
             user.AddToBranch(branch);
             await _userManager.CreateAsync(user);
             string token = await _userManager.GeneratePasswordResetTokenAsync(user);
-            var evt = new UserCreatedEvent(user.FullName!, user.UserName, user.Email!, _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeNewUserUrl, token, request.Email));
+            string encodedToken = HttpUtility.UrlEncode(token);
+            var evt = new UserCreatedEvent(
+                user.FullName!, 
+                user.UserName, 
+                user.Email!, 
+                _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeNewUserUrl, encodedToken, request.Email)
+            );
             await _mediator.Publish(evt);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 

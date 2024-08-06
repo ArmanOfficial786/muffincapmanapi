@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using System.Web;
+using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Shared.Application.Configuration;
@@ -76,8 +77,9 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
             {
                 return Response<UserViewModel>.FailureResponse(result.Errors.Select(err => Errors.Custom(err.Code + ": " + err.Description)).ToArray());
             }
-            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
-            var evt = new UserCreatedEvent(user.FullName!, user.UserName, user.Email!, _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeNewUserUrl, token, request.Email));
+            string token = await _userManager.GeneratePasswordResetTokenAsync(user);
+            string encodedToken = HttpUtility.UrlEncode(token);
+            var evt = new UserCreatedEvent(user.FullName!, user.UserName, user.Email!, _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeNewUserUrl, encodedToken, request.Email));
             await _mediator.Publish(evt);
 
             await _unitOfWork.SaveChangesAsync();

@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using System.Web;
+using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -46,7 +47,13 @@ public class AuthService : IAuthService
             if(user != null)
             {
                 string token = await _userManager.GeneratePasswordResetTokenAsync(user);
-                var evt = new PasswordResetEvent(user.FullName!, user.UserName, user.Email!, _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeResetPasswordUrl, token, user.Email));
+                string encodedToken = HttpUtility.UrlEncode(token);
+                var evt = new PasswordResetEvent(
+                    user.FullName!, 
+                    user.UserName, 
+                    user.Email!, 
+                    _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeResetPasswordUrl, encodedToken, user.Email)
+                );
                 await _mediator.Publish(evt);
             }
             return Response<string>.SuccessResponse("Password reset link sent.");
@@ -88,9 +95,35 @@ public class AuthService : IAuthService
         }
     }
 
-    public Task<Response<string>> ResetPassword(string token, string password, string? username)
+    public async Task<Response<string>> ResetPassword(string token, string password, string? username)
     {
-        throw new NotImplementedException();
+        try
+        {
+            if (username == null)
+            {
+                return Response<string>.FailureResponse(Errors.PasswordResetFailed);
+            }
+            User? user = await _userManager.FindByEmailAsync(username);
+            if (user == null)
+            {
+                return Response<string>.FailureResponse(Errors.PasswordResetFailed);
+            }
+            IdentityResult result = await _userManager.ResetPasswordAsync(user, token, password);
+            if (!result.Succeeded)
+            {
+                if(result.Errors.First().Code == "InvalidToken")
+                {
+                    return Response<string>.FailureResponse(Errors.Custom("Token expired. Please request another."));
+                }
+                ErrorDTO[] errs = result.Errors.Select(e => Errors.Custom(e.Description)).ToArray();
+                return Response<string>.FailureResponse(errs);
+            }
+            return Response<string>.SuccessResponse(Messages.UpdatedSuccessfully);
+        }
+        catch (Exception ex)
+        {
+            return Response<string>.FailureResponse(Errors.Exception(ex));
+        }
     }
 
     public async Task<Response<string>> SetPassword(string token, string password, string? username)
