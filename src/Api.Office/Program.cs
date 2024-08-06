@@ -28,7 +28,7 @@ public static class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
-        // Add services to the container.
+        builder.WebHost.UseSentry();
 
         builder.Services.Configure<MailConfig>(builder.Configuration.GetSection("SMTPConfig"));
         builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig"));

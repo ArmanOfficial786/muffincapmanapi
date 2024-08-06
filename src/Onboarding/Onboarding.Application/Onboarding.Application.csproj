@@ -21,4 +21,10 @@
     <ProjectReference Include="..\Onboarding.Domain\Onboarding.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Templates\*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>
