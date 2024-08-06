@@ -22,7 +22,7 @@ public class DeleteInstitutionDocumentCommandHandler : IRequestHandler<DeleteIns
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             documentToDelete.Terminate();
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse("Successfully Deleted");
 
         }

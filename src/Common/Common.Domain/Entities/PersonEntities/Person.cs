@@ -5,24 +5,24 @@ public class Person : BasePerson
 
 
 
-    public virtual ICollection<PersonBankAccount> BankAccounts { get; set; } = new List<PersonBankAccount>();
-    private readonly List<PersonContact> _contactInfos = new();
+    public virtual ICollection<PersonBankAccount> BankAccounts { get; set; } = [];
+    private readonly List<PersonContact> _contactInfos = [];
 
     public IReadOnlyCollection<PersonContact> ContactInfos => _contactInfos.AsReadOnly();
 
-    private readonly List<PersonAddress> _addresses = new();
+    private readonly List<PersonAddress> _addresses = [];
     [NotMapped]
     public IReadOnlyCollection<PersonAddress> Addresses => _addresses.AsReadOnly();
 
-    public readonly List<PersonRelative> _relatives = new();
+    public readonly List<PersonRelative> _relatives = [];
     [NotMapped]
     public IReadOnlyCollection<PersonRelative> Relatives => _relatives.AsReadOnly();
 
-    private readonly List<PersonOccupation> _occupations = new();
+    private readonly List<PersonOccupation> _occupations = [];
 
     public IReadOnlyCollection<PersonOccupation> Occupations => _occupations.AsReadOnly();
 
-    private readonly List<PersonDocument> _documents = new();
+    private readonly List<PersonDocument> _documents = [];
     public IReadOnlyCollection<PersonDocument> Documents => _documents.AsReadOnly();
 #pragma warning disable CS8618
     private Person() { }

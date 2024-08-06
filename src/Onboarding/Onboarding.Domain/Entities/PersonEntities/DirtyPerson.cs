@@ -3,23 +3,23 @@
 public class DirtyPerson : BasePerson
 {
 
-    private readonly List<DirtyPersonContact> _contacts = new();
+    private readonly List<DirtyPersonContact> _contacts = [];
 
     public IReadOnlyCollection<DirtyPersonContact> Contacts => _contacts.AsReadOnly();
 
-    private readonly List<DirtyPersonAddress> _addresses = new();
+    private readonly List<DirtyPersonAddress> _addresses = [];
     [NotMapped]
     public IReadOnlyCollection<DirtyPersonAddress> Addresses => _addresses.AsReadOnly();
 
-    public readonly List<DirtyPersonRelative> _relatives = new();
+    public readonly List<DirtyPersonRelative> _relatives = [];
     [NotMapped]
     public IReadOnlyCollection<DirtyPersonRelative> Relatives => _relatives.AsReadOnly();
 
-    private readonly List<DirtyPersonOccupation> _occupations = new();
+    private readonly List<DirtyPersonOccupation> _occupations = [];
 
     public IReadOnlyCollection<DirtyPersonOccupation> Occupations => _occupations.AsReadOnly();
 
-    private readonly List<DirtyPersonDocument> _documents = new();
+    private readonly List<DirtyPersonDocument> _documents = [];
     public IReadOnlyCollection<DirtyPersonDocument> Documents => _documents.AsReadOnly();
 
     public DirtyPerson(
@@ -81,7 +81,7 @@ public class DirtyPerson : BasePerson
 
     public void RemoveRelative(DirtyPersonRelative relative)
     {
-        _relatives.Remove(relative);
+        _ = _relatives.Remove(relative);
     }
 
 }

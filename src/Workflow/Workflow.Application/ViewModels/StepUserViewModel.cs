@@ -14,7 +14,7 @@ public class StepUserViewModel
     {
         public Mapping()
         {
-            CreateMap<StepUser, StepUserViewModel>();
+            _ = CreateMap<StepUser, StepUserViewModel>();
         }
     }
 #pragma warning disable CS8618

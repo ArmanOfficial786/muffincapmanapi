@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -11,7 +10,7 @@ public partial class WorkflowStep : Migration
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.AddColumn<bool>(
+        _ = migrationBuilder.AddColumn<bool>(
             name: "initial",
             schema: "workflow",
             table: "steps",
@@ -19,20 +18,20 @@ public partial class WorkflowStep : Migration
             nullable: false,
             defaultValue: false);
 
-        migrationBuilder.AddColumn<Guid>(
+        _ = migrationBuilder.AddColumn<Guid>(
             name: "user_registration_id",
             schema: "open_end",
             table: "scheme_customers",
             type: "uniqueidentifier",
             nullable: true);
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customers_user_registration_id",
             schema: "open_end",
             table: "scheme_customers",
             column: "user_registration_id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_scheme_customers_user_registrations_user_registration_id",
             schema: "open_end",
             table: "scheme_customers",
@@ -45,22 +44,22 @@ public partial class WorkflowStep : Migration
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_scheme_customers_user_registrations_user_registration_id",
             schema: "open_end",
             table: "scheme_customers");
 
-        migrationBuilder.DropIndex(
+        _ = migrationBuilder.DropIndex(
             name: "ix_scheme_customers_user_registration_id",
             schema: "open_end",
             table: "scheme_customers");
 
-        migrationBuilder.DropColumn(
+        _ = migrationBuilder.DropColumn(
             name: "initial",
             schema: "workflow",
             table: "steps");
 
-        migrationBuilder.DropColumn(
+        _ = migrationBuilder.DropColumn(
             name: "user_registration_id",
             schema: "open_end",
             table: "scheme_customers");

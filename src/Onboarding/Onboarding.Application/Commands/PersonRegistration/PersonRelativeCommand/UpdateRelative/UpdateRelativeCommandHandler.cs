@@ -201,7 +201,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
                     }
                 }
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var viewModel = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(viewModel, Messages.UpdatedSuccessfully);
         }

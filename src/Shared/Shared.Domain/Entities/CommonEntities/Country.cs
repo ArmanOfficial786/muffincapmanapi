@@ -13,7 +13,7 @@ public class Country
     [MaxLength(100)]
 
     public string Name { get; set; }
-    private readonly List<Province> _provinces = new();
+    private readonly List<Province> _provinces = [];
     [NotMapped]
     public IReadOnlyCollection<Province> Provinces => _provinces.AsReadOnly();
 

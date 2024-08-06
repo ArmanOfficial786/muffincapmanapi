@@ -23,7 +23,7 @@ public class CreateWorkFlowStepActionCommandHandler : IRequestHandler<CreateWork
             WorkFlowStepAction? entity = new(request.Name, request.HasRemarks, request.HasDocument,
                 nextstep, request.ActionType);
             step.AddAction(entity);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var actionVm = _mapper.Map<WorkFlowStepActionViewModel>(entity);
             return Response<WorkFlowStepActionViewModel>.SuccessResponse(actionVm, Messages.SavedSuccessfully);
 

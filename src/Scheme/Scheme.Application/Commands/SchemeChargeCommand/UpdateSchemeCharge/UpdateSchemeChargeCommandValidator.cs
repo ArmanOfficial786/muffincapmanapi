@@ -3,10 +3,10 @@ public class UpdateSchemeChargeCommandValidator : AbstractValidator<UpdateScheme
 {
     public UpdateSchemeChargeCommandValidator()
     {
-        RuleFor(x => x.Id).NotEmpty();
-        RuleFor(x => x.Rate).NotEmpty().GreaterThanOrEqualTo(0);
-        RuleFor(x => x.RangeFrom).NotEmpty().GreaterThanOrEqualTo(0);
-        RuleFor(x => x.RangeTo).NotEmpty().GreaterThanOrEqualTo(0);
+        _ = RuleFor(x => x.Id).NotEmpty();
+        _ = RuleFor(x => x.Rate).NotEmpty().GreaterThanOrEqualTo(0);
+        _ = RuleFor(x => x.RangeFrom).NotEmpty().GreaterThanOrEqualTo(0);
+        _ = RuleFor(x => x.RangeTo).NotEmpty().GreaterThanOrEqualTo(0);
     }
 }
 

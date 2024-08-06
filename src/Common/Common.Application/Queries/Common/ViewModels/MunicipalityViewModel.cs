@@ -15,7 +15,7 @@ public class MunicipalityViewModel
     {
         public Mapping()
         {
-            CreateMap<Municipality, MunicipalityViewModel>();
+            _ = CreateMap<Municipality, MunicipalityViewModel>();
         }
     }
 

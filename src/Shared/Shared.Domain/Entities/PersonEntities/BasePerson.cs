@@ -8,7 +8,7 @@ public abstract class BasePerson : BaseEntity
     public string? MiddleName { get; set; }
     [MaxLength(30)]
     public string LastName { get; set; }
-    public string? FullName => FirstName + " "
+    public string FullName => FirstName + " "
         + (!String.IsNullOrEmpty(MiddleName) ? MiddleName + " " : "")
         + LastName;
     public Gender Gender { get; set; }

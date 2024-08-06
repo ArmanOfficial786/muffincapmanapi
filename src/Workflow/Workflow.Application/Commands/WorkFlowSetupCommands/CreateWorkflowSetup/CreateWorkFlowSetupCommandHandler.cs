@@ -30,7 +30,7 @@ public class CreateWorkFlowSetupCommandHandler : IRequestHandler<CreateWorkFlowS
             }
             WorkFlowSetup? entity = new(module);
             setupRepo.Insert(entity);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var setupVm = _mapper.Map<WorkFlowSetupViewModel>(entity);
             return Response<WorkFlowSetupViewModel>.SuccessResponse(setupVm, Messages.SavedSuccessfully);
         }

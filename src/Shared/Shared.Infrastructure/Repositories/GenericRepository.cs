@@ -1,7 +1,6 @@
 ﻿using System.Linq.Expressions;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using Shared.Application.Interfaces;
 using Shared.Domain.DTOs;
 
 namespace Shared.Infrastructure.Repositories;
@@ -338,7 +337,7 @@ public class GenericRepository<T> : IRepository<T> where T : class
 
     public async Task<T> InsertAsync(T entity)
     {
-        await dbSet.AddAsync(entity);
+        _ = await dbSet.AddAsync(entity);
         return entity;
     }
 

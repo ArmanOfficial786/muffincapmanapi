@@ -56,7 +56,7 @@ internal class GetInstitutionSearchQueryHandler : IRequestHandler<GetInstitution
                     var institutionDetail = institutionRepo
                         .GetAll(x => x.InstitutionDocuments.Any(a => a.Id == institution.Id), null, x => x.InstitutionAddresses,
                         x => x.InstitutionContacts, x => x.InstitutionContactPersons, x => x.InstitutionDocuments).SingleOrDefault();
-                    if(institutionDetail != null)
+                    if (institutionDetail != null)
                     {
                         InstitutionList.Add(institutionDetail);
                     }

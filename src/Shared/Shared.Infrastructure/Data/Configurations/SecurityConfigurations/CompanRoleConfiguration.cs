@@ -3,9 +3,9 @@ internal class CompanRoleConfiguration : IEntityTypeConfiguration<CompanyRole>
 {
     public void Configure(EntityTypeBuilder<CompanyRole> builder)
     {
-        builder.ToTable("company_roles", Schemas.Security);
+        _ = builder.ToTable("company_roles", Schemas.Security);
 
-        builder
+        _ = builder
             .HasOne(x => x.Role)
             .WithMany()
             .OnDelete(DeleteBehavior.Cascade);

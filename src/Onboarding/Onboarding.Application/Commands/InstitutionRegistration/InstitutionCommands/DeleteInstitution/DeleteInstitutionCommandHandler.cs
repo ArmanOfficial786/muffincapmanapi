@@ -21,7 +21,7 @@ public class DeleteInstitutionCommandHandler : IRequestHandler<DeleteInstitution
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             InstitutionRepo.Delete(InstitutionToDelete);
-            await _unitOfWork.SaveChangesAsync(cancellation);
+            _ = await _unitOfWork.SaveChangesAsync(cancellation);
             return Response<string>.SuccessResponse(Messages.DeletedSuccessfully);
         }
         catch (Exception ex)

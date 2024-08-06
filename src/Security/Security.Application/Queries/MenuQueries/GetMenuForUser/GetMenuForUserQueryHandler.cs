@@ -1,6 +1,4 @@
-﻿using System.Diagnostics.CodeAnalysis;
-
-namespace Security.Application.Queries.MenuQueries.GetMenuForUser;
+﻿namespace Security.Application.Queries.MenuQueries.GetMenuForUser;
 public class GetMenuForUserQueryHandler : IRequestHandler<GetMenuForUserQuery, Response<List<MenuViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;

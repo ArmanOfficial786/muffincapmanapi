@@ -5,6 +5,6 @@ internal class StepRoleConfiguration : IEntityTypeConfiguration<StepRole>
 {
     public void Configure(EntityTypeBuilder<StepRole> builder)
     {
-        builder.ToTable("role_steps", Schemas.WorkFlow);
+        _ = builder.ToTable("role_steps", Schemas.WorkFlow);
     }
 }

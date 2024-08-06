@@ -1,5 +1,4 @@
 ﻿using OpenEnd.Application.Commands.CustomerUserCommands.UpdateCustomerUser;
-using Shared.Domain.DTOs;
 
 namespace OpenEnd.Api.Controllers;
 [ApiController]

@@ -61,7 +61,7 @@ public class UpdateInstitutionContactCommandHandler : IRequestHandler<UpdateInst
                 }
 
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<InstitutionQueryViewModel>(Institution);
             return Response<InstitutionQueryViewModel>.SuccessResponse(view, Messages.UpdatedSuccessfully);
 

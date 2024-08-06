@@ -13,7 +13,7 @@ public class ApplicationViewModel
     {
         public Mapping()
         {
-            CreateMap<Appl, ApplicationViewModel>();
+            _ = CreateMap<Appl, ApplicationViewModel>();
         }
     }
 }
@@ -29,7 +29,7 @@ public class ModuleViewModule
     {
         public Mapping()
         {
-            CreateMap<Module, ModuleViewModule>();
+            _ = CreateMap<Module, ModuleViewModule>();
         }
     }
 }

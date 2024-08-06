@@ -3,7 +3,7 @@ public class MenuConfiguration : IEntityTypeConfiguration<Menu>
 {
     public void Configure(EntityTypeBuilder<Menu> builder)
     {
-        builder.ToTable("menus", Schemas.Security);
+        _ = builder.ToTable("menus", Schemas.Security);
 
         var seedMenu = new List<Menu>
         {
@@ -31,7 +31,7 @@ public class MenuConfiguration : IEntityTypeConfiguration<Menu>
             SeedMenu.SchemeParamSetup,
         };
 
-        builder.HasData(seedMenu);
+        _ = builder.HasData(seedMenu);
     }
 }
 

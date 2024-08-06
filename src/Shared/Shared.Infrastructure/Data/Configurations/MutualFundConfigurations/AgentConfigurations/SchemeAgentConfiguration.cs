@@ -3,6 +3,6 @@ internal class SchemeAgentConfiguration : IEntityTypeConfiguration<SchemeAgent>
 {
     public void Configure(EntityTypeBuilder<SchemeAgent> builder)
     {
-        builder.ToTable("scheme_agents", Schemas.MutualFund);
+        _ = builder.ToTable("scheme_agents", Schemas.MutualFund);
     }
 }

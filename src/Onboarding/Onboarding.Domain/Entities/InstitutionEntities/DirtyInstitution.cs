@@ -3,22 +3,22 @@
 public class DirtyInstitution : BaseInstitution
 {
 
-    private readonly List<DirtyInstitutionAddress> _institutionAddresses = new();
+    private readonly List<DirtyInstitutionAddress> _institutionAddresses = [];
 
     [NotMapped]
     public IReadOnlyCollection<DirtyInstitutionAddress> InstitutionAddresses => _institutionAddresses.AsReadOnly();
 
-    private readonly List<DirtyInstitutionContact> _institutionContacts = new();
+    private readonly List<DirtyInstitutionContact> _institutionContacts = [];
 
     [NotMapped]
     public IReadOnlyCollection<DirtyInstitutionContact> InstitutionContacts => _institutionContacts.AsReadOnly();
 
-    private readonly List<DirtyInstitutionContactPerson> _institutionContactPersons = new();
+    private readonly List<DirtyInstitutionContactPerson> _institutionContactPersons = [];
 
     [NotMapped]
     public IReadOnlyCollection<DirtyInstitutionContactPerson> InstitutionContactPersons => _institutionContactPersons.AsReadOnly();
 
-    private readonly List<DirtyInstitutionDocument> _institutionDocuments = new();
+    private readonly List<DirtyInstitutionDocument> _institutionDocuments = [];
 
     [NotMapped]
     public IReadOnlyCollection<DirtyInstitutionDocument> InstitutionDocuments => _institutionDocuments.AsReadOnly();
@@ -59,7 +59,7 @@ public class DirtyInstitution : BaseInstitution
     }
     public void RemoveInstitutionContactPerson(DirtyInstitutionContactPerson person)
     {
-        _institutionContactPersons.Remove(person);
+        _ = _institutionContactPersons.Remove(person);
     }
 
 }

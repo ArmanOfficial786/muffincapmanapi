@@ -33,7 +33,7 @@ public class MenuViewModel
     {
         public Mapping()
         {
-            CreateMap<Menu, MenuViewModel>()
+            _ = CreateMap<Menu, MenuViewModel>()
                 .ForMember(x => x.ParentId, options => options.MapFrom(MapParentId));
         }
 
@@ -60,7 +60,7 @@ public class UserWithRoleViewModel
     {
         public Mapping()
         {
-            CreateMap<User, UserWithRoleViewModel>()
+            _ = CreateMap<User, UserWithRoleViewModel>()
                 .ForMember(x => x.Roles, options => options.MapFrom(prop => prop.UserRoles))
                 .ForMember(x => x.UserModulePermissionList, options => options.MapFrom(prop => prop.UserModulePermissions));
         }
@@ -77,7 +77,7 @@ public class UserRoleViewModel
     {
         public Mapping()
         {
-            CreateMap<UserRole, UserRoleViewModel>()
+            _ = CreateMap<UserRole, UserRoleViewModel>()
                 .ForMember(x => x.ModulePermissions, options => options.MapFrom(prop => prop.Role.RoleModulePermissions));
         }
     }
@@ -94,11 +94,11 @@ public class ModulePermissionForUserRoleViewModel
     {
         public Mapping()
         {
-            CreateMap<RoleModulePermission, ModulePermissionForUserRoleViewModel>()
+            _ = CreateMap<RoleModulePermission, ModulePermissionForUserRoleViewModel>()
                 .ForMember(x => x.Permission, options => options.MapFrom(prop => prop.ModulePermission.Permission))
                 .ForMember(x => x.RoleModule, options => options.MapFrom(prop => prop.ModulePermission.Module));
 
-            CreateMap<UserModulePermission, ModulePermissionForUserRoleViewModel>()
+            _ = CreateMap<UserModulePermission, ModulePermissionForUserRoleViewModel>()
                 .ForMember(x => x.Permission, options => options.MapFrom(prop => prop.ModulePermission.Permission))
                 .ForMember(x => x.RoleModule, options => options.MapFrom(prop => prop.ModulePermission.Module));
         }
@@ -116,7 +116,7 @@ public class ModuleForUserRoleViewModel
     {
         public Mapping()
         {
-            CreateMap<Module, ModuleForUserRoleViewModel>()
+            _ = CreateMap<Module, ModuleForUserRoleViewModel>()
                 .ForMember(x => x.MenuDetail, options => options.MapFrom(prop => prop.Menu));
         }
     }

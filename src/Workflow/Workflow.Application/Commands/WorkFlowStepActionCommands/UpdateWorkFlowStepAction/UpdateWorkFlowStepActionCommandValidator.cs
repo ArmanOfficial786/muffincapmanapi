@@ -3,7 +3,7 @@ public class UpdateWorkFlowStepActionCommandValidator : AbstractValidator<Update
 {
     public UpdateWorkFlowStepActionCommandValidator()
     {
-        RuleFor(x => x.StepActionId).NotEmpty();
+        _ = RuleFor(x => x.StepActionId).NotEmpty();
     }
 
 }

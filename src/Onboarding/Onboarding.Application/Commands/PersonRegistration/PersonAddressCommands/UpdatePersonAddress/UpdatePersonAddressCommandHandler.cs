@@ -45,7 +45,7 @@ public class UpdatePersonAddressCommandHandler : IRequestHandler<UpdatePersonAdd
             foreach (var address in request.Address)
             {
                 var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode, false, cancellationToken);
-                if(country == null)
+                if (country == null)
                 {
                     return Response<PersonQueryViewModel>.FailureResponse(Errors.InvalidCountry);
                 }
@@ -74,7 +74,7 @@ public class UpdatePersonAddressCommandHandler : IRequestHandler<UpdatePersonAdd
                                          address.WardNo, address.AddressLine1, address.AddressLine2);
                 }
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.UpdatedSuccessfully);
 

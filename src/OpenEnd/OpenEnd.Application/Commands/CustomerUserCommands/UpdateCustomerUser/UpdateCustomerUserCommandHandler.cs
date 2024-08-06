@@ -23,7 +23,7 @@ public class UpdateCustomerUserCommandHandler : IRequestHandler<UpdateCustomerUs
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             user.Update(request.UserName, BCrypter.HashPassword(request.Password));
-            _unitOfWork.SaveChanges();
+            _ = _unitOfWork.SaveChanges();
             return Response<string>.SuccessResponse(Messages.UpdatedSuccessfully);
         }
         catch (Exception ex)

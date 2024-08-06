@@ -18,9 +18,9 @@ public class Agent : AuditableEntity
     public bool IsParent { get; private set; }
     [MaxLength(50)]
     public string? ReferralCode { get; private set; }
-    private readonly List<Branch> _branches = new();
+    private readonly List<Branch> _branches = [];
     public IReadOnlyCollection<Branch> Branches => _branches.AsReadOnly();
-    private readonly List<AgentRole> _rolesForBranch = new();
+    private readonly List<AgentRole> _rolesForBranch = [];
     public IReadOnlyCollection<AgentRole> RolesForBranch => _rolesForBranch.AsReadOnly();
 
     public CompanyRole? Role { get; private set; }

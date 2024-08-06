@@ -2,6 +2,7 @@
 global using Microsoft.AspNetCore.Authorization;
 global using Microsoft.AspNetCore.Mvc;
 global using Shared.Domain.DTOs;
+global using Workflow.Application.Commands.RequestProcessingCommands;
 global using Workflow.Application.Commands.StepRoleCommands.CreateStepRole;
 global using Workflow.Application.Commands.StepRoleCommands.DeleteStepRole;
 global using Workflow.Application.Commands.StepRoleCommands.UpdateStepRole;
@@ -19,4 +20,8 @@ global using Workflow.Application.Queries.SetUp.GetWorkflowSetup.GetAllSetup;
 global using Workflow.Application.Queries.SetUp.GetWorkflowSetup.GetSetUpByModuleId;
 global using Workflow.Application.Queries.SetUp.GetWorkflowSetup.GetSetUpBySetupId;
 global using Workflow.Application.ViewModels;
-global using Workflow.Application.Commands.RequestProcessingCommands;
+global using Workflow.Application.Queries.VerificationQueries.GetVerificationModuleCount;
+global using Workflow.Application.Queries.VerificationQueries.GetVerificationList;
+global using Workflow.Application.Queries.VerificationQueries.GetVerificationRequest;
+
+

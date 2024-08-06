@@ -1,16 +1,14 @@
-﻿using Security.Domain.Enums;
-
-namespace Workflow.Domain.Entities.Setup;
+﻿namespace Workflow.Domain.Entities.Setup;
 public class WorkFlowSetup : AuditableEntity
 {
     public Module Module { get; private set; }
 
-    private readonly List<WorkFlowStep> _steps = new();
+    private readonly List<WorkFlowStep> _steps = [];
     public IReadOnlyCollection<WorkFlowStep> Steps => _steps.AsReadOnly();
 
     public WorkFlowSetup(Module module)
-    { 
-        Module = module;  
+    {
+        Module = module;
     }
     public void UpdateSetUp(Module module)
     {

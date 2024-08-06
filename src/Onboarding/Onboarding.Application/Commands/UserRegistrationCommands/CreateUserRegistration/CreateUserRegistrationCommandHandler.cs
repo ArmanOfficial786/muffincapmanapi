@@ -59,7 +59,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);
                 existingUser.AddDomainEvent(evnt);
                 existingUser.saveOTP(otpEntity);
-                _unitOfWork.SaveChanges();
+                _ = _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(existingUser);
                 // token creation
                 User user = new User(company, "", "", null, "", "", null, null);
@@ -77,7 +77,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 entity.saveOTP(otpEntity);
                 var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);
                 entity.AddDomainEvent(evnt);
-                _unitOfWork.SaveChanges();
+                _ = _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(entity);
                 // token creation
                 User user = new User(company, "", "", null, "", "", null, null);

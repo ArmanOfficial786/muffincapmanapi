@@ -20,7 +20,7 @@ public class DeleteBranchCommandHandler : IRequestHandler<DeleteBranchCommand, R
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             branch.Terminate();
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<string>.SuccessResponse("Successfully Deleted");
         }
         catch (Exception ex)

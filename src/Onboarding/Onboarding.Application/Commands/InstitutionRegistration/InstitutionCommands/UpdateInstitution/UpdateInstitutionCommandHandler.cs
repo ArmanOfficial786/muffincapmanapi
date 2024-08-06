@@ -24,7 +24,7 @@ public class UpdateInstitutionCommandHandler : IRequestHandler<UpdateInstitution
 
             var InstitutionToUpdate = userReg.Institution;
             InstitutionToUpdate.UpdateInstitution(request.Name, request.Boid, request.TelNo, request.Pan);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<InstitutionQueryViewModel>.SuccessResponse(_mapper.Map<InstitutionQueryViewModel>(InstitutionToUpdate), Messages.UpdatedSuccessfully);
 
         }

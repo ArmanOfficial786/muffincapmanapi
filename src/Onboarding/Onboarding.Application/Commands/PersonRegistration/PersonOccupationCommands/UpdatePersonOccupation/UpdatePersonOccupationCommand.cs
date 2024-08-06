@@ -3,7 +3,7 @@ public record UpdatePersonOccupationCommand : IRequest<Response<PersonQueryViewM
 {
 
     public long SubmissionNo { get; set; }
-    public List<UpdatePersonOccupationModel> Occupations { get; set; } = new();
+    public List<UpdatePersonOccupationModel> Occupations { get; set; } = [];
     public UpdatePersonOccupationCommand(long submissionNo)
     {
         SubmissionNo = submissionNo;

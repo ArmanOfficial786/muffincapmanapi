@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -11,7 +10,7 @@ public partial class ClientPasswordReset : Migration
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.AlterColumn<string>(
+        _ = migrationBuilder.AlterColumn<string>(
             name: "password_hash",
             schema: "open_end",
             table: "customer_users",
@@ -20,7 +19,7 @@ public partial class ClientPasswordReset : Migration
             oldClrType: typeof(string),
             oldType: "nvarchar(max)");
 
-        migrationBuilder.AddColumn<string>(
+        _ = migrationBuilder.AddColumn<string>(
             name: "password_reset_token",
             schema: "open_end",
             table: "customer_users",
@@ -28,7 +27,7 @@ public partial class ClientPasswordReset : Migration
             maxLength: 64,
             nullable: true);
 
-        migrationBuilder.AddColumn<DateTime>(
+        _ = migrationBuilder.AddColumn<DateTime>(
             name: "password_reset_token_expiry",
             schema: "open_end",
             table: "customer_users",
@@ -39,17 +38,17 @@ public partial class ClientPasswordReset : Migration
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropColumn(
+        _ = migrationBuilder.DropColumn(
             name: "password_reset_token",
             schema: "open_end",
             table: "customer_users");
 
-        migrationBuilder.DropColumn(
+        _ = migrationBuilder.DropColumn(
             name: "password_reset_token_expiry",
             schema: "open_end",
             table: "customer_users");
 
-        migrationBuilder.AlterColumn<string>(
+        _ = migrationBuilder.AlterColumn<string>(
             name: "password_hash",
             schema: "open_end",
             table: "customer_users",

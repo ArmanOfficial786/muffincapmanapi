@@ -13,7 +13,7 @@ public class Branch : AuditableEntity
     public Agent Agent { get; private set; }
     public bool IsParent { get; private set; }
 
-    private readonly List<BranchRole> _rolesForUser = new();
+    private readonly List<BranchRole> _rolesForUser = [];
     public IReadOnlyCollection<BranchRole> RolesForUser => _rolesForUser.AsReadOnly();
     public AgentRole? Role { get; private set; }
     public Branch(

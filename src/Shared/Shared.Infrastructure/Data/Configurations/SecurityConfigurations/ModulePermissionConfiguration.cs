@@ -5,8 +5,8 @@ public class ModulePermissionConfiguration : IEntityTypeConfiguration<ModulePerm
 {
     public void Configure(EntityTypeBuilder<ModulePermission> builder)
     {
-        builder.ToTable("module_permissions", Schemas.Security);
-        builder.HasKey
+        _ = builder.ToTable("module_permissions", Schemas.Security);
+        _ = builder.HasKey
             (x => new
             {
                 x.Id,
@@ -85,7 +85,7 @@ public class ModulePermissionConfiguration : IEntityTypeConfiguration<ModulePerm
             SeedModulePermission.SchemeParamSetupDelete,
         };
 
-        builder.HasData(seedModulePermissions);
+        _ = builder.HasData(seedModulePermissions);
     }
 }
 

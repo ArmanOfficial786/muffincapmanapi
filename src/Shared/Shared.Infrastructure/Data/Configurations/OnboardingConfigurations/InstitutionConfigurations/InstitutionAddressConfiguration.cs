@@ -3,6 +3,6 @@ public class InstitutionAddressConfiguration : IEntityTypeConfiguration<DirtyIns
 {
     public void Configure(EntityTypeBuilder<DirtyInstitutionAddress> builder)
     {
-        builder.ToTable("institution_addresses", Schemas.Onboarding);
+        _ = builder.ToTable("institution_addresses", Schemas.Onboarding);
     }
 }

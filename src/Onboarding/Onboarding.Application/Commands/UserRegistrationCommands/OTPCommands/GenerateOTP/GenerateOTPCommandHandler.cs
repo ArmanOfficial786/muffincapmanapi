@@ -30,7 +30,7 @@ public class GenerateOTPCommandHandler : IRequestHandler<GenerateOTPCommand, Res
             }
             OTP? entity = new(generatedOTP, user);
             otpRepo.Insert(entity);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse(generatedOTP);
         }
         catch (Exception ex)

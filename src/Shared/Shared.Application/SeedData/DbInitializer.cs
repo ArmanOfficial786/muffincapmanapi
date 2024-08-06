@@ -45,7 +45,7 @@ public class DbInitializer
 
     public async Task SeedCountries()
     {
-        var countryRepo = _unitOfWork.Repository<Country>();
+        _ = _unitOfWork.Repository<Country>();
         using var fs = File.OpenRead("../Shared/Shared.Application/SeedData/Data/countries.json");
         var countries = await JsonSerializer.DeserializeAsync<List<Country>>(
             fs,

@@ -1,13 +1,10 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
-using Security.Domain.Entities;
-using Shared.Application.Configuration;
-using System.IdentityModel.Tokens.Jwt;
+﻿using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using Shared.Application.Interfaces;
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 using Shared.Application;
+using Shared.Application.Configuration;
 
 namespace Onboarding.Infrastructure.Services;
 public class OnboardingTokenClaimService : ITokenClaimsService

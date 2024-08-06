@@ -25,7 +25,7 @@ public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, R
             DirtyPerson? person = new(request.FirstName, request.MiddleName, request.LastName, request.Gender, request.Dob, request.Photo,
                 request.Boid);
             userReg.SetPerson(person);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

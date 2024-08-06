@@ -1,9 +1,9 @@
 ﻿namespace Shared.Infrastructure.Data.Configurations.OpenEndConfigurations.SIPConfigurations;
-internal class CustomerSIPParametersConfiguration : IEntityTypeConfiguration<CustomerSIPParameters>
+internal class CustomerSIPParametersConfiguration : IEntityTypeConfiguration<CustomerSIPParameter>
 {
-    public void Configure(EntityTypeBuilder<CustomerSIPParameters> builder)
+    public void Configure(EntityTypeBuilder<CustomerSIPParameter> builder)
     {
-        builder.ToTable("scheme_customer_sip_parameters", Schemas.OpenEnd);
+        _ = builder.ToTable("scheme_customer_sip_parameters", Schemas.OpenEnd);
 
     }
 }

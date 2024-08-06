@@ -17,7 +17,7 @@ public class ProvinceViewModel
     {
         public Mapping()
         {
-            CreateMap<Province, ProvinceViewModel>();
+            _ = CreateMap<Province, ProvinceViewModel>();
         }
     }
 }

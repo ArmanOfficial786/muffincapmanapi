@@ -19,7 +19,7 @@ public class UserRegistration : AuditableEntity
     public virtual DirtyInstitution? Institution { get; set; }
 
     public virtual DirtyPerson? Person { get; set; }
-    public readonly List<OTP> _otps = new();
+    public readonly List<OTP> _otps = [];
     public IReadOnlyCollection<OTP> Otps => _otps.AsReadOnly();
     public Company Company { get; set; }
 #pragma warning disable CS8618

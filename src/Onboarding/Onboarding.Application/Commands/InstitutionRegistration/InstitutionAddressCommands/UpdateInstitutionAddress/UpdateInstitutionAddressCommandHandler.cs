@@ -70,7 +70,7 @@ public class UpdateInstitutionAddressCommandHandler : IRequestHandler<UpdateInst
                                          address.WardNo, address.AddressLine1, address.AddressLine2);
                 }
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<InstitutionQueryViewModel>(Institution);
             return Response<InstitutionQueryViewModel>.SuccessResponse(view, Messages.UpdatedSuccessfully);
 

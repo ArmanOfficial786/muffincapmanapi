@@ -18,7 +18,7 @@ public class DeleteCompanyRoleCommandHandler : IRequestHandler<DeleteCompanyRole
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             role.Terminate();
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<string>.SuccessResponse("Successfully Deleted");
         }
         catch (Exception ex)

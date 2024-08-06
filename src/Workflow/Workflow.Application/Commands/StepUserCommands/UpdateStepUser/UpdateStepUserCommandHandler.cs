@@ -24,7 +24,7 @@ internal class UpdateStepUserCommandHandler : IRequestHandler<UpdateStepUserComm
             }
             stepUserToUpdate.UpdateUser(User);
 
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var stepUserVM = _mapper.Map<StepUserViewModel>(stepUserToUpdate);
             return Response<StepUserViewModel>.SuccessResponse(stepUserVM, Messages.SavedSuccessfully);
         }

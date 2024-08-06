@@ -2,11 +2,8 @@
 using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Shared.Application;
-using Shared.Application.Configuration;
-using Shared.Application.Interfaces;
 
 namespace Shared.Infrastructure.Services;
 public class IdentityTokenClaimService : ITokenClaimsService
@@ -42,12 +39,13 @@ public class IdentityTokenClaimService : ITokenClaimsService
             new Claim("CustomerId", info.CustomerId.ToString()?? string.Empty),
         };
 
-        if(info.CustomerId  == null) {
-        var roles = await _userManager.GetRolesAsync(user);
-        foreach (var role in roles)
+        if (info.CustomerId == null)
         {
-            claims.Add(new Claim(ClaimTypes.Role, role));
-        }
+            var roles = await _userManager.GetRolesAsync(user);
+            foreach (var role in roles)
+            {
+                claims.Add(new Claim(ClaimTypes.Role, role));
+            }
         }
 
         var tokenDescriptor = new SecurityTokenDescriptor

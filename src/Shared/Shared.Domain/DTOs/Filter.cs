@@ -3,8 +3,8 @@ public class Filter
 {
     public uint PageNumber { get; set; } = 0;
     public uint PageSize { get; set; } = 20;
-    public List<FilterParam> Params { get; set; } = new();
-    public List<SortParam> Sort { get; set; } = new();
+    public List<FilterParam> Params { get; set; } = [];
+    public List<SortParam> Sort { get; set; } = [];
 }
 
 public class FilterParam(string key, string value, FilterOption option)

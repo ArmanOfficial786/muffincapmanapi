@@ -35,7 +35,7 @@ public class CreateBranchCommandHandler : IRequestHandler<CreateBranchCommand, R
             }
             Branch branch = new(request.EngName, request.NepName, request.EngAddress, request.NepAddress, agent, false, agentRole);
             branchRepo.Insert(branch);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<BranchViewModel>.SuccessResponse(_mapper.Map<BranchViewModel>(branch));
         }
         catch (Exception ex)

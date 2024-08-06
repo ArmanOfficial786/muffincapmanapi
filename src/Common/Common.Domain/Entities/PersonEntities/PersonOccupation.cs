@@ -3,8 +3,8 @@
 public class PersonOccupation : BasePersonOccupation
 {
 
-    public PersonOccupation(int seqNo, decimal annualIncome,OccupationType? occupation)
-        : base(seqNo, annualIncome,occupation)
+    public PersonOccupation(int seqNo, decimal annualIncome, OccupationType? occupation)
+        : base(seqNo, annualIncome, occupation)
     {
 
     }

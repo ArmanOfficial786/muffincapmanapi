@@ -46,7 +46,7 @@ public class CreateInstitutionContactCommandHandler : IRequestHandler<CreateInst
                 DirtyInstitutionContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                 Institution.AddContact(contactDetail);
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<InstitutionQueryViewModel>(Institution);
             return Response<InstitutionQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

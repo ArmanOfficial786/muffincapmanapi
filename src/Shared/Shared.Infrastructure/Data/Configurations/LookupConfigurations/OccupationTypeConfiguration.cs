@@ -3,7 +3,7 @@ public class OccupationTypeConfiguration : IEntityTypeConfiguration<OccupationTy
 {
     public void Configure(EntityTypeBuilder<OccupationType> builder)
     {
-        builder.ToTable("occupation_types", Schemas.Lookup);
-        builder.HasKey(x => x.Id);
+        _ = builder.ToTable("occupation_types", Schemas.Lookup);
+        _ = builder.HasKey(x => x.Id);
     }
 }

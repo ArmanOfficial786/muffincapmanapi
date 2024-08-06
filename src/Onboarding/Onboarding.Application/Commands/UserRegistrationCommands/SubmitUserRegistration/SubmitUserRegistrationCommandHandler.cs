@@ -21,10 +21,15 @@ public class SubmitUserRegistrationCommandHandler : IRequestHandler<SubmitUserRe
 
         userReg.Submit();
 
-        var evt = new RequestCreateEvent(ModuleEnum.KYC, userReg.Id);
+        var evt = new RequestCreateEvent(
+            ModuleEnum.KYC,
+            userReg.Id,
+            userReg.SubmissionNo,
+            userReg.Person != null ? userReg.Person!.FullName : userReg.Institution!.Name
+        );
         userReg.AddDomainEvent(evt);
 
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
+        _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
         var userVM = _mapper.Map<UserRegistrationQueryViewModel>(userReg);
         return Response<UserRegistrationQueryViewModel>.SuccessResponse(userVM, "Successfully Submitted");
     }

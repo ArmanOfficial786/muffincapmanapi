@@ -22,11 +22,11 @@ global using Common.Application.Queries.Lookup.OccupationTypeQueries.GetOccupati
 global using Common.Application.Queries.Lookup.OccupationTypeQueries.GetOccupationTypeById;
 global using Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationType;
 global using Common.Application.Queries.Lookup.RelationTypesQueries.GetRelationTypeById;
+global using Common.Application.ViewModel;
 global using MediatR;
 global using Microsoft.AspNetCore.Authorization;
 global using Microsoft.AspNetCore.Mvc;
-global using Shared.Application.ViewModel.CommonViewModels;
-global using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
-global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
+global using Shared.Application.ViewModels.CommonViewModels;
+global using Shared.Application.ViewModels.QueryViewModels.InstitutionViewModels;
+global using Shared.Application.ViewModels.QueryViewModels.PersonViewModels;
 global using Shared.Domain.DTOs;
-global using Common.Application.ViewModel;

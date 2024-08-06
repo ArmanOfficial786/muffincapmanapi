@@ -33,7 +33,7 @@ public class CreateStepUserCommandHandler : IRequestHandler<CreateStepUserComman
             }
             StepUser? entity = new(step, user);
             step.AddUser(entity);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var stepRoleVM = _mapper.Map<WorkFlowStepViewModel>(step);
             return Response<WorkFlowStepViewModel>.SuccessResponse(stepRoleVM, Messages.SavedSuccessfully);
         }

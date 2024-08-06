@@ -22,7 +22,7 @@ public class EmailService : IEmailService
                 client.ServerCertificateValidationCallback = (s, c, h, e) => true;
                 client.Connect(_mailConfig.EmailHost, _mailConfig.EmailPort, SecureSocketOptions.Auto);
                 client.Authenticate(_mailConfig.EmailUserName, _mailConfig.EmailPassword);
-                await client.SendAsync(message);
+                _ = await client.SendAsync(message);
                 client.Disconnect(true);
             }
             catch (Exception ex)
@@ -37,14 +37,16 @@ public class EmailService : IEmailService
         message.To.Add(new MailboxAddress("", Email));
         message.Subject = Subject;
 
-        var builder = new BodyBuilder();
-        builder.HtmlBody = msgBodyHtml;
+        var builder = new BodyBuilder
+        {
+            HtmlBody = msgBodyHtml
+        };
         if (attachmentsPath != null)
         {
             foreach (var item in attachmentsPath)
             {
                 if (File.Exists(item))
-                    builder.Attachments.Add(item);
+                    _ = builder.Attachments.Add(item);
             }
 
         }

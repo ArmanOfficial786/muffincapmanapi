@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -11,113 +10,113 @@ public partial class Customer : Migration
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_cusotmer_user_asp_net_users_entry_by_id",
             schema: "open_end",
             table: "cusotmer_user");
 
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_cusotmer_user_asp_net_users_updated_by_id",
             schema: "open_end",
             table: "cusotmer_user");
 
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_cusotmer_user_scheme_customer_customer_id",
             schema: "open_end",
             table: "cusotmer_user");
 
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_scheme_customers_institutions_institution_id",
             schema: "open_end",
             table: "scheme_customers");
 
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_scheme_customers_persons_person_id",
             schema: "open_end",
             table: "scheme_customers");
 
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_scheme_customers_user_registrations_user_registration_id",
             schema: "open_end",
             table: "scheme_customers");
 
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_user_registrations_scheme_scheme_id",
             schema: "onboarding",
             table: "user_registrations");
 
-        migrationBuilder.DropIndex(
+        _ = migrationBuilder.DropIndex(
             name: "ix_user_registrations_scheme_id",
             schema: "onboarding",
             table: "user_registrations");
 
-        migrationBuilder.DropIndex(
+        _ = migrationBuilder.DropIndex(
             name: "ix_scheme_customers_institution_id",
             schema: "open_end",
             table: "scheme_customers");
 
-        migrationBuilder.DropIndex(
+        _ = migrationBuilder.DropIndex(
             name: "ix_scheme_customers_person_id",
             schema: "open_end",
             table: "scheme_customers");
 
-        migrationBuilder.DropPrimaryKey(
+        _ = migrationBuilder.DropPrimaryKey(
             name: "pk_cusotmer_user",
             schema: "open_end",
             table: "cusotmer_user");
 
-        migrationBuilder.DropColumn(
+        _ = migrationBuilder.DropColumn(
             name: "scheme_id",
             schema: "onboarding",
             table: "user_registrations");
 
-        migrationBuilder.DropColumn(
+        _ = migrationBuilder.DropColumn(
             name: "institution_id",
             schema: "open_end",
             table: "scheme_customers");
 
-        migrationBuilder.DropColumn(
+        _ = migrationBuilder.DropColumn(
             name: "person_id",
             schema: "open_end",
             table: "scheme_customers");
 
-        migrationBuilder.RenameTable(
+        _ = migrationBuilder.RenameTable(
             name: "cusotmer_user",
             schema: "open_end",
             newName: "customer_users",
             newSchema: "open_end");
 
-        migrationBuilder.RenameColumn(
+        _ = migrationBuilder.RenameColumn(
             name: "user_registration_id",
             schema: "open_end",
             table: "scheme_customers",
             newName: "customer_id");
 
-        migrationBuilder.RenameIndex(
+        _ = migrationBuilder.RenameIndex(
             name: "ix_scheme_customers_user_registration_id",
             schema: "open_end",
             table: "scheme_customers",
             newName: "ix_scheme_customers_customer_id");
 
-        migrationBuilder.RenameIndex(
+        _ = migrationBuilder.RenameIndex(
             name: "ix_cusotmer_user_updated_by_id",
             schema: "open_end",
             table: "customer_users",
             newName: "ix_customer_users_updated_by_id");
 
-        migrationBuilder.RenameIndex(
+        _ = migrationBuilder.RenameIndex(
             name: "ix_cusotmer_user_entry_by_id",
             schema: "open_end",
             table: "customer_users",
             newName: "ix_customer_users_entry_by_id");
 
-        migrationBuilder.RenameIndex(
+        _ = migrationBuilder.RenameIndex(
             name: "ix_cusotmer_user_customer_id",
             schema: "open_end",
             table: "customer_users",
             newName: "ix_customer_users_customer_id");
 
-        migrationBuilder.AddColumn<int>(
+        _ = migrationBuilder.AddColumn<int>(
             name: "company_id",
             schema: "onboarding",
             table: "user_registrations",
@@ -125,13 +124,13 @@ public partial class Customer : Migration
             nullable: false,
             defaultValue: 1);
 
-        migrationBuilder.AddPrimaryKey(
+        _ = migrationBuilder.AddPrimaryKey(
             name: "pk_customer_users",
             schema: "open_end",
             table: "customer_users",
             column: "id");
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "customers",
             schema: "open_end",
             columns: table => new
@@ -144,27 +143,27 @@ public partial class Customer : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_customers", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_customers", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_customers_company_company_id",
                     column: x => x.company_id,
                     principalSchema: "security",
                     principalTable: "companies",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_customers_institutions_institution_id",
                     column: x => x.institution_id,
                     principalSchema: "common",
                     principalTable: "institutions",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_customers_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "common",
                     principalTable: "persons",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_customers_user_registrations_user_registration_id",
                     column: x => x.user_registration_id,
                     principalSchema: "onboarding",
@@ -172,37 +171,37 @@ public partial class Customer : Migration
                     principalColumn: "id");
             });
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_registrations_company_id",
             schema: "onboarding",
             table: "user_registrations",
             column: "company_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_customers_company_id",
             schema: "open_end",
             table: "customers",
             column: "company_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_customers_institution_id",
             schema: "open_end",
             table: "customers",
             column: "institution_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_customers_person_id",
             schema: "open_end",
             table: "customers",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_customers_user_registration_id",
             schema: "open_end",
             table: "customers",
             column: "user_registration_id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_customer_users_asp_net_users_entry_by_id",
             schema: "open_end",
             table: "customer_users",
@@ -211,7 +210,7 @@ public partial class Customer : Migration
             principalTable: "users",
             principalColumn: "id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_customer_users_asp_net_users_updated_by_id",
             schema: "open_end",
             table: "customer_users",
@@ -220,7 +219,7 @@ public partial class Customer : Migration
             principalTable: "users",
             principalColumn: "id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_customer_users_customers_customer_id",
             schema: "open_end",
             table: "customer_users",
@@ -229,7 +228,7 @@ public partial class Customer : Migration
             principalTable: "customers",
             principalColumn: "id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_scheme_customers_customers_customer_id",
             schema: "open_end",
             table: "scheme_customers",
@@ -238,7 +237,7 @@ public partial class Customer : Migration
             principalTable: "customers",
             principalColumn: "id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_user_registrations_company_company_id",
             schema: "onboarding",
             table: "user_registrations",
@@ -252,87 +251,87 @@ public partial class Customer : Migration
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_customer_users_asp_net_users_entry_by_id",
             schema: "open_end",
             table: "customer_users");
 
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_customer_users_asp_net_users_updated_by_id",
             schema: "open_end",
             table: "customer_users");
 
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_customer_users_customers_customer_id",
             schema: "open_end",
             table: "customer_users");
 
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_scheme_customers_customers_customer_id",
             schema: "open_end",
             table: "scheme_customers");
 
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_user_registrations_company_company_id",
             schema: "onboarding",
             table: "user_registrations");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "customers",
             schema: "open_end");
 
-        migrationBuilder.DropIndex(
+        _ = migrationBuilder.DropIndex(
             name: "ix_user_registrations_company_id",
             schema: "onboarding",
             table: "user_registrations");
 
-        migrationBuilder.DropPrimaryKey(
+        _ = migrationBuilder.DropPrimaryKey(
             name: "pk_customer_users",
             schema: "open_end",
             table: "customer_users");
 
-        migrationBuilder.DropColumn(
+        _ = migrationBuilder.DropColumn(
             name: "company_id",
             schema: "onboarding",
             table: "user_registrations");
 
-        migrationBuilder.RenameTable(
+        _ = migrationBuilder.RenameTable(
             name: "customer_users",
             schema: "open_end",
             newName: "cusotmer_user",
             newSchema: "open_end");
 
-        migrationBuilder.RenameColumn(
+        _ = migrationBuilder.RenameColumn(
             name: "customer_id",
             schema: "open_end",
             table: "scheme_customers",
             newName: "user_registration_id");
 
-        migrationBuilder.RenameIndex(
+        _ = migrationBuilder.RenameIndex(
             name: "ix_scheme_customers_customer_id",
             schema: "open_end",
             table: "scheme_customers",
             newName: "ix_scheme_customers_user_registration_id");
 
-        migrationBuilder.RenameIndex(
+        _ = migrationBuilder.RenameIndex(
             name: "ix_customer_users_updated_by_id",
             schema: "open_end",
             table: "cusotmer_user",
             newName: "ix_cusotmer_user_updated_by_id");
 
-        migrationBuilder.RenameIndex(
+        _ = migrationBuilder.RenameIndex(
             name: "ix_customer_users_entry_by_id",
             schema: "open_end",
             table: "cusotmer_user",
             newName: "ix_cusotmer_user_entry_by_id");
 
-        migrationBuilder.RenameIndex(
+        _ = migrationBuilder.RenameIndex(
             name: "ix_customer_users_customer_id",
             schema: "open_end",
             table: "cusotmer_user",
             newName: "ix_cusotmer_user_customer_id");
 
-        migrationBuilder.AddColumn<Guid>(
+        _ = migrationBuilder.AddColumn<Guid>(
             name: "scheme_id",
             schema: "onboarding",
             table: "user_registrations",
@@ -340,45 +339,45 @@ public partial class Customer : Migration
             nullable: false,
             defaultValue: new Guid("00000000-0000-0000-0000-000000000000"));
 
-        migrationBuilder.AddColumn<Guid>(
+        _ = migrationBuilder.AddColumn<Guid>(
             name: "institution_id",
             schema: "open_end",
             table: "scheme_customers",
             type: "uniqueidentifier",
             nullable: true);
 
-        migrationBuilder.AddColumn<Guid>(
+        _ = migrationBuilder.AddColumn<Guid>(
             name: "person_id",
             schema: "open_end",
             table: "scheme_customers",
             type: "uniqueidentifier",
             nullable: true);
 
-        migrationBuilder.AddPrimaryKey(
+        _ = migrationBuilder.AddPrimaryKey(
             name: "pk_cusotmer_user",
             schema: "open_end",
             table: "cusotmer_user",
             column: "id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_registrations_scheme_id",
             schema: "onboarding",
             table: "user_registrations",
             column: "scheme_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customers_institution_id",
             schema: "open_end",
             table: "scheme_customers",
             column: "institution_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customers_person_id",
             schema: "open_end",
             table: "scheme_customers",
             column: "person_id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_cusotmer_user_asp_net_users_entry_by_id",
             schema: "open_end",
             table: "cusotmer_user",
@@ -387,7 +386,7 @@ public partial class Customer : Migration
             principalTable: "users",
             principalColumn: "id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_cusotmer_user_asp_net_users_updated_by_id",
             schema: "open_end",
             table: "cusotmer_user",
@@ -396,7 +395,7 @@ public partial class Customer : Migration
             principalTable: "users",
             principalColumn: "id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_cusotmer_user_scheme_customer_customer_id",
             schema: "open_end",
             table: "cusotmer_user",
@@ -405,7 +404,7 @@ public partial class Customer : Migration
             principalTable: "scheme_customers",
             principalColumn: "id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_scheme_customers_institutions_institution_id",
             schema: "open_end",
             table: "scheme_customers",
@@ -414,7 +413,7 @@ public partial class Customer : Migration
             principalTable: "institutions",
             principalColumn: "id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_scheme_customers_persons_person_id",
             schema: "open_end",
             table: "scheme_customers",
@@ -423,7 +422,7 @@ public partial class Customer : Migration
             principalTable: "persons",
             principalColumn: "id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_scheme_customers_user_registrations_user_registration_id",
             schema: "open_end",
             table: "scheme_customers",
@@ -432,7 +431,7 @@ public partial class Customer : Migration
             principalTable: "user_registrations",
             principalColumn: "id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_user_registrations_scheme_scheme_id",
             schema: "onboarding",
             table: "user_registrations",

@@ -14,11 +14,11 @@ public class Module
     public Guid? MenuId { get; private set; }
     public Menu? Menu { get; private set; }
 
-    private readonly List<Role> _roles = new();
+    private readonly List<Role> _roles = [];
     [NotMapped]
     public IReadOnlyCollection<Role> Roles => _roles.AsReadOnly();
 
-    private readonly List<ModulePermission> _ModulePermissions = new();
+    private readonly List<ModulePermission> _ModulePermissions = [];
     public IReadOnlyCollection<ModulePermission> ModulePermissions => _ModulePermissions.AsReadOnly();
 
     public Module(Guid id, Guid applicationId, string name, string description, ModuleEnum code, DateTime fromDate, Guid? menuId = null)

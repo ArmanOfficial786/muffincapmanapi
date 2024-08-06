@@ -2,7 +2,7 @@
 
 namespace Security.Domain.Enums;
 public enum ModuleEnum
-{ 
+{
     [Description("Collection Center Role")]
     AgentRole,
     [Description("User Role")]

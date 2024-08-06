@@ -3,15 +3,15 @@ public class CreateInstitutionCommandValidator : AbstractValidator<CreateInstitu
 {
     public CreateInstitutionCommandValidator()
     {
-        RuleFor(x => x.SubmissionNo)
+        _ = RuleFor(x => x.SubmissionNo)
             .NotNull();
-        RuleFor(x => x.Name)
+        _ = RuleFor(x => x.Name)
             .MaximumLength(500);
-        RuleFor(x => x.Boid)
+        _ = RuleFor(x => x.Boid)
             .Length(16);
-        RuleFor(x => x.TelNo)
+        _ = RuleFor(x => x.TelNo)
             .MaximumLength(25);
-        RuleFor(x => x.Pan)
+        _ = RuleFor(x => x.Pan)
             .Length(9);
 
     }

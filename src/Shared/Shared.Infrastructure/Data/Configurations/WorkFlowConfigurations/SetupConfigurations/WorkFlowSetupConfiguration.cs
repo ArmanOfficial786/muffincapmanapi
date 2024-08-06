@@ -7,7 +7,7 @@ internal class WorkFlowSetupConfiguration : IEntityTypeConfiguration<WorkFlowSet
 {
     public void Configure(EntityTypeBuilder<WorkFlowSetup> builder)
     {
-        builder.ToTable("setups", Schemas.WorkFlow);
+        _ = builder.ToTable("setups", Schemas.WorkFlow);
 
     }
 }

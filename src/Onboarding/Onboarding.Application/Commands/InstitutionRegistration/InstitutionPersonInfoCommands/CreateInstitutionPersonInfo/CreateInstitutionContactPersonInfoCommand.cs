@@ -2,7 +2,7 @@
 public record CreateInstitutionContactPersonInfoCommand : IRequest<Response<InstitutionQueryViewModel>>
 {
     public long SubmissionNo { get; set; }
-    public List<InstitutionPersonModel> Persons { get; set; } = new();
+    public List<InstitutionPersonModel> Persons { get; set; } = [];
     public CreateInstitutionContactPersonInfoCommand(long submissionNo)
     {
         SubmissionNo = submissionNo;
