@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace Workflow.Domain.Entities.Setup;
+﻿namespace Workflow.Domain.Entities.Setup;
 public class WorkFlowStepAction : AuditableEntity
 {
     [MaxLength(100)]

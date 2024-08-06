@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -11,7 +10,7 @@ public partial class CustomerUser : Migration
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "cusotmer_user",
             schema: "open_end",
             columns: table => new
@@ -34,20 +33,20 @@ public partial class CustomerUser : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_cusotmer_user", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_cusotmer_user", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_cusotmer_user_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_cusotmer_user_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_cusotmer_user_scheme_customer_customer_id",
                     column: x => x.customer_id,
                     principalSchema: "open_end",
@@ -55,19 +54,19 @@ public partial class CustomerUser : Migration
                     principalColumn: "id");
             });
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_cusotmer_user_customer_id",
             schema: "open_end",
             table: "cusotmer_user",
             column: "customer_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_cusotmer_user_entry_by_id",
             schema: "open_end",
             table: "cusotmer_user",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_cusotmer_user_updated_by_id",
             schema: "open_end",
             table: "cusotmer_user",
@@ -77,7 +76,7 @@ public partial class CustomerUser : Migration
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "cusotmer_user",
             schema: "open_end");
     }

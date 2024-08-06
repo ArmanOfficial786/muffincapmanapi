@@ -3,13 +3,13 @@ public class UpdateInstitutionDesignationCommandValidator : AbstractValidator<Up
 {
     public UpdateInstitutionDesignationCommandValidator()
     {
-        RuleFor(x => x.NameEng)
+        _ = RuleFor(x => x.NameEng)
                .NotEmpty()
                .MaximumLength(256);
-        RuleFor(x => x.NameAlt)
+        _ = RuleFor(x => x.NameAlt)
             .NotEmpty()
             .MaximumLength(256);
-        RuleFor(x => x.Description)
+        _ = RuleFor(x => x.Description)
             .MaximumLength(1000);
     }
 }

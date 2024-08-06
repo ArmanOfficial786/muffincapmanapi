@@ -30,7 +30,7 @@ public class VerifyOTPCommandHandler : IRequestHandler<VerifyOTPCommand, Respons
             else if (CheckOtp.Otp != request.otp)
             {
                 CheckOtp.AttemptCount++;
-                if(CheckOtp.AttemptCount >= 5)
+                if (CheckOtp.AttemptCount >= 5)
                 {
                     CheckOtp.UpdateStatus(OTPStatus.Invalid);
                 }
@@ -40,7 +40,7 @@ public class VerifyOTPCommandHandler : IRequestHandler<VerifyOTPCommand, Respons
             {
                 CheckOtp.UpdateStatus(OTPStatus.Claimed);
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             if (isOtpValid)
             {
                 var userVM = _mapper.Map<UserRegistrationQueryViewModel>(CheckOtp.UserRegistration);

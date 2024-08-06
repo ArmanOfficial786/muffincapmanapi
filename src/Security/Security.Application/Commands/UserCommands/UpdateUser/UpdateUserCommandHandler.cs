@@ -89,7 +89,7 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Respo
 
             user.Update(request.UserName, request.FirstName, request.MiddleName, request.LastName, request.Email, request.Contact, entryBy);
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             var userVM = _mapper.Map<UserViewModel>(user);
             foreach (var role in userVM.RoleList)
             {

@@ -42,7 +42,7 @@ public class UpdateBranchRoleCommandHandler : IRequestHandler<UpdateBranchRoleCo
             }
 
             branchRole.Role.Update(request.Name, request.Desc);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(branchRole));
         }
         catch (Exception ex)

@@ -3,7 +3,7 @@ public class UpdateInstitutionAddressCommand : IRequest<Response<InstitutionQuer
 {
 
     public long SubmissionNo { get; set; }
-    public List<UpdateInstitutionAddressModel> Address { get; set; } = new();
+    public List<UpdateInstitutionAddressModel> Address { get; set; } = [];
 
     public UpdateInstitutionAddressCommand(long submissionNo)
     {

@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
-using Security.Application.EventHandler;
 
 namespace Security.Application.Commands.CompanyCommands.CreateCompany;
 public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand, Response<CompanyViewModel>>
@@ -54,8 +53,8 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
 
             var evt = new UserCreatedEvent(user.FullName, user.Email!, "");
             await _mediator.Publish(evt);
-            await _userManager.CreateAsync(user, "Test@123");
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _userManager.CreateAsync(user, "Test@123");
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return Response<CompanyViewModel>.SuccessResponse(_mapper.Map<CompanyViewModel>(company));
         }

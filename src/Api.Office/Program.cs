@@ -1,23 +1,23 @@
-﻿using Api.Office.Configuration;
+﻿using System.Text.Json.Serialization;
+using Api.Office.Configuration;
 using Common.Application;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
+using MutualFund.Application;
 using Onboarding.Application;
 using Onboarding.Infrastructure;
-using Security.Application;
-using MutualFund.Application;
+using Onboarding.Infrastructure.Services;
 using OpenEnd.Application;
+using Security.Application;
 using Security.Infrastructure;
 using Shared.Application;
 using Shared.Application.Configuration;
-using Shared.Infrastructure;
-using System.Text.Json.Serialization;
 using Shared.Application.Interfaces;
-using Onboarding.Infrastructure.Services;
+using Shared.Infrastructure;
+using Shared.Infrastructure.Data;
 using Shared.Infrastructure.Services;
 using Workflow.Application;
-using Shared.Infrastructure.Data;
-using Microsoft.EntityFrameworkCore;
 using Workflow.Infrastructure;
 namespace Api.Office;
 
@@ -27,36 +27,37 @@ public static class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
-        builder.WebHost.UseSentry();
+        if (builder.Configuration["Sentry:DSN"] != null)
+            _ = builder.WebHost.UseSentry();
 
-        builder.Services.Configure<MailConfig>(builder.Configuration.GetSection("SMTPConfig"));
-        builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig"));
+        _ = builder.Services.Configure<MailConfig>(builder.Configuration.GetSection("SMTPConfig"));
+        _ = builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig"));
 
         var WebURL = builder.Configuration["AppConfig:WebURL"] ?? "";
         var CORSAllow = builder.Configuration["AppConfig:CORSAllow"] ?? "";
 
-        builder.Services.AddCors(options =>
+        _ = builder.Services.AddCors(options =>
         {
             options.AddPolicy(name: "AllowMuffinsCapmanWeb",
                   policy =>
                   {
-                      policy
+                      _ = policy
                       .WithOrigins(CORSAllow)
                       .WithHeaders("Authorization", "Content-Type")
                       .AllowAnyMethod();
                   });
         });
 
-        builder.Services.AddControllers()
+        _ = builder.Services.AddControllers()
             .AddJsonOptions(options =>
             {
                 options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
             });
 
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-        builder.Services.AddEndpointsApiExplorer();
+        _ = builder.Services.AddEndpointsApiExplorer();
 
-        builder.Services.AddSwaggerGen(options =>
+        _ = builder.Services.AddSwaggerGen(options =>
             options.MapType<DateOnly>(() => new OpenApiSchema
             {
                 Type = "string",
@@ -64,8 +65,8 @@ public static class Program
                 Example = new OpenApiString("2024-01-01")
             })
         );
-        builder.Services.AddSecurityApplication();
-        builder.Services.AddCoreServices(builder.Configuration);
+        _ = builder.Services.AddSecurityApplication();
+        _ = builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddInfrastructure(builder.Configuration);
         builder.Services.AddOnboardingApplication();
         builder.Services.AddOnboardingInfrastructure();
@@ -74,10 +75,10 @@ public static class Program
         builder.Services.AddCommonApplicationService();
         builder.Services.AddWorkFlowApplication();
         builder.Services.AddOpenEndSIP();
-        builder.Services.AddSecurityInfrastructure();
-        builder.Services.AddWorkflowInfrastructure();
+        _ = builder.Services.AddSecurityInfrastructure();
+        _ = builder.Services.AddWorkflowInfrastructure();
 
-        builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
+        _ = builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
         {
             return key switch
             {
@@ -91,8 +92,8 @@ public static class Program
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
         {
-            app.UseSwagger();
-            app.UseSwaggerUI();
+            _ = app.UseSwagger();
+            _ = app.UseSwaggerUI();
         }
 
         using (var scope = app.Services.CreateScope())
@@ -101,14 +102,14 @@ public static class Program
             db.Database.Migrate();
         }
 
-        app.UseHttpsRedirection();
+        _ = app.UseHttpsRedirection();
 
-        app.UseExceptionHandler(options => { });
-        app.UseCors("AllowMuffinsCapmanWeb");
-        app.UseAuthentication();
-        app.UseAuthorization();
+        _ = app.UseExceptionHandler(options => { });
+        _ = app.UseCors("AllowMuffinsCapmanWeb");
+        _ = app.UseAuthentication();
+        _ = app.UseAuthorization();
 
-        app.MapControllers();
+        _ = app.MapControllers();
 
         app.Run();
     }

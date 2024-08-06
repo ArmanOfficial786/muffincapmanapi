@@ -26,7 +26,7 @@ public class DeletePersonRelativeCommandHandler : IRequestHandler<DeletePersonRe
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             person.RemoveRelative(relativeToDelete);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse("Successfully Deleted");
 
         }

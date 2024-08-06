@@ -6,8 +6,8 @@ public class CustomerSIP : AuditableEntity
     public DateOnly? EndDate { get; set; }
     public SIPType SIPType { get; set; } = SIPType.Fixed;
 
-    private readonly List<CustomerSIPParameters> _parameters = new();
-    public IReadOnlyCollection<CustomerSIPParameters> Parameters => _parameters.AsReadOnly();
+    private readonly List<CustomerSIPParameter> _parameters = [];
+    public IReadOnlyCollection<CustomerSIPParameter> Parameters => _parameters.AsReadOnly();
 
     public CustomerSIP(DateOnly startDate, DateOnly? endDate)
     {
@@ -19,7 +19,7 @@ public class CustomerSIP : AuditableEntity
     private CustomerSIP() { }
 #pragma warning restore CS8618
 
-    public void AppParameter(CustomerSIPParameters customerSIPParameters)
+    public void AddParameter(CustomerSIPParameter customerSIPParameters)
     {
         _parameters.Add(customerSIPParameters);
     }

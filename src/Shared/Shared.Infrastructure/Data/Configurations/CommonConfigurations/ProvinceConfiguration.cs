@@ -3,12 +3,12 @@ internal class ProvinceConfiguration : IEntityTypeConfiguration<Province>
 {
     public void Configure(EntityTypeBuilder<Province> builder)
     {
-        builder.ToTable("provinces", Schemas.Common);
+        _ = builder.ToTable("provinces", Schemas.Common);
         var provincesToSeed = JsonFileReader<Province>.Read(AppDomain.CurrentDomain.BaseDirectory + "/SeedData/Data/Common/provinces.json");
 
         if (provincesToSeed != null)
         {
-            builder.HasData(provincesToSeed);
+            _ = builder.HasData(provincesToSeed);
         }
     }
 }

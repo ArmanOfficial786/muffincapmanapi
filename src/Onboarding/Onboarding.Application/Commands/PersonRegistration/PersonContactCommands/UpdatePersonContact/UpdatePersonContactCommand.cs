@@ -2,7 +2,7 @@
 public record UpdatePersonContactCommand : IRequest<Response<PersonQueryViewModel>>
 {
     public long SubmissionNo { get; set; }
-    public List<UpdatePersonContactModel> Contacts { get; set; } = new();
+    public List<UpdatePersonContactModel> Contacts { get; set; } = [];
     public UpdatePersonContactCommand(long submissionNo)
     {
         SubmissionNo = submissionNo;

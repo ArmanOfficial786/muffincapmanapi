@@ -11,7 +11,7 @@ public class CustomerViewModel
     {
         public AutoMapperProfiles()
         {
-            CreateMap<(InstitutionQueryViewModel? institution, PersonQueryViewModel? person, SchemeViewModel? scheme), CustomerViewModel>()
+            _ = CreateMap<(InstitutionQueryViewModel? institution, PersonQueryViewModel? person, SchemeViewModel? scheme), CustomerViewModel>()
                 .ForMember(dest => dest.Institution, opt => opt.MapFrom(src => src.institution))
                 .ForMember(dest => dest.Person, opt => opt.MapFrom(src => src.person))
                 .ForMember(dest => dest.Scheme, opt => opt.MapFrom(src => src.scheme));

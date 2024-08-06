@@ -20,7 +20,7 @@ public class DeleteNavCommandHandler : IRequestHandler<DeleteNavCommand, Respons
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             entityToDelete.Terminate();
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<string>.SuccessResponse(Messages.DeletedSuccessfully);
 
         }

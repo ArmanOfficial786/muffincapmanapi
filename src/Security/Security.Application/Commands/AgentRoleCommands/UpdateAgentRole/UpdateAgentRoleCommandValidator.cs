@@ -3,9 +3,9 @@ public class UpdateAgentRoleCommandValidator : AbstractValidator<UpdateAgentRole
 {
     public UpdateAgentRoleCommandValidator()
     {
-        RuleFor(x => x.Id).NotEmpty();
-        RuleFor(x => x.Name).NotEmpty();
-        RuleFor(x => x.Desc).NotEmpty();
-        RuleFor(x => x.ModulePermissions).NotEmpty();
+        _ = RuleFor(x => x.Id).NotEmpty();
+        _ = RuleFor(x => x.Name).NotEmpty();
+        _ = RuleFor(x => x.Desc).NotEmpty();
+        _ = RuleFor(x => x.ModulePermissions).NotEmpty();
     }
 }

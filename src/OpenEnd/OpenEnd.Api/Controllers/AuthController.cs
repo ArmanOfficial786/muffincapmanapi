@@ -1,8 +1,7 @@
 ﻿using Security.Application.Interfaces;
 using Security.Application.ViewModels;
-using Shared.Domain.DTOs;
 
-namespace Onboarding.Api.Controllers;
+namespace OpenEnd.Api.Controllers;
 
 [ApiController]
 [Route("OpenEnd/[controller]")]

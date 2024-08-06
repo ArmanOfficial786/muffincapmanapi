@@ -3,8 +3,8 @@ public class UpdateCompanyRoleCommandValidator : AbstractValidator<UpdateCompany
 {
     public UpdateCompanyRoleCommandValidator()
     {
-        RuleFor(x => x.Id).NotEmpty();
-        RuleFor(x => x.Name).NotEmpty();
-        RuleFor(x => x.Desc).NotEmpty();
+        _ = RuleFor(x => x.Id).NotEmpty();
+        _ = RuleFor(x => x.Name).NotEmpty();
+        _ = RuleFor(x => x.Desc).NotEmpty();
     }
 }

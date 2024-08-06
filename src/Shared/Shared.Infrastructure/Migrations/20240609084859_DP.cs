@@ -12,7 +12,7 @@ public partial class DP : Migration
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "dps",
             schema: "common",
             columns: table => new
@@ -23,10 +23,10 @@ public partial class DP : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_dps", x => x.id);
+                _ = table.PrimaryKey("pk_dps", x => x.id);
             });
 
-        migrationBuilder.InsertData(
+        _ = migrationBuilder.InsertData(
             schema: "common",
             table: "dps",
             columns: new[] { "id", "name", "status" },
@@ -117,7 +117,7 @@ public partial class DP : Migration
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "dps",
             schema: "common");
     }

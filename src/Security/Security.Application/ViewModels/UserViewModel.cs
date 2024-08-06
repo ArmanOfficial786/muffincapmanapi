@@ -24,7 +24,7 @@ public record UserViewModel
     {
         public Mapping()
         {
-            CreateMap<User, UserViewModel>()
+            _ = CreateMap<User, UserViewModel>()
                 .ForMember(x => x.UserModulePermissionList, options => options.MapFrom(prop => prop.UserModulePermissions))
                 .ForMember(x => x.BranchId, options => options.MapFrom(prop => prop.BranchUsers.First(x => x.ToDate == null).Branch.Id))
                 .ForMember(x => x.BranchName, options => options.MapFrom(prop => prop.BranchUsers.First(x => x.ToDate == null).Branch.EngName))
@@ -47,7 +47,7 @@ public record UserListViewModel
     {
         public Mapping()
         {
-            CreateMap<User, UserListViewModel>()
+            _ = CreateMap<User, UserListViewModel>()
                 .ForMember(x => x.Active, options => options.MapFrom(u => u.UserStatuses.Any(us => us.ToDate == null)));
         }
     }

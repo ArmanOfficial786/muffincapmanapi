@@ -8416,6 +8416,16 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("reference_id");
 
+                    b.Property<string>("Remarks")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("remarks");
+
+                    b.Property<long>("SubmissionNo")
+                        .HasMaxLength(100)
+                        .HasColumnType("bigint")
+                        .HasColumnName("submission_no");
+
                     b.HasKey("Id")
                         .HasName("pk_module_requests");
 

@@ -1,5 +1,4 @@
-﻿using System;
-using Security.Domain.Entities.BaseEntities;
+﻿using Security.Domain.Entities.BaseEntities;
 
 namespace MutualFund.Domain.Entities.SchemeEntities;
 public class SchemeCharge : AuditableEntity
@@ -27,13 +26,13 @@ public class SchemeCharge : AuditableEntity
         decimal rangeTo
     )
     {
-        chargeType = ChargeType;
-        calculationMode = CalculationMode;
-        rate = Rate;
-        rangeFrom = RangeFrom;
-        rangeTo = RangeTo;
+        _ = ChargeType;
+        _ = CalculationMode;
+        _ = Rate;
+        _ = RangeFrom;
+        _ = RangeTo;
     }
-    
+
 #pragma warning disable CS8618
     private SchemeCharge() { }
 

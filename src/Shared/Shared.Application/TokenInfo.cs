@@ -1,5 +1,4 @@
-﻿using Security.Domain.Entities;
-using Shared.Domain.DTOs;
+﻿using Shared.Domain.DTOs;
 
 namespace Shared.Application;
 public class TokenInfo

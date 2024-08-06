@@ -3,10 +3,10 @@ public class CreateInstitutionPersonInfoCommandValidator : AbstractValidator<Cre
 {
     public CreateInstitutionPersonInfoCommandValidator()
     {
-        RuleFor(x => x.SubmissionNo)
+        _ = RuleFor(x => x.SubmissionNo)
             .NotNull().NotEmpty();
-        RuleForEach(x => x.Persons).NotEmpty();
-        RuleForEach(x => x.Persons).SetValidator(new InstitutionPersonModelValidator());
+        _ = RuleForEach(x => x.Persons).NotEmpty();
+        _ = RuleForEach(x => x.Persons).SetValidator(new InstitutionPersonModelValidator());
     }
 
 }
@@ -15,9 +15,9 @@ public class InstitutionPersonModelValidator : AbstractValidator<InstitutionPers
 {
     public InstitutionPersonModelValidator()
     {
-        RuleFor(x => x.InstitutionDesignation)
+        _ = RuleFor(x => x.InstitutionDesignation)
             .NotNull().NotEmpty();
-        RuleFor(x => x.Person).SetValidator(new personModelValidator());
+        _ = RuleFor(x => x.Person).SetValidator(new personModelValidator());
     }
 }
 
@@ -26,13 +26,13 @@ public class personModelValidator : AbstractValidator<PersonViewModel>
     public personModelValidator()
     {
 
-        RuleFor(x => x.FirstName).NotEmpty()
+        _ = RuleFor(x => x.FirstName).NotEmpty()
             .MaximumLength(30);
-        RuleFor(x => x.MiddleName)
+        _ = RuleFor(x => x.MiddleName)
             .MaximumLength(30);
-        RuleFor(x => x.LastName).NotEmpty()
+        _ = RuleFor(x => x.LastName).NotEmpty()
             .MaximumLength(30);
-        RuleFor(x => x.Boid).NotEmpty()
+        _ = RuleFor(x => x.Boid).NotEmpty()
             .Length(16);
     }
 }

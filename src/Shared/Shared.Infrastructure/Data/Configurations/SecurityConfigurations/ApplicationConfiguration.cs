@@ -4,7 +4,7 @@ public class ApplicationConfiguration : IEntityTypeConfiguration<App>
 {
     public void Configure(EntityTypeBuilder<App> builder)
     {
-        builder.ToTable("applications", Schemas.Security);
+        _ = builder.ToTable("applications", Schemas.Security);
 
         var seedApplications = new List<App>
         {
@@ -21,7 +21,7 @@ public class ApplicationConfiguration : IEntityTypeConfiguration<App>
             SeedApplication.ClosedEnd,
         };
 
-        builder.HasData(seedApplications);
+        _ = builder.HasData(seedApplications);
     }
 }
 

@@ -5,8 +5,8 @@ public class CreateSchemeChargeCommandValidator : AbstractValidator<CreateScheme
     public CreateSchemeChargeCommandValidator()
     {
 
-        RuleFor(x => x.Rate).NotEmpty().GreaterThanOrEqualTo(0);
-        RuleFor(x => x.RangeFrom).NotEmpty().GreaterThanOrEqualTo(0);
-        RuleFor(x => x.RangeTo).NotEmpty().GreaterThanOrEqualTo(0);
+        _ = RuleFor(x => x.Rate).NotEmpty().GreaterThanOrEqualTo(0);
+        _ = RuleFor(x => x.RangeFrom).NotEmpty().GreaterThanOrEqualTo(0);
+        _ = RuleFor(x => x.RangeTo).NotEmpty().GreaterThanOrEqualTo(0);
     }
 }

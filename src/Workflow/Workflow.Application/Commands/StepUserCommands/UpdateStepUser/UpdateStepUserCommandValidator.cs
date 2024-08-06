@@ -3,7 +3,7 @@ public class UpdateStepUserCommandValidator : AbstractValidator<UpdateStepUserCo
 {
     public UpdateStepUserCommandValidator()
     {
-        RuleFor(x => x.UserId).NotEmpty();
-        RuleFor(x => x.StepUserId).NotEmpty();
+        _ = RuleFor(x => x.UserId).NotEmpty();
+        _ = RuleFor(x => x.StepUserId).NotEmpty();
     }
 }

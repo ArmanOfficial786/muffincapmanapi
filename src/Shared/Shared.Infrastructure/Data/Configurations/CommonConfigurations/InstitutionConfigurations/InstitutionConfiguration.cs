@@ -4,26 +4,26 @@ public class InstitutionConfiguration : IEntityTypeConfiguration<Institution>
 
     public void Configure(EntityTypeBuilder<Institution> builder)
     {
-        builder.ToTable("institutions", Schemas.Common);
-        builder.HasMany(e => e.InstitutionAddresses)
+        _ = builder.ToTable("institutions", Schemas.Common);
+        _ = builder.HasMany(e => e.InstitutionAddresses)
            .WithOne()
            .HasForeignKey("InstitutionId")
            .IsRequired();
-        builder.HasMany(x => x.InstitutionContacts)
+        _ = builder.HasMany(x => x.InstitutionContacts)
             .WithOne()
             .HasForeignKey("InstitutionId")
             .IsRequired();
-        builder.HasMany(x => x.InstitutionContactPersons)
+        _ = builder.HasMany(x => x.InstitutionContactPersons)
             .WithOne()
             .HasForeignKey("InstitutionId")
             .IsRequired();
-        builder.HasMany(x => x.InstitutionDocuments)
+        _ = builder.HasMany(x => x.InstitutionDocuments)
             .WithOne()
             .HasForeignKey("InstitutionId")
             .IsRequired();
-        builder.HasIndex(x => x.Boid)
+        _ = builder.HasIndex(x => x.Boid)
             .IsUnique();
-        builder.HasIndex(x => x.Pan)
+        _ = builder.HasIndex(x => x.Pan)
             .IsUnique();
     }
 }

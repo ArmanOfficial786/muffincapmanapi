@@ -3,8 +3,8 @@ public class InstitutionContactPersonConfiguration : IEntityTypeConfiguration<In
 {
     public void Configure(EntityTypeBuilder<InstitutionContactPerson> builder)
     {
-        builder.ToTable("institution_contact_persons", Schemas.Common);
-        builder.HasOne(x => x.Person)
+        _ = builder.ToTable("institution_contact_persons", Schemas.Common);
+        _ = builder.HasOne(x => x.Person)
            .WithMany()
            .HasForeignKey("PersonId")
            .IsRequired();

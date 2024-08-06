@@ -2,8 +2,8 @@
 using MutualFund.Application.Commands.SchemeParameterCommand.CreateSchemeParameter;
 using MutualFund.Application.Commands.SchemeParameterCommand.DeleteSchemeParameter;
 using MutualFund.Application.Commands.SchemeParameterCommand.UpdateSchemeParameter;
-using MutualFund.Application.Queries.SchemeParameterQueries.GetAllSchemeParameter;
 using MutualFund.Application.Queries.SchemeParameterQueries.GeSchemeParameterById;
+using MutualFund.Application.Queries.SchemeParameterQueries.GetAllSchemeParameter;
 using MutualFund.Application.ViewModels.MutualScheme;
 
 namespace MutualFund.Api.Controllers.Scheme;

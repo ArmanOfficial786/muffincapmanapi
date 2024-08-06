@@ -19,7 +19,7 @@ public class DeleteStepUserCommandHandler : IRequestHandler<DeleteStepUserComman
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             userToDelete.Terminate();
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse("Successfully Deleted");
 
         }

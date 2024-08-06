@@ -1,5 +1,4 @@
-﻿using System.Threading.Tasks.Sources;
-using Onboarding.Application.Queries.Person.PersonRelative;
+﻿using Onboarding.Application.Queries.Person.PersonRelative;
 
 namespace Onboarding.Api.Controllers.Person;
 [ApiController]
@@ -30,9 +29,9 @@ public class DirtyPersonRelativeController : ControllerBase
         return await _sender.Send(req);
     }
     [HttpGet]
-    public async Task<ActionResult<Response<List<RelativeQueryViewModel>>>> GetRelative([FromBody]GetPersonRelativeByPersonIdQuery request)
+    public async Task<ActionResult<Response<List<RelativeQueryViewModel>>>> GetRelative([FromBody] GetPersonRelativeByPersonIdQuery request)
     {
-        return await (_sender.Send(request));
+        return await _sender.Send(request);
     }
 
 

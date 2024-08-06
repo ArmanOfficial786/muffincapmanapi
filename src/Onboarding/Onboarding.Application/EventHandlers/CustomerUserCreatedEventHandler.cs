@@ -1,6 +1,4 @@
-﻿using System.Net.Mail;
-
-namespace Onboarding.Application.EventHandlers;
+﻿namespace Onboarding.Application.EventHandlers;
 public class CustomerUserCreatedEventHandler : INotificationHandler<CustomerUserCreatedEvent>
 {
     public async Task Handle(CustomerUserCreatedEvent notification, CancellationToken cancellationToken)

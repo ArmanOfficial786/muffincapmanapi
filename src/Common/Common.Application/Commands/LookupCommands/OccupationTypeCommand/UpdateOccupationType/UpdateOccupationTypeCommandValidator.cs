@@ -3,11 +3,11 @@ internal class UpdateOccupationTypeCommandValidator : AbstractValidator<UpdateOc
 {
     public UpdateOccupationTypeCommandValidator()
     {
-        RuleFor(x => x.Id).NotEmpty();
-        RuleFor(x => x.NameEng)
+        _ = RuleFor(x => x.Id).NotEmpty();
+        _ = RuleFor(x => x.NameEng)
             .NotEmpty()
             .MaximumLength(256);
-        RuleFor(x => x.NameAlt)
+        _ = RuleFor(x => x.NameAlt)
             .NotEmpty()
             .MaximumLength(256);
     }

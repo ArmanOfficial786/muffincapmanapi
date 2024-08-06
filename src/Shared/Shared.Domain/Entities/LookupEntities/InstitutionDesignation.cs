@@ -1,6 +1,4 @@
-﻿using Shared.Domain.Enums;
-
-namespace Shared.Domain.Entities.LookupEntities;
+﻿namespace Shared.Domain.Entities.LookupEntities;
 
 public class InstitutionDesignation : BaseLookup
 {

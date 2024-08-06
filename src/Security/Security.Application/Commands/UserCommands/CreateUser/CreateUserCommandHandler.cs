@@ -47,7 +47,7 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
                                 ?? throw new UnauthorizedAccessException();
 
             var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
-            var branch = (await branchRepo.GetSingleOrDefaultAsync(x => x.Id == branchId, false, cancellationToken));
+            var branch = await branchRepo.GetSingleOrDefaultAsync(x => x.Id == branchId, false, cancellationToken);
             if (branch == null)
             {
                 return Response<UserViewModel>.FailureResponse(Errors.BranchIsRequired);
@@ -74,7 +74,7 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
                 return Response<UserViewModel>.FailureResponse(result.Errors.Select(err => Errors.Custom(err.Code + ": " + err.Description)).ToArray());
             }
 
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
 
             var userVM = _mapper.Map<UserViewModel>(user);
             foreach (var role in userVM.RoleList)

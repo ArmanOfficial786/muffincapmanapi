@@ -1,6 +1,4 @@
-﻿using Security.Domain.Entities.BaseEntities;
-
-namespace Shared.Domain.Entities.InstitutionEntities;
+﻿namespace Shared.Domain.Entities.InstitutionEntities;
 
 public abstract class BaseInstitution : BaseEntity
 {

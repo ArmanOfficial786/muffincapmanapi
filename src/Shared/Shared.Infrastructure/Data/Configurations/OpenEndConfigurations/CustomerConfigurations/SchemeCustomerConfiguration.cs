@@ -3,10 +3,10 @@ internal class SchemeCustomerConfiguration : IEntityTypeConfiguration<SchemeCust
 {
     public void Configure(EntityTypeBuilder<SchemeCustomer> builder)
     {
-        builder.ToTable("scheme_customers", Schemas.OpenEnd);
-        builder.Property(i => i.TotalUnits).HasPrecision(18, 2); 
+        _ = builder.ToTable("scheme_customers", Schemas.OpenEnd);
+        _ = builder.Property(i => i.TotalUnits).HasPrecision(18, 2);
 
-        builder.HasMany(c => c.CustomerSIPs)
+        _ = builder.HasMany(c => c.CustomerSIPs)
             .WithOne()
             .IsRequired()
             .HasForeignKey("SchemeCustomerId")

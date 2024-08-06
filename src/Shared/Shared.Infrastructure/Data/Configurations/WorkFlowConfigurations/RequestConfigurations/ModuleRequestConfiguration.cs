@@ -3,7 +3,7 @@ internal class ModuleRequestConfiguration : IEntityTypeConfiguration<ModuleReque
 {
     public void Configure(EntityTypeBuilder<ModuleRequest> builder)
     {
-        builder.ToTable("module_requests", Schemas.WorkFlow);
+        _ = builder.ToTable("module_requests", Schemas.WorkFlow);
 
     }
 }

@@ -55,7 +55,7 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
                                     document.IssuedBy, document.IssueDate, document.File, documentType);
                 person.AddDocument(documentDetail);
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

@@ -1,6 +1,4 @@
-﻿using Shared.Application.ViewModel.CommandViewModels;
-
-namespace Onboarding.Api.Controllers;
+﻿namespace Onboarding.Api.Controllers;
 
 [ApiController]
 [Route("onboarding/[controller]")]

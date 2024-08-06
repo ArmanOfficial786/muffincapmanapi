@@ -4,10 +4,11 @@ public record VerificationListViewModel(
     Guid RefId,
     long SubmissionNo,
     string Remarks,
-    IEnumerable<ActionViewModel> Actions
+    List<ActionViewModel> Actions
 );
 
-public class ActionViewModel {
+public class ActionViewModel
+{
     public Guid Id { get; private set; }
     public string Name { get; private set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]

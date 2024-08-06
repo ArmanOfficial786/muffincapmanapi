@@ -20,7 +20,7 @@ public class WorkFlowStepActionViewModel
     {
         public Mapping()
         {
-            CreateMap<WorkFlowStepAction, WorkFlowStepActionViewModel>();
+            _ = CreateMap<WorkFlowStepAction, WorkFlowStepActionViewModel>();
         }
     }
 }

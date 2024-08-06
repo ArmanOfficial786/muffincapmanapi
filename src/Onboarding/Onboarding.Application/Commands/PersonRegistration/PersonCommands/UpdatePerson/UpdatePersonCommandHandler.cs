@@ -25,7 +25,7 @@ public class UpdatePersonCommandHandler : IRequestHandler<UpdatePersonCommand, R
             var personToUpdate = userReg.Person;
             personToUpdate.UpdatePerson(request.FirstName, request.MiddleName, request.LastName, request.Gender, request.Dob, request.Photo,
                 request.Boid);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<PersonQueryViewModel>.SuccessResponse(_mapper.Map<PersonQueryViewModel>(personToUpdate), Messages.UpdatedSuccessfully);
 
         }

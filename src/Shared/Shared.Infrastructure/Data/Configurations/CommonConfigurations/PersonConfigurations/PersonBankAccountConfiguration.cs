@@ -4,7 +4,7 @@ internal class PersonBankAccountConfiguration : IEntityTypeConfiguration<PersonB
 {
     public void Configure(EntityTypeBuilder<PersonBankAccount> builder)
     {
-        builder.ToTable("person_bank_accounts", Schemas.Common);
+        _ = builder.ToTable("person_bank_accounts", Schemas.Common);
         //builder.HasKey(x => x.PersonContactId);
 
     }

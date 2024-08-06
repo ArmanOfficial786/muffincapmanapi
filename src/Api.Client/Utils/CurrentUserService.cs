@@ -44,7 +44,21 @@ public class CurrentUserService : ICurrentUserService
     }
     public Guid? AgentId => null;
     public Guid? BranchId => null;
-    public Guid? CustomerId => null;
+    public Guid? CustomerId 
+    {
+        get
+        {
+            var customerId = GetClaimValue("CustomerId");
+            try
+            {
+                return string.IsNullOrEmpty(customerId) ? null : Guid.Parse(customerId);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+    }
 
     public UserInfo? UserInfo
     {

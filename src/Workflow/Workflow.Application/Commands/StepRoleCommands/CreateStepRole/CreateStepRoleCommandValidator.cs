@@ -3,8 +3,8 @@ public class CreateStepRoleCommandValidator : AbstractValidator<CreateStepRoleCo
 {
     public CreateStepRoleCommandValidator()
     {
-        RuleFor(x => x.RoleId).NotEmpty();
-        RuleFor(x => x.StepId).NotEmpty();
+        _ = RuleFor(x => x.RoleId).NotEmpty();
+        _ = RuleFor(x => x.StepId).NotEmpty();
     }
 
 }

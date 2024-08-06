@@ -3,7 +3,7 @@ public class CreateSchemeParameterCommandValidator : AbstractValidator<CreateSch
 {
     public CreateSchemeParameterCommandValidator()
     {
-        RuleFor(x => x.ParameterName).MaximumLength(256);
-        RuleFor(x => x.ParameterValue).MaximumLength(256);
+        _ = RuleFor(x => x.ParameterName).MaximumLength(256);
+        _ = RuleFor(x => x.ParameterValue).MaximumLength(256);
     }
 }

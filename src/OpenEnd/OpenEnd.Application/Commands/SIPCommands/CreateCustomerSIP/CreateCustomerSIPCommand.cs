@@ -2,14 +2,12 @@
 using OpenEnd.Domain.Enums.SIP;
 namespace OpenEnd.Application.Commands.SIPCommands.CreateCustomerSIP;
 
-public class CreateCustomerSIPCommand : IRequest<Response<CustomerSIPViewModal>>
+public class CreateCustomerSIPCommand : IRequest<Response<CustomerSIPViewModel>>
 {
     public Guid SchemeId { get; set; }
     public DateOnly StartDate { get; set; }
     public DateOnly? EndDate { get; set; }
-    [JsonConverter(typeof(JsonStringEnumConverter))]
-    public SIPType SIPType { get; set; }
-    public List<CustomerSIPParameterDTO> Parameters { get; set; } = new List<CustomerSIPParameterDTO>();
+    public List<CustomerSIPParameterDTO> Parameters { get; set; } = [];
 }
 
 public class CustomerSIPParameterDTO
@@ -18,9 +16,9 @@ public class CustomerSIPParameterDTO
     public SIPParameter SIPParameter { get; set; }
     public string Value { get; set; }
 
-    public CustomerSIPParameterDTO(SIPParameter sIPParameter, string value)
+    public CustomerSIPParameterDTO(SIPParameter sipParameter, string value)
     {
-        SIPParameter = sIPParameter;
+        SIPParameter = sipParameter;
         Value = value;
     }
 }

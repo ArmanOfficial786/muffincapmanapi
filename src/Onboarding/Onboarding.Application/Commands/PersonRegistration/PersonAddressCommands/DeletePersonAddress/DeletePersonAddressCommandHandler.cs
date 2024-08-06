@@ -22,7 +22,7 @@ public class DeletePersonAddressCommandHandler : IRequestHandler<DeletePersonAdd
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             addressToDelete.Terminate();
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse("Successfully Deleted");
 
         }

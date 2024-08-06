@@ -4,7 +4,7 @@ public class Customer : BaseEntity
     public Person? Person { get; private set; }
     public Institution? Institution { get; private set; }
     public UserRegistration? UserRegistration { get; private set; }
-    private readonly List<SchemeCustomer> _schemes = new();
+    private readonly List<SchemeCustomer> _schemes = [];
     public IReadOnlyCollection<SchemeCustomer> Schemes => _schemes.AsReadOnly();
     public Company Company { get; private set; }
     public Customer(Person? person, Institution? institution, UserRegistration? userRegistration, Company company)

@@ -38,6 +38,7 @@
     <ProjectReference Include="..\Workflow\Workflow.Infrastructure\Workflow.Infrastructure.csproj" /> 
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Controllers\" />
     <Folder Include="DTOs\" />
   </ItemGroup>
 

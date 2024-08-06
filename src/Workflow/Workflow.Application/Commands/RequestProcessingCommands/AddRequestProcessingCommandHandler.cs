@@ -36,10 +36,10 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
             {
                 throw new RequestProcessingException();
             }
-            if(action.HasRemarks && request.Remarks == null)
+            if (action.HasRemarks && request.Remarks == null)
             {
                 return Response<string>.FailureResponse(Errors.Custom("Remarks Cannot be Null"));
-            } 
+            }
             var moduleReq = modulereqRepo.GetAll(x => x.Id == request.RequestId, null, x => x.Verifications, x => x.Module).SingleOrDefault();
             if (moduleReq == null)
             {
@@ -74,7 +74,7 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
             }
             RequestProcessing? entity = new(currentUser, action, forwardUser, request.Remarks);
             moduleReq.addVerification(entity);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var enumDescription = action.ActionType.GetDescription();
             return Response<string>.SuccessResponse(enumDescription + " Successfully!!");
         }

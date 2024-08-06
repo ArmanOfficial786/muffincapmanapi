@@ -4,7 +4,7 @@ public class Response<T> where T : class
 {
     public bool Success { get; set; }
     public string? Message { get; set; }
-    public List<ErrorDTO> Errors { get; set; } = new();
+    public List<ErrorDTO> Errors { get; set; } = [];
     public T? Data { get; set; }
 
     public static Response<T> SuccessResponse(T data, string? msg = null)

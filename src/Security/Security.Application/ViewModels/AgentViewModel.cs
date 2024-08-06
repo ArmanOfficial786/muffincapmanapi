@@ -21,7 +21,7 @@ public class AgentViewModel
     {
         public Mapping()
         {
-            CreateMap<Agent, AgentViewModel>()
+            _ = CreateMap<Agent, AgentViewModel>()
                 .ForMember(x => x.RoleId, options => options.MapFrom(MapRoleId))
                 .ForMember(x => x.RoleName, options => options.MapFrom(prop => prop.Role!.Role.Name));
         }
@@ -48,7 +48,7 @@ public class AgentWithRolesViewModel
     {
         public Mapping()
         {
-            CreateMap<Agent, AgentWithRolesViewModel>();
+            _ = CreateMap<Agent, AgentWithRolesViewModel>();
         }
     }
 }

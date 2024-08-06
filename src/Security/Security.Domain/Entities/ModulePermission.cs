@@ -8,7 +8,7 @@ public class ModulePermission
     public Module Module { get; private set; } = null!;
     public Permission Permission { get; private set; }
 
-    private readonly List<Role> _roles = new();
+    private readonly List<Role> _roles = [];
     [NotMapped]
     public IReadOnlyCollection<Role> Roles => _roles.AsReadOnly();
 

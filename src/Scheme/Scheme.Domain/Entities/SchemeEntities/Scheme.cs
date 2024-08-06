@@ -1,8 +1,7 @@
-﻿using MutualFund.Domain.Entities.AgentEntities;
+﻿using System.ComponentModel.DataAnnotations;
+using MutualFund.Domain.Entities.AgentEntities;
 using MutualFund.Domain.Entities.NavEntities;
 using Security.Domain.Entities.BaseEntities;
-using System;
-using System.ComponentModel.DataAnnotations;
 
 namespace MutualFund.Domain.Entities.SchemeEntities;
 
@@ -24,7 +23,7 @@ public class Scheme : AuditableEntity
     [MaxLength(500)]
     public string AddressNep2 { get; private set; }
     [MaxLength(20)]
-    public string PhoneNumberNep{ get; private set; }
+    public string PhoneNumberNep { get; private set; }
     [MaxLength(9)]
     [MinLength(9)]
     public string Pan { get; private set; }
@@ -33,21 +32,21 @@ public class Scheme : AuditableEntity
     [MaxLength(500)]
     public string Image { get; private set; }
 
-    private readonly List<SchemeCharge> _schemeCharges = new();
+    private readonly List<SchemeCharge> _schemeCharges = [];
 
     [NotMapped]
     public IReadOnlyCollection<SchemeCharge> SchemeCharges => _schemeCharges.AsReadOnly();
 
-    private readonly List<SchemeParameter> _schemeParameters = new();
+    private readonly List<SchemeParameter> _schemeParameters = [];
 
     [NotMapped]
     public IReadOnlyCollection<SchemeParameter> SchemeParameters => _schemeParameters.AsReadOnly();
-    private readonly List<Nav> _schemeNAVs = new();
+    private readonly List<Nav> _schemeNAVs = [];
 
     [NotMapped]
     public IReadOnlyCollection<Nav> SchemeNAVs => _schemeNAVs.AsReadOnly();
 
-    private readonly List<SchemeAgent> _schemeAgents = new();
+    private readonly List<SchemeAgent> _schemeAgents = [];
     [NotMapped]
     public IReadOnlyCollection<SchemeAgent> SchemeAgents => _schemeAgents.AsReadOnly();
 

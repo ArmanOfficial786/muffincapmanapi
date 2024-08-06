@@ -44,7 +44,7 @@ public class CreateBranchRoleCommandHandler : IRequestHandler<CreateBranchRoleCo
             var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
 
             branch.AddBranchRole(branchRole);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(branchRole));
         }

@@ -15,7 +15,7 @@ public class BranchViewModel
     {
         public Mapping()
         {
-            CreateMap<Branch, BranchViewModel>()
+            _ = CreateMap<Branch, BranchViewModel>()
                 .ForMember(x => x.AgentId, options => options.MapFrom(prop => prop.Agent.Id))
                 .ForMember(x => x.RoleId, options => options.MapFrom(MapAgentRole));
         }
@@ -50,7 +50,7 @@ public class BranchListViewModel
     {
         public Mapping()
         {
-            CreateMap<Branch, BranchListViewModel>();
+            _ = CreateMap<Branch, BranchListViewModel>();
         }
     }
 }
@@ -66,7 +66,7 @@ public class BranchWithRolesViewModel
     {
         public Mapping()
         {
-            CreateMap<Branch, BranchWithRolesViewModel>();
+            _ = CreateMap<Branch, BranchWithRolesViewModel>();
         }
     }
 }

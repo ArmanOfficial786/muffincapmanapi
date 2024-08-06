@@ -5,7 +5,7 @@ public class SchemeCustomer : AuditableEntity
     public Scheme Scheme { get; private set; }
     public decimal TotalUnits { get; private set; } = decimal.Zero;
     public bool IsDREP { get; private set; } = false;
-    private readonly List<CustomerSIP> _customerSIPs = new();
+    private readonly List<CustomerSIP> _customerSIPs = [];
     public IReadOnlyCollection<CustomerSIP> CustomerSIPs => _customerSIPs.AsReadOnly();
 
     public SchemeCustomer(Scheme scheme)

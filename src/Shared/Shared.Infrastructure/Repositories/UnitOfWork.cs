@@ -1,14 +1,13 @@
 ﻿using System.Collections;
 using AutoMapper;
 using Microsoft.Extensions.DependencyInjection;
-using Shared.Application.Interfaces;
 
 namespace Shared.Infrastructure.Repositories;
 public class UnitOfWork : IUnitOfWork
 {
     private IDbContext _context;
     private bool _disposed;
-    private Hashtable _repositories = new Hashtable();
+    private Hashtable _repositories = [];
     private readonly IConfigurationProvider _mapperConfig;
     private readonly IServiceProvider _serviceProvider;
     public UnitOfWork(IDbContext context, IMapper mapper, IServiceProvider serviceProvider)
@@ -66,12 +65,12 @@ public class UnitOfWork : IUnitOfWork
         else
         {
             var repositoryType = typeof(GenericRepository<>);
-            IRepository<TEntity>? newRepo = null;
-
+            IRepository<TEntity>? newRepo;
             try
             {
                 newRepo = _serviceProvider.GetService<IRepository<TEntity>>();
-            } catch(InvalidOperationException)
+            }
+            catch (InvalidOperationException)
             {
                 newRepo = null;
             }

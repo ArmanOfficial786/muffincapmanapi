@@ -21,7 +21,7 @@ public class UpdateSchemeCommand : IRequest<Response<SchemeViewModel>>
 
         public Mapping()
         {
-            CreateMap<UpdateSchemeCommand, Scheme>();
+            _ = CreateMap<UpdateSchemeCommand, Scheme>();
 
         }
 

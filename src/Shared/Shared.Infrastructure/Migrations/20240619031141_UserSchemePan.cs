@@ -10,17 +10,17 @@ public partial class UserSchemePan : Migration
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_user_roles_users_updated_by_id",
             schema: "security",
             table: "user_roles");
 
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_user_statuses_users_user_id",
             schema: "security",
             table: "user_statuses");
 
-        migrationBuilder.AlterColumn<string>(
+        _ = migrationBuilder.AlterColumn<string>(
             name: "remarks",
             schema: "security",
             table: "user_statuses",
@@ -31,7 +31,7 @@ public partial class UserSchemePan : Migration
             oldType: "nvarchar(500)",
             oldMaxLength: 500);
 
-        migrationBuilder.AlterColumn<string>(
+        _ = migrationBuilder.AlterColumn<string>(
             name: "scheme_name_nep",
             schema: "mutual_fund",
             table: "schemes",
@@ -42,7 +42,7 @@ public partial class UserSchemePan : Migration
             oldType: "nvarchar(500)",
             oldMaxLength: 500);
 
-        migrationBuilder.AddColumn<string>(
+        _ = migrationBuilder.AddColumn<string>(
             name: "pan",
             schema: "mutual_fund",
             table: "schemes",
@@ -51,7 +51,7 @@ public partial class UserSchemePan : Migration
             nullable: false,
             defaultValue: "");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_user_roles_users_updated_by_id",
             schema: "security",
             table: "user_roles",
@@ -61,7 +61,7 @@ public partial class UserSchemePan : Migration
             principalColumn: "id",
             onDelete: ReferentialAction.Restrict);
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_user_statuses_users_user_id",
             schema: "security",
             table: "user_statuses",
@@ -75,22 +75,22 @@ public partial class UserSchemePan : Migration
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_user_roles_users_updated_by_id",
             schema: "security",
             table: "user_roles");
 
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_user_statuses_users_user_id",
             schema: "security",
             table: "user_statuses");
 
-        migrationBuilder.DropColumn(
+        _ = migrationBuilder.DropColumn(
             name: "pan",
             schema: "mutual_fund",
             table: "schemes");
 
-        migrationBuilder.AlterColumn<string>(
+        _ = migrationBuilder.AlterColumn<string>(
             name: "remarks",
             schema: "security",
             table: "user_statuses",
@@ -103,7 +103,7 @@ public partial class UserSchemePan : Migration
             oldMaxLength: 500,
             oldNullable: true);
 
-        migrationBuilder.AlterColumn<string>(
+        _ = migrationBuilder.AlterColumn<string>(
             name: "scheme_name_nep",
             schema: "mutual_fund",
             table: "schemes",
@@ -114,7 +114,7 @@ public partial class UserSchemePan : Migration
             oldType: "nvarchar(256)",
             oldMaxLength: 256);
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_user_roles_users_updated_by_id",
             schema: "security",
             table: "user_roles",
@@ -123,7 +123,7 @@ public partial class UserSchemePan : Migration
             principalTable: "users",
             principalColumn: "id");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_user_statuses_users_user_id",
             schema: "security",
             table: "user_statuses",

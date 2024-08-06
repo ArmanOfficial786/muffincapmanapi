@@ -3,6 +3,6 @@ internal class SchemeParameterConfiguration : IEntityTypeConfiguration<SchemePar
 {
     public void Configure(EntityTypeBuilder<SchemeParameter> builder)
     {
-        builder.ToTable("scheme_parameters", Schemas.MutualFund);
+        _ = builder.ToTable("scheme_parameters", Schemas.MutualFund);
     }
 }

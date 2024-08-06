@@ -37,7 +37,7 @@ public class CreateAgentRoleCommandHandler : IRequestHandler<CreateAgentRoleComm
 
             agent.AddAgentRole(agentRole);
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(agentRole));
 

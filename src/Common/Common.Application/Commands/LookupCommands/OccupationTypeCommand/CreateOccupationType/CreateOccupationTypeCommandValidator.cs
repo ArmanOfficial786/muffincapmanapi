@@ -3,10 +3,10 @@ public class CreateOccupationTypeCommandValidator : AbstractValidator<CreateOccu
 {
     public CreateOccupationTypeCommandValidator()
     {
-        RuleFor(x => x.NameEng)
+        _ = RuleFor(x => x.NameEng)
             .NotNull()
             .MaximumLength(256);
-        RuleFor(x => x.NameAlt)
+        _ = RuleFor(x => x.NameAlt)
             .NotNull()
             .MaximumLength(256);
     }
