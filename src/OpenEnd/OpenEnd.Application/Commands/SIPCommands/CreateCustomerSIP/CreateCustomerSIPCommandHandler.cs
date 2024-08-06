@@ -59,13 +59,3 @@ public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIP
         }
     }
 }
-
-
-
-
-
-
-
-
-
-

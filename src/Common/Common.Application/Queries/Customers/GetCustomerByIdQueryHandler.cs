@@ -25,7 +25,6 @@ public class GetCustomerByIdQueryHandler : IRequestHandler<GetCustomerByIdQuery,
             var customerRepo = _unitOfWork.Repository<Customer>();
             await Task.Delay(500);
             var customerId = _currentUserService.CustomerId ?? throw new UnauthorizedAccessException();
-            // var customerId = new Guid("A1F25188-8BE9-4770-B99B-9FE088118E22");
             var customer = customerRepo
                 .GetAll(x => x.Id == customerId, null, x => x.Person, x => x.Institution, x => x.Schemes).SingleOrDefault();
             if (customer == null)

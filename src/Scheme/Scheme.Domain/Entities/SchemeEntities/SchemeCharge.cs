@@ -26,11 +26,11 @@ public class SchemeCharge : AuditableEntity
         decimal rangeTo
     )
     {
-        _ = ChargeType;
-        _ = CalculationMode;
-        _ = Rate;
-        _ = RangeFrom;
-        _ = RangeTo;
+        ChargeType = chargeType;
+        CalculationMode = calculationMode;
+        Rate = rate;
+        RangeFrom = rangeFrom;
+        RangeTo = rangeTo;
     }
 
 #pragma warning disable CS8618
