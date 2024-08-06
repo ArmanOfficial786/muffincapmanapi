@@ -14,5 +14,3 @@ public class CustomerSIPParameter : BaseDatedEntity
 #pragma warning disable CS8618
     private CustomerSIPParameter() { }
 }
-
-
