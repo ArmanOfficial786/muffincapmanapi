@@ -22,7 +22,7 @@ public class CountryViewModel
     {
         public Mapping()
         {
-            CreateMap<Country, CountryViewModel>();
+            _ = CreateMap<Country, CountryViewModel>();
         }
     }
 

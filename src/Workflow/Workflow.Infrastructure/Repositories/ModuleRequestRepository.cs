@@ -20,7 +20,7 @@ public class ModuleRequestRepository : GenericRepository<ModuleRequest>
 
     public async Task<List<VerificationModuleCountViewModel>> ModuleCount()
     {
-        var modules = 
+        var modules =
             from wfSetup in context.Set<WorkFlowSetup>()
             from wfStep in wfSetup.Steps
             from stepUser in wfStep.Users

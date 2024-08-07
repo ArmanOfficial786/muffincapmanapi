@@ -22,7 +22,7 @@ internal class DeletePersonDocumentCommandHandler : IRequestHandler<DeletePerson
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             documentToDelete.Terminate();
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse("Successfully Deleted");
 
         }

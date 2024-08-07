@@ -98,7 +98,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                 customerUser.AddDomainEvent(createdEvent);
                 customerUserRepo.Insert(customerUser);
             }
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
         catch (Exception ex)
         {
@@ -125,7 +125,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
             var rnd = BitConverter.ToUInt32(data, i * 4);
             var idx = rnd % chars.Length;
 
-            result.Append(chars[idx]);
+            _ = result.Append(chars[idx]);
         }
 
         return result.ToString();

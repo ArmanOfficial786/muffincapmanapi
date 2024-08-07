@@ -3,8 +3,8 @@ public class UserModulePermissionConfiguration : IEntityTypeConfiguration<UserMo
 {
     public void Configure(EntityTypeBuilder<UserModulePermission> builder)
     {
-        builder.ToTable("user_module_permissions", Schemas.Security);
-        builder
+        _ = builder.ToTable("user_module_permissions", Schemas.Security);
+        _ = builder
             .HasKey(m => new
             {
                 m.UserId,

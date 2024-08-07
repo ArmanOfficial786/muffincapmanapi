@@ -45,7 +45,7 @@ public class GenerateOTPCommandHandler : IRequestHandler<GenerateOTPCommand, Res
                     .AddMinutes(_appConfig.FormattedOTPLifeTime.Minute)
             );
             otpRepo.Insert(entity);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse(generatedOTP);
         }
         catch (Exception ex)

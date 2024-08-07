@@ -50,7 +50,7 @@ public class CreatePersonAddressCommandHandler : IRequestHandler<CreatePersonAdd
                                     address.WardNo, address.AddressLine1, address.AddressLine2);
                 person.AddAddresses(addressDetail);
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

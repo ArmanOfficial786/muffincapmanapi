@@ -19,8 +19,8 @@ public class CreateOccupationTypeCommandHandler : IRequestHandler<CreateOccupati
             var companyRepo = _unitOfWork.Repository<Company>();
             var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
             OccupationType entity = new(company, request.NameEng, request.NameAlt);
-            await repo.InsertAsync(entity);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await repo.InsertAsync(entity);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<LookupViewModel>(entity);
             return Response<LookupViewModel>.SuccessResponse(resp, Messages.SavedSuccessfully);
         }

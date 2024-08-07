@@ -3,9 +3,9 @@ public class CreateInstitutionAddressCommandValidator : AbstractValidator<Create
 {
     public CreateInstitutionAddressCommandValidator()
     {
-        RuleFor(x => x.SubmissionNo).NotNull().NotEmpty();
-        RuleFor(x => x.Address).NotEmpty();
-        RuleForEach(x => x.Address).SetValidator(new InstitutionAddressModelValidator());
+        _ = RuleFor(x => x.SubmissionNo).NotNull().NotEmpty();
+        _ = RuleFor(x => x.Address).NotEmpty();
+        _ = RuleForEach(x => x.Address).SetValidator(new InstitutionAddressModelValidator());
     }
 }
 
@@ -13,16 +13,16 @@ public class InstitutionAddressModelValidator : AbstractValidator<AddressViewMod
 {
     public InstitutionAddressModelValidator()
     {
-        RuleFor(x => x.CountryCode).NotNull().NotEmpty();
-        RuleFor(x => x.CountryCode).Equal("NP").NotNull().DependentRules(() =>
+        _ = RuleFor(x => x.CountryCode).NotNull().NotEmpty();
+        _ = RuleFor(x => x.CountryCode).Equal("NP").NotNull().DependentRules(() =>
         {
-            RuleFor(x => x.ProvinceId).NotEqual(0).WithMessage("Province is required!!");
-            RuleFor(x => x.MunicipalityId).NotEqual(0).WithMessage("Municipality is required!!");
+            _ = RuleFor(x => x.ProvinceId).NotEqual(0).WithMessage("Province is required!!");
+            _ = RuleFor(x => x.MunicipalityId).NotEqual(0).WithMessage("Municipality is required!!");
 
         }).When(x => x.CountryCode == "NP");
-        RuleFor(x => x.StateName).MaximumLength(50);
-        RuleFor(x => x.City).MaximumLength(50);
-        RuleFor(x => x.AddressLine1).MaximumLength(250);
-        RuleFor(x => x.AddressLine2).MaximumLength(250);
+        _ = RuleFor(x => x.StateName).MaximumLength(50);
+        _ = RuleFor(x => x.City).MaximumLength(50);
+        _ = RuleFor(x => x.AddressLine1).MaximumLength(250);
+        _ = RuleFor(x => x.AddressLine2).MaximumLength(250);
     }
 }

@@ -205,7 +205,7 @@ public class UpdateInstitutionPersonInfoCommandHandler : IRequestHandler<UpdateI
                     }
                 }
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var viewModel = _mapper.Map<InstitutionQueryViewModel>(institution);
             return Response<InstitutionQueryViewModel>.SuccessResponse(viewModel, Messages.UpdatedSuccessfully);
         }

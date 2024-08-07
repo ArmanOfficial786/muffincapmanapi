@@ -4,7 +4,7 @@ public static class DependencyInjection
 {
     public static void AddSharedApplicationService(this IServiceCollection services)
     {
-        services.AddAutoMapper(Assembly.GetExecutingAssembly());
+        _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
     }
 }

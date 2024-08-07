@@ -26,7 +26,7 @@ public class DeleteUserCommandHandler : IRequestHandler<DeleteUserCommand, Respo
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             user.Terminate(null); // TODO: Add remarks in command
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<string>.SuccessResponse("Successfully Deleted");
         }
         catch (Exception ex)

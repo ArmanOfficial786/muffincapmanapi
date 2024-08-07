@@ -20,8 +20,8 @@ public class CreateInstitutionDesignationCommandHandler : IRequestHandler<Create
             var companyRepo = _unitOfWork.Repository<Company>();
             var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
             InstitutionDesignation entity = new(company, request.NameEng, request.NameAlt, request.Description);
-            await repo.InsertAsync(entity);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await repo.InsertAsync(entity);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<InstitutionDesignationViewModel>(entity);
             return Response<InstitutionDesignationViewModel>.SuccessResponse(resp, Messages.SavedSuccessfully);
         }

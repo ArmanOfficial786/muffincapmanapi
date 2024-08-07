@@ -14,6 +14,8 @@ global using Onboarding.Application.Commands.InstitutionRegistration.Institution
 global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionDocumentCommands.DeleteInstitutionDocument;
 global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionDocumentCommands.UpdateInstitutionDocument;
 global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.CreateInstitutionPersonInfo;
+global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.DeleteInstitutionContactPersonInfo;
+global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.UpdateInstitutionPersonInfo;
 global using Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
 global using Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.DeletePersonAddress;
 global using Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.UpdatePersonAddress;
@@ -35,13 +37,11 @@ global using Onboarding.Application.Commands.PersonRegistration.PersonRelativeCo
 global using Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
 global using Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.VerifyOTP;
 global using Onboarding.Application.Commands.UserRegistrationCommands.SubmitUserRegistration;
+global using Onboarding.Application.Queries.Institution.InstitutionContactPerson;
 global using Onboarding.Application.Queries.Person.PersonAddress.GetPersonAddressById;
 global using Onboarding.Application.Queries.UserRegistrationQueries.GetAllUserRegistration;
 global using Onboarding.Application.Queries.UserRegistrationQueries.GetUserRegistrationById;
-global using Shared.Application.ViewModel.QueryViewModels;
-global using Shared.Application.ViewModel.QueryViewModels.InstitutionViewModels;
-global using Shared.Application.ViewModel.QueryViewModels.PersonViewModels;
+global using Shared.Application.ViewModels.QueryViewModels;
+global using Shared.Application.ViewModels.QueryViewModels.InstitutionViewModels;
+global using Shared.Application.ViewModels.QueryViewModels.PersonViewModels;
 global using Shared.Domain.DTOs;
-global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.DeleteInstitutionContactPersonInfo;
-global using Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.UpdateInstitutionPersonInfo;
-global using Onboarding.Application.Queries.Institution.InstitutionContactPerson;

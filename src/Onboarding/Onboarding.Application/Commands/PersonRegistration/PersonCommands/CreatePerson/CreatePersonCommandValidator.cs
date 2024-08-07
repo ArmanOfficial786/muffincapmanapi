@@ -3,13 +3,13 @@ public class CreatePersonCommandValidator : AbstractValidator<CreatePersonComman
 {
     public CreatePersonCommandValidator()
     {
-        RuleFor(x => x.FirstName).NotEmpty()
+        _ = RuleFor(x => x.FirstName).NotEmpty()
             .MaximumLength(30);
-        RuleFor(x => x.MiddleName)
+        _ = RuleFor(x => x.MiddleName)
             .MaximumLength(30);
-        RuleFor(x => x.LastName).NotEmpty()
+        _ = RuleFor(x => x.LastName).NotEmpty()
             .MaximumLength(30);
-        RuleFor(x => x.Boid).NotEmpty()
+        _ = RuleFor(x => x.Boid).NotEmpty()
             .Length(16);
     }
 }

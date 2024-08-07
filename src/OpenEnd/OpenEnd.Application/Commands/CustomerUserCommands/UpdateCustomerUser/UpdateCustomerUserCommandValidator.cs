@@ -3,8 +3,8 @@ public class UpdateCustomerUserCommandValidator : AbstractValidator<UpdateCustom
 {
     public UpdateCustomerUserCommandValidator()
     {
-        RuleFor(x => x.Id).NotEmpty();
-        RuleFor(x => x.UserName).NotEmpty();
-        RuleFor(x => x.Password).NotEmpty();
+        _ = RuleFor(x => x.Id).NotEmpty();
+        _ = RuleFor(x => x.UserName).NotEmpty();
+        _ = RuleFor(x => x.Password).NotEmpty();
     }
 }

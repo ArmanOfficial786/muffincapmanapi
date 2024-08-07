@@ -3,13 +3,13 @@ public class BranchConfiguration : IEntityTypeConfiguration<Branch>
 {
     public void Configure(EntityTypeBuilder<Branch> builder)
     {
-        builder.ToTable("branches", Schemas.Security);
+        _ = builder.ToTable("branches", Schemas.Security);
 
-        builder.HasOne(x => x.Role)
+        _ = builder.HasOne(x => x.Role)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasMany(x => x.RolesForUser)
+        _ = builder.HasMany(x => x.RolesForUser)
             .WithOne()
             .OnDelete(DeleteBehavior.Cascade);
     }

@@ -26,9 +26,9 @@ public class CreateSchemeParameterCommandHandler : IRequestHandler<CreateSchemeP
 
             var repo = _unitOfWork.Repository<SchemeParameter>();
             SchemeParameter entity = new(schemeReg, request.ParameterName, request.ParameterValue);
-            await repo.InsertAsync(entity);
+            _ = await repo.InsertAsync(entity);
             schemeReg.AddSchemParameter(entity);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<SchemeParameterViewModel>(entity);
             return Response<SchemeParameterViewModel>.SuccessResponse(resp, Messages.SavedSuccessfully);
         }

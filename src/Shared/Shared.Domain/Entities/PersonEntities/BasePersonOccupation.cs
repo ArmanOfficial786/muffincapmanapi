@@ -1,6 +1,4 @@
-﻿using Security.Domain.Entities.BaseEntities;
-
-namespace Shared.Domain.Entities.PersonEntities;
+﻿namespace Shared.Domain.Entities.PersonEntities;
 
 public abstract class BasePersonOccupation : BaseDatedEntity
 {
@@ -10,7 +8,7 @@ public abstract class BasePersonOccupation : BaseDatedEntity
 
 
     public BasePersonOccupation(int seqNo,
-        decimal annualIncome, 
+        decimal annualIncome,
         OccupationType? occupation)
     {
         SeqNo = seqNo;
@@ -21,7 +19,7 @@ public abstract class BasePersonOccupation : BaseDatedEntity
     protected BasePersonOccupation() { }
 
     public void UpdatePersonOccupation(int seqNo,
-        decimal annualIncome, 
+        decimal annualIncome,
         OccupationType? occupation)
     {
         SeqNo = seqNo;

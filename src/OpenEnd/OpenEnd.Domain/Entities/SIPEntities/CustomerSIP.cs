@@ -1,26 +1,26 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿namespace OpenEnd.Domain.Entities.SIPEntities;
 
-namespace OpenEnd.Domain.Entities.SIPEntities;
 public class CustomerSIP : AuditableEntity
 {
-    public SchemeCustomer SchemeCustomer { get; private set; }
-    public DateOnly StartDate { get; private set; }
-    public DateOnly? EndDate { get; private set; }
-    public SIPType SIPType { get; private set; }
+    public DateOnly StartDate { get; set; }
+    public DateOnly? EndDate { get; set; }
+    public SIPType SIPType { get; set; } = SIPType.Fixed;
 
-    private readonly List<CustomerSIPParameters> _customerParameterSIPs = new();
-    public IReadOnlyCollection<CustomerSIPParameters> CutomerSIPs => _customerParameterSIPs.AsReadOnly();
-    public CustomerSIP(SchemeCustomer schemeCustomer, DateOnly StartDate, DateOnly? EndDate, SIPType SIPType)
+    private readonly List<CustomerSIPParameter> _parameters = [];
+    public IReadOnlyCollection<CustomerSIPParameter> Parameters => _parameters.AsReadOnly();
+
+    public CustomerSIP(DateOnly startDate, DateOnly? endDate)
     {
-        SchemeCustomer = schemeCustomer;
-        this.StartDate = StartDate;
-        this.SIPType = SIPType;
-        this.EndDate = EndDate;
+        StartDate = startDate;
+        EndDate = endDate;
     }
-#pragma warning disable CS8618 
+
+#pragma warning disable CS8618
     private CustomerSIP() { }
-    public void AddCustomerParameterSIP(CustomerSIPParameters customerSIPParameters)
+#pragma warning restore CS8618
+
+    public void AddParameter(CustomerSIPParameter customerSIPParameters)
     {
-        _customerParameterSIPs.Add(customerSIPParameters);
+        _parameters.Add(customerSIPParameters);
     }
 }

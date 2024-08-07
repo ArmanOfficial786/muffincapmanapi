@@ -35,7 +35,7 @@ public class CreateStepRoleCommandHandler : IRequestHandler<CreateStepRoleComman
             }
             StepRole? entity = new(step, role);
             step.AddRole(entity);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var stepRoleVM = _mapper.Map<WorkFlowStepViewModel>(step);
             return Response<WorkFlowStepViewModel>.SuccessResponse(stepRoleVM, Messages.SavedSuccessfully);
         }

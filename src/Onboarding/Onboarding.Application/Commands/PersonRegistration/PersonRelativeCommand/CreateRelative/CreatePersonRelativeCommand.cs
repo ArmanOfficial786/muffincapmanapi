@@ -2,7 +2,7 @@
 public record CreatePersonRelativeCommand : IRequest<Response<PersonQueryViewModel>>
 {
     public long SubmissionNo { get; set; }
-    public List<personModel> Relatives { get; set; } = new();
+    public List<personModel> Relatives { get; set; } = [];
     public CreatePersonRelativeCommand(long submissionNo, List<personModel> relatives)
     {
         SubmissionNo = submissionNo;

@@ -40,7 +40,7 @@ public class CreatePersonOccupationCommandHandler : IRequestHandler<CreatePerson
                 DirtyPersonOccupation occupationDetail = new(occupation.SeqNo, occupation.AnnualIncome, occupationType);
                 person.AddOccupation(occupationDetail);
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

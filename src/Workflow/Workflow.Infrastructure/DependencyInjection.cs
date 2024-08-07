@@ -7,7 +7,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddWorkflowInfrastructure(this IServiceCollection services)
     {
-        services.AddScoped<IVerificationService, VerificationService>();
+        _ = services.AddScoped<IVerificationService, VerificationService>();
 
         return services;
     }

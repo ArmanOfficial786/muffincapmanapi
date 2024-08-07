@@ -3,7 +3,7 @@ public class CreateWorkFlowStepCommandValidator : AbstractValidator<CreateWorkFl
 {
     public CreateWorkFlowStepCommandValidator()
     {
-        RuleFor(x => x.Name).MaximumLength(50);
-        RuleFor(x => x.ModuleId).NotEmpty();
+        _ = RuleFor(x => x.Name).MaximumLength(50);
+        _ = RuleFor(x => x.ModuleId).NotEmpty();
     }
 }

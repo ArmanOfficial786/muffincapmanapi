@@ -6,7 +6,7 @@ public static class DependencyInjection
 {
     public static void AddOnboardingInfrastructure(this IServiceCollection services)
     {
-        services.AddScoped<ITokenClaimsService, OnboardingTokenClaimService>();
-        services.AddScoped<IRepository<UserRegistration>, UserRegistrationRepository>();
+        _ = services.AddScoped<ITokenClaimsService, OnboardingTokenClaimService>();
+        _ = services.AddScoped<IRepository<UserRegistration>, UserRegistrationRepository>();
     }
 }

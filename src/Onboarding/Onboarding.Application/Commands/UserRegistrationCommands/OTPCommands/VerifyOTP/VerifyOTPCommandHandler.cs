@@ -42,7 +42,7 @@ public class VerifyOTPCommandHandler : IRequestHandler<VerifyOTPCommand, Respons
             {
                 CheckOtp.UpdateStatus(OTPStatus.Claimed);
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             if (isOtpValid)
             {
                 var userVM = _mapper.Map<UserRegistrationQueryViewModel>(CheckOtp.UserRegistration);

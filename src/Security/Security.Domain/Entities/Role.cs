@@ -16,7 +16,7 @@ public class Role : IdentityRole<Guid>
         ToDate = DateTime.UtcNow;
     }
 
-    private readonly List<RoleModulePermission> _roleModulePermissions = new();
+    private readonly List<RoleModulePermission> _roleModulePermissions = [];
     public IReadOnlyCollection<RoleModulePermission> RoleModulePermissions =>
         _roleModulePermissions.AsReadOnly();
 
@@ -33,7 +33,7 @@ public class Role : IdentityRole<Guid>
 
     public void RemoveRoleModulePermission(Guid modelPermissionId)
     {
-        _roleModulePermissions.Remove(_roleModulePermissions.Single(rmp => rmp.ModulePermissionId == modelPermissionId));
+        _ = _roleModulePermissions.Remove(_roleModulePermissions.Single(rmp => rmp.ModulePermissionId == modelPermissionId));
     }
 
     public void Update(string name, string desc)

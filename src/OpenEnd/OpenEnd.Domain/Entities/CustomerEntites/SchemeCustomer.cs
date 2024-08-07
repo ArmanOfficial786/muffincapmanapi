@@ -1,34 +1,26 @@
 ﻿namespace OpenEnd.Domain.Entities.CustomerEntites;
+
 public class SchemeCustomer : AuditableEntity
 {
-    public Branch Branch { get; private set; }
     public Scheme Scheme { get; private set; }
-    public decimal TotalUnits { get; private set; }
-    public bool IsDREP { get; private set; }
+    public decimal TotalUnits { get; private set; } = decimal.Zero;
+    public bool IsDREP { get; private set; } = false;
+    private readonly List<CustomerSIP> _customerSIPs = [];
+    public IReadOnlyCollection<CustomerSIP> CustomerSIPs => _customerSIPs.AsReadOnly();
 
-
-    private readonly List<CustomerSIP> _customerSIPs = new();
-
-    public IReadOnlyCollection<CustomerSIP> CutomerSIPs => _customerSIPs.AsReadOnly();
-    public SchemeCustomer(Branch branch,
-                          Scheme scheme,
-                          decimal TotalUnits,                          
-                          bool IsDREP)
+    public SchemeCustomer(Scheme scheme)
     {
-        Branch = branch;
         Scheme = scheme;
-        this.TotalUnits = TotalUnits;
-        this.IsDREP = IsDREP;
-        
     }
+
 #pragma warning disable CS8618
-
     private SchemeCustomer() { }
-
+#pragma warning restore CS8618
 
     public void AddCustomerSIP(CustomerSIP customerSIP)
     {
         _customerSIPs.Add(customerSIP);
     }
 }
+
 

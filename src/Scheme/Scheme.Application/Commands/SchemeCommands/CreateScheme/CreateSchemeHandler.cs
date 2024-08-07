@@ -31,8 +31,8 @@ public class CreateSchemeHandler : IRequestHandler<CreateSchemeCommand, Response
             }
 
             Scheme entity = new(company, request.schemeNameEng, request.addressEng1, request.addressEng2, request.phoneNumberEng, request.schemeNameNp, request.addressNp1, request.addressNp2, request.phoneNumberNp, request.Pan, request.email, request.image);
-            await repo.InsertAsync(entity);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await repo.InsertAsync(entity);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<SchemeViewModel>(entity);
             return Response<SchemeViewModel>.SuccessResponse(resp, Messages.SavedSuccessfully);
         }

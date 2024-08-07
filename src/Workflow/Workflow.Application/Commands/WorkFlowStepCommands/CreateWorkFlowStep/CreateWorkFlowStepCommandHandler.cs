@@ -25,7 +25,7 @@ public class CreateWorkFlowStepCommandHandler : IRequestHandler<CreateWorkFlowSt
             }
             WorkFlowStep? entity = new(request.Order, request.Name, request.Initial, request.Terminal);
             setup.AddStep(entity);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var stepVM = _mapper.Map<WorkFlowStepViewModel>(entity);
             return Response<WorkFlowStepViewModel>.SuccessResponse(stepVM, Messages.SavedSuccessfully);
 

@@ -9,7 +9,7 @@ public class SchemeParameterViewModel
     {
         public Mapping()
         {
-            CreateMap<SchemeParameter, SchemeParameterViewModel>();
+            _ = CreateMap<SchemeParameter, SchemeParameterViewModel>();
         }
     }
 }

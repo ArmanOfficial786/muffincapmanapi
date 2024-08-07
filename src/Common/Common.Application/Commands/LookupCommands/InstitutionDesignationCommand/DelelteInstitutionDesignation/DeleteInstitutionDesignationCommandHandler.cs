@@ -17,7 +17,7 @@ public class DeleteInstitutionDesignationCommandHandler : IRequestHandler<Delete
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             repo.Delete(entityToDelete);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<string>.SuccessResponse(Messages.DeletedSuccessfully);
         }
         catch (Exception ex)

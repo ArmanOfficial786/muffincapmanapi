@@ -2,11 +2,10 @@
 using System.Text;
 using Microsoft.Extensions.Options;
 using OpenEnd.Domain.Entities.CustomerEntites;
-using Security.Application.Interfaces;
 using Security.Application.ViewModels;
 using Security.Domain.Entities;
-using Shared.Application.Configuration;
 using Shared.Application;
+using Shared.Application.Configuration;
 using Shared.Application.Interfaces;
 using BCrypter = BCrypt.Net.BCrypt;
 using Common.Domain.Entities.PersonEntities;
@@ -15,8 +14,9 @@ using Shared.Domain.Enums;
 using OpenEnd.Domain.Events;
 using Shared.Domain.DTOs;
 using Shared.Domain.Constants;
+using Security.Application.Interfaces;
 
-namespace Onboarding.Infrastructure.Services;
+namespace OpenEnd.Infrastructure.Services;
 public class AuthService : IAuthService
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -77,7 +77,7 @@ public class AuthService : IAuthService
                 customerUser.AddDomainEvent(_event);
             }
 
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
 
             return Response<string>.SuccessResponse("Password reset link sent.");
         }
@@ -91,16 +91,16 @@ public class AuthService : IAuthService
     {
         try
         {
-            IRepository<CustomerUser> customerUserRepo = _unitOfWork.Repository<CustomerUser>();
-            IRepository<Company> companyRepo = _unitOfWork.Repository<Company>();
+            var customerUserRepo = _unitOfWork.Repository<CustomerUser>();
+            var companyRepo = _unitOfWork.Repository<Company>();
 
-            CustomerUser? user = customerUserRepo
+            var user = customerUserRepo
                 .GetAll(x => x.UserName == username, null, x => x.Customer)
                 .FirstOrDefault();
             if (user != null && BCrypter.Verify(password, user.PasswordHash))
             {
                 //TODO implement company later
-                Company? company = await companyRepo.GetSingleOrDefaultAsync(x => x.Id == 1, false);
+                var company = await companyRepo.GetSingleOrDefaultAsync(x => x.Id == 1, false);
                 TokenInfo tokenInfo = new(user.Id, username, null, user.Email,
                     company!.Id, null, null, user.Customer.Id);
                 return AuthResponse.SuccessResponse(new(null, user.Email, user.UserName), await _tokenClaimsService.GetTokenAsync(tokenInfo));
@@ -119,14 +119,14 @@ public class AuthService : IAuthService
         {
             string hashedToken = _hashService.GetSHA256Hash(token);
             var customerUserRepo = _unitOfWork.Repository<CustomerUser>();
-            CustomerUser? customerUser = await customerUserRepo.GetSingleOrDefaultAsync(x => x.PasswordResetToken == hashedToken, false);
+            var customerUser = await customerUserRepo.GetSingleOrDefaultAsync(x => x.PasswordResetToken == hashedToken, false);
             if (customerUser == null || customerUser.PasswordResetTokenExpiry < DateTime.UtcNow)
             {
                 return Response<string>.FailureResponse(Errors.PasswordResetFailed);
             }
             customerUser.Update(customerUser.UserName, BCrypter.HashPassword(password));
             customerUser.RemovePasswordResetToken();
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse(Messages.UpdatedSuccessfully);
         }
         catch (Exception ex)
@@ -141,14 +141,14 @@ public class AuthService : IAuthService
         {
             string hashedToken = _hashService.GetSHA256Hash(token);
             var customerUserRepo = _unitOfWork.Repository<CustomerUser>();
-            CustomerUser? customerUser = await customerUserRepo.GetSingleOrDefaultAsync(x => x.PasswordResetToken == hashedToken, false);
+            var customerUser = await customerUserRepo.GetSingleOrDefaultAsync(x => x.PasswordResetToken == hashedToken, false);
             if (customerUser == null || customerUser.PasswordHash != null || customerUser.PasswordResetTokenExpiry < DateTime.UtcNow)
             {
                 return Response<string>.FailureResponse(Errors.PasswordResetFailed);
             }
             customerUser.Update(customerUser.UserName, BCrypter.HashPassword(password));
             customerUser.RemovePasswordResetToken();
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse(Messages.UpdatedSuccessfully);
         }
         catch (Exception ex)
@@ -159,20 +159,20 @@ public class AuthService : IAuthService
 
     private static string GetPasswordResetToken()
     {
-        char[] chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890".ToCharArray();
-        int size = 64;
-        byte[] data = new byte[4 * size];
+        var chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890".ToCharArray();
+        var size = 64;
+        var data = new byte[4 * size];
         using (var rng = RandomNumberGenerator.Create())
         {
             rng.GetBytes(data);
         }
-        StringBuilder result = new StringBuilder(size);
-        for (int i = 0; i < size; i++)
+        var result = new StringBuilder(size);
+        for (var i = 0; i < size; i++)
         {
             var rnd = BitConverter.ToUInt32(data, i * 4);
             var idx = rnd % chars.Length;
 
-            result.Append(chars[idx]);
+            _ = result.Append(chars[idx]);
         }
 
         return result.ToString();

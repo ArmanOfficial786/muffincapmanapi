@@ -1,6 +1,4 @@
-﻿using Security.Domain.Enums;
-
-namespace Workflow.Application.Commands.RequestProcessingCommands;
+﻿namespace Workflow.Application.Commands.RequestProcessingCommands;
 public class AddRequestProcessingCommand : IRequest<Response<string>>
 {
     public Guid RequestId { get; private set; }

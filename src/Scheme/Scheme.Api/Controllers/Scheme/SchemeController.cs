@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using MutualFund.Application.Commands.SchemeCommands.DeleteScheme;
-using MutualFund.Application.ViewModels.SchemeViewModels;
 
 namespace MutualFund.Api.Controllers.Scheme;
 

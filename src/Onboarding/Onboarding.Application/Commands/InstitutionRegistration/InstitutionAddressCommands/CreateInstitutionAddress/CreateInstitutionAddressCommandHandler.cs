@@ -49,7 +49,7 @@ public class CreateInstitutionAddressCommandHandler : IRequestHandler<CreateInst
                                     address.WardNo, address.AddressLine1, address.AddressLine2);
                 institution.AddAddress(addressDetail);
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<InstitutionQueryViewModel>(institution);
             return Response<InstitutionQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

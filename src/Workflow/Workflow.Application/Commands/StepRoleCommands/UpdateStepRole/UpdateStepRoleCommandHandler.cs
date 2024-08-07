@@ -24,7 +24,7 @@ public class UpdateStepRoleCommandHandler : IRequestHandler<UpdateStepRoleComman
             }
             stepRoleToUpdate.UpdateRole(role);
 
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var stepRoleVM = _mapper.Map<StepRoleViewModel>(stepRoleToUpdate);
             return Response<StepRoleViewModel>.SuccessResponse(stepRoleVM, Messages.SavedSuccessfully);
         }

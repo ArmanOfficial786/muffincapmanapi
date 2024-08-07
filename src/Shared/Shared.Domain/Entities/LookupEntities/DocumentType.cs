@@ -16,7 +16,7 @@ public class DocumentType : BaseLookup
         Status? status = null,
         bool required = false,
         bool hasIssuedBy = false,
-        bool hasIssuedDate = false,        
+        bool hasIssuedDate = false,
         string? note = null,
         string? sample = null)
         : base(company, nameEng, nameAlt, status)
@@ -24,7 +24,7 @@ public class DocumentType : BaseLookup
         TypeCode = typeCode;
         Required = required;
         HasIssuedBy = hasIssuedBy;
-        HasIssuedDate = hasIssuedDate;        
+        HasIssuedDate = hasIssuedDate;
         Note = note;
         Sample = sample;
     }

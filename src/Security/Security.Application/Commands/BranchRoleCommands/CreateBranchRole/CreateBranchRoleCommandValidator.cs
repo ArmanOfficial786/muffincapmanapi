@@ -3,7 +3,7 @@ public class CreateBranchRoleCommandValidator : AbstractValidator<CreateBranchRo
 {
     public CreateBranchRoleCommandValidator()
     {
-        RuleFor(x => x.Name).NotEmpty();
-        RuleFor(x => x.Desc).NotEmpty();
+        _ = RuleFor(x => x.Name).NotEmpty();
+        _ = RuleFor(x => x.Desc).NotEmpty();
     }
 }

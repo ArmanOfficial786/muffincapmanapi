@@ -1,6 +1,4 @@
-﻿using Shared.Domain.Enums;
-
-namespace Common.Application.Queries.Common.ViewModels;
+﻿namespace Common.Application.Queries.Common.ViewModels;
 public class DPViewModel
 {
     public string? Id { get; set; }
@@ -15,7 +13,7 @@ public class DPViewModel
     {
         public Mapping()
         {
-            CreateMap<DP, DPViewModel>();
+            _ = CreateMap<DP, DPViewModel>();
         }
     }
 }

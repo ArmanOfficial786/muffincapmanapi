@@ -3,6 +3,6 @@ public class OTPConfiguration : IEntityTypeConfiguration<OTP>
 {
     public void Configure(EntityTypeBuilder<OTP> builder)
     {
-        builder.ToTable("otps", Schemas.Onboarding);
+        _ = builder.ToTable("otps", Schemas.Onboarding);
     }
 }

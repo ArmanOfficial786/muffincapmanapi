@@ -20,7 +20,7 @@ public class SchemeViewModel
     {
         public Mapping()
         {
-            CreateMap<Scheme, SchemeViewModel>();           
+            _ = CreateMap<Scheme, SchemeViewModel>();
 
         }
 

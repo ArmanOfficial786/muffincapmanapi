@@ -22,7 +22,7 @@ public class DeletePersonContactCommandHandler : IRequestHandler<DeletePersonCon
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             contactToDelete.Terminate();
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse("Successfully Deleted");
 
         }

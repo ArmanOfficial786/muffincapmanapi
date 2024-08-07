@@ -26,7 +26,7 @@ public class UpdateSchemeParameterCommandHandler : IRequestHandler<UpdateSchemeP
                 return Response<SchemeParameterViewModel>.FailureResponse(Errors.NotFound);
             }
             entityToUpdate.UpdateSchemeParameter(request.ParameterName, request.ParameterValue);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             var resp = _mapper.Map<SchemeParameterViewModel>(entityToUpdate);
             return Response<SchemeParameterViewModel>.SuccessResponse(resp, Messages.UpdatedSuccessfully);

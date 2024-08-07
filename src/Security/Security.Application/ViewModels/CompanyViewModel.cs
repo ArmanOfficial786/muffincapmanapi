@@ -21,7 +21,7 @@ public class CompanyViewModel
     {
         public Mapping()
         {
-            CreateMap<Company, CompanyViewModel>();
+            _ = CreateMap<Company, CompanyViewModel>();
         }
     }
 }
@@ -37,7 +37,7 @@ public class CompanyWithRolesViewModel
     {
         public Mapping()
         {
-            CreateMap<Company, CompanyWithRolesViewModel>();
+            _ = CreateMap<Company, CompanyWithRolesViewModel>();
         }
     }
 }

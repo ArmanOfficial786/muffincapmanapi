@@ -60,7 +60,7 @@ public class UpdatePersonOccupationCommandHandler : IRequestHandler<UpdatePerson
                     occupationToUpdate.UpdatePersonOccupation(0, occupation.AnnualIncome, occupationType);
                 }
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.UpdatedSuccessfully);
 

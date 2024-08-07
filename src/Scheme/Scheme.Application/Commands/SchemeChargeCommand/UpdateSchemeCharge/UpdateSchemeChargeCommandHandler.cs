@@ -27,7 +27,7 @@ public class UpdateSchemeChargeCommandHandler : IRequestHandler<UpdateSchemeChar
                 return Response<SchemeChargeViewModel>.FailureResponse(Errors.NotFound);
             }
             entityToUpdate.UpdateSchemeCharge(request.ChargeType, request.CalculationMode, request.Rate, request.RangeFrom, request.RangeTo);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<SchemeChargeViewModel>.SuccessResponse(_mapper.Map<SchemeChargeViewModel>(entityToUpdate));
         }
         catch (Exception ex)

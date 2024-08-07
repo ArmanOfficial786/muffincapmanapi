@@ -44,7 +44,7 @@ public class CreateInstitutionDocumentCommandHandler : IRequestHandler<CreateIns
                                     document.IssuedBy, document.IssueDate, document.File);
                 Institution.AddDocument(documentDetail);
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<InstitutionQueryViewModel>(Institution);
             return Response<InstitutionQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

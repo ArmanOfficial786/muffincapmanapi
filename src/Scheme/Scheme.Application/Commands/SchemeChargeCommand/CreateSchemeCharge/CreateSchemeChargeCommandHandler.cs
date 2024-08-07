@@ -25,9 +25,9 @@ public class CreateSchemeParameterCommandHandler : IRequestHandler<CreateSchemeC
             }
             var schemeChargeRepo = _unitOfWork.Repository<SchemeCharge>();
             SchemeCharge entity = new(request.ChargeType, request.CalculationMode, request.Rate, request.RangeFrom, request.RangeTo);
-            await schemeChargeRepo.InsertAsync(entity);
+            _ = await schemeChargeRepo.InsertAsync(entity);
             schemeReg.AddSchemeCharge(entity);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<SchemeChargeViewModel>(entity);
             return Response<SchemeChargeViewModel>.SuccessResponse(resp, Messages.SavedSuccessfully);
         }

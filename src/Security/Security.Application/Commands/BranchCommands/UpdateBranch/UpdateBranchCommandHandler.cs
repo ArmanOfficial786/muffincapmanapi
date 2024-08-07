@@ -40,7 +40,7 @@ public class UpdateBranchCommandHandler : IRequestHandler<UpdateBranchCommand, R
             }
             branch.Update(request.EngName, request.NepName, request.EngAddress, request.NepAddress, agent, agentRole);
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<BranchViewModel>.SuccessResponse(_mapper.Map<BranchViewModel>(branch));
 
         }

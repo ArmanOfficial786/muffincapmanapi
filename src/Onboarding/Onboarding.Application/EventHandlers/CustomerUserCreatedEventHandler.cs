@@ -1,8 +1,4 @@
-﻿using Microsoft.Extensions.Options;
-using Shared.Application.Configuration;
-using Shared.Application.Templates;
-
-namespace Onboarding.Application.EventHandlers;
+﻿namespace Onboarding.Application.EventHandlers;
 public class CustomerUserCreatedEventHandler : INotificationHandler<CustomerUserCreatedEvent>
 {
     private readonly IEmailService _emailSender;

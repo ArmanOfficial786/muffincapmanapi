@@ -1,18 +1,20 @@
-﻿using Workflow.Domain.Entities.Setup;
-
-namespace Workflow.Domain.Entities.Request;
+﻿namespace Workflow.Domain.Entities.Request;
 public class ModuleRequest : BaseEntity
 {
     public Module Module { get; private set; }
     public Guid ReferenceId { get; private set; }
-    private readonly List<RequestProcessing> _verifications = new();
+    [MaxLength(100)]
+    public long SubmissionNo { get; private set; }
+    public string Remarks { get; private set; }
+    private readonly List<RequestProcessing> _verifications = [];
     public IReadOnlyCollection<RequestProcessing> Verifications => _verifications.AsReadOnly();
-    // public List<RequestProcessing> Verifications { get; private set; } = [];
 
-    public ModuleRequest(Module module, Guid referenceId)
+    public ModuleRequest(Module module, Guid referenceId, long submissionNo, string remarks)
     {
         Module = module;
         ReferenceId = referenceId;
+        SubmissionNo = submissionNo;
+        Remarks = remarks;
     }
 
 #pragma warning disable CS8618

@@ -2,7 +2,7 @@
 public record UpdateInstitutionDocumentCommand : IRequest<Response<InstitutionQueryViewModel>>
 {
     public long SubmissionNo { get; set; }
-    public List<UpdateInstitutionDocumentModel> Documents { get; set; } = new();
+    public List<UpdateInstitutionDocumentModel> Documents { get; set; } = [];
 
 
     public UpdateInstitutionDocumentCommand(long submissionNo)

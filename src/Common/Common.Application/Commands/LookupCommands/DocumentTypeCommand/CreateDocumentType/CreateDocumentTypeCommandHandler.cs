@@ -21,8 +21,8 @@ public class CreateDocumentTypeCommandHandler : IRequestHandler<CreateDocumentTy
             var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
             DocumentType entity = new(company, request.NameEng, request.NameAlt, request.TypeCode, null, request.Required,
                 request.HasIssuedBy, request.HasIssuedDate, request.Note, request.Sample);
-            await repo.InsertAsync(entity);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await repo.InsertAsync(entity);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<DocumentTypeViewModel>(entity);
             return Response<DocumentTypeViewModel>.SuccessResponse(resp, Messages.SavedSuccessfully);
         }

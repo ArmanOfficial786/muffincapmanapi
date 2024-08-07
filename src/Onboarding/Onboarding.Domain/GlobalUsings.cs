@@ -1,6 +1,5 @@
 ﻿global using System.ComponentModel.DataAnnotations;
 global using System.ComponentModel.DataAnnotations.Schema;
-global using MutualFund.Domain.Entities.SchemeEntities;
 global using Onboarding.Domain.Entities.InstitutionEntities;
 global using Onboarding.Domain.Entities.PersonEntities;
 global using Security.Domain.Entities;

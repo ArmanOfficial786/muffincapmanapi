@@ -19,7 +19,7 @@ public class DeleteWorkFlowSetupCommandHandler : IRequestHandler<DeleteWorkFlowS
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             setupToDelete.Terminate();
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse("Successfully Deleted");
 
         }

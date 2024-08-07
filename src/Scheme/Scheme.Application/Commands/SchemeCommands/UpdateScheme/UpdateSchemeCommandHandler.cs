@@ -30,7 +30,7 @@ public class UpdateSchemeCommandHandler : IRequestHandler<UpdateSchemeCommand, R
             }
             var newScheme = _mapper.Map<Scheme>(request);
             scheme.Update(newScheme);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<SchemeViewModel>.SuccessResponse(_mapper.Map<SchemeViewModel>(scheme));
         }
         catch (Exception ex)

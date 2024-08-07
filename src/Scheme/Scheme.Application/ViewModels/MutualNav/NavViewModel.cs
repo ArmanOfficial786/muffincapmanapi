@@ -15,7 +15,7 @@ public class NavViewModel
     {
         public Mapping()
         {
-            CreateMap<Nav, NavViewModel>();
+            _ = CreateMap<Nav, NavViewModel>();
         }
     }
 }

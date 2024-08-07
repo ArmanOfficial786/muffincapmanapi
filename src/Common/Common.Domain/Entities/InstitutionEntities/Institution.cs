@@ -2,22 +2,22 @@
 
 public class Institution : BaseInstitution
 {
-    private readonly List<InstitutionAddress> _institutionAddresses = new();
+    private readonly List<InstitutionAddress> _institutionAddresses = [];
 
     [NotMapped]
     public IReadOnlyCollection<InstitutionAddress> InstitutionAddresses => _institutionAddresses.AsReadOnly();
 
-    private readonly List<InstitutionContact> _institutionContacts = new();
+    private readonly List<InstitutionContact> _institutionContacts = [];
 
     [NotMapped]
     public IReadOnlyCollection<InstitutionContact> InstitutionContacts => _institutionContacts.AsReadOnly();
 
-    private readonly List<InstitutionContactPerson> _institutionContactPersons = new();
+    private readonly List<InstitutionContactPerson> _institutionContactPersons = [];
 
     [NotMapped]
     public IReadOnlyCollection<InstitutionContactPerson> InstitutionContactPersons => _institutionContactPersons.AsReadOnly();
 
-    private readonly List<InstitutionDocument> _institutionDocuments = new();
+    private readonly List<InstitutionDocument> _institutionDocuments = [];
 
     [NotMapped]
     public IReadOnlyCollection<InstitutionDocument> InstitutionDocuments => _institutionDocuments.AsReadOnly();

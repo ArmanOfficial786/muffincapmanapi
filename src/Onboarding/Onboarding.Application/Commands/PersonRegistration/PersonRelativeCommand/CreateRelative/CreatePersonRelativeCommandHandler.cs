@@ -91,7 +91,7 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                     AddPerson.AddOccupation(occupationDetail);
                 }
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var viewModel = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(viewModel, Messages.SavedSuccessfully);
         }

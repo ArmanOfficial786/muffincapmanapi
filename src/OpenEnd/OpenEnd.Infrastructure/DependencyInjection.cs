@@ -1,5 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Onboarding.Infrastructure.Services;
+using OpenEnd.Infrastructure.Services;
 using Security.Application.Interfaces;
 
 namespace OpenEnd.Infrastructure;

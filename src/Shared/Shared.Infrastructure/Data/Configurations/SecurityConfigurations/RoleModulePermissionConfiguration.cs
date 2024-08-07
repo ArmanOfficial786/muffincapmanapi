@@ -3,8 +3,8 @@ public class RoleModulePermissionConfiguration : IEntityTypeConfiguration<RoleMo
 {
     public void Configure(EntityTypeBuilder<RoleModulePermission> builder)
     {
-        builder.ToTable("role_module_permissions", Schemas.Security);
-        builder
+        _ = builder.ToTable("role_module_permissions", Schemas.Security);
+        _ = builder
             .HasKey(m => new
             {
                 m.RoleId,
