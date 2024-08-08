@@ -1,7 +1,7 @@
 ﻿namespace OpenEnd.Api.Controllers.CustomerSIP;
 
 [ApiController]
-[Route("OpenEndSIP/[controller]")]
+[Route("OpenEnd/[controller]")]
 [Authorize]
 public class CustomerSIPController : ControllerBase
 {
@@ -10,6 +10,14 @@ public class CustomerSIPController : ControllerBase
     {
         _sender = sender;
     }
+
+    [HttpGet]
+    public async Task<ActionResult<Response<List<CustomerSIPViewModel>>>> GetCustomerSIPList()
+    {
+        var request = new GetAllCustomerSIPsQuery();
+        return await _sender.Send(request);
+    }
+
     [HttpPost]
     public async Task<ActionResult<Response<CustomerSIPViewModel>>> SaveCustomerSIP(CreateCustomerSIPCommand request)
     {
