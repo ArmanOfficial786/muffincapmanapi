@@ -5,11 +5,13 @@ public class CustomerUserCreatedEvent : BaseEvent
     public string FullName { get; set; }
     public string? Email { get; set; }
     public string? Mobile { get; set; }
-    public CustomerUserCreatedEvent(string username, string fullName, string? email, string? mobile)
+    public string Token { get; set; }
+    public CustomerUserCreatedEvent(string username, string fullName, string? email, string? mobile, string token)
     {
         Username = username;
         FullName = fullName;
         Email = email;
         Mobile = mobile;
+        Token = token;
     }
 }

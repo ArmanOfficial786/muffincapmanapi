@@ -11,7 +11,7 @@ public class CustomerUser : AuditableEntity
     public bool LockoutEnabled { get; private set; }
     public DateTime? LockoutEnd { get; private set; }
     public int AccessFailedCount { get; private set; }
-    [MaxLength(64)]
+    [MaxLength(256)]
     public string? PasswordResetToken { get; private set; }
     public DateTime? PasswordResetTokenExpiry { get; private set; }
     public Customer Customer { get; private set; }

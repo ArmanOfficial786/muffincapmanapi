@@ -1,5 +1,8 @@
-﻿using AutoMapper;
+﻿using System.Web;
+using AutoMapper;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
+using Shared.Application.Configuration;
 
 namespace Security.Application.Commands.UserCommands.CreateUser;
 public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Response<UserViewModel>>
@@ -9,13 +12,14 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
     private readonly ICurrentUserService _currentUserService;
     private readonly UserManager<User> _userManager;
     private readonly IMediator _mediator;
+    private readonly MailConfig _mailConfig;
     public CreateUserCommandHandler(
         IUnitOfWork unitOfWork,
         IMapper mapper,
         ICurrentUserService currentUserService,
         UserManager<User> userManager,
-        IMediator mediator
-
+        IMediator mediator,
+        IOptions<MailConfig> options
     )
     {
         _unitOfWork = unitOfWork;
@@ -23,6 +27,7 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
         _currentUserService = currentUserService;
         _userManager = userManager;
         _mediator = mediator;
+        _mailConfig = options.Value;
     }
 
     public async Task<Response<UserViewModel>> Handle(CreateUserCommand request, CancellationToken cancellationToken)
@@ -39,7 +44,7 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
             var userRepo = _unitOfWork.Repository<User>();
             var companyRepo = _unitOfWork.Repository<Company>();
             var branchRepo = _unitOfWork.Repository<Branch>();
-            var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
+            var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
             var userStatusRepo = _unitOfWork.Repository<UserStatus>();
             var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
 
@@ -54,16 +59,15 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
             }
 
             User user = new(company, request.UserName, request.FirstName, request.MiddleName, request.LastName, request.Email, request.Contact, entryBy);
-            var evt = new UserCreatedEvent(request.FirstName, request.Email!, "click");
-            await _mediator.Publish(evt);
             user.AddToBranch(branch);
 
-            var branchRoles = branchRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
-            if (branchRoles == null || branchRoles.Count < 1)
+            var agentRoles = agentRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
+            if (agentRoles == null || agentRoles.Count < 1)
             {
                 return Response<UserViewModel>.FailureResponse(Errors.RoleIsRequired);
             }
-            branchRoles.ForEach(x => user.AddRole(x.Role));
+
+            agentRoles.ForEach(x => user.AddRole(x.Role));
 
             var permissionsToAdd = await modulePermissionRepo.GetListAsync(x => request.ModulePermissions.Contains(x.Id), null, false, cancellationToken);
             permissionsToAdd.ForEach(x => user.AddModulePermission(x));
@@ -73,13 +77,17 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
             {
                 return Response<UserViewModel>.FailureResponse(result.Errors.Select(err => Errors.Custom(err.Code + ": " + err.Description)).ToArray());
             }
+            string token = await _userManager.GeneratePasswordResetTokenAsync(user);
+            string encodedToken = HttpUtility.UrlEncode(token);
+            var evt = new UserCreatedEvent(user.FullName!, user.UserName, user.Email!, _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeNewUserUrl, encodedToken, request.Email));
+            await _mediator.Publish(evt);
 
             _ = await _unitOfWork.SaveChangesAsync();
 
             var userVM = _mapper.Map<UserViewModel>(user);
             foreach (var role in userVM.RoleList)
             {
-                role.Id = branchRoles.Single(x => x.Role.Id == role.Id).Id;
+                role.Id = agentRoles.Single(x => x.Role.Id == role.Id).Id;
             }
             return Response<UserViewModel>.SuccessResponse(userVM);
         }

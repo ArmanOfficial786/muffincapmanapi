@@ -13,6 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\OpenEnd.Application\OpenEnd.Application.csproj" />
     <ProjectReference Include="..\OpenEnd.Domain\OpenEnd.Domain.csproj" />
+    <ProjectReference Include="..\OpenEnd.Infrastructure\OpenEnd.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -4,8 +4,7 @@
 [Route("lookup/[controller]")]
 public class RelationTypeController : ControllerBase
 {
-    private ISender _sender;
-
+    private readonly ISender _sender;
 
     public RelationTypeController(ISender sender)
     {
@@ -13,13 +12,13 @@ public class RelationTypeController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<Response<List<LookupViewModel>>> Get()
+    public async Task<Response<List<RelationTypeViewModel>>> Get()
     {
         return await _sender.Send(new GetRelationTypeQuery());
     }
 
     [HttpGet("{id}")]
-    public async Task<Response<List<LookupViewModel>>> GetById(Guid id)
+    public async Task<Response<List<RelationTypeViewModel>>> GetById(Guid id)
     {
         return await _sender.Send(new GetRelationTypeByIdQuery(id));
     }

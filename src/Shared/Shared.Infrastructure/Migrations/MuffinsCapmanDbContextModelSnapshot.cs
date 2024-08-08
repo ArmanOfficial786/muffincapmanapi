@@ -1469,8 +1469,8 @@ namespace Shared.Infrastructure.Migrations
 
                     b.Property<string>("Otp")
                         .IsRequired()
-                        .HasMaxLength(4)
-                        .HasColumnType("nvarchar(4)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("otp");
 
                     b.Property<int>("Status")
@@ -2012,8 +2012,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("password_hash");
 
                     b.Property<string>("PasswordResetToken")
-                        .HasMaxLength(64)
-                        .HasColumnType("nvarchar(64)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("password_reset_token");
 
                     b.Property<DateTime?>("PasswordResetTokenExpiry")
@@ -2323,7 +2323,7 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("scheme_customer_sips_intervals", "open_end");
                 });
 
-            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPParameters", b =>
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPParameter", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -8366,6 +8366,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(256)")
                         .HasColumnName("name_eng");
 
+                    b.Property<int>("RelativeTypeCode")
+                        .HasColumnType("int")
+                        .HasColumnName("relative_type_code");
+
                     b.Property<int>("Status")
                         .HasColumnType("int")
                         .HasColumnName("status");
@@ -9667,7 +9671,7 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("TransactionDetail");
                 });
 
-            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPParameters", b =>
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPParameter", b =>
                 {
                     b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", null)
                         .WithMany("Parameters")

@@ -31,3 +31,6 @@ global using Shared.Domain.Entities.CommonEntities;
 global using Shared.Domain.Entities.LookupEntities;
 global using Shared.Domain.Enums;
 global using Shared.Domain.Events;
+global using Shared.Application.Configuration;
+global using Microsoft.Extensions.Options;
+global using Shared.Application.Templates;

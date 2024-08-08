@@ -44,7 +44,7 @@ public class CurrentUserService : ICurrentUserService
     }
     public Guid? AgentId => null;
     public Guid? BranchId => null;
-    public Guid? CustomerId 
+    public Guid? CustomerId
     {
         get
         {
