@@ -1,4 +1,6 @@
-﻿using Shared.Application;
+﻿using Microsoft.Extensions.Options;
+using Shared.Application;
+using Shared.Application.Configuration;
 
 namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
 public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRegistrationCommand, Response<UserRegistrationQueryViewModel>>
@@ -8,20 +10,23 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
     private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
     private readonly ITokenClaimsService _tokenClaimsService;
-    private readonly ISender _sender;
+    private readonly AppConfig _appConfig;
+    private readonly IHashService _hashService;
     public CreateUserRegistrationCommandHandler(
         IUnitOfWork unitOfWork,
         IMapper mapper,
         ICurrentUserService currentUserService,
-        TokenClaimServiceResolver resolver,
-        ISender sender
+        ITokenClaimsService tokenClaimsService,
+        IOptions<AppConfig> appOptions,
+        IHashService hashService
     )
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _currentUserService = currentUserService;
-        _tokenClaimsService = resolver("onboarding");
-        _sender = sender;
+        _tokenClaimsService = tokenClaimsService;
+        _appConfig = appOptions.Value;
+        _hashService = hashService;
     }
 
     public async Task<Response<UserRegistrationQueryViewModel>> Handle(CreateUserRegistrationCommand request, CancellationToken cancellationToken)
@@ -34,7 +39,8 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             var otpRepo = _unitOfWork.Repository<OTP>();
             var bytes = new byte[4];
             rng.GetBytes(bytes);
-            var generatedOTP = BitConverter.ToUInt16(bytes, 0).ToString().Substring(0, 4);
+            string generatedOTP = BitConverter.ToUInt32(bytes, 0).ToString().Substring(0, _appConfig.OTPLength);
+            string hashedOTP = _hashService.GetSHA256Hash(generatedOTP);
 
             Agent? agent = agentRepo.GetAll(x => x.ReferralCode == request.ReferralCode).SingleOrDefault();
             var id = _currentUserService.AgentId;
@@ -55,7 +61,14 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 {
                     existingUserOTP.UpdateStatus(OTPStatus.Invalid);
                 }
-                OTP? otpEntity = new(generatedOTP, existingUser);
+                OTP? otpEntity = new(
+                    hashedOTP,
+                    existingUser,
+                    DateTime.UtcNow
+                        .AddDays(_appConfig.FormattedOTPLifeTime.Day)
+                        .AddHours(_appConfig.FormattedOTPLifeTime.Hour)
+                        .AddMinutes(_appConfig.FormattedOTPLifeTime.Minute)
+                );
                 var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);
                 existingUser.AddDomainEvent(evnt);
                 existingUser.saveOTP(otpEntity);
@@ -73,7 +86,14 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, Status.Active,
                     VerificationStatus.Saved, agent ?? agentByCurrentService, company);
                 userRepo.Insert(entity);
-                OTP? otpEntity = new(generatedOTP, entity);
+                OTP? otpEntity = new(
+                    hashedOTP,
+                    entity,
+                    DateTime.UtcNow
+                        .AddDays(_appConfig.FormattedOTPLifeTime.Day)
+                        .AddHours(_appConfig.FormattedOTPLifeTime.Hour)
+                        .AddMinutes(_appConfig.FormattedOTPLifeTime.Minute)
+                );
                 entity.saveOTP(otpEntity);
                 var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);
                 entity.AddDomainEvent(evnt);

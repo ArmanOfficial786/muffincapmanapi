@@ -8,18 +8,28 @@ using Shared.Application;
 using Shared.Application.Configuration;
 using Shared.Application.Interfaces;
 using BCrypter = BCrypt.Net.BCrypt;
+using Common.Domain.Entities.PersonEntities;
+using Common.Domain.Entities.InstitutionEntities;
+using Shared.Domain.Enums;
+using OpenEnd.Domain.Events;
+using Shared.Domain.DTOs;
+using Shared.Domain.Constants;
+using Security.Application.Interfaces;
 
-namespace OpenEnd.Application.Services;
+namespace OpenEnd.Infrastructure.Services;
 public class AuthService : IAuthService
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly ITokenClaimsService _tokenClaimsService;
     private readonly AppConfig _appConfig;
-    public AuthService(IUnitOfWork unitOfWork, TokenClaimServiceResolver resolver, IOptions<AppConfig> appConfig)
+    private readonly IHashService _hashService;
+    public AuthService(IUnitOfWork unitOfWork, ITokenClaimsService tokenClaimsService,
+        IOptions<AppConfig> appConfig, IHashService hashService)
     {
         _unitOfWork = unitOfWork;
-        _tokenClaimsService = resolver("onboarding");
+        _tokenClaimsService = tokenClaimsService;
         _appConfig = appConfig.Value;
+        _hashService = hashService;
     }
 
     public async Task<Response<string>> ForgotPassword(string username)
@@ -27,18 +37,48 @@ public class AuthService : IAuthService
         try
         {
             var customerUserRepo = _unitOfWork.Repository<CustomerUser>();
+            var personRepo = _unitOfWork.Repository<Person>();
+            var institutionRepo = _unitOfWork.Repository<Institution>();
 
-            var customerUser = await customerUserRepo.GetSingleOrDefaultAsync(x => x.UserName == username, false);
+            string? name = "", mobile = "", email = "", token = "", hashedToken = "";
+
+            CustomerUser? customerUser = customerUserRepo
+                .GetAll(x => x.UserName == username || x.Email == username, null, x => x.Customer.Person, x => x.Customer.Institution)
+                .SingleOrDefault();
             if (customerUser != null)
             {
-                customerUser.AddPasswordResetToken(GetPasswordResetToken(),
+                if (customerUser.Customer.Person != null)
+                {
+                    Person person = personRepo
+                        .GetAll(x => x.Id == customerUser.Customer.Person.Id, null, x => x.ContactInfos)
+                        .SingleOrDefault()!;
+                    name = person.FullName;
+                    mobile = person.ContactInfos.Single(x => x.ContactType == ContactType.Mobile).ContactValue;
+                    email = person.ContactInfos.Single(x => x.ContactType == ContactType.Email).ContactValue;
+                }
+                else if (customerUser.Customer.Institution != null)
+                {
+                    Institution inst = institutionRepo
+                        .GetAll(x => x.Id == customerUser.Customer.Institution.Id, null, x => x.InstitutionContacts)
+                        .SingleOrDefault()!;
+                    name = inst.Name;
+                    mobile = inst.InstitutionContacts.Single(x => x.ContactType == ContactType.Mobile).ContactValue;
+                    email = inst.InstitutionContacts.Single(x => x.ContactType == ContactType.Email).ContactValue;
+                }
+                token = GetPasswordResetToken();
+                hashedToken = _hashService.GetSHA256Hash(token);
+                customerUser.AddPasswordResetToken(hashedToken,
                     DateTime.UtcNow
                         .AddDays(_appConfig.FormattedPasswordSetTokenLifeTime.Day)
                         .AddHours(_appConfig.FormattedPasswordSetTokenLifeTime.Hour)
                         .AddMinutes(_appConfig.FormattedPasswordSetTokenLifeTime.Minute));
+
+                CustomerUserPasswordResetTokenCreatedEvent _event = new(username, name, email, mobile, token);
+                customerUser.AddDomainEvent(_event);
             }
-            //TODO add event to send password resend link
+
             _ = await _unitOfWork.SaveChangesAsync();
+
             return Response<string>.SuccessResponse("Password reset link sent.");
         }
         catch (Exception ex)
@@ -62,7 +102,7 @@ public class AuthService : IAuthService
                 //TODO implement company later
                 var company = await companyRepo.GetSingleOrDefaultAsync(x => x.Id == 1, false);
                 TokenInfo tokenInfo = new(user.Id, username, null, user.Email,
-                    company!.Id, null, null, user.Customer!.Id);
+                    company!.Id, null, null, user.Customer.Id);
                 return AuthResponse.SuccessResponse(new(null, user.Email, user.UserName), await _tokenClaimsService.GetTokenAsync(tokenInfo));
             }
             return AuthResponse.Failure();
@@ -73,12 +113,13 @@ public class AuthService : IAuthService
         }
     }
 
-    public async Task<Response<string>> ResetPassword(string token, string password)
+    public async Task<Response<string>> ResetPassword(string token, string password, string? username)
     {
         try
         {
+            string hashedToken = _hashService.GetSHA256Hash(token);
             var customerUserRepo = _unitOfWork.Repository<CustomerUser>();
-            var customerUser = await customerUserRepo.GetSingleOrDefaultAsync(x => x.PasswordResetToken == token, false);
+            var customerUser = await customerUserRepo.GetSingleOrDefaultAsync(x => x.PasswordResetToken == hashedToken, false);
             if (customerUser == null || customerUser.PasswordResetTokenExpiry < DateTime.UtcNow)
             {
                 return Response<string>.FailureResponse(Errors.PasswordResetFailed);
@@ -94,12 +135,13 @@ public class AuthService : IAuthService
         }
     }
 
-    public async Task<Response<string>> SetPassword(string token, string password)
+    public async Task<Response<string>> SetPassword(string token, string password, string? username)
     {
         try
         {
+            string hashedToken = _hashService.GetSHA256Hash(token);
             var customerUserRepo = _unitOfWork.Repository<CustomerUser>();
-            var customerUser = await customerUserRepo.GetSingleOrDefaultAsync(x => x.PasswordResetToken == token, false);
+            var customerUser = await customerUserRepo.GetSingleOrDefaultAsync(x => x.PasswordResetToken == hashedToken, false);
             if (customerUser == null || customerUser.PasswordHash != null || customerUser.PasswordResetTokenExpiry < DateTime.UtcNow)
             {
                 return Response<string>.FailureResponse(Errors.PasswordResetFailed);

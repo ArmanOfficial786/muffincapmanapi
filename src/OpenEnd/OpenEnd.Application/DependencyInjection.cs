@@ -1,7 +1,7 @@
 ﻿namespace OpenEnd.Application;
 public static class DependencyInjection
 {
-    public static void AddOpenEndSIP(this IServiceCollection services)
+    public static void AddOpenEndApplication(this IServiceCollection services)
     {
         _ = services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
         _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
@@ -9,6 +9,5 @@ public static class DependencyInjection
         {
             _ = cfg.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly());
         });
-        _ = services.AddScoped<IAuthService, AuthService>();
     }
 }

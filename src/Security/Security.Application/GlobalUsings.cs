@@ -8,3 +8,5 @@ global using Shared.Application.Interfaces;
 global using Shared.Application.MailModels;
 global using Shared.Domain.Constants;
 global using Shared.Domain.DTOs;
+global using Shared.Application.Configuration;
+global using Microsoft.Extensions.Options;

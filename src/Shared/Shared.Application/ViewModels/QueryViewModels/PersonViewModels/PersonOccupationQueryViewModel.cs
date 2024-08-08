@@ -19,7 +19,7 @@ public class PersonOccupationQueryViewModel
         {
             _ = CreateMap<DirtyPersonOccupation, PersonOccupationQueryViewModel>()
                 .ForMember(x => x.OccupationTypeId, options => options.MapFrom(source => source.Occupation!.Id));
-            _ = CreateMap<DirtyPersonOccupation, PersonOccupationQueryViewModel>();
+            //_ = CreateMap<DirtyPersonOccupation, PersonOccupationQueryViewModel>();
             _ = CreateMap<PersonOccupation, PersonOccupationQueryViewModel>();
         }
     }

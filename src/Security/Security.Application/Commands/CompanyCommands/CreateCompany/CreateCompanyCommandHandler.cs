@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using System.Web;
+using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 
@@ -10,15 +11,16 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
     private readonly UserManager<User> _userManager;
     private readonly ILogger<CreateCompanyCommand> _logger;
     private readonly IMediator _mediator;
-
+    private readonly MailConfig _mailConfig;
     public CreateCompanyCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, UserManager<User> userManager,
-        ILogger<CreateCompanyCommand> logger, IMediator mediator)
+        ILogger<CreateCompanyCommand> logger, IMediator mediator, IOptions<MailConfig> mailOptions)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _userManager = userManager;
         _logger = logger;
         _mediator = mediator;
+        _mailConfig = mailOptions.Value;
     }
 
     public async Task<Response<CompanyViewModel>> Handle(CreateCompanyCommand request, CancellationToken cancellationToken)
@@ -50,10 +52,16 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
 
             User user = new(company, request.MainUserUsername, "Main", null, "User", request.MainUserEmail, request.MainUserContact, null);
             user.AddToBranch(branch);
-
-            var evt = new UserCreatedEvent(user.FullName, user.Email!, "");
+            await _userManager.CreateAsync(user);
+            string token = await _userManager.GeneratePasswordResetTokenAsync(user);
+            string encodedToken = HttpUtility.UrlEncode(token);
+            var evt = new UserCreatedEvent(
+                user.FullName!, 
+                user.UserName, 
+                user.Email!, 
+                _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeNewUserUrl, encodedToken, request.Email)
+            );
             await _mediator.Publish(evt);
-            _ = await _userManager.CreateAsync(user, "Test@123");
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return Response<CompanyViewModel>.SuccessResponse(_mapper.Map<CompanyViewModel>(company));
