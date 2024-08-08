@@ -52,7 +52,7 @@ public class AuthService : IAuthService
                     Person person = personRepo
                         .GetAll(x => x.Id == customerUser.Customer.Person.Id, null, x => x.ContactInfos)
                         .SingleOrDefault()!;
-                    name = $"{person.FirstName} {person.MiddleName} {person.LastName}";
+                    name = person.FullName;
                     mobile = person.ContactInfos.Single(x => x.ContactType == ContactType.Mobile).ContactValue;
                     email = person.ContactInfos.Single(x => x.ContactType == ContactType.Email).ContactValue;
                 }

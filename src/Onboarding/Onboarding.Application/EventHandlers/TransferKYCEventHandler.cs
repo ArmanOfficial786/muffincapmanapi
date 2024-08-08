@@ -76,7 +76,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                 // customerRepo.Insert(customerToadd);
 
                 //user creation
-                string name = $"{cleanPerson.FirstName} {cleanPerson.MiddleName} {cleanPerson.LastName}";
+                string name = cleanPerson.FullName;
                 string userName = cleanPerson.Boid!;
                 string? email = cleanPerson.ContactInfos.First(x => x.SeqNo == 2).ContactValue;
                 string? mobile = cleanPerson.ContactInfos.First(x => x.SeqNo == 1).ContactValue;

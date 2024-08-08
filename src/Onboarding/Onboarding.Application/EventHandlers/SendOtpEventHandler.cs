@@ -6,12 +6,10 @@ namespace Onboarding.Application.EventHandlers;
 public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
 {
     private readonly IEmailService _emailSender;
-    private readonly MailConfig _mailConfig;
 
-    public SendOtpEventHandler(IEmailService emailSender, IOptions<MailConfig> mailOptions)
+    public SendOtpEventHandler(IEmailService emailSender)
     {
         _emailSender = emailSender;
-        _mailConfig = mailOptions.Value;
     }
     public async Task Handle(SendOtpEvent notification, CancellationToken cancellationToken)
     {
