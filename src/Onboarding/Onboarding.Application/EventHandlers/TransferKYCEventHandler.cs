@@ -61,9 +61,9 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                     0,
                     token,
                     DateTime.UtcNow
-                        .AddDays(_appConfig.FormattedPasswordSetTokenLifeTime.Day)
-                        .AddHours(_appConfig.FormattedPasswordSetTokenLifeTime.Hour)
-                        .AddMinutes(_appConfig.FormattedPasswordSetTokenLifeTime.Minute),
+                        .AddDays(_appConfig.PasswordSetTokenLifeTime.Day)
+                        .AddHours(_appConfig.PasswordSetTokenLifeTime.Hour)
+                        .AddMinutes(_appConfig.PasswordSetTokenLifeTime.Minute),
                     customerToadd);
                 CustomerUserCreatedEvent createdEvent = new(userName, name, email, mobile, token);
                 customerUser.AddDomainEvent(createdEvent);
@@ -90,9 +90,9 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                     0,
                     token,
                     DateTime.UtcNow
-                        .AddDays(_appConfig.FormattedPasswordSetTokenLifeTime.Day)
-                        .AddHours(_appConfig.FormattedPasswordSetTokenLifeTime.Hour)
-                        .AddMinutes(_appConfig.FormattedPasswordSetTokenLifeTime.Minute),
+                        .AddDays(_appConfig.PasswordSetTokenLifeTime.Day)
+                        .AddHours(_appConfig.PasswordSetTokenLifeTime.Hour)
+                        .AddMinutes(_appConfig.PasswordSetTokenLifeTime.Minute),
                     customerToadd);
                 CustomerUserCreatedEvent createdEvent = new(userName, name, email, mobile, token);
                 customerUser.AddDomainEvent(createdEvent);

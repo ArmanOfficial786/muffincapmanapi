@@ -13,9 +13,8 @@ public class UserCreatedEventHandler : INotificationHandler<UserCreatedEvent>
         try
         {
             var model = new UserCreatedMailModel(notification.Name.Split(" ")[0], notification.UserName!, notification.PasswordLink);
-            var template = await _emailService.RenderTemplateToStringAsync(TemplatesList.UserCreatedEmail, model);
             string Subject = "User Created";
-            await _emailService.SendEmail(notification.Email, template, Subject);
+            await _emailService.SendEmail<UserCreatedMailModel>(notification.Email, Subject, TemplatesList.UserCreatedEmail, model);
         }
         catch (Exception ex)
         {

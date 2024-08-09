@@ -24,9 +24,8 @@ public class CustomerUserPasswordResetTokenCreatedEventHandler : INotificationHa
                 notification.Username,
                 new Uri(_mailConfig.ClientURL + string.Format(_mailConfig.ClientResetPasswordUrl, notification.Token))
             );
-            var emailBody = await _emailSender.RenderTemplateToStringAsync(TemplatesList.CustomerUserForgotPasswordEmail, model);
             string subject = "Reset Password";
-            await _emailSender.SendEmail(notification.Email, emailBody, subject);
+            await _emailSender.SendEmail<PasswordResetMailModel>(notification.Email, subject, TemplatesList.CustomerUserForgotPasswordEmail, model);
         }
         else
         {

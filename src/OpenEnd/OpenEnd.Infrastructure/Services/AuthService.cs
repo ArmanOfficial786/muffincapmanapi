@@ -7,7 +7,6 @@ using Security.Domain.Entities;
 using Shared.Application;
 using Shared.Application.Configuration;
 using Shared.Application.Interfaces;
-using BCrypter = BCrypt.Net.BCrypt;
 using Common.Domain.Entities.PersonEntities;
 using Common.Domain.Entities.InstitutionEntities;
 using Shared.Domain.Enums;
@@ -69,9 +68,9 @@ public class AuthService : IAuthService
                 hashedToken = _hashService.GetSHA256Hash(token);
                 customerUser.AddPasswordResetToken(hashedToken,
                     DateTime.UtcNow
-                        .AddDays(_appConfig.FormattedPasswordSetTokenLifeTime.Day)
-                        .AddHours(_appConfig.FormattedPasswordSetTokenLifeTime.Hour)
-                        .AddMinutes(_appConfig.FormattedPasswordSetTokenLifeTime.Minute));
+                        .AddDays(_appConfig.PasswordResetTokenLifeTime.Day)
+                        .AddHours(_appConfig.PasswordResetTokenLifeTime.Hour)
+                        .AddMinutes(_appConfig.PasswordResetTokenLifeTime.Minute));
 
                 CustomerUserPasswordResetTokenCreatedEvent _event = new(username, name, email, mobile, token);
                 customerUser.AddDomainEvent(_event);
@@ -97,7 +96,7 @@ public class AuthService : IAuthService
             var user = customerUserRepo
                 .GetAll(x => x.UserName == username, null, x => x.Customer)
                 .FirstOrDefault();
-            if (user != null && BCrypter.Verify(password, user.PasswordHash))
+            if (user != null && _hashService.VerifyBcryptHash(password, user.PasswordHash!))
             {
                 //TODO implement company later
                 var company = await companyRepo.GetSingleOrDefaultAsync(x => x.Id == 1, false);
@@ -124,7 +123,7 @@ public class AuthService : IAuthService
             {
                 return Response<string>.FailureResponse(Errors.PasswordResetFailed);
             }
-            customerUser.Update(customerUser.UserName, BCrypter.HashPassword(password));
+            customerUser.Update(customerUser.UserName, _hashService.GetBcryptHash(password));
             customerUser.RemovePasswordResetToken();
             _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse(Messages.UpdatedSuccessfully);
@@ -146,7 +145,7 @@ public class AuthService : IAuthService
             {
                 return Response<string>.FailureResponse(Errors.PasswordResetFailed);
             }
-            customerUser.Update(customerUser.UserName, BCrypter.HashPassword(password));
+            customerUser.Update(customerUser.UserName, _hashService.GetBcryptHash(password));
             customerUser.RemovePasswordResetToken();
             _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse(Messages.UpdatedSuccessfully);

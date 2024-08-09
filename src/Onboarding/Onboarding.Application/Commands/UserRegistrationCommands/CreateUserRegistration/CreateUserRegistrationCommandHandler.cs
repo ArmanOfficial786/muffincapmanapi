@@ -39,7 +39,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             var otpRepo = _unitOfWork.Repository<OTP>();
             var bytes = new byte[4];
             rng.GetBytes(bytes);
-            string generatedOTP = BitConverter.ToUInt32(bytes, 0).ToString().Substring(0, _appConfig.OTPLength);
+            string generatedOTP = BitConverter.ToUInt32(bytes, 0).ToString().Substring(0, 6);
             string hashedOTP = _hashService.GetSHA256Hash(generatedOTP);
 
             Agent? agent = agentRepo.GetAll(x => x.ReferralCode == request.ReferralCode).SingleOrDefault();
@@ -65,9 +65,9 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                     hashedOTP,
                     existingUser,
                     DateTime.UtcNow
-                        .AddDays(_appConfig.FormattedOTPLifeTime.Day)
-                        .AddHours(_appConfig.FormattedOTPLifeTime.Hour)
-                        .AddMinutes(_appConfig.FormattedOTPLifeTime.Minute)
+                        .AddDays(_appConfig.OTPLifeTime.Day)
+                        .AddHours(_appConfig.OTPLifeTime.Hour)
+                        .AddMinutes(_appConfig.OTPLifeTime.Minute)
                 );
                 var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);
                 existingUser.AddDomainEvent(evnt);
@@ -90,9 +90,9 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                     hashedOTP,
                     entity,
                     DateTime.UtcNow
-                        .AddDays(_appConfig.FormattedOTPLifeTime.Day)
-                        .AddHours(_appConfig.FormattedOTPLifeTime.Hour)
-                        .AddMinutes(_appConfig.FormattedOTPLifeTime.Minute)
+                        .AddDays(_appConfig.OTPLifeTime.Day)
+                        .AddHours(_appConfig.OTPLifeTime.Hour)
+                        .AddMinutes(_appConfig.OTPLifeTime.Minute)
                 );
                 entity.saveOTP(otpEntity);
                 var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);

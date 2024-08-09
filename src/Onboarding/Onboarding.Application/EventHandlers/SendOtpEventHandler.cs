@@ -16,9 +16,8 @@ public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
         if (notification.OtpType == OtpType.Email)
         {
             var model = new OtpMailViewModel(notification.Otp);
-            var emailBody = await _emailSender.RenderTemplateToStringAsync(TemplatesList.OtpEmail, model);
             string subject = "OTP";
-            await _emailSender.SendEmail(notification.OtpContact, emailBody, subject);
+            await _emailSender.SendEmail<OtpMailViewModel>(notification.OtpContact, subject, TemplatesList.OtpEmail, model);
         }
         else
         {

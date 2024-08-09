@@ -79,7 +79,8 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
             }
             string token = await _userManager.GeneratePasswordResetTokenAsync(user);
             string encodedToken = HttpUtility.UrlEncode(token);
-            var evt = new UserCreatedEvent(user.FullName!, user.UserName, user.Email!, _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeNewUserUrl, encodedToken, request.Email));
+            string encodedEmail = HttpUtility.UrlEncode(request.Email);
+            var evt = new UserCreatedEvent(user.FullName!, user.UserName, user.Email!, _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeNewUserUrl, encodedToken, encodedEmail));
             await _mediator.Publish(evt);
 
             _ = await _unitOfWork.SaveChangesAsync();

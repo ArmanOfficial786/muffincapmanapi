@@ -76,7 +76,8 @@ public static class Program
         builder.Services.AddOpenEndInfrastructure();
 
         builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
-            options.TokenLifespan = TimeSpan.FromMinutes(20));
+            options.TokenLifespan = TimeSpan.FromMinutes(double.Parse(builder.Configuration["AppConfig:PasswordResetTokenLifeTime:Minute"]!))
+        );
 
         var app = builder.Build();
 
