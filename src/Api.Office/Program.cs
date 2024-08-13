@@ -9,6 +9,7 @@ using MutualFund.Application;
 using Onboarding.Application;
 using Onboarding.Infrastructure;
 using OpenEnd.Application;
+using OpenEnd.Infrastructure;
 using Security.Application;
 using Security.Infrastructure;
 using Shared.Application;
@@ -71,15 +72,16 @@ public static class Program
         builder.Services.AddOnboardingInfrastructure();
         _ = builder.Services.AddSecurityApplication();
         _ = builder.Services.AddCoreServices(builder.Configuration);
-        builder.Services.AddInfrastructure(builder.Configuration);
+        builder.Services.AddSharedInfrastructure(builder.Configuration);
         builder.Services.AddOnboardingApplication();
-        builder.Services.AddSharedApplicationService();
-        builder.Services.AddMutualFund();
-        builder.Services.AddCommonApplicationService();
+        builder.Services.AddSharedApplication(builder.Configuration);
+        builder.Services.AddMutualFundApplication();
+        builder.Services.AddCommonApplication();
         builder.Services.AddWorkFlowApplication();
         builder.Services.AddOpenEndApplication();
         _ = builder.Services.AddSecurityInfrastructure();
         _ = builder.Services.AddWorkflowInfrastructure();
+        builder.Services.AddOpenEndInfrastructure();
 
         builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
             options.TokenLifespan = TimeSpan.FromMinutes(10));

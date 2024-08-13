@@ -8,5 +8,4 @@ public enum SIPParameter
     Amount,
     [Description("R2P,Emandate,StandingInstruction")]
     SIPPaymentType
-
 }
