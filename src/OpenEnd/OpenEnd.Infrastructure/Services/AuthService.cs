@@ -87,7 +87,7 @@ public class AuthService : IAuthService
         }
     }
 
-    public async Task<AuthResponse> Login(string username, string password)
+    public async Task<AuthResponse> Login(string username, string password, int companyId)
     {
         try
         {
@@ -99,10 +99,13 @@ public class AuthService : IAuthService
                 .FirstOrDefault();
             if (user != null && BCrypter.Verify(password, user.PasswordHash))
             {
-                //TODO implement company later
-                var company = await companyRepo.GetSingleOrDefaultAsync(x => x.Id == 1, false);
+                var company = await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false);
+                if(company == null)
+                {
+                    return AuthResponse.Failure();
+                }
                 TokenInfo tokenInfo = new(user.Id, username, null, user.Email,
-                    company!.Id, null, null, user.Customer.Id);
+                    company.Id, null, null, user.Customer.Id);
                 return AuthResponse.SuccessResponse(new(null, user.Email, user.UserName), await _tokenClaimsService.GetTokenAsync(tokenInfo));
             }
             return AuthResponse.Failure();

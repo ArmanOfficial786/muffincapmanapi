@@ -16,7 +16,7 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     public async Task<ActionResult<AuthResponse>> Login([FromBody] LoginViewModel credentials)
     {
-        var result = await _authService.Login(credentials.Username, credentials.Password);
+        var result = await _authService.Login(credentials.Username, credentials.Password, credentials.CompanyId);
 
         return result.Success ? Ok(result) : Unauthorized(result);
     }

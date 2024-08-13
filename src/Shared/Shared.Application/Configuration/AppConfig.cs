@@ -5,6 +5,7 @@ public class AppConfig
     public string ApiURL { get; set; } = "";
     public string WebURL { get; set; } = "";
     public string FilePath { get; set; } = "";
+    public string FileUploadTarget { get; set; } = "";
     public int OTPLength { get; set; }
     public string OTPLifeTime { get; set; } = "";
     public LifeTime FormattedOTPLifeTime => new(

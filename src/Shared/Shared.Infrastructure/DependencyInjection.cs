@@ -57,6 +57,7 @@ public static class DependencyInjection
         _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
         _ = services.AddTransient<IEmailService, EmailService>();
         _ = services.AddTransient<IHashService, HashService>();
+        _ = services.AddTransient<IFileService, LocalStorageFileService>();
 
         _ = services.AddScoped(typeof(IUnitOfWork), u =>
         {
