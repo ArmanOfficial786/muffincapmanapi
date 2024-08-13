@@ -74,7 +74,7 @@ public static class Program
         _ = builder.Services.AddCoreServices(builder.Configuration);
         builder.Services.AddSharedInfrastructure(builder.Configuration);
         builder.Services.AddOnboardingApplication();
-        builder.Services.AddSharedApplication();
+        builder.Services.AddSharedApplication(builder.Configuration);
         builder.Services.AddMutualFundApplication();
         builder.Services.AddCommonApplication();
         builder.Services.AddWorkFlowApplication();
