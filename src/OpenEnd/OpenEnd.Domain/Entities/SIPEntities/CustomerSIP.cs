@@ -2,15 +2,17 @@
 
 public class CustomerSIP : AuditableEntity
 {
-    public DateOnly StartDate { get; set; }
-    public DateOnly? EndDate { get; set; }
-    public SIPType SIPType { get; set; } = SIPType.Fixed;
+    public DateOnly StartDate { get; private set; }
+    public DateOnly? EndDate { get; private set; }
+    public SIPType SIPType { get; private set; } = SIPType.Fixed;
 
     private readonly List<CustomerSIPParameter> _parameters = [];
     public IReadOnlyCollection<CustomerSIPParameter> Parameters => _parameters.AsReadOnly();
+    public SchemeCustomer SchemeCustomer { get; private set; }
 
-    public CustomerSIP(DateOnly startDate, DateOnly? endDate)
+    public CustomerSIP(SchemeCustomer schemeCustomer, DateOnly startDate, DateOnly? endDate)
     {
+        SchemeCustomer = schemeCustomer;
         StartDate = startDate;
         EndDate = endDate;
     }

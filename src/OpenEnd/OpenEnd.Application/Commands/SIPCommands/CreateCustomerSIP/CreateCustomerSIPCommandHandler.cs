@@ -1,8 +1,9 @@
-﻿using AutoMapper;
+﻿using System.Text.Json;
+using Microsoft.Extensions.Options;
 using MutualFund.Domain.Entities.SchemeEntities;
-using OpenEnd.Domain.Entities.CustomerEntites;
-using OpenEnd.Domain.Entities.SIPEntities;
-using Shared.Application.Interfaces;
+using Payment.Application.Configuration;
+using Payment.Domain.Entities;
+using Security.Application.Interfaces;
 
 namespace OpenEnd.Application.Commands.SIPCommands.CreateCustomerSIP;
 public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIPCommand, Response<CustomerSIPViewModel>>
@@ -10,11 +11,21 @@ public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIP
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
-    public CreateCustomerSIPCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
+    private readonly ICryptoService _cryptoService;
+    private readonly PaymentConfig _paymentConfig;
+    public CreateCustomerSIPCommandHandler(
+        IUnitOfWork unitOfWork,
+        IMapper mapper,
+        ICurrentUserService currentUserService,
+        ICryptoService cryptoService,
+        IOptions<PaymentConfig> paymentConfigOptions
+    )
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _currentUserService = currentUserService;
+        _cryptoService = cryptoService;
+        _paymentConfig = paymentConfigOptions.Value;
     }
 
     public async Task<Response<CustomerSIPViewModel>> Handle(CreateCustomerSIPCommand request, CancellationToken cancellationToken)
@@ -41,16 +52,32 @@ public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIP
                 customer.AddScheme(schemeCustomer);
             }
 
-            var sip = new CustomerSIP(request.StartDate, request.EndDate);
+            var sip = schemeCustomer.AddCustomerSIP(request.StartDate, request.EndDate);
+
             foreach (CustomerSIPParameterDTO param in request.Parameters)
             {
                 sip.AddParameter(new(param.SIPParameter, param.Value));
             }
-            schemeCustomer.AddCustomerSIP(sip);
+            sip.AddParameter(new(SIPParameter.StartDate, request.StartDate.ToString()));
+
+            if (request.EndDate.HasValue)
+                sip.AddParameter(new(SIPParameter.EndDate, request.EndDate.Value.ToString()));
+
 
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             var response = _mapper.Map<CustomerSIPViewModel>(sip);
+            var json = JsonSerializer.Serialize(new PaymentDetail()
+            {
+                module_id = _paymentConfig.ModuleId,
+                submodule_id = _paymentConfig.SubModuleId,
+                TXNID = Guid.NewGuid().ToString(),
+                TranDescription = "SIP Purchase",
+                Amount = request.Amount,
+                ReturnUrl = "",
+            });
+
+            response.Payload = _cryptoService.Encrypt(json, _paymentConfig.Key);
             return Response<CustomerSIPViewModel>.SuccessResponse(response);
         }
         catch (Exception ex)

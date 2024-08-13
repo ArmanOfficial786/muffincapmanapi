@@ -1,4 +1,6 @@
-﻿namespace OpenEnd.Api.Controllers.CustomerSIP;
+﻿using OpenEnd.Application.Queries.SIPQueries.GetCustomerSIPById;
+
+namespace OpenEnd.Api.Controllers.CustomerSIP;
 
 [ApiController]
 [Route("OpenEnd/[controller]")]
@@ -15,6 +17,13 @@ public class CustomerSIPController : ControllerBase
     public async Task<ActionResult<Response<List<CustomerSIPViewModel>>>> GetCustomerSIPList()
     {
         var request = new GetAllCustomerSIPsQuery();
+        return await _sender.Send(request);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Response<CustomerSIPViewModel>>> GetCustomerSIPList(Guid id)
+    {
+        var request = new GetCustomerSIPByIdQuery(id);
         return await _sender.Send(request);
     }
 

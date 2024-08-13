@@ -1,22 +1,4 @@
-﻿using System.Security.Cryptography;
-using System.Text;
-using Microsoft.Extensions.Options;
-using OpenEnd.Domain.Entities.CustomerEntites;
-using Security.Application.ViewModels;
-using Security.Domain.Entities;
-using Shared.Application;
-using Shared.Application.Configuration;
-using Shared.Application.Interfaces;
-using BCrypter = BCrypt.Net.BCrypt;
-using Common.Domain.Entities.PersonEntities;
-using Common.Domain.Entities.InstitutionEntities;
-using Shared.Domain.Enums;
-using OpenEnd.Domain.Events;
-using Shared.Domain.DTOs;
-using Shared.Domain.Constants;
-using Security.Application.Interfaces;
-
-namespace OpenEnd.Infrastructure.Services;
+﻿namespace OpenEnd.Infrastructure.Services;
 public class AuthService : IAuthService
 {
     private readonly IUnitOfWork _unitOfWork;

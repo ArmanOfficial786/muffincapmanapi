@@ -11,15 +11,18 @@ public class SchemeCustomer : AuditableEntity
     public SchemeCustomer(Scheme scheme)
     {
         Scheme = scheme;
+        VerificationStatus = Security.Domain.Enums.VerificationStatus.Submitted;
     }
 
 #pragma warning disable CS8618
     private SchemeCustomer() { }
 #pragma warning restore CS8618
 
-    public void AddCustomerSIP(CustomerSIP customerSIP)
+    public CustomerSIP AddCustomerSIP(DateOnly startDate, DateOnly? endDate)
     {
-        _customerSIPs.Add(customerSIP);
+        var sip = new CustomerSIP(this, startDate, endDate);
+        _customerSIPs.Add(sip);
+        return sip;
     }
 }
 

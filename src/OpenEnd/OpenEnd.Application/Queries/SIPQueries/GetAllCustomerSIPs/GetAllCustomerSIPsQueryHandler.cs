@@ -4,27 +4,27 @@ public class GetAllCustomerSIPsQueryHandler : IRequestHandler<GetAllCustomerSIPs
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
+    private readonly ICustomerSIPService _customerSIPService;
 
-    public GetAllCustomerSIPsQueryHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
+    public GetAllCustomerSIPsQueryHandler(
+        IUnitOfWork unitOfWork,
+        IMapper mapper,
+        ICurrentUserService currentUserService,
+        ICustomerSIPService customerSIPService
+    )
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _currentUserService = currentUserService;
+        _customerSIPService = customerSIPService;
     }
     public async Task<Response<List<CustomerSIPViewModel>>> Handle(GetAllCustomerSIPsQuery request, CancellationToken cancellationToken)
     {
         try
         {
-            var customerRepo = _unitOfWork.Repository<Customer>();
+            var customerId = _currentUserService.CustomerId ?? throw new UnauthorizedAccessException();
 
-            var customerId = _currentUserService.CustomerId;
-            var apps = customerRepo
-                .GetAll(c => c.Id == customerId, null, x => x.Schemes)
-                .ToList();
-
-            await Task.CompletedTask;
-
-            return Response<List<CustomerSIPViewModel>>.SuccessResponse(apps);
+            return Response<List<CustomerSIPViewModel>>.SuccessResponse(await _customerSIPService.GetSIPs(customerId, cancellationToken));
         }
         catch (Exception ex)
         {
