@@ -79,9 +79,9 @@ public static class Program
         builder.Services.AddCommonApplication();
         builder.Services.AddWorkFlowApplication();
         builder.Services.AddOpenEndApplication();
-        _ = builder.Services.AddSecurityInfrastructure();
         _ = builder.Services.AddWorkflowInfrastructure();
         builder.Services.AddOpenEndInfrastructure();
+        _ = builder.Services.AddSecurityInfrastructure();
 
         builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
             options.TokenLifespan = TimeSpan.FromMinutes(10));
