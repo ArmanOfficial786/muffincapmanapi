@@ -18,7 +18,6 @@ public class FileController : ControllerBase
     {
         try
         {
-            await Task.Delay(1000);
             var res = await _fileService.UploadFile(fileUpload.File);
             return Response<string>.SuccessResponse(res, Messages.UploadedSuccessfully);
         }

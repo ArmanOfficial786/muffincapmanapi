@@ -45,7 +45,12 @@ public record PersonQueryViewModel
                 .ForMember(x => x.Occupations, options => options.MapFrom(prop => prop.Occupations.Where(p => p.ToDate == null)))
                 ;
 
-            _ = CreateMap<Person, PersonQueryViewModel>();
+            _ = CreateMap<Person, PersonQueryViewModel>()
+                .ForMember(x => x.Addresses, options => options.MapFrom(prop => prop.Addresses.Where(p => p.ToDate == null)))
+                .ForMember(x => x.Contacts, options => options.MapFrom(prop => prop.ContactInfos.Where(p => p.ToDate == null)))
+                .ForMember(x => x.Documents, options => options.MapFrom(prop => prop.Documents.Where(p => p.ToDate == null)))
+                .ForMember(x => x.Occupations, options => options.MapFrom(prop => prop.Occupations.Where(p => p.ToDate == null)))
+                ;
 
         }
     }

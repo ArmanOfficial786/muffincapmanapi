@@ -81,7 +81,7 @@ public class LocalStorageFileService : IFileService
     {
         try
         {
-            Guid userId = _currentUserService.CustomerId ?? _currentUserService.UserId ?? throw new UnauthorizedAccessException();
+            string userId = _currentUserService.UserName ?? throw new UnauthorizedAccessException();
             _ = Directory.CreateDirectory(_appConfig.FileUploadTarget);
             string fileName = userId + "_" + Guid.NewGuid() + Path.GetExtension(file.FileName);
             return await SaveFile(file, fileName);
@@ -105,6 +105,6 @@ public class LocalStorageFileService : IFileService
     private bool HasAccess(string fileName)
     {
         string fileOwnerId = fileName.Split("_")[0];
-        return fileOwnerId == _currentUserService.CustomerId.ToString() || fileOwnerId == _currentUserService.UserId.ToString();
+        return fileOwnerId == _currentUserService.UserName;
     }
 }

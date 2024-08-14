@@ -3,7 +3,7 @@
 namespace Common.Api.Controllers;
 [ApiController]
 [Route("common/[controller]")]
-//[Authorize]
+[Authorize]
 public class CustomerController
 {
     private readonly ISender _sender;
@@ -11,9 +11,9 @@ public class CustomerController
     {
         _sender = sender;
     }
-    [HttpGet("{id}")]
-    public async Task<Response<CustomerViewModel>> GetCustomerDetail(Guid id)
+    [HttpGet]
+    public async Task<Response<CustomerViewModel>> GetCustomerDetail()
     {
-        return await _sender.Send(new GetCustomerByIdQuery(id));
+        return await _sender.Send(new GetCustomerByIdQuery());
     }
 }
