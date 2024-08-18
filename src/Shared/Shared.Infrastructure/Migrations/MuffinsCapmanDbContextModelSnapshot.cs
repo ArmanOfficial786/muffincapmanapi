@@ -487,7 +487,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("nvarchar(256)")
                         .HasColumnName("contact_value");
 
-                    b.Property<int>("CountryId")
+                    b.Property<int?>("CountryId")
                         .HasColumnType("int")
                         .HasColumnName("country_id");
 
@@ -8970,8 +8970,6 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
                         .HasConstraintName("fk_person_contacts_countries_country_id");
 
                     b.HasOne("Common.Domain.Entities.PersonEntities.Person", null)
