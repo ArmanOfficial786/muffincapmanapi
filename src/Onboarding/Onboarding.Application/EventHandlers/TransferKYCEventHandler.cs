@@ -1,6 +1,4 @@
 ﻿using System.Text;
-using Microsoft.Extensions.Options;
-using Shared.Application.Configuration;
 
 namespace Onboarding.Application.EventHandlers;
 public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
@@ -8,11 +6,18 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
     private readonly IUnitOfWork _unitOfWork;
     private readonly ICurrentUserService _currentUserService;
     private readonly AppConfig _appConfig;
-    public TransferKYCEventHandler(IUnitOfWork unitOfWork, ICurrentUserService currentUserService, IOptions<AppConfig> appConfig)
+    private readonly IHashService _hashService;
+    public TransferKYCEventHandler(
+        IUnitOfWork unitOfWork, 
+        ICurrentUserService currentUserService, 
+        IOptions<AppConfig> appConfig, 
+        IHashService hashService
+    )
     {
         _unitOfWork = unitOfWork;
         _currentUserService = currentUserService;
         _appConfig = appConfig.Value;
+        _hashService = hashService;
     }
     public async Task Handle(TransferKYCEvent notification, CancellationToken cancellationToken)
     {
@@ -52,6 +57,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                 string? email = cleanInstitution.InstitutionContacts.First(x => x.SeqNo == 2).ContactValue;
                 string? mobile = cleanInstitution.InstitutionContacts.First(x => x.SeqNo == 1).ContactValue;
                 string token = GetPasswordResetToken();
+                string hashedToken = _hashService.GetSHA256Hash(token);
                 CustomerUser customerUser = new(
                     userName,
                     email,
@@ -59,7 +65,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                     false,
                     null,
                     0,
-                    token,
+                    hashedToken,
                     DateTime.UtcNow
                         .AddDays(_appConfig.FormattedPasswordSetTokenLifeTime.Day)
                         .AddHours(_appConfig.FormattedPasswordSetTokenLifeTime.Hour)
@@ -81,6 +87,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                 string? email = cleanPerson.ContactInfos.First(x => x.SeqNo == 2).ContactValue;
                 string? mobile = cleanPerson.ContactInfos.First(x => x.SeqNo == 1).ContactValue;
                 string token = GetPasswordResetToken();
+                string hashedToken = _hashService.GetSHA256Hash(token);
                 CustomerUser customerUser = new(
                     userName,
                     email,
@@ -88,7 +95,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                     false,
                     null,
                     0,
-                    token,
+                    hashedToken,
                     DateTime.UtcNow
                         .AddDays(_appConfig.FormattedPasswordSetTokenLifeTime.Day)
                         .AddHours(_appConfig.FormattedPasswordSetTokenLifeTime.Hour)

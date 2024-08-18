@@ -20,33 +20,41 @@ public static class DirtyInstutionExtensions
                 address.AddressLine1,
                 address.AddressLine2
                 );
-
             institution.AddAddress(Addresses);
         }
         foreach (var contact in dirtyInstitution.InstitutionContacts)
         {
-            var Contacts = new InstitutionContact(contact.SeqNo,
-                contact.ContactType,
-                contact.ContactValue,
-                contact.Country);
-            institution.AddContact(Contacts);
+            if (contact.ToDate == null)
+            {
+                var Contacts = new InstitutionContact(contact.SeqNo,
+                    contact.ContactType,
+                    contact.ContactValue,
+                    contact.Country);
+                institution.AddContact(Contacts);
+            }
         }
         foreach (var document in dirtyInstitution.InstitutionDocuments)
         {
-            var Documents = new InstitutionDocument(document.SeqNo,
-                document.DocumentType,
-                document.DocumentNo,
-                document.IssuedBy,
-                document.IssueDate,
-                document.File);
-            institution.AddDocument(Documents);
+            if (document.ToDate == null)
+            {
+                var Documents = new InstitutionDocument(document.SeqNo,
+                    document.DocumentType,
+                    document.DocumentNo,
+                    document.IssuedBy,
+                    document.IssueDate,
+                    document.File);
+                institution.AddDocument(Documents);
+            }
         }
         foreach (var contactPerson in dirtyInstitution.InstitutionContactPersons)
         {
-            var instContactPerson = new InstitutionContactPerson(contactPerson.SeqNo,
-                contactPerson.Person.ToCleanPerson(),
-                contactPerson.InstitutionDesignation);
-            institution.AddInstitutionContactPerson(instContactPerson);
+            if (contactPerson.ToDate == null)
+            {
+                var instContactPerson = new InstitutionContactPerson(contactPerson.SeqNo,
+                    contactPerson.Person.ToCleanPerson(),
+                    contactPerson.InstitutionDesignation);
+                institution.AddInstitutionContactPerson(instContactPerson);
+            }
         }
         return institution;
     }
