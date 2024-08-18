@@ -159,8 +159,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("contact_type");
 
                     b.Property<string>("ContactValue")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("contact_value");
 
                     b.Property<int?>("CountryId")
@@ -483,11 +483,11 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("contact_type");
 
                     b.Property<string>("ContactValue")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("contact_value");
 
-                    b.Property<int>("CountryId")
+                    b.Property<int?>("CountryId")
                         .HasColumnType("int")
                         .HasColumnName("country_id");
 
@@ -1308,8 +1308,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("contact_type");
 
                     b.Property<string>("ContactValue")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("contact_value");
 
                     b.Property<int?>("CountryId")
@@ -1628,8 +1628,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("contact_type");
 
                     b.Property<string>("ContactValue")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
                         .HasColumnName("contact_value");
 
                     b.Property<int?>("CountryId")
@@ -8970,8 +8970,6 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("Shared.Domain.Entities.CommonEntities.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
                         .HasConstraintName("fk_person_contacts_countries_country_id");
 
                     b.HasOne("Common.Domain.Entities.PersonEntities.Person", null)
@@ -9633,7 +9631,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("EntryById")
                         .HasConstraintName("fk_scheme_customer_sips_asp_net_users_entry_by_id");
 
-                    b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", null)
+                    b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", "SchemeCustomer")
                         .WithMany("CustomerSIPs")
                         .HasForeignKey("SchemeCustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -9646,6 +9644,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_scheme_customer_sips_asp_net_users_updated_by_id");
 
                     b.Navigation("EntryBy");
+
+                    b.Navigation("SchemeCustomer");
 
                     b.Navigation("UpdatedBy");
                 });

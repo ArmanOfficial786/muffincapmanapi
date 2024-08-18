@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace Common.Application;
 public static class DependencyInjection
 {
-    public static void AddCommonApplicationService(this IServiceCollection services)
+    public static void AddCommonApplication(this IServiceCollection services)
     {
         _ = services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
         _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());

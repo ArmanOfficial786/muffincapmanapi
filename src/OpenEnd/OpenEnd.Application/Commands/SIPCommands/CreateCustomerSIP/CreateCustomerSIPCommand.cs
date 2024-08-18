@@ -7,6 +7,7 @@ public class CreateCustomerSIPCommand : IRequest<Response<CustomerSIPViewModel>>
     public Guid SchemeId { get; set; }
     public DateOnly StartDate { get; set; }
     public DateOnly? EndDate { get; set; }
+    public decimal Amount { get; set; }
     public List<CustomerSIPParameterDTO> Parameters { get; set; } = [];
 }
 

@@ -74,7 +74,7 @@ public class GenericRepository<T> : IRepository<T> where T : class
             query = query.Where(predicate);
         }
 
-        return await query.ProjectTo<TResult>(_mapperConfig).FirstOrDefaultAsync(cancellationToken);
+        return await query.ProjectTo<TResult>(_mapperConfig).SingleOrDefaultAsync(cancellationToken);
     }
 
     /// <summary>

@@ -7,7 +7,7 @@ internal class SchemeCustomerConfiguration : IEntityTypeConfiguration<SchemeCust
         _ = builder.Property(i => i.TotalUnits).HasPrecision(18, 2);
 
         _ = builder.HasMany(c => c.CustomerSIPs)
-            .WithOne()
+            .WithOne(sip => sip.SchemeCustomer)
             .IsRequired()
             .HasForeignKey("SchemeCustomerId")
             .OnDelete(DeleteBehavior.Cascade);
