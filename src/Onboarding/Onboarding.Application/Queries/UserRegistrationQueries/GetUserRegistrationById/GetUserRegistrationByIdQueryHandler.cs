@@ -24,9 +24,9 @@ public class GetUserRegistrationByIdQueryHandler : IRequestHandler<GetUserRegist
                && x.ToDate == null && x.Company.Id == companyId, true, cancellationToken);
             if (userReg == null)
                 return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
-            var view = _mapper.Map<UserRegistrationQueryViewModel>(userReg);
-            await Task.Delay(0, cancellationToken);
-            return Response<UserRegistrationQueryViewModel>.SuccessResponse(view);
+            //var view = _mapper.Map<UserRegistrationQueryViewModel>(userReg);
+            //await Task.Delay(0, cancellationToken);
+            return Response<UserRegistrationQueryViewModel>.SuccessResponse(userReg);
         }
         catch (Exception ex)
         {
