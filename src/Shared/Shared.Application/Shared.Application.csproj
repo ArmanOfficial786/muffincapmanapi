@@ -36,6 +36,9 @@
     <None Update="SeedData\Data\security\modules.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Templates\*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <PackageReference Include="AutoMapper" Version="13.0.1" />
     <PackageReference Include="MimeKit" Version="4.7.1" />
   </ItemGroup>
