@@ -52,17 +52,7 @@ public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIP
                 customer.AddScheme(schemeCustomer);
             }
 
-            var sip = schemeCustomer.AddCustomerSIP(request.StartDate, request.EndDate);
-
-            foreach (CustomerSIPParameterDTO param in request.Parameters)
-            {
-                sip.AddParameter(new(param.SIPParameter, param.Value));
-            }
-            sip.AddParameter(new(SIPParameter.StartDate, request.StartDate.ToString()));
-
-            if (request.EndDate.HasValue)
-                sip.AddParameter(new(SIPParameter.EndDate, request.EndDate.Value.ToString()));
-
+            var sip = schemeCustomer.AddCustomerSIP(request.StartDate, request.EndDate, request.IntervalType, request.Amount);
 
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
