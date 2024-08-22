@@ -64,7 +64,7 @@ public class AuthService : IAuthService
         }
     }
 
-    public async Task<AuthResponse> Login(string username, string password)
+    public async Task<AuthResponse> Login(string username, string password, int companyId)
     {
         try
         {

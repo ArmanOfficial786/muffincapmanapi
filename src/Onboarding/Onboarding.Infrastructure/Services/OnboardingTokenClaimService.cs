@@ -25,8 +25,8 @@ public class OnboardingTokenClaimService : ITokenClaimsService
         var claims = new List<Claim>
         {
             new Claim(ClaimTypes.Email, info.Email ?? string.Empty),
-            //new Claim("UserId", info.User.Id.ToString()),
-            //new Claim("UserName", info.User.UserName ?? string.Empty),
+            new Claim("UserId", info.UserId.ToString() ?? string.Empty),
+            new Claim("UserName", info.UserName ?? string.Empty),
             //new Claim("Name", info.User.FullName ?? string.Empty),
             new Claim("CompanyId", info.CompanyId.ToString()?? string.Empty),
             //new Claim("BranchId", info.User.BranchUsers.Single(bu => bu.ToDate == null).Branch.Id.ToString()),
