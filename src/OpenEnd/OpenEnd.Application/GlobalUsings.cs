@@ -11,3 +11,4 @@ global using OpenEnd.Domain.Enums.SIP;
 global using OpenEnd.Domain.Entities.CustomerEntites;
 global using Shared.Application.Interfaces;
 global using OpenEnd.Application.Interfaces;
+global using MutualFund.Domain.Entities.SchemeEntities;
