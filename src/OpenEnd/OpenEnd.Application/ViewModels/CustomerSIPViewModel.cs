@@ -1,4 +1,7 @@
-﻿namespace OpenEnd.Application.ViewModels;
+﻿using Security.Domain.Enums;
+using Shared.Domain.Enums;
+
+namespace OpenEnd.Application.ViewModels;
 
 public class CustomerSIPViewModel
 {
@@ -10,6 +13,8 @@ public class CustomerSIPViewModel
     public decimal Amount { get; set; }
     public SIPPaymentType? PaymentType { get; set; } // null means payment is done manually
     public string? Payload { get; set; }
+    public Status Status { get; set; }
+    public VerificationStatus VerificationStatus { get; set; }
     private class Mapping : Profile
     {
         public Mapping()
