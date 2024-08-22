@@ -13,6 +13,7 @@ using OpenEnd.Infrastructure;
 using Payment.Application;
 using Security.Application;
 using Security.Infrastructure;
+using Serilog;
 using Shared.Application;
 using Shared.Application.Configuration;
 using Shared.Infrastructure.Data;
@@ -32,6 +33,20 @@ public static class Program
 
         var WebURL = builder.Configuration["AppConfig:WebURL"] ?? "";
         var CORSAllow = builder.Configuration["AppConfig:CORSAllow"] ?? "";
+
+        builder.Services.AddSerilog((services, lc) => lc
+            .MinimumLevel.Information()
+            .ReadFrom.Configuration(builder.Configuration)
+            .ReadFrom.Services(services)
+            .Enrich.FromLogContext()
+            .WriteTo.File(
+               System.IO.Path.Combine("C:", "LogFiles", "Application", "diagnostics.txt"),
+               rollingInterval: RollingInterval.Day,
+               fileSizeLimitBytes: 10 * 1024 * 1024,
+               retainedFileCountLimit: 2,
+               rollOnFileSizeLimit: true,
+               shared: true,
+               flushToDiskInterval: TimeSpan.FromSeconds(1)));
 
         _ = builder.Services.AddCors(options =>
         {
