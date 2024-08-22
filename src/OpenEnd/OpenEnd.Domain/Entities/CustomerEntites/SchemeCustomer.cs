@@ -18,9 +18,9 @@ public class SchemeCustomer : AuditableEntity
     private SchemeCustomer() { }
 #pragma warning restore CS8618
 
-    public CustomerSIP AddCustomerSIP(DateOnly startDate, DateOnly? endDate)
+    public CustomerSIP AddCustomerSIP(DateOnly startDate, DateOnly? endDate, SIPIntervalType intervalType, decimal amount)
     {
-        var sip = new CustomerSIP(this, startDate, endDate);
+        var sip = new CustomerSIP(this, startDate, endDate, intervalType, amount);
         _customerSIPs.Add(sip);
         return sip;
     }
