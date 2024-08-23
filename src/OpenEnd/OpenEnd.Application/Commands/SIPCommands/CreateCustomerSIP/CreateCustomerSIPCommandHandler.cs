@@ -64,7 +64,7 @@ public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIP
                 TXNID = Guid.NewGuid().ToString(),
                 TranDescription = "SIP Purchase",
                 Amount = request.Amount,
-                ReturnUrl = "",
+                ReturnUrl = _paymentConfig.ReturnUrl,
             });
 
             response.Payload = _cryptoService.Encrypt(json, _paymentConfig.Key);
