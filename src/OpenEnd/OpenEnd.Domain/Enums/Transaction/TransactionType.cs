@@ -6,7 +6,7 @@ public enum TransactionType
     [Description("Unit Purchase")]
     UP,
     [Description("Dividend Reinvestment Plan")]
-    DERP,
+    DREP,
     [Description("Systematic Withdrawal Plan")]
     SWP
 }
