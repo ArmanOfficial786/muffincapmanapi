@@ -91,12 +91,6 @@ public class CustomerSIP : AuditableEntity
     /// <param name="amendment"></param>
     public void Amend(CustomerSIPAmendment amendment)
     {
-        EndDate = amendment.EndDate;
-        SIPType = amendment.SIPType;
-        IntervalType = amendment.IntervalType;
-        Amount = amendment.Amount;
-        PaymentType = amendment.PaymentType;
-
         _amendments.SingleOrDefault(a => !a.IsTerminated)?.Terminate();
         _amendments.Add(amendment);
     }

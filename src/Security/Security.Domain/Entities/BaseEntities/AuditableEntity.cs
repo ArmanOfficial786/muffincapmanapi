@@ -24,7 +24,7 @@ public abstract class AuditableEntity : BaseDatedEntity
     {
         VerificationStatus = VerificationStatus.Submitted;
     }
-    public void Approved()
+    public void Approve()
     {
         VerificationStatus = VerificationStatus.Approved;
     }
