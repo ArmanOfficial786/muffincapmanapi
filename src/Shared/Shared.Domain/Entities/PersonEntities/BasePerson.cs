@@ -17,6 +17,8 @@ public abstract class BasePerson : BaseEntity
     public string? Photo { get; set; }
     [MaxLength(16)]
     public string? Boid { get; set; }
+    public int Age => GetAge();
+    public bool IsMinor => Age < 18;
 
     public BasePerson(
         string firstName,
@@ -39,7 +41,7 @@ public abstract class BasePerson : BaseEntity
 #pragma warning disable CS8618
     protected BasePerson() { }
 
-    public int GetAge()
+    private int GetAge()
     {
         var dob = this.Dob;
         if (!dob.HasValue)
@@ -57,8 +59,6 @@ public abstract class BasePerson : BaseEntity
                 age--;
             }
             return age;
-
         }
     }
-
 }

@@ -29,9 +29,8 @@ public class CreatePersonDocumentCommandHandler : IRequestHandler<CreatePersonDo
             {
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             }
-            var personAge = person.GetAge();
 
-            if (personAge < 18)
+            if (person.IsMinor)
             {
                 var hasParentCitizenship = request.Documents.Any(document =>
                 {

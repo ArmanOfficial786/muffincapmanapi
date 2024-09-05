@@ -3,7 +3,7 @@ internal class CustomerSIPIntervalConfiguration : IEntityTypeConfiguration<Custo
 {
     public void Configure(EntityTypeBuilder<CustomerSIPInterval> builder)
     {
-        _ = builder.ToTable("scheme_customer_sips_intervals", Schemas.OpenEnd);
+        _ = builder.ToTable("sip_intervals", Schemas.OpenEnd);
 
         _ = builder
             .HasOne(x => x.TransactionDetail)
@@ -11,6 +11,5 @@ internal class CustomerSIPIntervalConfiguration : IEntityTypeConfiguration<Custo
             .OnDelete(DeleteBehavior.Restrict);
 
         _ = builder.Property(x => x.Amount).HasPrecision(18, 2);
-        _ = builder.Property(x => x.ReceivedAmount).HasPrecision(18, 2);
     }
 }
