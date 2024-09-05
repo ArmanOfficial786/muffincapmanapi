@@ -71,7 +71,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 );
                 var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);
                 existingUser.AddDomainEvent(evnt);
-                existingUser.saveOTP(otpEntity);
+                existingUser.SaveOTP(otpEntity);
                 _ = _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(existingUser);
                 // token creation
@@ -82,7 +82,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             else
             {
                 UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, Status.Active,
-                    VerificationStatus.Saved, agent ?? agentByCurrentService, company);
+                    agent ?? agentByCurrentService, company);
                 userRepo.Insert(entity);
                 OTP? otpEntity = new(
                     hashedOTP,
@@ -92,7 +92,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                         .AddHours(_appConfig.FormattedOTPLifeTime.Hour)
                         .AddMinutes(_appConfig.FormattedOTPLifeTime.Minute)
                 );
-                entity.saveOTP(otpEntity);
+                entity.SaveOTP(otpEntity);
                 var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);
                 entity.AddDomainEvent(evnt);
                 _ = _unitOfWork.SaveChanges();
