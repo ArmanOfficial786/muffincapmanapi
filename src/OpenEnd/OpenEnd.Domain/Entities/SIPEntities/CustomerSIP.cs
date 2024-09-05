@@ -65,7 +65,7 @@ public class CustomerSIP : AuditableEntity
     /// </summary>
     /// <param name="tranDetail"></param>
     /// <exception cref="Exception"></exception>
-    public void AddInterval(UnitTransactionDetail tranDetail)
+    public void AddFirstInterval(UnitTransactionDetail tranDetail)
     {
         DateOnly intervalDate;
         if (_intervals.Count > 0)

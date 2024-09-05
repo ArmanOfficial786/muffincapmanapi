@@ -65,7 +65,7 @@ public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIP
 
             var tranDetail = tran.AddDetail(TransactionType.SIP, null, request.Amount);
 
-            sip.AddInterval(tranDetail);
+            sip.AddFirstInterval(tranDetail);
 
 
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
