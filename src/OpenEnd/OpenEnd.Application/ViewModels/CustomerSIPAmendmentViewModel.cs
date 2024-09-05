@@ -1,5 +1,5 @@
 ﻿namespace OpenEnd.Application.ViewModels;
-public class CustomerSIPAmmendmentViewModel
+public class CustomerSIPAmendmentViewModel
 {
     public DateOnly? EndDate { get; set; }
     public SIPType SIPType { get; set; }

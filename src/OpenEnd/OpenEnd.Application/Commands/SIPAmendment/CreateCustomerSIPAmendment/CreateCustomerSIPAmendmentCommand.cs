@@ -1,5 +1,5 @@
-﻿namespace OpenEnd.Application.Commands.SIPAmmendment.CreateCustomerSIPAmmendment;
-public class CreateCustomerSIPAmmendmentCommand : IRequest<Response<CustomerSIPAmmendmentViewModel>>
+﻿namespace OpenEnd.Application.Commands.SIPAmendment.CreateCustomerSIPAmendment;
+public class CreateCustomerSIPAmendmentCommand : IRequest<Response<CustomerSIPAmendmentViewModel>>
 {
     public Guid CustomerSIPID { get; set; }
     public DateOnly? EndDate { get; set; }
