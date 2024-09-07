@@ -21,7 +21,7 @@ public class UpdateKYCPersonRelativesCommandHandler : IRequestHandler<UpdateKYCP
         try
         {
             var customerRepo = _unitOfWork.Repository<CustomerUser>();
-            var personRepo = _unitOfWork.Repository<Person>();
+            var personRelativeRepo = _unitOfWork.Repository<PersonRelative>();
             var relationRepo = _unitOfWork.Repository<RelationType>();
 
             var customerId = _currentUserService.CustomerId ?? throw new UnauthorizedAccessException();
@@ -45,14 +45,17 @@ public class UpdateKYCPersonRelativesCommandHandler : IRequestHandler<UpdateKYCP
                 {
                     RelationType relationType = (await relationRepo.GetSingleOrDefaultAsync(d => d.Id == requestRelative.RelationTypeId, false, cancellationToken))
                                                     ?? throw new Exception("Invalid Relation");
-                    Person relativePerson = await personRepo
-                                                    .GetSingleOrDefaultAsync(
-                                                        p => p.Id == customerUser.Customer.Person.Relatives.ElementAt(i).Relative.Id, false, cancellationToken
-                                                    ) ?? throw new Exception("Cannot find relative");
-                    relativePerson.FirstName = requestRelative.Relative.FirstName;
-                    relativePerson.MiddleName = requestRelative.Relative.MiddleName;
-                    relativePerson.LastName = requestRelative.Relative.LastName;
-                    relativePerson.Gender = requestRelative.Relative.Gender;
+                    PersonRelative relativePerson = personRelativeRepo
+                                                    .GetAll(
+                                                        p => p.Id == customerUser.Customer.Person.Relatives.ElementAt(i).Id, null, p => p.Relative
+                                                    )
+                                                    .SingleOrDefault() ?? throw new Exception("Cannot find relative");
+                    relativePerson.Relative.FirstName = requestRelative.Relative.FirstName;
+                    relativePerson.Relative.MiddleName = requestRelative.Relative.MiddleName;
+                    relativePerson.Relative.LastName = requestRelative.Relative.LastName;
+                    relativePerson.Relative.Gender = requestRelative.Relative.Gender;
+
+                    customerUser.Customer.Person.Relatives.ElementAt(i).UpdateRelative(requestRelative.Nominee, relationType);
                 }
             }
             IEnumerable<KYCRelativeViewModel> relativesToAdd = request.Relatives.Where(o => o.Id == null);

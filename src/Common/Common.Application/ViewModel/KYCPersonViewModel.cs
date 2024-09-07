@@ -9,8 +9,8 @@ public record KYCPersonViewModel
     public string LastName { get; init; }
     public Gender Gender { get; init; }
     public DateOnly Dob { get; init; }
-    public string Photo { get; init; }
-    public List<KYCContactViewModel> ContactInfos { get; init; } = [];
+    public string? Photo { get; init; }
+    public List<KYCContactViewModel>? ContactInfos { get; init; } = [];
 
     public KYCPersonViewModel(
         Guid id,

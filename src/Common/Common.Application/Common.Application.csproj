@@ -19,12 +19,4 @@
     <ProjectReference Include="..\..\Shared\Shared.Infrastructure\Shared.Infrastructure.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Commands\InstitutionCommands\UpdateInstitutionContactPersons\" />
-    <Folder Include="Commands\InstitutionCommands\UpdateInstitutionDocuments\" />
-    <Folder Include="Commands\InstitutionCommands\UpdateInstitutionContact\" />
-    <Folder Include="Commands\InstitutionCommands\UpdateInstitutionAddress\" />
-    <Folder Include="Commands\InstitutionCommands\UpdateInstitution\" />
-  </ItemGroup>
-
 </Project>

@@ -22,7 +22,7 @@ public class UpdateKYCInstitutionContactPersonCommandHandler : IRequestHandler<U
         try
         {
             var customerRepo = _unitOfWork.Repository<CustomerUser>();
-            var personRepo = _unitOfWork.Repository<Person>();
+            var contactPersonRepo = _unitOfWork.Repository<InstitutionContactPerson>();
             var designationRepo = _unitOfWork.Repository<InstitutionDesignation>();
             var countryRepo = _unitOfWork.Repository<Country>();
 
@@ -44,21 +44,21 @@ public class UpdateKYCInstitutionContactPersonCommandHandler : IRequestHandler<U
                 }
                 else
                 {
-                    InstitutionDesignation designationTyp = (await designationRepo.GetSingleOrDefaultAsync(d => d.Id == requestContactPerson.InstitutionDesignation, false, cancellationToken))
+                    InstitutionDesignation designationType = (await designationRepo.GetSingleOrDefaultAsync(d => d.Id == requestContactPerson.InstitutionDesignation, false, cancellationToken))
                                                     ?? throw new Exception("Invalid Designation");
-                    Person contactPerson = personRepo
-                                                    .GetAll(p => p.Id == customerUser.Customer.Institution.InstitutionContactPersons.ElementAt(i).Person.Id, null, p => p.ContactInfos)
+                    InstitutionContactPerson contactPerson = contactPersonRepo
+                                                    .GetAll(p => p.Id == customerUser.Customer.Institution.InstitutionContactPersons.ElementAt(i).Id, null, p => p.Person, p => p.Person.ContactInfos)
                                                     .SingleOrDefault()
                                             ?? throw new Exception("Cannot find contact person");
-                    contactPerson.FirstName = requestContactPerson.Person.FirstName;
-                    contactPerson.MiddleName = requestContactPerson.Person.MiddleName;
-                    contactPerson.LastName = requestContactPerson.Person.LastName;
-                    contactPerson.Gender = requestContactPerson.Person.Gender;
+                    contactPerson.Person.FirstName = requestContactPerson.Person.FirstName;
+                    contactPerson.Person.MiddleName = requestContactPerson.Person.MiddleName;
+                    contactPerson.Person.LastName = requestContactPerson.Person.LastName;
+                    contactPerson.Person.Gender = requestContactPerson.Person.Gender;
 
-                    for (int j = 0; j < contactPerson.ContactInfos.Count; j++)
+                    for (int j = 0; j < contactPerson.Person.ContactInfos.Count; j++)
                     {
-                        KYCContactViewModel requestContactPersonContact = requestContactPerson.Person.ContactInfos.Single(c => c.Id == contactPerson.ContactInfos.ElementAt(j).Id);
-                        contactPerson.ContactInfos
+                        KYCContactViewModel requestContactPersonContact = requestContactPerson.Person.ContactInfos?.Single(c => c.Id == contactPerson.Person.ContactInfos.ElementAt(j).Id)!;
+                        contactPerson.Person.ContactInfos
                             .ElementAt(j)
                             .UpdateContact(
                                 requestContactPersonContact.SeqNo,
@@ -68,6 +68,8 @@ public class UpdateKYCInstitutionContactPersonCommandHandler : IRequestHandler<U
                             );
 
                     }
+
+                    customerUser.Customer.Institution.InstitutionContactPersons.ElementAt(i).UpdateInstitutionContactPerson(requestContactPerson.SeqNo, designationType);
                 }
             }
             IEnumerable<KYCContactPersonViewModel> contactPersonsToAdd = request.Persons.Where(o => o.Id == null);
