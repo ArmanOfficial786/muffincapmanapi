@@ -35,7 +35,7 @@ public class UpdateKYCPersonCommandHandler : IRequestHandler<UpdateKYCPersonComm
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<PersonQueryViewModel>.SuccessResponse(
-                _mapper.Map<PersonQueryViewModel>(customerUser!.Customer.Person),
+                _mapper.Map<PersonQueryViewModel>(customerUser.Customer.Person),
                 Messages.UpdatedSuccessfully
            );
         }

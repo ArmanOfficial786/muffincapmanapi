@@ -35,20 +35,38 @@ public class UpdateKYCPersonContactCommandHandler : IRequestHandler<UpdateKYCPer
             }
             for (int i = 0; i < customerUser.Customer.Person.ContactInfos.Count; i++)
             {
-                KYCContactViewModel requestContact = request.Contacts[i];
-                customerUser.Customer.Person.ContactInfos
-                    .ElementAt(i)
-                    .UpdateContact(
-                        requestContact.SeqNo,
-                        requestContact.ContactType,
-                        requestContact.ContactValue,
-                        await countryRepo.GetSingleOrDefaultAsync(c => c.Cd2 == requestContact.CountryCode, false, cancellationToken)
-                    );
+                KYCContactViewModel? requestContact = request.Contacts.SingleOrDefault(c => c.Id == customerUser.Customer.Person.ContactInfos.ElementAt(i).Id);
+                if (requestContact == null)
+                {
+                    customerUser.Customer.Person.ContactInfos.ElementAt(i).Terminate();
+                }
+                else
+                {
+                    customerUser.Customer.Person.ContactInfos
+                        .ElementAt(i)
+                        .UpdateContact(
+                            requestContact.SeqNo,
+                            requestContact.ContactType,
+                            requestContact.ContactValue,
+                            await countryRepo.GetSingleOrDefaultAsync(c => c.Cd2 == requestContact.CountryCode, false, cancellationToken)
+                        );
+                }
             }
-
+            IEnumerable<KYCContactViewModel> contactsToAdd = request.Contacts.Where(c => c.Id == null);
+            foreach (KYCContactViewModel contact in contactsToAdd)
+            {
+                customerUser.Customer.Person.AddContact(
+                    new PersonContact(
+                        contact.SeqNo,
+                        contact.ContactType,
+                        contact.ContactValue,
+                        await countryRepo.GetSingleOrDefaultAsync(c => c.Cd2 == contact.CountryCode, false, cancellationToken)
+                    )
+                );
+            }
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<PersonQueryViewModel>.SuccessResponse(
-                _mapper.Map<PersonQueryViewModel>(customerUser!.Customer.Person),
+                _mapper.Map<PersonQueryViewModel>(customerUser.Customer.Person),
                 Messages.UpdatedSuccessfully
            );
         }

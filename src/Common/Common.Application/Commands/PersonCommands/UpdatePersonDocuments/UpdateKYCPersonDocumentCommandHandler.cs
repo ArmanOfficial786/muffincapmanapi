@@ -35,23 +35,43 @@ public class UpdateKYCPersonDocumentCommandHandler : IRequestHandler<UpdateKYCPe
             }
             for (int i = 0; i < customerUser.Customer.Person.Documents.Count; i++)
             {
-                KYCDocumentViewModel requestDocument = request.Documents[i];
-                DocumentType documentType = (await docTypeRepo.GetSingleOrDefaultAsync(d => d.Id == requestDocument.DocumentTypeId, false, cancellationToken)) 
-                                                ?? throw new Exception("Invalid Document Type");
-                customerUser.Customer.Person.Documents
-                    .ElementAt(i)
-                    .UpdatePersonDocument(
-                        requestDocument.DocumentNo,
-                        requestDocument.IssuedBy,
-                        requestDocument.IssueDate,
-                        requestDocument.File,
-                        documentType
+                KYCDocumentViewModel? requestDocument = request.Documents.SingleOrDefault(d => d.Id == customerUser.Customer.Person.Documents.ElementAt(i).Id);
+                if (requestDocument == null)
+                {
+                    customerUser.Customer.Person.Documents.ElementAt(i).Terminate();
+                }
+                else
+                {
+                    DocumentType documentType = (await docTypeRepo.GetSingleOrDefaultAsync(d => d.Id == requestDocument.DocumentTypeId, false, cancellationToken))
+                                                    ?? throw new Exception("Invalid Document Type");
+                    customerUser.Customer.Person.Documents
+                        .ElementAt(i)
+                        .UpdatePersonDocument(
+                            requestDocument.DocumentNo,
+                            requestDocument.IssuedBy,
+                            requestDocument.IssueDate,
+                            requestDocument.File,
+                            documentType
+                    );
+                }
+            }
+            IEnumerable<KYCDocumentViewModel> documentsToAdd = request.Documents.Where(d => d.Id == null);
+            foreach (KYCDocumentViewModel document in documentsToAdd)
+            {
+                customerUser.Customer.Person.AddDocument(
+                    new PersonDocument(
+                        document.DocumentNo,
+                        document.IssuedBy,
+                        document.IssueDate,
+                        document.File,
+                        (await docTypeRepo.GetSingleOrDefaultAsync(d => d.Id == document.DocumentTypeId, false, cancellationToken))!
+                    )
                 );
             }
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<PersonQueryViewModel>.SuccessResponse(
-                _mapper.Map<PersonQueryViewModel>(customerUser!.Customer.Person),
+                _mapper.Map<PersonQueryViewModel>(customerUser.Customer.Person),
                 Messages.UpdatedSuccessfully
            );
         }

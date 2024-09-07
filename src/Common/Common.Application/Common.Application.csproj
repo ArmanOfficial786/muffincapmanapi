@@ -20,7 +20,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Commands\PersonCommands\UpdatePersonRelatives\" />
+    <Folder Include="Commands\InstitutionCommands\UpdateInstitutionContactPersons\" />
+    <Folder Include="Commands\InstitutionCommands\UpdateInstitutionDocuments\" />
+    <Folder Include="Commands\InstitutionCommands\UpdateInstitutionContact\" />
+    <Folder Include="Commands\InstitutionCommands\UpdateInstitutionAddress\" />
+    <Folder Include="Commands\InstitutionCommands\UpdateInstitution\" />
   </ItemGroup>
 
 </Project>
