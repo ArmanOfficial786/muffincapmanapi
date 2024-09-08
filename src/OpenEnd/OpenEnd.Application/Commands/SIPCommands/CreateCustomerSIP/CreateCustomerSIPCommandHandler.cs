@@ -1,6 +1,5 @@
 ﻿using System.Text.Json;
 using Microsoft.Extensions.Options;
-using MutualFund.Domain.Entities.SchemeEntities;
 using OpenEnd.Domain.Enums.Transaction;
 using Payment.Application.Configuration;
 using Payment.Domain.Entities;
@@ -78,7 +77,7 @@ public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIP
                 TXNID = Guid.NewGuid().ToString(),
                 TranDescription = "SIP Purchase",
                 Amount = request.Amount,
-                ReturnUrl = _appConfig.WebURL + "/sip/payment-response",
+                ReturnUrl = _appConfig.WebURL + request.ReturnURL,
             });
 
             response.Payload = _cryptoService.Encrypt(json, _paymentConfig.Key);

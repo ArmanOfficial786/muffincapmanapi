@@ -9,3 +9,7 @@ global using OpenEnd.Domain.Enums.SIP;
 global using OpenEnd.Domain.Enums.Transaction;
 global using Security.Domain.Entities;
 global using Security.Domain.Entities.BaseEntities;
+global using OpenEnd.Domain.Exceptions;
+global using Payment.Domain.Enums;
+global using Payment.Domain.Events;
+global using OpenEnd.Domain.Entities.TransactionEntities;
