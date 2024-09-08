@@ -6,11 +6,11 @@ using Payment.Domain.Entities;
 
 [ApiController]
 [Route("payment/[controller]")]
-public class PaymentDetailController : ControllerBase
+public class PaymentResponseController : ControllerBase
 {
     private readonly IMediator _mediator;
 
-    public PaymentDetailController(IMediator mediator)
+    public PaymentResponseController(IMediator mediator)
     {
         _mediator = mediator;
     }

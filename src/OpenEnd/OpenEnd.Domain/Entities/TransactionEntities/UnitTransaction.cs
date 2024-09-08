@@ -5,6 +5,8 @@ public class UnitTransaction : BaseEntity
     public TransactionSource TransactionSource { get; private set; }
     private readonly List<UnitTransactionDetail> _details = [];
     public IReadOnlyCollection<UnitTransactionDetail> Details => _details.AsReadOnly();
+    private readonly List<UnitTransactionPayment> _payments = [];
+    public IReadOnlyCollection<UnitTransactionPayment> Payments => _payments.AsReadOnly();
     public DateTime TransactionDate { get; set; } = DateTime.UtcNow;
     public UnitTransaction(
         SchemeCustomer schemeCustomer,
@@ -23,5 +25,21 @@ public class UnitTransaction : BaseEntity
         var tranDetail = new UnitTransactionDetail(transactionType, unit, amount);
         _details.Add(tranDetail);
         return tranDetail;
+    }
+
+    public UnitTransactionPayment AddGatewayPayment(PaymentResponseEvent paymentResponse)
+    {
+        if (paymentResponse.VendorTxnId == null)
+            throw new NoVendorTxnIdException();
+        var tranPayment = new UnitTransactionPayment(paymentResponse.VendorTxnId, paymentResponse.Amount, paymentResponse.Reference, PaymentMode.Gateway, paymentResponse.PaymentGateway);
+        _payments.Add(tranPayment);
+        return tranPayment;
+    }
+
+    public UnitTransactionPayment AddPayment(string vendorTxnId, decimal amount, string tranRef, PaymentMode paymentMode, PaymentGateway gateway)
+    {
+        var tranPayment = new UnitTransactionPayment(vendorTxnId, amount, tranRef, paymentMode, gateway);
+        _payments.Add(tranPayment);
+        return tranPayment;
     }
 }

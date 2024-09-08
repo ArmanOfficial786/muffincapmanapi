@@ -1,11 +1,5 @@
-﻿using Microsoft.Extensions.Options;
-using OpenEnd.Domain.Events;
-using Shared.Application.Configuration;
-using Shared.Application.Interfaces;
-using Shared.Application.MailModels;
-using Shared.Application.Templates;
+﻿namespace OpenEnd.Application.EventHandlers;
 
-namespace OpenEnd.Application.EventHandlers;
 public class CustomerUserPasswordResetTokenCreatedEventHandler : INotificationHandler<CustomerUserPasswordResetTokenCreatedEvent>
 {
     private readonly IEmailService _emailSender;
