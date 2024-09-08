@@ -2517,13 +2517,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("transaction_status");
 
-                    b.Property<string>("TxnId")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
-                        .HasColumnName("txn_id");
-
-                    b.Property<Guid>("UnitTransactionId")
+                    b.Property<Guid?>("UnitTransactionId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("unit_transaction_id");
 
@@ -9778,14 +9772,10 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransactionPayment", b =>
                 {
-                    b.HasOne("OpenEnd.Domain.Entities.TransactionEntities.UnitTransaction", "UnitTransaction")
-                        .WithMany()
+                    b.HasOne("OpenEnd.Domain.Entities.TransactionEntities.UnitTransaction", null)
+                        .WithMany("Payments")
                         .HasForeignKey("UnitTransactionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
                         .HasConstraintName("fk_unit_transaction_payments_unit_transactions_unit_transaction_id");
-
-                    b.Navigation("UnitTransaction");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Agent", b =>
@@ -10490,6 +10480,8 @@ namespace Shared.Infrastructure.Migrations
             modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransaction", b =>
                 {
                     b.Navigation("Details");
+
+                    b.Navigation("Payments");
                 });
 
             modelBuilder.Entity("Security.Domain.Entities.Agent", b =>

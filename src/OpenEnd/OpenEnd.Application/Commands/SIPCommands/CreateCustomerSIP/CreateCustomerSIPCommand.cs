@@ -10,4 +10,5 @@ public class CreateCustomerSIPCommand : IRequest<Response<CustomerSIPViewModel>>
     public SIPIntervalType IntervalType { get; set; }
     public decimal Amount { get; set; }
     public SIPPaymentType PaymentType { get; set; }
+    public string? ReturnURL { get; set; }
 }
