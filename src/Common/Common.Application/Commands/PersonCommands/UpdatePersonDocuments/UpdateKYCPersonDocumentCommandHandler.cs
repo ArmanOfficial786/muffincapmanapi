@@ -38,9 +38,7 @@ public class UpdateKYCPersonDocumentCommandHandler : IRequestHandler<UpdateKYCPe
                 KYCDocumentViewModel? requestDocument = request.Documents.SingleOrDefault(d => d.Id == customerUser.Customer.Person.Documents.ElementAt(i).Id);
                 if (requestDocument == null)
                 {
-                    customerUser.Customer.Person.Documents
-                    .ElementAt(i)
-                    .Terminate();
+                    customerUser.Customer.Person.Documents.ElementAt(i).Terminate();
                 }
                 else
                 {
@@ -58,15 +56,21 @@ public class UpdateKYCPersonDocumentCommandHandler : IRequestHandler<UpdateKYCPe
                 }
             }
             IEnumerable<KYCDocumentViewModel> documentsToAdd = request.Documents.Where(d => d.Id == null);
-            foreach(KYCDocumentViewModel doc in  documentsToAdd)
+            foreach (KYCDocumentViewModel document in documentsToAdd)
             {
-                //customerUser.Customer.Person.AddDocument(
-                //    new PersonDocument(doc.DocumentNo, doc.IssuedBy, doc.IssueDate, doc.File,  
-                //    )
+                customerUser.Customer.Person.AddDocument(
+                    new PersonDocument(
+                        document.DocumentNo,
+                        document.IssuedBy,
+                        document.IssueDate,
+                        document.File,
+                        (await docTypeRepo.GetSingleOrDefaultAsync(d => d.Id == document.DocumentTypeId, false, cancellationToken))!
+                    )
+                );
             }
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<PersonQueryViewModel>.SuccessResponse(
-                _mapper.Map<PersonQueryViewModel>(customerUser!.Customer.Person),
+                _mapper.Map<PersonQueryViewModel>(customerUser.Customer.Person),
                 Messages.UpdatedSuccessfully
            );
         }

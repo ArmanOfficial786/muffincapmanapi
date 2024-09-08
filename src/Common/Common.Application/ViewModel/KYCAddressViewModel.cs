@@ -3,8 +3,9 @@
 namespace Common.Application.ViewModel;
 public record KYCAddressViewModel
 {
+    public Guid? Id { get; init; }
     public AddressType AddressType { get; init; }
-    public int CountryCode { get; init; }
+    public string CountryCode { get; init; }
     public int? ProvinceId { get; init; }
     public string? StateName { get; init; }
     public string? City { get; init; }
@@ -14,8 +15,9 @@ public record KYCAddressViewModel
     public string? AddressLine2 { get; init; }
 
     public KYCAddressViewModel(
+        Guid? id,
         AddressType addressType,
-        int countryCode,
+        string countryCode,
         int? provinceId,
         string? stateName,
         string? city,
@@ -25,6 +27,7 @@ public record KYCAddressViewModel
         string? addressLine2
     )
     {
+        Id = id;
         AddressType = addressType;
         CountryCode = countryCode;
         ProvinceId = provinceId;

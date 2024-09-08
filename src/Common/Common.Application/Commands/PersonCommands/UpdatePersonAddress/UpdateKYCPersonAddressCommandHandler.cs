@@ -1,5 +1,8 @@
 ﻿
 
+using Common.Application.ViewModel;
+using Microsoft.IdentityModel.Protocols;
+
 namespace Common.Application.Commands.PersonCommands.UpdatePersonAddress;
 public class UpdateKYCPersonAddressCommandHandler : IRequestHandler<UpdateKYCPersonAddressCommand, Response<PersonQueryViewModel>>
 {
@@ -21,6 +24,9 @@ public class UpdateKYCPersonAddressCommandHandler : IRequestHandler<UpdateKYCPer
         try
         {
             var customerRepo = _unitOfWork.Repository<CustomerUser>();
+            var countryRepo = _unitOfWork.Repository<Country>();
+            var provinceRepo = _unitOfWork.Repository<Province>();
+            var municipalityRepo = _unitOfWork.Repository<Municipality>();
             var customerId = _currentUserService.CustomerId ?? throw new UnauthorizedAccessException();
 
             var customerUser = customerRepo
@@ -30,14 +36,27 @@ public class UpdateKYCPersonAddressCommandHandler : IRequestHandler<UpdateKYCPer
             {
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
             }
-            for(int i = 0; i < customerUser.Customer.Person.Addresses.Count; i++)
+            for (int i = 0; i < customerUser.Customer.Person.Addresses.Count; i++)
             {
-                // TODO update addresses here
+                KYCAddressViewModel requestAddress = request.Address.Single(a => a.Id == customerUser.Customer.Person.Addresses.ElementAt(i).Id);
+                customerUser.Customer.Person.Addresses
+                    .ElementAt(i)
+                    .UpdateAddress(
+                        requestAddress.AddressType,
+                        (await countryRepo.GetSingleOrDefaultAsync(c => c.Cd2 == requestAddress.CountryCode, false, cancellationToken))!,
+                        await provinceRepo.GetSingleOrDefaultAsync(p => p.Id == requestAddress.ProvinceId, false, cancellationToken),
+                        requestAddress.StateName,
+                        requestAddress.City,
+                        await municipalityRepo.GetSingleOrDefaultAsync(m => m.Id == requestAddress.MunicipalityId, false, cancellationToken),
+                        requestAddress.WardNo,
+                        requestAddress.AddressLine1,
+                        requestAddress.AddressLine2
+                    );
             }
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<PersonQueryViewModel>.SuccessResponse(
-                _mapper.Map<PersonQueryViewModel>(customerUser!.Customer.Person),
+                _mapper.Map<PersonQueryViewModel>(customerUser.Customer.Person),
                 Messages.UpdatedSuccessfully
            );
         }

@@ -1,5 +1,7 @@
 ﻿
 
+using Common.Application.Commands.PersonCommands.UpdatePersonOccupations;
+
 namespace Common.Api.Controllers.Person;
 
 [ApiController]
@@ -7,17 +9,13 @@ namespace Common.Api.Controllers.Person;
 [Authorize]
 public class PersonOccupationController : ControllerBase
 {
-    private static readonly string[] s = new[]{
-    "3","j","h","g",
-};
+    private readonly ISender _sender;
+    private static readonly string[] s = new[] { "3", "j", "h", "g", };
 
-
-    public PersonOccupationController()
+    public PersonOccupationController(ISender sender)
     {
-
+        _sender = sender;
     }
-
-
 
     [HttpGet]
     public IEnumerable<string> Get()
@@ -32,15 +30,13 @@ public class PersonOccupationController : ControllerBase
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<Response<PersonQueryViewModel>> UpdatePersonOccupation([FromBody] UpdateKYCPersonOccupationCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
     [HttpDelete]
     public IEnumerable<string> Delete()
     {
         return s;
     }
-
-
 }

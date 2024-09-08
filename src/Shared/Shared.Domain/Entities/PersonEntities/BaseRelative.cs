@@ -14,4 +14,10 @@ public abstract class BaseRelative : BaseEntity
     }
 #pragma warning disable CS8618
     protected BaseRelative() { }
+
+    public void UpdateRelative(bool? nominee, RelationType relationType)
+    {
+        Nominee = nominee;
+        RelationType = relationType;
+    }
 }

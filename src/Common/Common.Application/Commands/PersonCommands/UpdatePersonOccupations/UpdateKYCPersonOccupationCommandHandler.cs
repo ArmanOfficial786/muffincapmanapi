@@ -37,31 +37,31 @@ public class UpdateKYCPersonOccupationCommandHandler : IRequestHandler<UpdateKYC
                 KYCOccupationViewModel? requestOccupation = request.Occupations.SingleOrDefault(o => o.Id == customerUser.Customer.Person.Occupations.ElementAt(i).Id);
                 if (requestOccupation == null)
                 {
-                    customerUser.Customer.Person.Occupations
-                    .ElementAt(i)
-                    .Terminate();
+                    customerUser.Customer.Person.Occupations.ElementAt(i).Terminate();
                 }
                 else
                 {
+                    OccupationType occupationType = (await occupationRepo.GetSingleOrDefaultAsync(d => d.Id == requestOccupation.OccupationTypeId, false, cancellationToken))
+                                                    ?? throw new Exception("Invalid Occupation");
                     customerUser.Customer.Person.Occupations
-                    .ElementAt(i)
-                    .UpdatePersonOccupation(
-                        requestOccupation.SeqNo,
-                        requestOccupation.AnnualIncome,
-                        await occupationRepo.GetSingleOrDefaultAsync(o => o.Id == requestOccupation.OccupationTypeId, false, cancellationToken)
-                    );
+                        .ElementAt(i)
+                        .UpdatePersonOccupation(requestOccupation.SeqNo, requestOccupation.AnnualIncome, occupationType);
                 }
             }
-            IEnumerable<KYCOccupationViewModel>? occupationsToAdd = request.Occupations.Where(o => o.Id == null);
-            foreach (KYCOccupationViewModel occ in occupationsToAdd)
+            IEnumerable<KYCOccupationViewModel> occupationsToAdd = request.Occupations.Where(o => o.Id == null);
+            foreach (KYCOccupationViewModel occupation in occupationsToAdd)
             {
                 customerUser.Customer.Person.AddOccupation(
-                    new PersonOccupation(occ.SeqNo, occ.AnnualIncome, await occupationRepo.GetSingleOrDefaultAsync(o => o.Id == occ.OccupationTypeId, false, cancellationToken))
+                    new PersonOccupation(
+                        occupation.SeqNo,
+                        occupation.AnnualIncome,
+                        (await occupationRepo.GetSingleOrDefaultAsync(d => d.Id == occupation.OccupationTypeId, false, cancellationToken))!
+                    )
                 );
             }
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<PersonQueryViewModel>.SuccessResponse(
-                _mapper.Map<PersonQueryViewModel>(customerUser!.Customer.Person),
+                _mapper.Map<PersonQueryViewModel>(customerUser.Customer.Person),
                 Messages.UpdatedSuccessfully
             );
         }
