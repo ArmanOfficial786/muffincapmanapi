@@ -2,11 +2,11 @@
 
 public class CreateInstitutionContactCommand : IRequest<Response<InstitutionQueryViewModel>>
 {
-    public long SubmissionNo { get; set; }
+    public Guid Id { get; set; }
     public List<ContactViewModel> Contacts { get; set; }
-    public CreateInstitutionContactCommand(long submissionNo, List<ContactViewModel> contacts)
+    public CreateInstitutionContactCommand(Guid id, List<ContactViewModel> contacts)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
         Contacts = contacts;
     }
 }

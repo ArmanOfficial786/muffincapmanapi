@@ -81,7 +81,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             }
             else
             {
-                UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, Status.Active,
+                UserRegistration? entity = new(request.Boid, request.OtpType ?? 0, request.OtpContact, 0, Status.Active,
                     agent ?? agentByCurrentService, company);
                 userRepo.Insert(entity);
                 OTP? otpEntity = new(

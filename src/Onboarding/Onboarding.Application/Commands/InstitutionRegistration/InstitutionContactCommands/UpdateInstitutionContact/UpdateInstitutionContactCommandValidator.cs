@@ -3,7 +3,6 @@ public class UpdateInstitutionContactCommandValidator : AbstractValidator<Update
 {
     public UpdateInstitutionContactCommandValidator()
     {
-        _ = RuleFor(x => x.SubmissionNo).NotNull();
         _ = RuleForEach(x => x.Contacts).NotEmpty();
         _ = RuleForEach(x => x.Contacts).SetValidator(new UpdateInstitutionContactModelValidator());
     }

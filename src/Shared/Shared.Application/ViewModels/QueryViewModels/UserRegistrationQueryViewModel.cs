@@ -2,7 +2,6 @@
 public record UserRegistrationQueryViewModel
 {
     public Guid Id { get; set; }
-    public long SubmissionNo { get; set; }
     public string Boid { get; set; } = null!;
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public OtpType OtpType { get; set; }
@@ -23,7 +22,6 @@ public record UserRegistrationQueryViewModel
 
     public UserRegistrationQueryViewModel() { }
     public UserRegistrationQueryViewModel(Guid id,
-        long submissionNo,
         string boid,
         OtpType otpType,
         string otpContact,
@@ -37,7 +35,6 @@ public record UserRegistrationQueryViewModel
         )
     {
         Id = id;
-        SubmissionNo = submissionNo;
         Boid = boid;
         OtpType = otpType;
         OtpContact = otpContact;

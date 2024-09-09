@@ -11,13 +11,12 @@ public class UpdatePersonCommandHandler : IRequestHandler<UpdatePersonCommand, R
 
     public async Task<Response<PersonQueryViewModel>> Handle(UpdatePersonCommand request, CancellationToken cancellationToken)
     {
-
         try
         {
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person)
+                .GetAll(x => x.Id == request.Id, null, x => x.Person)
                 .FirstOrDefault();
             if (userReg == null || userReg.Person == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);

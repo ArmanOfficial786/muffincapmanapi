@@ -22,7 +22,7 @@ namespace Shared.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.HasSequence<int>("SubmissionNoSeq", "onboarding")
+            modelBuilder.HasSequence("SubmissionNoSeq", "onboarding")
                 .StartsAt(10000000L);
 
             modelBuilder.Entity("Common.Domain.Entities.InstitutionEntities.Institution", b =>
@@ -1858,12 +1858,6 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("status");
 
-                    b.Property<long>("SubmissionNo")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasColumnName("submission_no")
-                        .HasDefaultValueSql("NEXT VALUE FOR onboarding.SubmissionNoSeq");
-
                     b.Property<DateOnly?>("ToDate")
                         .HasColumnType("date")
                         .HasColumnName("to_date");
@@ -2508,7 +2502,6 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("transaction_date");
 
                     b.Property<string>("TransactionReference")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("transaction_reference");
@@ -8480,9 +8473,11 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnName("remarks");
 
                     b.Property<long>("SubmissionNo")
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(100)
                         .HasColumnType("bigint")
-                        .HasColumnName("submission_no");
+                        .HasColumnName("submission_no")
+                        .HasDefaultValueSql("NEXT VALUE FOR onboarding.SubmissionNoSeq");
 
                     b.HasKey("Id")
                         .HasName("pk_module_requests");

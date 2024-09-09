@@ -3,9 +3,6 @@ public class CreateInstitutionDocumentCommandValidator : AbstractValidator<Creat
 {
     public CreateInstitutionDocumentCommandValidator()
     {
-        _ = RuleFor(x => x.SubmissionNo)
-            .NotNull()
-            .NotEmpty();
         _ = RuleForEach(x => x.Documents).NotEmpty();
         _ = RuleForEach(x => x.Documents)
             .SetValidator(new DocumentModelValidator());

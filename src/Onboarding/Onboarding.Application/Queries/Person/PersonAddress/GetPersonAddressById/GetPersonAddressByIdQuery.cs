@@ -1,2 +1,2 @@
 ﻿namespace Onboarding.Application.Queries.Person.PersonAddress.GetPersonAddressById;
-public record GetPersonAddressByIdQuery(long submissionNo) : IRequest<Response<PersonQueryViewModel>>;
+public record GetPersonAddressByIdQuery(Guid Id) : IRequest<Response<PersonQueryViewModel>>;

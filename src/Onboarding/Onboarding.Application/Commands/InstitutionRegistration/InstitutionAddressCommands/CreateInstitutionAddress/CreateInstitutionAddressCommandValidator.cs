@@ -3,7 +3,6 @@ public class CreateInstitutionAddressCommandValidator : AbstractValidator<Create
 {
     public CreateInstitutionAddressCommandValidator()
     {
-        _ = RuleFor(x => x.SubmissionNo).NotNull().NotEmpty();
         _ = RuleFor(x => x.Address).NotEmpty();
         _ = RuleForEach(x => x.Address).SetValidator(new InstitutionAddressModelValidator());
     }

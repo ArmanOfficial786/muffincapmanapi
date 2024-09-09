@@ -157,7 +157,7 @@ public class VerificationService : IVerificationService
             {
                 req.Id,
                 RefId = req.ReferenceId,
-                SubNo = ur.SubmissionNo,
+                SubNo = req.SubmissionNo,
                 NextStep = nextStep,
                 Actions = actions,
                 Remarks = remarks,

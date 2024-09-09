@@ -3,7 +3,6 @@ internal class UpdatePersonContactCommandValidator : AbstractValidator<UpdatePer
 {
     public UpdatePersonContactCommandValidator()
     {
-        _ = RuleFor(x => x.SubmissionNo).NotNull();
         _ = RuleFor(x => x.Contacts).NotEmpty();
         _ = RuleForEach(x => x.Contacts).SetValidator(new UpdatePersonContactModelValidator());
     }

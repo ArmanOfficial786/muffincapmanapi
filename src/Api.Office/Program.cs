@@ -41,7 +41,7 @@ public static class Program
                   policy =>
                   {
                       _ = policy
-                      .WithOrigins(CORSAllow)
+                      .WithOrigins(CORSAllow.Split(";"))
                       .WithHeaders("Authorization", "Content-Type")
                       .AllowAnyMethod();
                   });

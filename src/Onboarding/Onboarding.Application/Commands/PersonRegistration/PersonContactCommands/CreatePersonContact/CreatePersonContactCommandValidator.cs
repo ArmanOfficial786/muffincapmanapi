@@ -3,7 +3,6 @@ public class CreatePersonContactCommandValidator : AbstractValidator<CreatePerso
 {
     public CreatePersonContactCommandValidator()
     {
-        _ = RuleFor(x => x.SubmissionNo).NotNull().NotEmpty();
         _ = RuleFor(x => x.Contacts).NotEmpty();
         _ = RuleForEach(x => x.Contacts).SetValidator(new PersonContactModelValidator());
     }

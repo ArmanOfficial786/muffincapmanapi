@@ -3,7 +3,6 @@ public class UpdatePersonAddressCommandValidator : AbstractValidator<UpdatePerso
 {
     public UpdatePersonAddressCommandValidator()
     {
-        _ = RuleFor(x => x.SubmissionNo).NotEmpty().NotNull();
         _ = RuleForEach(x => x.Address).SetValidator(new UpdatePersonAddressModelValidator());
     }
 }
