@@ -48,11 +48,12 @@ public class AuthService : IAuthService
             {
                 string token = await _userManager.GeneratePasswordResetTokenAsync(user);
                 string encodedToken = HttpUtility.UrlEncode(token);
+                string encodedEmail = HttpUtility.UrlEncode(user.Email ?? string.Empty);
                 var evt = new PasswordResetEvent(
                     user.FullName!, 
                     user.UserName, 
                     user.Email!, 
-                    _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeResetPasswordUrl, encodedToken, user.Email)
+                    _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeResetPasswordUrl, encodedToken, encodedEmail)
                 );
                 await _mediator.Publish(evt);
             }

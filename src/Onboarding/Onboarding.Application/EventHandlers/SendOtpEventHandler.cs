@@ -1,7 +1,4 @@
 ﻿using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-using Shared.Application.Configuration;
-using Shared.Application.Templates;
 
 namespace Onboarding.Application.EventHandlers;
 public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
@@ -22,13 +19,11 @@ public class SendOtpEventHandler : INotificationHandler<SendOtpEvent>
             {
                 var model = new OtpMailViewModel(notification.Otp);
                 _logger.LogInformation("generating email body for {0}", notification.OtpContact);
-                var emailBody = await _emailSender.RenderTemplateToStringAsync(TemplatesList.OtpEmail, model);
-                _logger.LogInformation("email body {0}", emailBody);
                 string subject = "OTP";
-                await _emailSender.SendEmail(notification.OtpContact, emailBody, subject);
+                await _emailSender.SendEmail<OtpMailViewModel>(notification.OtpContact, subject, TemplatesList.OtpEmail, model);
                 _logger.LogInformation("email sent successfully");
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 _logger.LogError("error occured {0}", ex.InnerException != null ? ex.InnerException.Message : ex.Message);
             }

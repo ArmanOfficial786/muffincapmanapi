@@ -17,9 +17,8 @@ public class CustomerUserCreatedEventHandler : INotificationHandler<CustomerUser
                 notification.FullName,
                 new Uri(_mailConfig.ClientURL + string.Format(_mailConfig.ClientNewUserUrl, notification.Token))
             );
-            string emailBody = await _emailSender.RenderTemplateToStringAsync(TemplatesList.CustomerUserCreatedEmail, model);
             string subject = "Account Created";
-            await _emailSender.SendEmail(notification.Email, emailBody, subject);
+            await _emailSender.SendEmail<CustomerUserCreatedMailModel>(notification.Email, subject, TemplatesList.CustomerUserCreatedEmail, model);
         }
         else
         {
