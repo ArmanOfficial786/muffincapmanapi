@@ -1,9 +1,10 @@
 ﻿using System.Text.Json;
 using Microsoft.Extensions.Options;
-using MutualFund.Domain.Entities.SchemeEntities;
+using OpenEnd.Domain.Enums.Transaction;
 using Payment.Application.Configuration;
 using Payment.Domain.Entities;
 using Security.Application.Interfaces;
+using Shared.Application.Configuration;
 
 namespace OpenEnd.Application.Commands.SIPCommands.CreateCustomerSIP;
 public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIPCommand, Response<CustomerSIPViewModel>>
@@ -13,12 +14,14 @@ public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIP
     private readonly ICurrentUserService _currentUserService;
     private readonly ICryptoService _cryptoService;
     private readonly PaymentConfig _paymentConfig;
+    private readonly AppConfig _appConfig;
     public CreateCustomerSIPCommandHandler(
         IUnitOfWork unitOfWork,
         IMapper mapper,
         ICurrentUserService currentUserService,
         ICryptoService cryptoService,
-        IOptions<PaymentConfig> paymentConfigOptions
+        IOptions<PaymentConfig> paymentConfigOptions,
+        IOptions<AppConfig> appConfig
     )
     {
         _unitOfWork = unitOfWork;
@@ -26,6 +29,7 @@ public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIP
         _currentUserService = currentUserService;
         _cryptoService = cryptoService;
         _paymentConfig = paymentConfigOptions.Value;
+        _appConfig = appConfig.Value;
     }
 
     public async Task<Response<CustomerSIPViewModel>> Handle(CreateCustomerSIPCommand request, CancellationToken cancellationToken)
@@ -49,19 +53,18 @@ public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIP
             if (schemeCustomer == null)
             {
                 schemeCustomer = new(scheme);
+                schemeCustomer.Submit();
                 customer.AddScheme(schemeCustomer);
             }
 
-            var sip = schemeCustomer.AddCustomerSIP(request.StartDate, request.EndDate);
+            var sip = schemeCustomer.AddCustomerSIP(request.StartDate, request.EndDate, request.IntervalType, request.Amount);
 
-            foreach (CustomerSIPParameterDTO param in request.Parameters)
-            {
-                sip.AddParameter(new(param.SIPParameter, param.Value));
-            }
-            sip.AddParameter(new(SIPParameter.StartDate, request.StartDate.ToString()));
+            var source = _currentUserService.CustomerId == null ? TransactionSource.Office : TransactionSource.Client;
+            var tran = schemeCustomer.AddTransaction(source);
 
-            if (request.EndDate.HasValue)
-                sip.AddParameter(new(SIPParameter.EndDate, request.EndDate.Value.ToString()));
+            var tranDetail = tran.AddDetail(TransactionType.SIP, null, request.Amount);
+
+            sip.AddFirstInterval(tranDetail);
 
 
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -74,7 +77,7 @@ public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIP
                 TXNID = Guid.NewGuid().ToString(),
                 TranDescription = "SIP Purchase",
                 Amount = request.Amount,
-                ReturnUrl = "",
+                ReturnUrl = _appConfig.WebURL + request.ReturnURL,
             });
 
             response.Payload = _cryptoService.Encrypt(json, _paymentConfig.Key);

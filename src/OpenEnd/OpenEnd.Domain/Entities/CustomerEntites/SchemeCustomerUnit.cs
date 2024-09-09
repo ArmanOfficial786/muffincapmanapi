@@ -1,5 +1,5 @@
 ﻿namespace OpenEnd.Domain.Entities.CustomerEntites;
-public class SchemeCustomerUnits : AuditableEntity
+public class SchemeCustomerUnit : AuditableEntity
 {
     public SchemeCustomer SchemeCustomer { get; private set; }
     public decimal UnitsPurchased { get; private set; }
@@ -7,7 +7,7 @@ public class SchemeCustomerUnits : AuditableEntity
     public DateOnly PurchaseDate { get; private set; }
     public decimal PurchaseAmount { get; private set; }
 
-    public SchemeCustomerUnits(SchemeCustomer schemeCustomer, decimal unitsPurchased, decimal availableUnits, DateOnly purchaseDate, decimal purchaseAmount)
+    public SchemeCustomerUnit(SchemeCustomer schemeCustomer, decimal unitsPurchased, decimal availableUnits, DateOnly purchaseDate, decimal purchaseAmount)
     {
         SchemeCustomer = schemeCustomer;
         UnitsPurchased = unitsPurchased;
@@ -18,6 +18,6 @@ public class SchemeCustomerUnits : AuditableEntity
 
 #pragma warning disable CS8618
 
-    private SchemeCustomerUnits() { }
+    private SchemeCustomerUnit() { }
 }
 

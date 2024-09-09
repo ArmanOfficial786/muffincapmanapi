@@ -3,13 +3,19 @@
 namespace OpenEnd.Domain.Entities.TransactionEntities;
 public class UnitTransactionDetail : BaseEntity
 {
-    public UnitTransaction UnitTransaction { get; private set; }
     public TransactionType TransactionType { get; private set; }
-    public decimal Unit { get; private set; }
-    public decimal Amount { get; private set; }
-    public UnitTransactionDetail(UnitTransaction unitTransaction, TransactionType transactionType, decimal unit, decimal amount)
+    public decimal? Unit { get; private set; }
+    public decimal? Amount { get; private set; }
+    public SchemeCustomerUnit? CustomerUnit { get; private set; }
+    public UnitTransactionDetail(TransactionType transactionType, decimal? unit, decimal? amount)
     {
-        UnitTransaction = unitTransaction;
+        if (unit == null && amount == null)
+        {
+            throw new Exception("Provide either unit or amount");
+        } else if (unit != null && amount != null)
+        {
+            throw new Exception("Cannot provide both unit and amount");
+        }
         TransactionType = transactionType;
         Unit = unit;
         Amount = amount;
@@ -17,5 +23,10 @@ public class UnitTransactionDetail : BaseEntity
 
 #pragma warning disable CS8618 
     private UnitTransactionDetail() { }
+
+    public void SetUnit(SchemeCustomerUnit unit)
+    {
+        CustomerUnit = unit;
+    }
 
 }
