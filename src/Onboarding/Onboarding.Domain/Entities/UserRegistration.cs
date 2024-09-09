@@ -31,7 +31,6 @@ public class UserRegistration : AuditableEntity
         string? otpContact,
         int? referrerTypeId,
         Status status,
-        VerificationStatus verificationStatus,
         Agent? agent,
         Company company)
     {
@@ -41,18 +40,8 @@ public class UserRegistration : AuditableEntity
         OtpContact = otpContact;
         ReferrerTypeId = referrerTypeId;
         Status = status;
-        VerificationStatus = verificationStatus;
         Agent = agent;
         Company = company;
-    }
-
-    public void Submit()
-    {
-        VerificationStatus = VerificationStatus.Submitted;
-    }
-    public void Approved()
-    {
-        VerificationStatus = VerificationStatus.Approved;
     }
 
     public void SetPerson(DirtyPerson person)
@@ -64,12 +53,12 @@ public class UserRegistration : AuditableEntity
         Institution = institution;
     }
 
-    public void updatePerson(DirtyPerson person)
+    public void UpdatePerson(DirtyPerson person)
     {
         Person = person;
     }
 
-    public void saveOTP(OTP otp)
+    public void SaveOTP(OTP otp)
     {
         _otps.Add(otp);
     }

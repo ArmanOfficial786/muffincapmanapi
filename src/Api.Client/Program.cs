@@ -10,6 +10,10 @@ using Onboarding.Application;
 using Onboarding.Infrastructure;
 using OpenEnd.Application;
 using OpenEnd.Infrastructure;
+using Payment.Application;
+using Security.Application;
+using Security.Infrastructure;
+using Serilog;
 using Shared.Application;
 using Shared.Application.Configuration;
 using Shared.Infrastructure.Data;
@@ -27,11 +31,22 @@ public static class Program
         if (builder.Configuration["Sentry:DSN"] != null)
             _ = builder.WebHost.UseSentry();
 
-        _ = builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig"));
-        _ = builder.Services.Configure<MailConfig>(builder.Configuration.GetSection("SMTPConfig"));
-
         var WebURL = builder.Configuration["AppConfig:WebURL"] ?? "";
         var CORSAllow = builder.Configuration["AppConfig:CORSAllow"] ?? "";
+
+        builder.Services.AddSerilog((services, lc) => lc
+            .MinimumLevel.Information()
+            .ReadFrom.Configuration(builder.Configuration)
+            .ReadFrom.Services(services)
+            .Enrich.FromLogContext()
+            .WriteTo.File(
+               System.IO.Path.Combine("C:", "LogFiles", "Application", "diagnostics.txt"),
+               rollingInterval: RollingInterval.Day,
+               fileSizeLimitBytes: 10 * 1024 * 1024,
+               retainedFileCountLimit: 2,
+               rollOnFileSizeLimit: true,
+               shared: true,
+               flushToDiskInterval: TimeSpan.FromSeconds(1)));
 
         _ = builder.Services.AddCors(options =>
         {
@@ -64,16 +79,18 @@ public static class Program
          * is injected in Onboarding infrastructure
          */
         _ = builder.Services.AddCoreServices(builder.Configuration);
-        builder.Services.AddSharedApplicationService();
-        builder.Services.AddInfrastructure(builder.Configuration);
-        builder.Services.AddCommonApplicationService();
+        builder.Services.AddSharedApplication(builder.Configuration);
+        builder.Services.AddSharedInfrastructure(builder.Configuration);
+        builder.Services.AddCommonApplication();
         builder.Services.AddOnboardingApplication();
         builder.Services.AddOnboardingInfrastructure();
-        builder.Services.AddMutualFund();
+        builder.Services.AddMutualFundApplication();
         builder.Services.AddOpenEndApplication();
         builder.Services.AddWorkFlowApplication();
         _ = builder.Services.AddWorkflowInfrastructure();
+        builder.Services.AddSecurityInfrastructure();
         builder.Services.AddOpenEndInfrastructure();
+        builder.Services.AddPaymentApplication(builder.Configuration);
 
         builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
             options.TokenLifespan = TimeSpan.FromMinutes(double.Parse(builder.Configuration["AppConfig:PasswordResetTokenLifeTime:Minute"]!))

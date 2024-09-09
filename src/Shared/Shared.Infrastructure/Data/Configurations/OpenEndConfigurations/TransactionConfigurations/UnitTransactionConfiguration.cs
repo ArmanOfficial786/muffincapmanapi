@@ -3,6 +3,6 @@ internal class UnitTransactionConfiguration : IEntityTypeConfiguration<UnitTrans
 {
     public void Configure(EntityTypeBuilder<UnitTransaction> builder)
     {
-        _ = builder.ToTable("scheme_unit_transactions", Schemas.OpenEnd);
+        _ = builder.ToTable("unit_transactions", Schemas.OpenEnd);
     }
 }

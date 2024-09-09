@@ -4,11 +4,5 @@ internal class PersonContactConfiguration : IEntityTypeConfiguration<PersonConta
     public void Configure(EntityTypeBuilder<PersonContact> builder)
     {
         _ = builder.ToTable("person_contacts", Schemas.Common);
-        //builder.HasKey(x => x.PersonContactId);
-        _ = builder.HasOne(x => x.Country)
-         .WithMany()
-         .HasForeignKey("CountryId")
-         .IsRequired();
-
     }
 }

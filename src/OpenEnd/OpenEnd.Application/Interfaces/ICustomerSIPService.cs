@@ -1,0 +1,6 @@
+﻿namespace OpenEnd.Application.Interfaces;
+public interface ICustomerSIPService
+{
+    Task<List<CustomerSIPViewModel>> GetSIPs(Guid customerId, CancellationToken cancellationToken);
+    Task<CustomerSIPViewModel?> GetSIP(Guid id, CancellationToken cancellationToken);
+}

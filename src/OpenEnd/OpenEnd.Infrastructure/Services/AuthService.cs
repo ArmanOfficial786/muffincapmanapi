@@ -1,20 +1,3 @@
-﻿using System.Security.Cryptography;
-using System.Text;
-using Microsoft.Extensions.Options;
-using OpenEnd.Domain.Entities.CustomerEntites;
-using Security.Application.ViewModels;
-using Security.Domain.Entities;
-using Shared.Application;
-using Shared.Application.Configuration;
-using Shared.Application.Interfaces;
-using Common.Domain.Entities.PersonEntities;
-using Common.Domain.Entities.InstitutionEntities;
-using Shared.Domain.Enums;
-using OpenEnd.Domain.Events;
-using Shared.Domain.DTOs;
-using Shared.Domain.Constants;
-using Security.Application.Interfaces;
-
 namespace OpenEnd.Infrastructure.Services;
 public class AuthService : IAuthService
 {
@@ -86,7 +69,7 @@ public class AuthService : IAuthService
         }
     }
 
-    public async Task<AuthResponse> Login(string username, string password)
+    public async Task<AuthResponse> Login(string username, string password, int companyId)
     {
         try
         {
@@ -98,10 +81,13 @@ public class AuthService : IAuthService
                 .FirstOrDefault();
             if (user != null && _hashService.VerifyBcryptHash(password, user.PasswordHash!))
             {
-                //TODO implement company later
-                var company = await companyRepo.GetSingleOrDefaultAsync(x => x.Id == 1, false);
+                var company = await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false);
+                if(company == null)
+                {
+                    return AuthResponse.Failure();
+                }
                 TokenInfo tokenInfo = new(user.Id, username, null, user.Email,
-                    company!.Id, null, null, user.Customer.Id);
+                    company.Id, null, null, user.Customer.Id);
                 return AuthResponse.SuccessResponse(new(null, user.Email, user.UserName), await _tokenClaimsService.GetTokenAsync(tokenInfo));
             }
             return AuthResponse.Failure();

@@ -71,20 +71,18 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 );
                 var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);
                 existingUser.AddDomainEvent(evnt);
-                existingUser.saveOTP(otpEntity);
+                existingUser.SaveOTP(otpEntity);
                 _ = _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(existingUser);
                 // token creation
-                User user = new User(company, "", "", null, "", "", null, null);
-                TokenInfo tokenInfo = new(user.Id, user.UserName, user.FullName, user.Email, company.Id,
-                    null, null, null);
+                TokenInfo tokenInfo = new(null, existingUser.Boid, null, existingUser.OtpType == OtpType.Email ? existingUser.OtpContact : null, company.Id, null, null, null);
                 usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(tokenInfo);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, "OTP has been sent!");
             }
             else
             {
                 UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, Status.Active,
-                    VerificationStatus.Saved, agent ?? agentByCurrentService, company);
+                    agent ?? agentByCurrentService, company);
                 userRepo.Insert(entity);
                 OTP? otpEntity = new(
                     hashedOTP,
@@ -94,15 +92,13 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                         .AddHours(_appConfig.OTPLifeTime.Hour)
                         .AddMinutes(_appConfig.OTPLifeTime.Minute)
                 );
-                entity.saveOTP(otpEntity);
+                entity.SaveOTP(otpEntity);
                 var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);
                 entity.AddDomainEvent(evnt);
                 _ = _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(entity);
                 // token creation
-                User user = new User(company, "", "", null, "", "", null, null);
-                TokenInfo tokenInfo = new(user.Id, user.UserName, user.FullName, user.Email, user.Company.Id,
-                    null, null, null);
+                TokenInfo tokenInfo = new(null, entity.Boid, null, entity.OtpType == OtpType.Email ? entity.OtpContact : null, company.Id, null, null, null);
                 usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(tokenInfo);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, Messages.SavedSuccessfully);
             }
