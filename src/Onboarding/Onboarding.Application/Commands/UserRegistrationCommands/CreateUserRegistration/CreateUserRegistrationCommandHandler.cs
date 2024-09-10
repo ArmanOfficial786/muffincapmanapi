@@ -36,7 +36,6 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             var userRepo = _unitOfWork.Repository<UserRegistration>();
             var agentRepo = _unitOfWork.Repository<Agent>();
             var companyRepo = _unitOfWork.Repository<Company>();
-            var otpRepo = _unitOfWork.Repository<OTP>();
             var customerUserRepo = _unitOfWork.Repository<CustomerUser>();
 
             CustomerUser? existingCustomer = await customerUserRepo.GetSingleOrDefaultAsync(x => x.UserName == request.Boid, true, cancellationToken);
@@ -69,10 +68,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                                 .SingleOrDefault();
             if (existingUser != null)
             {
-                var sdaflkj = existingUser.Otps.Where(x => x.AttemptCount < 5 && x.Status == OTPStatus.Issued);
-                var existingUserOTP = await otpRepo
-                    .GetSingleOrDefaultAsync(x => x.UserRegistration.Id == existingUser.Id && x.AttemptCount < 5
-                        && x.Status == OTPStatus.Issued, false, cancellationToken);
+                var existingUserOTP = existingUser.Otps.SingleOrDefault(x => x.AttemptCount < 5 && x.Status == OTPStatus.Issued);
                 if (existingUserOTP != null)
                 {
                     existingUserOTP.UpdateStatus(OTPStatus.Invalid);
