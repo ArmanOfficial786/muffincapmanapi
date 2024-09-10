@@ -16,6 +16,7 @@ public class Errors
     public static ErrorDTO UserExists = new("1001", "User Already Exists");
     public static ErrorDTO RoleIsRequired = new("1002", "Please Assign Valid Role");
     public static ErrorDTO BranchIsRequired = new("1003", "Please Assign Valid Branch");
+    public static ErrorDTO CannotUsePrevPassword = new("1004", "Please choose a different password than the one you're currently using.");
 
     public static ErrorDTO RoleExists = new("2000", "Role Already Exists");
 
@@ -26,6 +27,7 @@ public class Errors
     public static ErrorDTO ParentCitizenshipRequired = new("4000", "Parent Citizenship is required in case of Minor");
     public static ErrorDTO ProvinceAndMunicipalityRequired = new("4001", "Province and Municipality is required");
     public static ErrorDTO OTPNotAvailable = new("4002", "OTP not available, Please Request for OTP");
+    public static ErrorDTO BOIDAlreadyExists = new("4003", "This BOID is already a registered user");
 
     public static ErrorDTO InvalidAction = new("5000", "Invalid Action");
     public static ErrorDTO Exception(Exception ex) => new("9998", ex.InnerException?.Message ?? ex.Message);

@@ -1,4 +1,4 @@
-namespace OpenEnd.Infrastructure.Services;
+﻿namespace OpenEnd.Infrastructure.Services;
 public class AuthService : IAuthService
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -108,6 +108,10 @@ public class AuthService : IAuthService
             if (customerUser == null || customerUser.PasswordResetTokenExpiry < DateTime.UtcNow)
             {
                 return Response<string>.FailureResponse(Errors.PasswordResetFailed);
+            }
+            if (customerUser.PasswordHash != null && _hashService.VerifyBcryptHash(password, customerUser.PasswordHash))
+            {
+                return Response<string>.FailureResponse(Errors.CannotUsePrevPassword);
             }
             customerUser.Update(customerUser.UserName, _hashService.GetBcryptHash(password));
             customerUser.RemovePasswordResetToken();

@@ -22,7 +22,7 @@ namespace Shared.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.HasSequence("SubmissionNoSeq", "onboarding")
+            modelBuilder.HasSequence("SubmissionNoSeq", "workflow")
                 .StartsAt(10000000L);
 
             modelBuilder.Entity("Common.Domain.Entities.InstitutionEntities.Institution", b =>
@@ -8477,7 +8477,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("bigint")
                         .HasColumnName("submission_no")
-                        .HasDefaultValueSql("NEXT VALUE FOR onboarding.SubmissionNoSeq");
+                        .HasDefaultValueSql("NEXT VALUE FOR workflow.SubmissionNoSeq");
 
                     b.HasKey("Id")
                         .HasName("pk_module_requests");

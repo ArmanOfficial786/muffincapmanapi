@@ -5,7 +5,7 @@
 namespace Shared.Infrastructure.Migrations;
 
 /// <inheritdoc />
-public partial class TestMigration : Migration
+public partial class SubmissionNoOnModuleRequest : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -21,7 +21,7 @@ public partial class TestMigration : Migration
 
         migrationBuilder.CreateSequence(
             name: "SubmissionNoSeq",
-            schema: "onboarding",
+            schema: "workflow",
             startValue: 10000000L);
 
         migrationBuilder.AlterColumn<string>(
@@ -42,7 +42,7 @@ public partial class TestMigration : Migration
             type: "bigint",
             maxLength: 100,
             nullable: false,
-            defaultValueSql: "NEXT VALUE FOR onboarding.SubmissionNoSeq",
+            defaultValueSql: "NEXT VALUE FOR workflow.SubmissionNoSeq",
             oldClrType: typeof(long),
             oldType: "bigint",
             oldMaxLength: 100);
@@ -51,9 +51,25 @@ public partial class TestMigration : Migration
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
+        migrationBuilder.Sql(@$"
+DECLARE @tableName VARCHAR(MAX) = 'workflow.module_requests';
+DECLARE @columnName VARCHAR(MAX) = 'submission_no';
+DECLARE @ConstraintName nvarchar(200);
+
+SELECT @ConstraintName = Name 
+FROM SYS.DEFAULT_CONSTRAINTS
+WHERE PARENT_OBJECT_ID = OBJECT_ID(@tableName)
+AND PARENT_COLUMN_ID = (
+    SELECT column_id FROM sys.columns
+    WHERE NAME = @columnName AND object_id = OBJECT_ID(@tableName)
+);
+IF @ConstraintName IS NOT NULL
+    EXEC('ALTER TABLE '+@tableName+' DROP CONSTRAINT ' + @ConstraintName);
+        ");
+
         migrationBuilder.DropSequence(
             name: "SubmissionNoSeq",
-            schema: "onboarding");
+            schema: "workflow");
 
         migrationBuilder.CreateSequence<int>(
             name: "SubmissionNoSeq",
@@ -91,6 +107,6 @@ public partial class TestMigration : Migration
             oldClrType: typeof(long),
             oldType: "bigint",
             oldMaxLength: 100,
-            oldDefaultValueSql: "NEXT VALUE FOR onboarding.SubmissionNoSeq");
+            oldDefaultValueSql: "NEXT VALUE FOR workflow.SubmissionNoSeq");
     }
 }

@@ -88,8 +88,8 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
             .HasOne(x => x.Company)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
-        _ = builder.HasSequence<Int64>("SubmissionNoSeq", Schemas.Onboarding).StartsAt(10000000).IncrementsBy(1);
-        _ = builder.Entity<ModuleRequest>().Property(x => x.SubmissionNo).HasDefaultValueSql("NEXT VALUE FOR " + Schemas.Onboarding + ".SubmissionNoSeq");
+        _ = builder.HasSequence<Int64>("SubmissionNoSeq", Schemas.WorkFlow).StartsAt(10000000).IncrementsBy(1);
+        _ = builder.Entity<ModuleRequest>().Property(x => x.SubmissionNo).HasDefaultValueSql("NEXT VALUE FOR " + Schemas.WorkFlow + ".SubmissionNoSeq");
     }
 
     public void BeginTransaction()

@@ -109,6 +109,11 @@ public class AuthService : IAuthService
             {
                 return Response<string>.FailureResponse(Errors.PasswordResetFailed);
             }
+            SignInResult signInResult = await _signInManager.PasswordSignInAsync(user, password, false, false);
+            if(signInResult.Succeeded)
+            {
+                return Response<string>.FailureResponse(Errors.CannotUsePrevPassword);
+            }
             IdentityResult result = await _userManager.ResetPasswordAsync(user, token, password);
             if (!result.Succeeded)
             {

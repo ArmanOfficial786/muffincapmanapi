@@ -23,10 +23,10 @@ public class DirtyPersonAddressController : ControllerBase
     {
         return await _sender.Send(request);
     }
-    [HttpGet("{personId}")]
-    public async Task<ActionResult<Response<PersonQueryViewModel>>> GetPersonAddress(Guid personId)
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> GetPersonAddress(Guid id)
     {
-        return await _sender.Send(new GetPersonAddressByIdQuery(personId));
+        return await _sender.Send(new GetPersonAddressByIdQuery(id));
     }
     [HttpDelete("{id}")]
     public async Task<ActionResult<Response<String>>> Delete(Guid id)
