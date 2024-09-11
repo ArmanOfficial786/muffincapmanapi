@@ -135,12 +135,6 @@ public class VerificationService : IVerificationService
             where initialStep.Users.Any(u => u.ToDate == null && u.User.Id == userId)
             where initialStep.Initial
             let initActions = initialStep.Actions
-            join ur in _context.Set<UserRegistration>().Include(x => x.Person).Include(x => x.Institution)
-                on new { Mod = req.Module.Code, RefId = req.ReferenceId }
-                    equals new { Mod = ModuleEnum.KYC, RefId = ur.Id } into userReg
-            from ur in userReg.DefaultIfEmpty()
-            let person = ur != null ? ur.Person : null
-            let inst = ur != null ? ur.Institution : null
             let latestProcess = req.Verifications
                 .OrderByDescending(v => v.ActionDate)
                 .Select(v => new { v.Action.NextStep, v.Action })
@@ -148,11 +142,6 @@ public class VerificationService : IVerificationService
             let nextActions = latestProcess.NextStep.Actions
             let nextStep = latestProcess != null ? latestProcess.NextStep : initialStep
             let actions = latestProcess != null ? nextActions : initActions
-            let remarks = ur != null && ur.Person != null
-                ? ur.Person!.FirstName
-                : ur != null && ur.Institution != null
-                    ? ur.Institution!.Name
-                    : ""
             select new
             {
                 req.Id,
@@ -160,10 +149,7 @@ public class VerificationService : IVerificationService
                 SubNo = req.SubmissionNo,
                 NextStep = nextStep,
                 Actions = actions,
-                Remarks = remarks,
-                Per = person,
-                Inst = inst,
-                UR = ur,
+                req.Remarks
             };
 
         var request = await query.SingleOrDefaultAsync()!;
