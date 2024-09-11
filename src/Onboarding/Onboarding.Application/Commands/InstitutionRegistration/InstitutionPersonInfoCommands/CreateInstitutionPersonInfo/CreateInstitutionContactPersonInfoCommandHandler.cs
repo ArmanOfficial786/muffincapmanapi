@@ -26,7 +26,7 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
             var municipalityRepo = _unitOfWork.Repository<Municipality>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution, x => x.Institution.InstitutionContactPersons)
+                .GetAll(x => x.Id == request.Id, null, x => x.Institution, x => x.Institution.InstitutionContactPersons)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);

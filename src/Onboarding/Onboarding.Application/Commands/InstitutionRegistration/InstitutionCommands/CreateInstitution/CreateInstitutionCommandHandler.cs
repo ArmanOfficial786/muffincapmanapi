@@ -18,7 +18,7 @@ public class CreateInstitutionCommandHandler : IRequestHandler<CreateInstitution
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo && x.ToDate == null, null, x => x.Institution)
+                .GetAll(x => x.Id == request.Id && x.ToDate == null, null, x => x.Institution)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);

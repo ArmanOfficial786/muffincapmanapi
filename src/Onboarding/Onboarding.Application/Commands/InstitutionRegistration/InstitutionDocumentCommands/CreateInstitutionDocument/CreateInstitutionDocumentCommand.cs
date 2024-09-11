@@ -1,13 +1,13 @@
 ﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionDocumentCommands.CreateInstitutionDocument;
 public record CreateInstitutionDocumentCommand : IRequest<Response<InstitutionQueryViewModel>>
 {
-    public long SubmissionNo { get; set; }
+    public Guid Id { get; set; }
     public List<InstitutionDocumentModel> Documents { get; set; }
 
 
-    public CreateInstitutionDocumentCommand(long submissionNo, List<InstitutionDocumentModel> documents)
+    public CreateInstitutionDocumentCommand(Guid id, List<InstitutionDocumentModel> documents)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
         Documents = documents;
     }
 }

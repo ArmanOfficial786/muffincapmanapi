@@ -18,7 +18,7 @@ public class UpdateInstitutionContactCommandHandler : IRequestHandler<UpdateInst
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution, x => x.Institution.InstitutionContacts)
+                .GetAll(x => x.Id == request.Id, null, x => x.Institution, x => x.Institution.InstitutionContacts)
                 .FirstOrDefault();
 
             if (userReg == null || userReg.Institution == null || userReg.Institution.InstitutionContacts == null)

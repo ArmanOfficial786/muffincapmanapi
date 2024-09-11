@@ -3,8 +3,6 @@ public class CreateInstitutionCommandValidator : AbstractValidator<CreateInstitu
 {
     public CreateInstitutionCommandValidator()
     {
-        _ = RuleFor(x => x.SubmissionNo)
-            .NotNull();
         _ = RuleFor(x => x.Name)
             .MaximumLength(500);
         _ = RuleFor(x => x.Boid)

@@ -2,11 +2,9 @@
 internal class DeleteInstitutionContactPersonInfoCommandHandler : IRequestHandler<DeleteInstitutionContactPersonInfoCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public DeleteInstitutionContactPersonInfoCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public DeleteInstitutionContactPersonInfoCommandHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
     }
 
     public async Task<Response<string>> Handle(DeleteInstitutionContactPersonInfoCommand request, CancellationToken cancellationToken)

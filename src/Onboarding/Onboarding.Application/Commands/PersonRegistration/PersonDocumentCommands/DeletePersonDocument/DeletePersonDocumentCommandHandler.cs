@@ -2,11 +2,9 @@
 internal class DeletePersonDocumentCommandHandler : IRequestHandler<DeletePersonDocumentCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public DeletePersonDocumentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public DeletePersonDocumentCommandHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
     }
 
     public async Task<Response<string>> Handle(DeletePersonDocumentCommand request, CancellationToken cancellationToken)

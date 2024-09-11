@@ -26,7 +26,7 @@ public class UpdateRelativeCommandHandler : IRequestHandler<UpdateRelativeComman
             var municipalityRepo = _unitOfWork.Repository<Municipality>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Relatives
+                .GetAll(x => x.Id == request.Id, null, x => x.Person, x => x.Person.Relatives
                 , x => x.Person.Documents, x => x.Person.Addresses, x => x.Person.Contacts)
                 .FirstOrDefault();
             if (userReg == null)

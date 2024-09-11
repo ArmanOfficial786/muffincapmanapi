@@ -7,11 +7,10 @@ public class RequestCreateEvent : BaseEvent
     public long SubmissionNo { get; private set; }
     public string Remarks { get; private set; }
 
-    public RequestCreateEvent(ModuleEnum module, Guid refId, long submissionNo, string remarks)
+    public RequestCreateEvent(ModuleEnum module, Guid refId, string remarks)
     {
         Module = module;
         RefId = refId;
-        SubmissionNo = submissionNo;
         Remarks = remarks;
     }
 }

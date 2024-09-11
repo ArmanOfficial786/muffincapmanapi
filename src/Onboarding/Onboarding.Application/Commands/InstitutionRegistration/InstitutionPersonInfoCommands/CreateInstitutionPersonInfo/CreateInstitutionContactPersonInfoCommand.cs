@@ -1,11 +1,11 @@
 ﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.CreateInstitutionPersonInfo;
 public record CreateInstitutionContactPersonInfoCommand : IRequest<Response<InstitutionQueryViewModel>>
 {
-    public long SubmissionNo { get; set; }
+    public Guid Id { get; set; }
     public List<InstitutionPersonModel> Persons { get; set; } = [];
-    public CreateInstitutionContactPersonInfoCommand(long submissionNo)
+    public CreateInstitutionContactPersonInfoCommand(Guid id)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
     }
 }
 

@@ -1,11 +1,11 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonRelativeCommand.CreateRelative;
 public record CreatePersonRelativeCommand : IRequest<Response<PersonQueryViewModel>>
 {
-    public long SubmissionNo { get; set; }
+    public Guid Id { get; set; }
     public List<personModel> Relatives { get; set; } = [];
-    public CreatePersonRelativeCommand(long submissionNo, List<personModel> relatives)
+    public CreatePersonRelativeCommand(Guid id, List<personModel> relatives)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
         Relatives = relatives;
     }
 }
