@@ -1,11 +1,11 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.CreatePersonContact;
 public record CreatePersonContactCommand : IRequest<Response<PersonQueryViewModel>>
 {
-    public long SubmissionNo { get; set; }
+    public Guid Id { get; set; }
     public List<PersonContactModel> Contacts { get; set; } = [];
-    public CreatePersonContactCommand(long submissionNo, List<PersonContactModel> contacts)
+    public CreatePersonContactCommand(Guid id, List<PersonContactModel> contacts)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
         Contacts = contacts;
 
     }

@@ -1,5 +1,7 @@
 ﻿
 
+using Common.Application.Commands.InstitutionCommands.UpdateInstitutionDocuments;
+
 namespace Common.Api.Controllers.Institution;
 
 [ApiController]
@@ -7,15 +9,13 @@ namespace Common.Api.Controllers.Institution;
 [Authorize]
 public class InstitutionDocumentController : ControllerBase
 {
-
-    private static readonly string[] s = new[]{
-  "3","j","h","g",
-  };
+    private readonly ISender _sender;
+    private static readonly string[] s = new[] { "3", "j", "h", "g", };
 
 
-    public InstitutionDocumentController()
+    public InstitutionDocumentController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpGet]
@@ -31,9 +31,9 @@ public class InstitutionDocumentController : ControllerBase
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> Update([FromBody] UpdateKYCInstitutionDocumentCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
     [HttpDelete]
     public IEnumerable<string> Delete()

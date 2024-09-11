@@ -66,7 +66,7 @@ public class CustomerSIP : AuditableEntity
     public void AddFirstInstallment(UnitTransactionDetail tranDetail)
     {
         DateOnly intervalDate;
-        if (_installments.Count > 0)
+        if (_intervals.Count == 0)
         {
             intervalDate = DateOnly.FromDateTime(DateTime.UtcNow);
         }

@@ -3,8 +3,6 @@ public class CreatePersonRelativeCommandValidator : AbstractValidator<CreatePers
 {
     public CreatePersonRelativeCommandValidator()
     {
-        _ = RuleFor(x => x.SubmissionNo)
-            .NotNull().NotEmpty();
         _ = RuleForEach(x => x.Relatives).SetValidator(new RelativePersonModelValidator());
     }
 }

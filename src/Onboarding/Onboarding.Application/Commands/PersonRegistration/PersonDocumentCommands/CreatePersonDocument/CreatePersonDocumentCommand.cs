@@ -1,13 +1,13 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.CreatePersonDocument;
 public record CreatePersonDocumentCommand : IRequest<Response<PersonQueryViewModel>>
 {
-    public long SubmissionNo { get; set; }
+    public Guid Id { get; set; }
     public List<PersonDocumentModel> Documents { get; set; }
 
 
-    public CreatePersonDocumentCommand(long submissionNo, List<PersonDocumentModel> documents)
+    public CreatePersonDocumentCommand(Guid id, List<PersonDocumentModel> documents)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
         Documents = documents;
     }
 }

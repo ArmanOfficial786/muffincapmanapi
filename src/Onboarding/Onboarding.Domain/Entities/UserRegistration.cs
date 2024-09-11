@@ -2,8 +2,6 @@
 
 public class UserRegistration : AuditableEntity
 {
-    [Key]
-    public long SubmissionNo { get; set; }
     [MaxLength(16)]
     public string Boid { get; set; } = null!;
 
@@ -25,7 +23,7 @@ public class UserRegistration : AuditableEntity
 #pragma warning disable CS8618
     private UserRegistration() { }
 
-    public UserRegistration(long submissionNo,
+    public UserRegistration(
         string boid,
         OtpType otpType,
         string? otpContact,
@@ -34,7 +32,6 @@ public class UserRegistration : AuditableEntity
         Agent? agent,
         Company company)
     {
-        SubmissionNo = submissionNo;
         Boid = boid;
         OtpType = otpType;
         OtpContact = otpContact;

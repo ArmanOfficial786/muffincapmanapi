@@ -55,11 +55,12 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
             await _userManager.CreateAsync(user);
             string token = await _userManager.GeneratePasswordResetTokenAsync(user);
             string encodedToken = HttpUtility.UrlEncode(token);
+            string encodedEmail = HttpUtility.UrlEncode(request.MainUserEmail);
             var evt = new UserCreatedEvent(
                 user.FullName!, 
                 user.UserName, 
                 user.Email!, 
-                _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeNewUserUrl, encodedToken, request.Email)
+                _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeNewUserUrl, encodedToken, encodedEmail)
             );
             await _mediator.Publish(evt);
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);

@@ -16,7 +16,7 @@ public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, R
         {
             var userRepo = _unitOfWork.Repository<UserRegistration>();
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo && x.ToDate == null, null, x => x.Person)
+                .GetAll(x => x.Id == request.Id && x.ToDate == null, null, x => x.Person)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);

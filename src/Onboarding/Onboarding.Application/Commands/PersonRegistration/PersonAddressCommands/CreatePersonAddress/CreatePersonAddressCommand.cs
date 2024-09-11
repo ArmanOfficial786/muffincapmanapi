@@ -1,12 +1,12 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
 public record CreatePersonAddressCommand : IRequest<Response<PersonQueryViewModel>>
 {
-    public long SubmissionNo { get; set; }
+    public Guid Id { get; set; }
     public List<PersonAddressModel> Address { get; set; }
 
-    public CreatePersonAddressCommand(long submissionNo, List<PersonAddressModel> address)
+    public CreatePersonAddressCommand(Guid id, List<PersonAddressModel> address)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
         Address = address;
     }
 }

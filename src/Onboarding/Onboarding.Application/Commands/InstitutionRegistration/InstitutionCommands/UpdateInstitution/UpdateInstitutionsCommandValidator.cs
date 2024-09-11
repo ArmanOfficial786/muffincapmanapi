@@ -4,8 +4,6 @@ public class UpdateInstitutionsCommandValidator : AbstractValidator<UpdateInstit
     public UpdateInstitutionsCommandValidator()
     {
         _ = RuleFor(x => x.Id).NotNull();
-        _ = RuleFor(x => x.SubmissionNo)
-            .NotNull();
         _ = RuleFor(x => x.Name)
             .MaximumLength(500);
         _ = RuleFor(x => x.Boid)

@@ -23,13 +23,12 @@ public class VerifyOTPCommandHandler : IRequestHandler<VerifyOTPCommand, Respons
             {
                 return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.OTPNotAvailable);
             }
-            string hashedOtp = _hashService.GetSHA256Hash(request.otp);
             if (CheckOtp.Status != OTPStatus.Issued || CheckOtp.AttemptCount >= 5 || CheckOtp.ExpiresOn < DateTime.UtcNow)
             {
                 isOtpValid = false;
                 forceResend = true;
             }
-            else if (CheckOtp.Otp != hashedOtp)
+            else if (!_hashService.VerifySHA256Hash(request.otp, CheckOtp.Otp))
             {
                 CheckOtp.AttemptCount++;
                 if (CheckOtp.AttemptCount >= 5)

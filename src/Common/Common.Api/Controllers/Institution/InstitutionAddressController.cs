@@ -1,4 +1,6 @@
 ﻿
+using Common.Application.Commands.InstitutionCommands.UpdateInstitutionAddress;
+
 namespace Common.Api.Controllers.Institution;
 
 [ApiController]
@@ -7,14 +9,15 @@ namespace Common.Api.Controllers.Institution;
 
 public class InstitutionAddressController : ControllerBase
 {
+    private readonly ISender _sender;
     private static readonly string[] s = new[]{
     "3","j","h","g",
     };
 
 
-    public InstitutionAddressController()
+    public InstitutionAddressController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpGet]
@@ -30,9 +33,9 @@ public class InstitutionAddressController : ControllerBase
     }
 
     [HttpPut]
-    public IEnumerable<string> Update()
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> Update(UpdateKYCInstitutionAddressCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
     [HttpDelete]
     public IEnumerable<string> Delete()

@@ -1,14 +1,15 @@
 ﻿using OpenEnd.Domain.Entities.CustomerEntites;
 using Shared.Application.Interfaces;
-using BCrypter = BCrypt.Net.BCrypt;
 
 namespace OpenEnd.Application.Commands.CustomerUserCommands.UpdateCustomerUser;
 public class UpdateCustomerUserCommandHandler : IRequestHandler<UpdateCustomerUserCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    public UpdateCustomerUserCommandHandler(IUnitOfWork unitOfWork)
+    private readonly IHashService _hashService;
+    public UpdateCustomerUserCommandHandler(IUnitOfWork unitOfWork, IHashService hashService)
     {
         _unitOfWork = unitOfWork;
+        _hashService = hashService;
     }
 
     public async Task<Response<string>> Handle(UpdateCustomerUserCommand request, CancellationToken cancellationToken)
@@ -22,7 +23,7 @@ public class UpdateCustomerUserCommandHandler : IRequestHandler<UpdateCustomerUs
             {
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
-            user.Update(request.UserName, BCrypter.HashPassword(request.Password));
+            user.Update(request.UserName, _hashService.GetBcryptHash(request.Password));
             _ = _unitOfWork.SaveChanges();
             return Response<string>.SuccessResponse(Messages.UpdatedSuccessfully);
         }
