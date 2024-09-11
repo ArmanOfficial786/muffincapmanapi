@@ -27,6 +27,14 @@ public class CustomerSIPController : ControllerBase
         return await _sender.Send(request);
     }
 
+    [HttpGet("{id}/installments")]
+    public async Task<ActionResult<Response<CustomerSIPViewModel>>> GetInstallments(Guid id)
+    {
+        var request = new GetCustomerSIPByIdQuery(id);
+        return await _sender.Send(request);
+    }
+
+
     [HttpPost]
     public async Task<ActionResult<Response<CustomerSIPViewModel>>> SaveCustomerSIP(CreateCustomerSIPCommand request)
     {

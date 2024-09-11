@@ -15,7 +15,6 @@ public record FilterDTO
             _ = CreateMap<FilterDTO, Filter>();
         }
     }
-
 }
 
 public record FilterParamDTO

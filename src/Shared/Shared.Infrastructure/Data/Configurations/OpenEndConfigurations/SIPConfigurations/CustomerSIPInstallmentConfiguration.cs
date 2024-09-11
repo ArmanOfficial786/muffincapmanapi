@@ -1,9 +1,9 @@
 ﻿namespace Shared.Infrastructure.Data.Configurations.OpenEndConfigurations.SIPConfigurations;
-internal class CustomerSIPIntervalConfiguration : IEntityTypeConfiguration<CustomerSIPInterval>
+internal class CustomerSIPInstallmentConfiguration : IEntityTypeConfiguration<CustomerSIPInstallment>
 {
-    public void Configure(EntityTypeBuilder<CustomerSIPInterval> builder)
+    public void Configure(EntityTypeBuilder<CustomerSIPInstallment> builder)
     {
-        _ = builder.ToTable("sip_intervals", Schemas.OpenEnd);
+        _ = builder.ToTable("sip_installments", Schemas.OpenEnd);
 
         _ = builder
             .HasOne(x => x.TransactionDetail)

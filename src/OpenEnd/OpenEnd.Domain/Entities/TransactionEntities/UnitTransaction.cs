@@ -7,6 +7,9 @@ public class UnitTransaction : BaseEntity
     public IReadOnlyCollection<UnitTransactionDetail> Details => _details.AsReadOnly();
     private readonly List<UnitTransactionPayment> _payments = [];
     public IReadOnlyCollection<UnitTransactionPayment> Payments => _payments.AsReadOnly();
+    public TransactionStatus? TransactionStatus => Payments?
+        .OrderByDescending(p => p.TransactionDate)
+        .LastOrDefault()?.TransactionStatus;
     public DateTime TransactionDate { get; set; } = DateTime.UtcNow;
     public UnitTransaction(
         SchemeCustomer schemeCustomer,
@@ -22,7 +25,7 @@ public class UnitTransaction : BaseEntity
 
     public UnitTransactionDetail AddDetail(TransactionType transactionType, decimal? unit, decimal? amount)
     {
-        var tranDetail = new UnitTransactionDetail(transactionType, unit, amount);
+        var tranDetail = new UnitTransactionDetail(this, transactionType, unit, amount);
         _details.Add(tranDetail);
         return tranDetail;
     }

@@ -31,4 +31,19 @@ public class CustomerSIPService : ICustomerSIPService
             .SingleOrDefaultAsync(cancellationToken);
         return sip;
     }
+
+    public async Task<List<SIPInstallmentViewModel>> GetInstallments(Guid id, CancellationToken cancellationToken)
+    {
+        var intervals = await _context.Set<CustomerSIP>()
+            .Where(c => c.Id == id)
+            .Include(sip => sip.Installments)
+                .ThenInclude(i => i.TransactionDetail)
+                    .ThenInclude(td => td.Transaction)
+                        .ThenInclude(t => t.Payments)
+            .Include(sip => sip.Amendments)
+            .Select(x => x.Installments)
+            .ProjectTo<SIPInstallmentViewModel>(_mapper.ConfigurationProvider)
+            .ToListAsync(cancellationToken);
+        return intervals;
+    }
 }

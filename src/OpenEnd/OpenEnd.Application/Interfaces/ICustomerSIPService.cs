@@ -3,4 +3,5 @@ public interface ICustomerSIPService
 {
     Task<List<CustomerSIPViewModel>> GetSIPs(Guid customerId, CancellationToken cancellationToken);
     Task<CustomerSIPViewModel?> GetSIP(Guid id, CancellationToken cancellationToken);
+    Task<List<SIPInstallmentViewModel>> GetInstallments(Guid id, CancellationToken cancellationToken);
 }

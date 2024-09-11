@@ -20,3 +20,7 @@ global using Shared.Application.Templates;
 global using OpenEnd.Domain.Exceptions;
 global using Payment.Domain.Events;
 global using OpenEnd.Domain.Entities.TransactionEntities;
+global using OpenEnd.Domain.Enums.Transaction;
+global using Security.Domain.Enums;
+global using Security.Application.ViewModels;
+
