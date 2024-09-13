@@ -1,6 +1,4 @@
-﻿using OpenEnd.Application.Commands.UnitTranscationCommands;
-using OpenEnd.Application.ViewModals.UnitTranscation;
-using Shared.Domain.DTOs;
+﻿using OpenEnd.Application.Commands.UnitTransactionCommands;
 
 namespace OpenEnd.Api.Controllers.CustomerSIP;
 
@@ -15,7 +13,7 @@ public class UnitTranscationController : ControllerBase
         _sender = sender;
     }
     [HttpPost]
-    public async Task<ActionResult<Response<UnitTranscationViewModel>>> SaveUnitTarnscation(CreateUnitTranscationCommand request)
+    public async Task<ActionResult<Response<UnitTransactionViewModel>>> SaveUnitTarnscation(CreateUnitTransactionCommand request)
     {
         return await _sender.Send(request);
     }

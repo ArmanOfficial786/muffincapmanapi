@@ -1,15 +1,4 @@
-﻿using System.Text;
-using System.Text.Json;
-using Microsoft.Extensions.Options;
-using OpenEnd.Domain.Enums.Transaction;
-using Payment.Application.Configuration;
-using Payment.Domain.Entities;
-using Security.Application.Interfaces;
-using Security.Domain.Enums;
-using Shared.Application.Configuration;
-using Shared.Domain.Events;
-
-namespace OpenEnd.Application.Commands.SIPCommands.CreateCustomerSIP;
+﻿namespace OpenEnd.Application.Commands.SIPCommands.CreateCustomerSIP;
 public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIPCommand, Response<CustomerSIPViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -46,7 +35,7 @@ public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIP
             var scheme = await schemeRepo.GetByIdAsync(request.SchemeId);
             if (scheme == null)
             {
-                return Response<CustomerSIPViewModel>.FailureResponse(Errors.NotFound);
+                return Response<CustomerSIPViewModel>.FailureResponse(Errors.InvalidScheme);
             }
 
             var customerId = _currentUserService.CustomerId ?? throw new UnauthorizedAccessException();
@@ -71,7 +60,6 @@ public class CreateCustomerSIPCommandHandler : IRequestHandler<CreateCustomerSIP
             var tranDetail = tran.AddDetail(TransactionType.SIP, null, request.Amount);
 
             sip.AddFirstInterval(tranDetail);
-
 
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
