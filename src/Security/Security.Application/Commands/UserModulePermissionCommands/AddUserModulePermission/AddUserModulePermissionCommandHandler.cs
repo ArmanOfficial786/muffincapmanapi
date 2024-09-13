@@ -40,7 +40,7 @@ public class AddUserModulePermissionCommandHandler : IRequestHandler<AddUserModu
             permissionsToAdd.ForEach(x => user.AddModulePermission(x));
 
             userRepo.Update(user);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return Response<UserViewModel>.SuccessResponse(_mapper.Map<UserViewModel>(user));
         }

@@ -23,7 +23,7 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
             var municipalityRepo = _unitOfWork.Repository<Municipality>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Relatives)
+                .GetAll(x => x.Id == request.Id, null, x => x.Person, x => x.Person.Relatives)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -91,7 +91,7 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
                     AddPerson.AddOccupation(occupationDetail);
                 }
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var viewModel = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(viewModel, Messages.SavedSuccessfully);
         }

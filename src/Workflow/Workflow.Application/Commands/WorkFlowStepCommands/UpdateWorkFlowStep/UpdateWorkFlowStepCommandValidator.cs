@@ -3,7 +3,7 @@ public class UpdateWorkFlowStepCommandValidator : AbstractValidator<UpdateWorkFl
 {
     public UpdateWorkFlowStepCommandValidator()
     {
-        RuleFor(x => x.Name).MaximumLength(50);
-        RuleFor(x => x.StepId).NotEmpty();
+        _ = RuleFor(x => x.Name).MaximumLength(50);
+        _ = RuleFor(x => x.StepId).NotEmpty();
     }
 }

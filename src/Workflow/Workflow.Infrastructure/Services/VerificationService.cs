@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Onboarding.Domain.Entities;
-using Security.Domain.Entities;
 using Security.Domain.Enums;
 using Shared.Application.Interfaces;
 using Shared.Infrastructure.Data;
@@ -77,19 +76,13 @@ public class VerificationService : IVerificationService
 
         var query =
             from req in _context.Set<ModuleRequest>()
-            join setup in _context.Set<WorkFlowSetup>() on req.Module equals setup.Module
+            join setup in _context.Set<WorkFlowSetup>().Include(x => x.Steps).ThenInclude(x => x.Users).ThenInclude(x => x.User)
+                on req.Module equals setup.Module
             where setup.ToDate == null
                 && setup.Module.Id == moduleId
             from initialStep in setup.Steps
-            where initialStep.Users.Any(u => u.ToDate == null && u.User.Id == userId)
-            where initialStep.Initial
+            where initialStep.Initial && initialStep.Users.Any(user => user.ToDate == null && user.User.Id == userId)
             let initActions = initialStep.Actions
-            join ur in _context.Set<UserRegistration>().Include(x => x.Person).Include(x => x.Institution)
-                on new { Mod = req.Module.Code, RefId = req.ReferenceId }
-                    equals new { Mod = ModuleEnum.KYC, RefId = ur.Id } into userReg
-            from ur in userReg.DefaultIfEmpty()
-            let person = ur != null ? ur.Person : null
-            let inst = ur != null ? ur.Institution : null
             let latestProcess = req.Verifications
                 .OrderByDescending(v => v.ActionDate)
                 .Select(v => new { v.Action.NextStep, v.Action })
@@ -98,11 +91,6 @@ public class VerificationService : IVerificationService
             let nextStep = latestProcess != null ? latestProcess.NextStep : initialStep
             let actions = latestProcess != null ? nextActions : initActions
             where latestProcess == null || !latestProcess.NextStep.Terminal
-            let remarks = ur != null && ur.Person != null
-                ? ur.Person!.FirstName
-                : ur != null && ur.Institution != null
-                    ? ur.Institution!.Name
-                    : ""
             /*
             where (from us in _context.Set<StepUser>()
                    where us.User.Id == userId && us.ToDate == null
@@ -112,13 +100,10 @@ public class VerificationService : IVerificationService
             {
                 req.Id,
                 RefId = req.ReferenceId,
-                SubNo = ur.SubmissionNo,
+                Remarks = req.Remarks,
+                SubNo = req.SubmissionNo,
                 NextStep = nextStep,
                 Actions = actions,
-                Remarks = remarks,
-                Per = person,
-                Inst = inst,
-                UR = ur,
             };
 
         var list = await query.ToListAsync();
@@ -150,12 +135,6 @@ public class VerificationService : IVerificationService
             where initialStep.Users.Any(u => u.ToDate == null && u.User.Id == userId)
             where initialStep.Initial
             let initActions = initialStep.Actions
-            join ur in _context.Set<UserRegistration>().Include(x => x.Person).Include(x => x.Institution)
-                on new { Mod = req.Module.Code, RefId = req.ReferenceId }
-                    equals new { Mod = ModuleEnum.KYC, RefId = ur.Id } into userReg
-            from ur in userReg.DefaultIfEmpty()
-            let person = ur != null ? ur.Person : null
-            let inst = ur != null ? ur.Institution : null
             let latestProcess = req.Verifications
                 .OrderByDescending(v => v.ActionDate)
                 .Select(v => new { v.Action.NextStep, v.Action })
@@ -163,22 +142,14 @@ public class VerificationService : IVerificationService
             let nextActions = latestProcess.NextStep.Actions
             let nextStep = latestProcess != null ? latestProcess.NextStep : initialStep
             let actions = latestProcess != null ? nextActions : initActions
-            let remarks = ur != null && ur.Person != null
-                ? ur.Person!.FirstName
-                : ur != null && ur.Institution != null
-                    ? ur.Institution!.Name
-                    : ""
             select new
             {
                 req.Id,
                 RefId = req.ReferenceId,
-                SubNo = ur.SubmissionNo,
+                SubNo = req.SubmissionNo,
                 NextStep = nextStep,
                 Actions = actions,
-                Remarks = remarks,
-                Per = person,
-                Inst = inst,
-                UR = ur,
+                req.Remarks
             };
 
         var request = await query.SingleOrDefaultAsync()!;
@@ -199,6 +170,6 @@ public class VerificationService : IVerificationService
                     action.HasRemarks,
                     action.HasDocument
                 )).ToList()
-       ); 
+       );
     }
 }

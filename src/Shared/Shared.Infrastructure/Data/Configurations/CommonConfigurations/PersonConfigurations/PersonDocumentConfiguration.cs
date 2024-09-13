@@ -3,8 +3,8 @@ internal class PersonDocumentConfiguration : IEntityTypeConfiguration<PersonDocu
 {
     public void Configure(EntityTypeBuilder<PersonDocument> builder)
     {
-        builder.ToTable("person_documents", Schemas.Common);
-        builder.HasOne(x => x.DocumentType)
+        _ = builder.ToTable("person_documents", Schemas.Common);
+        _ = builder.HasOne(x => x.DocumentType)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
     }

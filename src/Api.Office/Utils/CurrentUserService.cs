@@ -1,5 +1,4 @@
-﻿using Security.Domain.Entities;
-using Shared.Application.Interfaces;
+﻿using Shared.Application.Interfaces;
 using Shared.Domain.DTOs;
 
 namespace Api.Office.Utils;

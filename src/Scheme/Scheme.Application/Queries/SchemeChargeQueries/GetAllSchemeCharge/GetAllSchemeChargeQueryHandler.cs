@@ -1,6 +1,4 @@
-﻿using AutoMapper.QueryableExtensions;
-using MutualFund.Application.ViewModels.MutualScheme;
-using MutualFund.Application.ViewModels.SchemeViewModels;
+﻿using MutualFund.Application.ViewModels.MutualScheme;
 
 namespace MutualFund.Application.Queries.SchemeChargeQueries.GetAllSchemeCharge;
 public class GetAllSchemeSchemeQueryHandler : IRequestHandler<GetAllSchemeChargeQuery, Response<List<SchemeChargeViewModel>>>
@@ -19,7 +17,7 @@ public class GetAllSchemeSchemeQueryHandler : IRequestHandler<GetAllSchemeCharge
         var schemecharge = await repo
                 .GetListAsync<SchemeChargeViewModel>(x => x.ToDate == null, null, true, cancellationToken);
         return Response<List<SchemeChargeViewModel>>.SuccessResponse(schemecharge);
-        
+
     }
 
 

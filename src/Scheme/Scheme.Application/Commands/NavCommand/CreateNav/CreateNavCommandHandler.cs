@@ -25,9 +25,9 @@ public class CreateNavCommandHandler : IRequestHandler<CreateNavCommand, Respons
             }
             var NavRepo = _unitOfWork.Repository<Nav>();
             Nav entity = new(request.NavValue, request.NavDate, request.RedemptionComplete, request.AllocationComplete);
-            await NavRepo.InsertAsync(entity);
+            _ = await NavRepo.InsertAsync(entity);
             schemeReg.AddNav(entity);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<NavViewModel>(entity);
             return Response<NavViewModel>.SuccessResponse(resp, Messages.SavedSuccessfully);
         }

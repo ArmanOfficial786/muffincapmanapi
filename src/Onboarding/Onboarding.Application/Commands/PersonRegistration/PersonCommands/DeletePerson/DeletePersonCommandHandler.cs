@@ -21,7 +21,7 @@ public class DeletePersonCommandHandler : IRequestHandler<DeletePersonCommand, R
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             personRepo.Delete(personToDelete);
-            await _unitOfWork.SaveChangesAsync(cancellation);
+            _ = await _unitOfWork.SaveChangesAsync(cancellation);
             return Response<string>.SuccessResponse(Messages.DeletedSuccessfully);
         }
         catch (Exception ex)

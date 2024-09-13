@@ -23,7 +23,7 @@ public class UpdateRelationTypeCommandHandler : IRequestHandler<UpdateRelationTy
             }
 
             entityToUpdate.UpdateDetails(request.NameEng, request.NameAlt);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             var resp = _mapper.Map<LookupViewModel>(entityToUpdate);
             return Response<LookupViewModel>.SuccessResponse(resp, Messages.UpdatedSuccessfully);

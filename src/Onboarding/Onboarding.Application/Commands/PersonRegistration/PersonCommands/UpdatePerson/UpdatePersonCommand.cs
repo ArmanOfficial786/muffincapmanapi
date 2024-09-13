@@ -2,7 +2,6 @@
 public record UpdatePersonCommand : IRequest<Response<PersonQueryViewModel>>
 {
     public Guid Id { get; set; }
-    public int SubmissionNo { get; set; }
     public string FirstName { get; set; }
     public string? MiddleName { get; set; }
     public string LastName { get; set; }
@@ -12,7 +11,9 @@ public record UpdatePersonCommand : IRequest<Response<PersonQueryViewModel>>
     public string? Photo { get; set; }
     public string? Boid { get; set; }
 
-    public UpdatePersonCommand(Guid id, int submissionNo, string firstName,
+    public UpdatePersonCommand(
+        Guid id, 
+        string firstName,
         string? middleName,
         string lastName,
         Gender gender,
@@ -21,7 +22,6 @@ public record UpdatePersonCommand : IRequest<Response<PersonQueryViewModel>>
         string? boid)
     {
         Id = id;
-        SubmissionNo = submissionNo;
         FirstName = firstName;
         MiddleName = middleName;
         LastName = lastName;

@@ -7,7 +7,7 @@ public class EmailService : IEmailService
     {
         _mailConfig = mailConfig.Value;
         _engine = new RazorLightEngineBuilder()
-    .UseFileSystemProject(Directory.GetCurrentDirectory())
+    .UseFileSystemProject(Path.Combine(Directory.GetCurrentDirectory(), _mailConfig.TemplatePath))
     .UseMemoryCachingProvider()
     .Build();
 
@@ -22,7 +22,7 @@ public class EmailService : IEmailService
                 client.ServerCertificateValidationCallback = (s, c, h, e) => true;
                 client.Connect(_mailConfig.EmailHost, _mailConfig.EmailPort, SecureSocketOptions.Auto);
                 client.Authenticate(_mailConfig.EmailUserName, _mailConfig.EmailPassword);
-                await client.SendAsync(message);
+                _ = await client.SendAsync(message);
                 client.Disconnect(true);
             }
             catch (Exception ex)
@@ -37,14 +37,16 @@ public class EmailService : IEmailService
         message.To.Add(new MailboxAddress("", Email));
         message.Subject = Subject;
 
-        var builder = new BodyBuilder();
-        builder.HtmlBody = msgBodyHtml;
+        var builder = new BodyBuilder
+        {
+            HtmlBody = msgBodyHtml
+        };
         if (attachmentsPath != null)
         {
             foreach (var item in attachmentsPath)
             {
                 if (File.Exists(item))
-                    builder.Attachments.Add(item);
+                    _ = builder.Attachments.Add(item);
             }
 
         }
@@ -52,11 +54,26 @@ public class EmailService : IEmailService
         await SendEmail(message);
     }
 
-    public async Task<string> RenderTemplateToStringAsync<TModel>(string templatePath, TModel model)
+    public async Task SendEmail<TModel>(string Email, string Subject, string templatePath, TModel model, string[]? attachmentsPath = null)
     {
-        string templateKey = Path.GetFileName(templatePath);
-        string templateContent = await File.ReadAllTextAsync(templatePath);
-        string result = await _engine.CompileRenderStringAsync(templateKey, templateContent, model);
-        return result;
+        var message = new MimeMessage();
+        message.To.Add(new MailboxAddress("", Email));
+        message.Subject = Subject;
+
+        var builder = new BodyBuilder
+        {
+            HtmlBody = await _engine.CompileRenderAsync<TModel>(templatePath, model)
+        };
+        if (attachmentsPath != null)
+        {
+            foreach (var item in attachmentsPath)
+            {
+                if (File.Exists(item))
+                    _ = builder.Attachments.Add(item);
+            }
+
+        }
+        message.Body = builder.ToMessageBody();
+        await SendEmail(message);
     }
 }

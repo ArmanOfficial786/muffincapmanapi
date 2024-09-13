@@ -7,7 +7,6 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using Shared.Application.Interfaces;
 using Shared.Infrastructure.Data;
 using Shared.Infrastructure.Data.Interceptors;
 using Shared.Infrastructure.Repositories;
@@ -17,18 +16,18 @@ namespace Shared.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    public static void AddSharedInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
 
-        services.AddScoped<ISaveChangesInterceptor, DispatchDomainEventsInterceptor>();
+        _ = services.AddScoped<ISaveChangesInterceptor, DispatchDomainEventsInterceptor>();
 
-        services.AddDbContext<MuffinsCapmanDbContext>((sp, options) =>
+        _ = services.AddDbContext<MuffinsCapmanDbContext>((sp, options) =>
         {
-            options.AddInterceptors(sp.GetServices<ISaveChangesInterceptor>());
-            options.UseSqlServer(configuration.GetConnectionString("DBConnection"));
+            _ = options.AddInterceptors(sp.GetServices<ISaveChangesInterceptor>());
+            _ = options.UseSqlServer(configuration.GetConnectionString("DBConnection"));
         });
 
-        services.AddIdentity<User, Role>()
+        _ = services.AddIdentity<User, Role>()
             .AddEntityFrameworkStores<MuffinsCapmanDbContext>()
             .AddDefaultTokenProviders();
 
@@ -44,7 +43,7 @@ public static class DependencyInjection
         };
         //builder.Services.AddSingleton(tokenValidationParameters);
 
-        services.AddAuthentication(x =>
+        _ = services.AddAuthentication(x =>
         {
             x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
             x.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -54,11 +53,12 @@ public static class DependencyInjection
             options.TokenValidationParameters = tokenValidationParameters;
         });
 
-        services.AddScoped<ITokenClaimsService, IdentityTokenClaimService>();
-        services.AddAutoMapper(Assembly.GetExecutingAssembly());
-        services.AddTransient<IEmailService, EmailService>();
+        _ = services.AddScoped<ITokenClaimsService, IdentityTokenClaimService>();
+        _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
+        _ = services.AddTransient<IEmailService, EmailService>();
+        _ = services.AddTransient<IHashService, HashService>();
 
-        services.AddScoped(typeof(IUnitOfWork), u =>
+        _ = services.AddScoped(typeof(IUnitOfWork), u =>
         {
             var context = u.GetService<MuffinsCapmanDbContext>();
             var mapper = u.GetService<IMapper>();

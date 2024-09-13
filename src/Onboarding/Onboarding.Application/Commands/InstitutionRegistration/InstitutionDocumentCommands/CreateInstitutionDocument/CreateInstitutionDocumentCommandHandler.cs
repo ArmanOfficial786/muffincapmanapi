@@ -18,7 +18,7 @@ public class CreateInstitutionDocumentCommandHandler : IRequestHandler<CreateIns
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution, x => x.Institution.InstitutionDocuments)
+                .GetAll(x => x.Id == request.Id, null, x => x.Institution, x => x.Institution.InstitutionDocuments)
                 .FirstOrDefault();
 
             if (userReg == null)
@@ -44,7 +44,7 @@ public class CreateInstitutionDocumentCommandHandler : IRequestHandler<CreateIns
                                     document.IssuedBy, document.IssueDate, document.File);
                 Institution.AddDocument(documentDetail);
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<InstitutionQueryViewModel>(Institution);
             return Response<InstitutionQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

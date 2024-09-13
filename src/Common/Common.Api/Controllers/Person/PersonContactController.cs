@@ -1,5 +1,7 @@
 ﻿
 
+using Common.Application.Commands.PersonCommands.UpdatePersonContact;
+
 namespace Common.Api.Controllers.Person;
 
 [ApiController]
@@ -7,15 +9,15 @@ namespace Common.Api.Controllers.Person;
 [Authorize]
 public class PersonContactController : ControllerBase
 {
-
+    private readonly ISender _sender;
     private static readonly string[] s = new[]
     {
         "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
     };
 
-    public PersonContactController()
+    public PersonContactController(ISender sender)
     {
-
+        _sender = sender;
     }
 
     [HttpPost]
@@ -24,9 +26,9 @@ public class PersonContactController : ControllerBase
         return s;
     }
     [HttpPut]
-    public IEnumerable<string> UpdatePersonContact()
+    public async Task<Response<PersonQueryViewModel>> UpdatePersonContact([FromBody] UpdateKYCPersonContactCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
     [HttpGet]
     public IEnumerable<string> GetPersonContact()

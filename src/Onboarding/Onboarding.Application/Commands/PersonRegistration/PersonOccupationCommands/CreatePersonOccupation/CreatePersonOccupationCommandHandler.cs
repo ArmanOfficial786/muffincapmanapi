@@ -18,7 +18,7 @@ public class CreatePersonOccupationCommandHandler : IRequestHandler<CreatePerson
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Occupations).FirstOrDefault();
+                .GetAll(x => x.Id == request.Id, null, x => x.Person, x => x.Person.Occupations).FirstOrDefault();
 
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -40,7 +40,7 @@ public class CreatePersonOccupationCommandHandler : IRequestHandler<CreatePerson
                 DirtyPersonOccupation occupationDetail = new(occupation.SeqNo, occupation.AnnualIncome, occupationType);
                 person.AddOccupation(occupationDetail);
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

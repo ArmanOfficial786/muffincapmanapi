@@ -3,7 +3,7 @@ internal class RequestProcessingConfiguration : IEntityTypeConfiguration<Request
 {
     public void Configure(EntityTypeBuilder<RequestProcessing> builder)
     {
-        builder.ToTable("module_request_processing", Schemas.WorkFlow);
+        _ = builder.ToTable("module_request_processing", Schemas.WorkFlow);
 
     }
 }

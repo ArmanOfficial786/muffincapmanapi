@@ -22,7 +22,7 @@ public class CreateInstitutionContactCommandHandler : IRequestHandler<CreateInst
 
 #pragma warning disable CS8602
             var userReg = userRegRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution, x => x.Institution.InstitutionContacts)
+                .GetAll(x => x.Id == request.Id, null, x => x.Institution, x => x.Institution.InstitutionContacts)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -46,7 +46,7 @@ public class CreateInstitutionContactCommandHandler : IRequestHandler<CreateInst
                 DirtyInstitutionContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                 Institution.AddContact(contactDetail);
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<InstitutionQueryViewModel>(Institution);
             return Response<InstitutionQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

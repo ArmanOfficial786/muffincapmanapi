@@ -1,6 +1,4 @@
 ﻿using System.Text;
-using Microsoft.Extensions.Options;
-using Shared.Application.Configuration;
 
 namespace Onboarding.Application.EventHandlers;
 public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
@@ -8,11 +6,18 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
     private readonly IUnitOfWork _unitOfWork;
     private readonly ICurrentUserService _currentUserService;
     private readonly AppConfig _appConfig;
-    public TransferKYCEventHandler(IUnitOfWork unitOfWork, ICurrentUserService currentUserService, IOptions<AppConfig> appConfig)
+    private readonly IHashService _hashService;
+    public TransferKYCEventHandler(
+        IUnitOfWork unitOfWork, 
+        ICurrentUserService currentUserService, 
+        IOptions<AppConfig> appConfig, 
+        IHashService hashService
+    )
     {
         _unitOfWork = unitOfWork;
         _currentUserService = currentUserService;
         _appConfig = appConfig.Value;
+        _hashService = hashService;
     }
     public async Task Handle(TransferKYCEvent notification, CancellationToken cancellationToken)
     {
@@ -39,7 +44,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
             {
                 throw new RequestProcessingException();
             }
-            user.Approved();
+            user.Approve();
             if (user.Person == null && user.Institution != null)
             {
                 var cleanInstitution = user.Institution.ToCleanInstitution();
@@ -51,6 +56,8 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                 string userName = cleanInstitution.Boid;
                 string? email = cleanInstitution.InstitutionContacts.First(x => x.SeqNo == 2).ContactValue;
                 string? mobile = cleanInstitution.InstitutionContacts.First(x => x.SeqNo == 1).ContactValue;
+                string token = GetPasswordResetToken();
+                string hashedToken = _hashService.GetSHA256Hash(token);
                 CustomerUser customerUser = new(
                     userName,
                     email,
@@ -58,13 +65,13 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                     false,
                     null,
                     0,
-                    GetPasswordResetToken(),
+                    hashedToken,
                     DateTime.UtcNow
-                        .AddDays(_appConfig.FormattedPasswordSetTokenLifeTime.Day)
-                        .AddHours(_appConfig.FormattedPasswordSetTokenLifeTime.Hour)
-                        .AddMinutes(_appConfig.FormattedPasswordSetTokenLifeTime.Minute),
+                        .AddDays(_appConfig.PasswordSetTokenLifeTime.Day)
+                        .AddHours(_appConfig.PasswordSetTokenLifeTime.Hour)
+                        .AddMinutes(_appConfig.PasswordSetTokenLifeTime.Minute),
                     customerToadd);
-                CustomerUserCreatedEvent createdEvent = new(userName, name, email, mobile);
+                CustomerUserCreatedEvent createdEvent = new(userName, name, email, mobile, token);
                 customerUser.AddDomainEvent(createdEvent);
                 customerUserRepo.Insert(customerUser);
             }
@@ -75,10 +82,12 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                 // customerRepo.Insert(customerToadd);
 
                 //user creation
-                string name = $"{cleanPerson.FirstName} {cleanPerson.LastName}";
+                string name = cleanPerson.FullName;
                 string userName = cleanPerson.Boid!;
                 string? email = cleanPerson.ContactInfos.First(x => x.SeqNo == 2).ContactValue;
                 string? mobile = cleanPerson.ContactInfos.First(x => x.SeqNo == 1).ContactValue;
+                string token = GetPasswordResetToken();
+                string hashedToken = _hashService.GetSHA256Hash(token);
                 CustomerUser customerUser = new(
                     userName,
                     email,
@@ -86,17 +95,17 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                     false,
                     null,
                     0,
-                    GetPasswordResetToken(),
+                    hashedToken,
                     DateTime.UtcNow
-                        .AddDays(_appConfig.FormattedPasswordSetTokenLifeTime.Day)
-                        .AddHours(_appConfig.FormattedPasswordSetTokenLifeTime.Hour)
-                        .AddMinutes(_appConfig.FormattedPasswordSetTokenLifeTime.Minute),
+                        .AddDays(_appConfig.PasswordSetTokenLifeTime.Day)
+                        .AddHours(_appConfig.PasswordSetTokenLifeTime.Hour)
+                        .AddMinutes(_appConfig.PasswordSetTokenLifeTime.Minute),
                     customerToadd);
-                CustomerUserCreatedEvent createdEvent = new(userName, name, email, mobile);
+                CustomerUserCreatedEvent createdEvent = new(userName, name, email, mobile, token);
                 customerUser.AddDomainEvent(createdEvent);
                 customerUserRepo.Insert(customerUser);
             }
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
         catch (Exception ex)
         {
@@ -123,7 +132,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
             var rnd = BitConverter.ToUInt32(data, i * 4);
             var idx = rnd % chars.Length;
 
-            result.Append(chars[idx]);
+            _ = result.Append(chars[idx]);
         }
 
         return result.ToString();

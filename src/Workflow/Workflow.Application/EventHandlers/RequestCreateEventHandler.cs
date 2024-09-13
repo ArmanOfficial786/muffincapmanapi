@@ -23,9 +23,9 @@ public class RequestCreateEventHandler : INotificationHandler<RequestCreateEvent
                 throw new RequestCreationException();
             }
 
-            ModuleRequest? entity = new(module, notification.RefId);
+            ModuleRequest? entity = new(module, notification.RefId, notification.SubmissionNo, notification.Remarks);
             userRepo.Insert(entity);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
         catch (Exception ex)
         {

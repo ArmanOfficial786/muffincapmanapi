@@ -26,10 +26,10 @@ public class Company
     [MaxLength(256)]
     public string Url { get; private set; }
 
-    private readonly List<CompanyRole> _rolesForAgent = new();
+    private readonly List<CompanyRole> _rolesForAgent = [];
     public IReadOnlyCollection<CompanyRole> RolesForAgent => _rolesForAgent.AsReadOnly();
 
-    private readonly List<Agent> _agents = new();
+    private readonly List<Agent> _agents = [];
     public IReadOnlyCollection<Agent> Agents => _agents.AsReadOnly();
 
     public Company(string engName,

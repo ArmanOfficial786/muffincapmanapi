@@ -18,7 +18,7 @@ public class UpdateInstitutionContactCommandHandler : IRequestHandler<UpdateInst
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution, x => x.Institution.InstitutionContacts)
+                .GetAll(x => x.Id == request.Id, null, x => x.Institution, x => x.Institution.InstitutionContacts)
                 .FirstOrDefault();
 
             if (userReg == null || userReg.Institution == null || userReg.Institution.InstitutionContacts == null)
@@ -61,7 +61,7 @@ public class UpdateInstitutionContactCommandHandler : IRequestHandler<UpdateInst
                 }
 
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<InstitutionQueryViewModel>(Institution);
             return Response<InstitutionQueryViewModel>.SuccessResponse(view, Messages.UpdatedSuccessfully);
 

@@ -3,7 +3,7 @@ public class SchemeChargeViewModel
 {
     public Guid Id { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public SchemeChargeType ChargeType { get; private set; }    
+    public SchemeChargeType ChargeType { get; private set; }
 
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public CalculationMode CalculationMode { get; private set; }
@@ -16,7 +16,7 @@ public class SchemeChargeViewModel
     {
         public Mapping()
         {
-            CreateMap<SchemeCharge, SchemeChargeViewModel>();
+            _ = CreateMap<SchemeCharge, SchemeChargeViewModel>();
         }
     }
 

@@ -18,7 +18,7 @@ public class UpdatePersonContactCommandHandler : IRequestHandler<UpdatePersonCon
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Contacts)
+                .GetAll(x => x.Id == request.Id, null, x => x.Person, x => x.Person.Contacts)
                 .FirstOrDefault();
 
             if (userReg == null || userReg.Person == null || userReg.Person.Contacts == null)
@@ -61,7 +61,7 @@ public class UpdatePersonContactCommandHandler : IRequestHandler<UpdatePersonCon
                 }
 
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.UpdatedSuccessfully);
 

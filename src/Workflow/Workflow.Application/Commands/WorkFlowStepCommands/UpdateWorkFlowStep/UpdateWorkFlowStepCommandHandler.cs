@@ -22,7 +22,7 @@ internal class UpdateWorkFlowStepCommandHandler : IRequestHandler<UpdateWorkFlow
                 return Response<WorkFlowStepViewModel>.FailureResponse(Errors.NotFound);
             }
             stepToUpdate.UpdateStep(request.Order, request.Name, request.Initial, request.Terminal);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var actionVm = _mapper.Map<WorkFlowStepViewModel>(stepToUpdate);
             return Response<WorkFlowStepViewModel>.SuccessResponse(actionVm, Messages.SavedSuccessfully);
 

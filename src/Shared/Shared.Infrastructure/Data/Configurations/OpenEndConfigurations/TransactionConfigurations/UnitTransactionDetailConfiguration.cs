@@ -3,9 +3,9 @@ internal class UnitTransactionDetailConfiguration : IEntityTypeConfiguration<Uni
 {
     public void Configure(EntityTypeBuilder<UnitTransactionDetail> builder)
     {
-        builder.ToTable("scheme_unit_transaction_details", Schemas.OpenEnd);
+        _ = builder.ToTable("unit_transaction_details", Schemas.OpenEnd);
 
-        builder.Property(x => x.Unit).HasPrecision(18, 2);
-        builder.Property(x => x.Amount).HasPrecision(18, 2);
+        _ = builder.Property(x => x.Unit).HasPrecision(18, 2);
+        _ = builder.Property(x => x.Amount).HasPrecision(18, 2);
     }
 }

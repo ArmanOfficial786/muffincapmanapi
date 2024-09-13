@@ -3,8 +3,8 @@ public class InstitutionDocumentConfiguration : IEntityTypeConfiguration<DirtyIn
 {
     public void Configure(EntityTypeBuilder<DirtyInstitutionDocument> builder)
     {
-        builder.ToTable("institution_documents", Schemas.Onboarding);
-        builder.HasOne(x => x.DocumentType)
+        _ = builder.ToTable("institution_documents", Schemas.Onboarding);
+        _ = builder.HasOne(x => x.DocumentType)
            .WithMany()
            .OnDelete(DeleteBehavior.Restrict);
     }

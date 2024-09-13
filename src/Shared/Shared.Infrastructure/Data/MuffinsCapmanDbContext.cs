@@ -4,7 +4,6 @@ using System.Reflection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Security.Domain.Entities.BaseEntities;
-using Shared.Application.Interfaces;
 using SecApplication = Security.Domain.Entities.Application;
 
 namespace Shared.Infrastructure.Data;
@@ -63,33 +62,34 @@ public class MuffinsCapmanDbContext : IdentityDbContext<User, Role, Guid>,
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSnakeCaseNamingConvention();
+        _ = optionsBuilder.UseSnakeCaseNamingConvention();
     }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
-        builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+        _ = builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
-        builder.Entity<IdentityUserLogin<Guid>>().ToTable("user_logins", Schemas.Security)
+        _ = builder.Entity<IdentityUserLogin<Guid>>().ToTable("user_logins", Schemas.Security)
             .HasKey(
                 m => new { m.LoginProvider, m.ProviderKey });
-        builder.Entity<IdentityUserClaim<Guid>>().ToTable("user_claims", Schemas.Security)
+        _ = builder.Entity<IdentityUserClaim<Guid>>().ToTable("user_claims", Schemas.Security)
             .HasKey(m => m.Id);
-        builder.Entity<IdentityRoleClaim<Guid>>().ToTable("role_claims", Schemas.Security)
+        _ = builder.Entity<IdentityRoleClaim<Guid>>().ToTable("role_claims", Schemas.Security)
             .HasKey(m => m.Id);
-        builder.Entity<IdentityUserToken<Guid>>().ToTable("user_tokens", Schemas.Security)
+        _ = builder.Entity<IdentityUserToken<Guid>>().ToTable("user_tokens", Schemas.Security)
             .HasKey(
                 m => new { m.UserId, m.LoginProvider, m.Name });
-        builder.Entity<SecApplication>()
+        _ = builder.Entity<SecApplication>()
             .HasIndex(x => x.Name)
             .IsUnique();
 
-        builder.Entity<User>()
+        _ = builder.Entity<User>()
             .HasOne(x => x.Company)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
-        builder.HasSequence<int>("SubmissionNoSeq", Schemas.Onboarding).StartsAt(10000000).IncrementsBy(1);
+        _ = builder.HasSequence<Int64>("SubmissionNoSeq", Schemas.WorkFlow).StartsAt(10000000).IncrementsBy(1);
+        _ = builder.Entity<ModuleRequest>().Property(x => x.SubmissionNo).HasDefaultValueSql("NEXT VALUE FOR " + Schemas.WorkFlow + ".SubmissionNoSeq");
     }
 
     public void BeginTransaction()

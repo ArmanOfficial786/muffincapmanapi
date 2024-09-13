@@ -5,14 +5,14 @@ using Microsoft.Extensions.DependencyInjection;
 namespace Common.Application;
 public static class DependencyInjection
 {
-    public static void AddCommonApplicationService(this IServiceCollection services)
+    public static void AddCommonApplication(this IServiceCollection services)
     {
-        services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
-        services.AddAutoMapper(Assembly.GetExecutingAssembly());
-        services.AddMediatR(cfg =>
+        _ = services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
+        _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
+        _ = services.AddMediatR(cfg =>
         {
-            cfg.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly());
-            cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+            _ = cfg.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly());
+            _ = cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
         });
     }
 }

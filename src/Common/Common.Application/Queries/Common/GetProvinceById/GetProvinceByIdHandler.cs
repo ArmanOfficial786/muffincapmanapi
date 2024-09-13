@@ -13,7 +13,7 @@ public class GetProvinceByIdHandler : IRequestHandler<GetProvinceByIdQuery, Resp
         {
             var repo = _unitOfWork.Repository<Province>();
             var provinces = await repo.GetListAsync<ProvinceViewModel>(x => x.CountryId == request.countryId);
-            return Response<List<ProvinceViewModel>>.SuccessResponse(provinces);
+            return Response<List<ProvinceViewModel>>.SuccessResponse(provinces.OrderBy(x => x.Name).ToList());
         }
         catch (Exception ex)
         {

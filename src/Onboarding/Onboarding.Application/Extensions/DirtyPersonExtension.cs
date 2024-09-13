@@ -24,32 +24,40 @@ public static class DirtyPersonExtension
                 address.AddressLine1,
                 address.AddressLine2
                 );
-
             person.AddAddresses(Addresses);
         }
         foreach (var contact in dirtyPerson.Contacts)
         {
-            var Contacts = new PersonContact(contact.SeqNo,
-                contact.ContactType,
-                contact.ContactValue,
-                contact.Country);
-            person.AddContact(Contacts);
+            if (contact.ToDate == null)
+            {
+                var Contacts = new PersonContact(contact.SeqNo,
+                    contact.ContactType,
+                    contact.ContactValue,
+                    contact.Country);
+                person.AddContact(Contacts);
+            }
         }
         foreach (var document in dirtyPerson.Documents)
         {
-            var Documents = new PersonDocument(document.DocumentNo,
-                document.IssuedBy,
-                document.IssueDate,
-                document.File,
-                document.DocumentType);
-            person.AddDocument(Documents);
+            if (document.ToDate == null)
+            {
+                var Documents = new PersonDocument(document.DocumentNo,
+                    document.IssuedBy,
+                    document.IssueDate,
+                    document.File,
+                    document.DocumentType);
+                person.AddDocument(Documents);
+            }
         }
         foreach (var occupation in dirtyPerson.Occupations)
         {
-            var Occupations = new PersonOccupation(occupation.SeqNo,
-                occupation.AnnualIncome,
-                occupation.Occupation);
-            person.AddOccupation(Occupations);
+            if (occupation.ToDate == null)
+            {
+                var Occupations = new PersonOccupation(occupation.SeqNo,
+                    occupation.AnnualIncome,
+                    occupation.Occupation);
+                person.AddOccupation(Occupations);
+            }
         }
         foreach (var relative in dirtyPerson.Relatives)
         {
@@ -57,7 +65,6 @@ public static class DirtyPersonExtension
                 relative.Relative.ToCleanPerson(),
                 relative.RelationType);
             person.AddRelative(Relative);
-
         }
         return person;
     }

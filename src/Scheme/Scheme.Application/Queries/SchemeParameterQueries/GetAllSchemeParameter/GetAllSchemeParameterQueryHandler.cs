@@ -1,6 +1,4 @@
-﻿using AutoMapper.QueryableExtensions;
-using MutualFund.Application.ViewModels.MutualScheme;
-using MutualFund.Application.ViewModels.SchemeViewModels;
+﻿using MutualFund.Application.ViewModels.MutualScheme;
 using Shared.Domain.Constants;
 
 namespace MutualFund.Application.Queries.SchemeParameterQueries.GetAllSchemeParameter;
@@ -17,7 +15,7 @@ public class GetAllSchemeParameterQueryHandler : IRequestHandler<GetAllSchemePar
 
     public async Task<Response<List<SchemeParameterViewModel>>> Handle(GetAllSchemeParameterQuery request, CancellationToken cancellationToken)
     {
-      
+
         try
         {
             var repo = _unitOfWork.Repository<SchemeParameter>();

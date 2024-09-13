@@ -3,6 +3,6 @@ public class RoleConfiguration : IEntityTypeConfiguration<Role>
 {
     public void Configure(EntityTypeBuilder<Role> builder)
     {
-        builder.ToTable("roles", Schemas.Security);
+        _ = builder.ToTable("roles", Schemas.Security);
     }
 }

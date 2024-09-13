@@ -5,14 +5,14 @@ public record FilterDTO
 {
     public uint PageNumber { get; set; } = 0;
     public uint PageSize { get; set; } = 20;
-    public List<FilterParamDTO> Params { get; set; } = new();
-    public List<SortParamDTO> Sort { get; set; } = new();
+    public List<FilterParamDTO> Params { get; set; } = [];
+    public List<SortParamDTO> Sort { get; set; } = [];
 
     public class Mapping : Profile
     {
         public Mapping()
         {
-            CreateMap<FilterDTO, Filter>();
+            _ = CreateMap<FilterDTO, Filter>();
         }
     }
 
@@ -33,7 +33,7 @@ public record FilterParamDTO
     {
         public Mapping()
         {
-            CreateMap<FilterParamDTO, FilterParam>();
+            _ = CreateMap<FilterParamDTO, FilterParam>();
         }
     }
 }
@@ -51,7 +51,7 @@ public record SortParamDTO
     {
         public Mapping()
         {
-            CreateMap<SortParamDTO, SortParam>();
+            _ = CreateMap<SortParamDTO, SortParam>();
         }
     }
 }

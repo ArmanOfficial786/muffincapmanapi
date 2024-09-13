@@ -1,7 +1,5 @@
-﻿using System;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using Security.Domain.Entities.BaseEntities;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MutualFund.Domain.Entities.SchemeEntities;
 public class SchemeParameter : AuditableEntity

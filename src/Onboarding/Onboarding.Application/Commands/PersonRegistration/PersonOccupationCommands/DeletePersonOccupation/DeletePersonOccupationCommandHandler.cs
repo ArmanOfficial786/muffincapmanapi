@@ -2,11 +2,9 @@
 public class DeletePersonOccupationCommandHandler : IRequestHandler<DeletePersonOccupationCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public DeletePersonOccupationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public DeletePersonOccupationCommandHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
     }
 
     public async Task<Response<string>> Handle(DeletePersonOccupationCommand request, CancellationToken cancellationToken)
@@ -22,7 +20,7 @@ public class DeletePersonOccupationCommandHandler : IRequestHandler<DeletePerson
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             occupationToDelete.Terminate();
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse("Successfully Deleted");
 
         }

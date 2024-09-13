@@ -1,13 +1,10 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
-using Security.Domain.Entities;
-using Shared.Application.Configuration;
-using System.IdentityModel.Tokens.Jwt;
+﻿using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using Shared.Application.Interfaces;
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 using Shared.Application;
+using Shared.Application.Configuration;
 
 namespace Onboarding.Infrastructure.Services;
 public class OnboardingTokenClaimService : ITokenClaimsService
@@ -28,8 +25,8 @@ public class OnboardingTokenClaimService : ITokenClaimsService
         var claims = new List<Claim>
         {
             new Claim(ClaimTypes.Email, info.Email ?? string.Empty),
-            //new Claim("UserId", info.User.Id.ToString()),
-            //new Claim("UserName", info.User.UserName ?? string.Empty),
+            new Claim("UserId", info.UserId.ToString() ?? string.Empty),
+            new Claim("UserName", info.UserName ?? string.Empty),
             //new Claim("Name", info.User.FullName ?? string.Empty),
             new Claim("CompanyId", info.CompanyId.ToString()?? string.Empty),
             //new Claim("BranchId", info.User.BranchUsers.Single(bu => bu.ToDate == null).Branch.Id.ToString()),

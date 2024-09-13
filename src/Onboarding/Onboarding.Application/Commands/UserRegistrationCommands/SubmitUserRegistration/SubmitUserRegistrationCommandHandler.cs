@@ -12,7 +12,7 @@ public class SubmitUserRegistrationCommandHandler : IRequestHandler<SubmitUserRe
     {
         var userRegRepo = _unitOfWork.Repository<UserRegistration>();
         var userReg = userRegRepo
-            .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution, x => x.Person)
+            .GetAll(x => x.Id == request.Id, null, x => x.Institution, x => x.Person)
             .FirstOrDefault();
         if (userReg == null)
         {
@@ -21,10 +21,14 @@ public class SubmitUserRegistrationCommandHandler : IRequestHandler<SubmitUserRe
 
         userReg.Submit();
 
-        var evt = new RequestCreateEvent(ModuleEnum.KYC, userReg.Id);
+        var evt = new RequestCreateEvent(
+            ModuleEnum.KYC,
+            userReg.Id,
+            userReg.Person != null ? userReg.Person!.FullName : userReg.Institution!.Name
+        );
         userReg.AddDomainEvent(evt);
 
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
+        _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
         var userVM = _mapper.Map<UserRegistrationQueryViewModel>(userReg);
         return Response<UserRegistrationQueryViewModel>.SuccessResponse(userVM, "Successfully Submitted");
     }

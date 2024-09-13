@@ -1,6 +1,4 @@
-﻿using Security.Domain.Entities.BaseEntities;
-
-namespace Shared.Domain.Entities.InstitutionEntities;
+﻿namespace Shared.Domain.Entities.InstitutionEntities;
 
 public abstract class BaseInstitutionDocument : BaseDatedEntity
 {
@@ -28,7 +26,7 @@ public abstract class BaseInstitutionDocument : BaseDatedEntity
 
     public void updateInstitutionDocument(int seqNo,
         DocumentType documentType,
-        string? documentNo, 
+        string? documentNo,
         string? issuedBy,
         DateOnly? issueDate,
         string? file)

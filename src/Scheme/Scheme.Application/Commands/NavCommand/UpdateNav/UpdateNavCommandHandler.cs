@@ -24,7 +24,7 @@ public class UpdateNavCommandHandler : IRequestHandler<UpdateNavCommand, Respons
                 return Response<NavViewModel>.FailureResponse(Errors.NotFound);
             }
             entityToUpdate.updateNav(request.NavValue, request.NavDate, request.RedemptionComplete, request.AllocationComplete);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             var resp = _mapper.Map<NavViewModel>(entityToUpdate);
             return Response<NavViewModel>.SuccessResponse(resp, Messages.UpdatedSuccessfully);

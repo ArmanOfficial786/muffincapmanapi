@@ -1,6 +1,6 @@
 ﻿using Workflow.Application.Interfaces;
 
-namespace Workflow.Application.Queries.VerificationQueries.GetVerification;
+namespace Workflow.Application.Queries.VerificationQueries.GetVerificationRequest;
 public class GetVerificationRequestQueryHandler : IRequestHandler<GetVerificationRequestQuery, Response<VerificationListViewModel>>
 {
     private readonly IVerificationService _verificationService;
@@ -12,11 +12,11 @@ public class GetVerificationRequestQueryHandler : IRequestHandler<GetVerificatio
 
     public async Task<Response<VerificationListViewModel>> Handle(GetVerificationRequestQuery request, CancellationToken cancellationToken)
     {
-            var req = await _verificationService.VerificationRequest(request.RequestId);
-            if (req == null)
-            {
-                return Response<VerificationListViewModel>.FailureResponse(Errors.NotFound);
-            }
-            return Response<VerificationListViewModel>.SuccessResponse(req);
+        var req = await _verificationService.VerificationRequest(request.RequestId);
+        if (req == null)
+        {
+            return Response<VerificationListViewModel>.FailureResponse(Errors.NotFound);
+        }
+        return Response<VerificationListViewModel>.SuccessResponse(req);
     }
 }

@@ -1,12 +1,19 @@
-﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
+﻿using Microsoft.Extensions.Options;
+using Shared.Application.Configuration;
+
+namespace Onboarding.Application.Commands.UserRegistrationCommands.OTPCommands.GenerateOTP;
 
 public class GenerateOTPCommandHandler : IRequestHandler<GenerateOTPCommand, Response<string>>
 {
     private readonly RandomNumberGenerator rng = RandomNumberGenerator.Create();
     private readonly IUnitOfWork _unitOfWork;
-    public GenerateOTPCommandHandler(IUnitOfWork unitOfWork)
+    private readonly AppConfig _appConfig;
+    private readonly IHashService _hashService;
+    public GenerateOTPCommandHandler(IUnitOfWork unitOfWork, IOptions<AppConfig> appOptions, IHashService hashService)
     {
         _unitOfWork = unitOfWork;
+        _appConfig = appOptions.Value;
+        _hashService = hashService;
     }
 
     public async Task<Response<string>> Handle(GenerateOTPCommand request, CancellationToken cancellationToken)
@@ -23,14 +30,22 @@ public class GenerateOTPCommandHandler : IRequestHandler<GenerateOTPCommand, Res
             }
             var bytes = new byte[4];
             rng.GetBytes(bytes);
-            var generatedOTP = BitConverter.ToUInt16(bytes, 0).ToString().Substring(0, 4);
+            var generatedOTP = BitConverter.ToUInt16(bytes, 0).ToString().Substring(0, 6);
+            string hashedOTP = _hashService.GetSHA256Hash(generatedOTP);
             if (user == null)
             {
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
-            OTP? entity = new(generatedOTP, user);
+            OTP? entity = new(
+                hashedOTP,
+                user,
+                DateTime.UtcNow
+                    .AddDays(_appConfig.OTPLifeTime.Day)
+                    .AddHours(_appConfig.OTPLifeTime.Hour)
+                    .AddMinutes(_appConfig.OTPLifeTime.Minute)
+            );
             otpRepo.Insert(entity);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse(generatedOTP);
         }
         catch (Exception ex)

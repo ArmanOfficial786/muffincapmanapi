@@ -2,13 +2,13 @@
 public class CreateInstitutionAddressCommand : IRequest<Response<InstitutionQueryViewModel>>
 {
 
-    public long SubmissionNo { get; set; }
+    public Guid Id { get; set; }
     public List<AddressViewModel> Address { get; set; }
 
 
-    public CreateInstitutionAddressCommand(long submissionNo, List<AddressViewModel> address)
+    public CreateInstitutionAddressCommand(Guid id, List<AddressViewModel> address)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
         Address = address;
     }
 

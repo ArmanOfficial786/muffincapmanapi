@@ -3,15 +3,14 @@ public class UpdateInstitutionContactCommandValidator : AbstractValidator<Update
 {
     public UpdateInstitutionContactCommandValidator()
     {
-        RuleFor(x => x.SubmissionNo).NotNull();
-        RuleForEach(x => x.Contacts).NotEmpty();
-        RuleForEach(x => x.Contacts).SetValidator(new UpdateInstitutionContactModelValidator());
+        _ = RuleForEach(x => x.Contacts).NotEmpty();
+        _ = RuleForEach(x => x.Contacts).SetValidator(new UpdateInstitutionContactModelValidator());
     }
 }
 public class UpdateInstitutionContactModelValidator : AbstractValidator<UpdateInstitutionContactModel>
 {
     public UpdateInstitutionContactModelValidator()
     {
-        RuleFor(x => x.ContactValue).MaximumLength(50);
+        _ = RuleFor(x => x.ContactValue).MaximumLength(50);
     }
 }

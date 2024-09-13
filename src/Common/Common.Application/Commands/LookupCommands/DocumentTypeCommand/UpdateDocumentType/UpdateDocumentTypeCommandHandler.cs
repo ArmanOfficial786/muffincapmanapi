@@ -22,7 +22,7 @@ public class UpdateDocumentTypeCommandHandler : IRequestHandler<UpdateDocumentTy
             }
             entityToUpdate.UpdateDocumentType(request.NameEng, request.NameAlt, request.Required, request.HasIssuedBy,
                 request.HasIssuedDate, request.TypeCode, request.Note);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             var resp = _mapper.Map<DocumentTypeViewModel>(entityToUpdate);
             return Response<DocumentTypeViewModel>.SuccessResponse(resp, Messages.UpdatedSuccessfully);

@@ -1,25 +1,39 @@
-﻿namespace OpenEnd.Domain.Entities.CustomerEntites;
+﻿using OpenEnd.Domain.Entities.TransactionEntities;
+
+namespace OpenEnd.Domain.Entities.CustomerEntites;
+
 public class SchemeCustomer : AuditableEntity
 {
     public Scheme Scheme { get; private set; }
-    public decimal TotalUnits { get; private set; }
-    public bool IsDREP { get; private set; }
+    public decimal TotalUnits { get; private set; } = decimal.Zero;
+    public bool IsDREP { get; private set; } = false;
+    private readonly List<CustomerSIP> _customerSIPs = [];
+    public IReadOnlyCollection<CustomerSIP> CustomerSIPs => _customerSIPs.AsReadOnly();
+    private readonly List<UnitTransaction> _transactions = [];
+    public IReadOnlyCollection<UnitTransaction> Transactions => _transactions.AsReadOnly();
 
-    private readonly List<CustomerSIP> _customerSIPs = new();
-    public Guid CustomerId { get; private set; }
-    public IReadOnlyCollection<CustomerSIP> CutomerSIPs => _customerSIPs.AsReadOnly();
-    public SchemeCustomer(Scheme scheme, decimal totalUnits, bool isDREP, Guid customerId)
+    public SchemeCustomer(Scheme scheme)
     {
         Scheme = scheme;
-        TotalUnits = totalUnits;
-        IsDREP = isDREP;
-        CustomerId = customerId;
     }
+
 #pragma warning disable CS8618
     private SchemeCustomer() { }
-    public void AddCustomerSIP(CustomerSIP customerSIP)
+#pragma warning restore CS8618
+
+    public CustomerSIP AddCustomerSIP(DateOnly startDate, DateOnly? endDate, SIPIntervalType intervalType, decimal amount)
     {
-        _customerSIPs.Add(customerSIP);
+        var sip = new CustomerSIP(this, startDate, endDate, intervalType, amount);
+        _customerSIPs.Add(sip);
+        return sip;
+    }
+
+    public UnitTransaction AddTransaction(TransactionSource transactionSource)
+    {
+        var tran = new UnitTransaction(this, transactionSource);
+        _transactions.Add(tran);
+        return tran;
     }
 }
+
 

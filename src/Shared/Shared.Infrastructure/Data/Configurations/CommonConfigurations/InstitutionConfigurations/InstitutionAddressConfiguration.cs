@@ -3,6 +3,6 @@ public class InstitutionAddressConfiguration : IEntityTypeConfiguration<Institut
 {
     public void Configure(EntityTypeBuilder<InstitutionAddress> builder)
     {
-        builder.ToTable("institution_addresses", Schemas.Common);
+        _ = builder.ToTable("institution_addresses", Schemas.Common);
     }
 }

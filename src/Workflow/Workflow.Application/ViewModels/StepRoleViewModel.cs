@@ -13,7 +13,7 @@ public class StepRoleViewModel
     {
         public Mapping()
         {
-            CreateMap<StepRole, StepRoleViewModel>();
+            _ = CreateMap<StepRole, StepRoleViewModel>();
         }
     }
 #pragma warning disable CS8618

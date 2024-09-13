@@ -1,2 +1,2 @@
 ﻿namespace Onboarding.Application.Commands.UserRegistrationCommands.SubmitUserRegistration;
-public record SubmitUserRegistrationCommand(long SubmissionNo) : IRequest<Response<UserRegistrationQueryViewModel>>;
+public record SubmitUserRegistrationCommand(Guid Id) : IRequest<Response<UserRegistrationQueryViewModel>>;

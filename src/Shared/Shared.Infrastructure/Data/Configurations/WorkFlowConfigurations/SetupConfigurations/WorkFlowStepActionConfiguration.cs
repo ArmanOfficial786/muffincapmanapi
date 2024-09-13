@@ -5,7 +5,7 @@ internal class WorkFlowStepActionConfiguration : IEntityTypeConfiguration<WorkFl
 {
     public void Configure(EntityTypeBuilder<WorkFlowStepAction> builder)
     {
-        builder.ToTable("step_actions", Schemas.WorkFlow);
-        builder.HasOne(x => x.NextStep).WithMany().HasForeignKey("NextStepId");
+        _ = builder.ToTable("step_actions", Schemas.WorkFlow);
+        _ = builder.HasOne(x => x.NextStep).WithMany().HasForeignKey("NextStepId");
     }
 }

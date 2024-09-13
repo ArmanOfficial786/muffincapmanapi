@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -11,17 +10,17 @@ public partial class SubmissionSequenceNo : Migration
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_user_registrations_agent_agent_id",
             schema: "onboarding",
             table: "user_registrations");
 
-        migrationBuilder.CreateSequence<int>(
+        _ = migrationBuilder.CreateSequence<int>(
             name: "SubmissionNoSeq",
             schema: "onboarding",
             startValue: 10000000L);
 
-        migrationBuilder.AlterColumn<long>(
+        _ = migrationBuilder.AlterColumn<long>(
             name: "submission_no",
             schema: "onboarding",
             table: "user_registrations",
@@ -31,7 +30,7 @@ public partial class SubmissionSequenceNo : Migration
             oldClrType: typeof(long),
             oldType: "bigint");
 
-        migrationBuilder.AlterColumn<Guid>(
+        _ = migrationBuilder.AlterColumn<Guid>(
             name: "agent_id",
             schema: "onboarding",
             table: "user_registrations",
@@ -40,7 +39,7 @@ public partial class SubmissionSequenceNo : Migration
             oldClrType: typeof(Guid),
             oldType: "uniqueidentifier");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_user_registrations_agent_agent_id",
             schema: "onboarding",
             table: "user_registrations",
@@ -53,16 +52,16 @@ public partial class SubmissionSequenceNo : Migration
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_user_registrations_agent_agent_id",
             schema: "onboarding",
             table: "user_registrations");
 
-        migrationBuilder.DropSequence(
+        _ = migrationBuilder.DropSequence(
             name: "SubmissionNoSeq",
             schema: "onboarding");
 
-        migrationBuilder.AlterColumn<long>(
+        _ = migrationBuilder.AlterColumn<long>(
             name: "submission_no",
             schema: "onboarding",
             table: "user_registrations",
@@ -72,7 +71,7 @@ public partial class SubmissionSequenceNo : Migration
             oldType: "bigint",
             oldDefaultValueSql: "NEXT VALUE FOR onboarding.SubmissionNoSeq");
 
-        migrationBuilder.AlterColumn<Guid>(
+        _ = migrationBuilder.AlterColumn<Guid>(
             name: "agent_id",
             schema: "onboarding",
             table: "user_registrations",
@@ -83,7 +82,7 @@ public partial class SubmissionSequenceNo : Migration
             oldType: "uniqueidentifier",
             oldNullable: true);
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_user_registrations_agent_agent_id",
             schema: "onboarding",
             table: "user_registrations",

@@ -1,13 +1,13 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonDocumentCommands.UpdatePersonDocument;
 public record UpdatenstitutionDocumentCommand : IRequest<Response<PersonQueryViewModel>>
 {
-    public long SubmissionNo { get; set; }
-    public List<UpdatePersonDocumentModel> Documents { get; set; } = new();
+    public Guid Id { get; set; }
+    public List<UpdatePersonDocumentModel> Documents { get; set; } = [];
 
 
-    public UpdatenstitutionDocumentCommand(long submissionNo)
+    public UpdatenstitutionDocumentCommand(Guid id)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
     }
 }
 

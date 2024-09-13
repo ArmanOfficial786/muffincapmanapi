@@ -3,11 +3,9 @@ public class DeleteInstitutionCommandHandler : IRequestHandler<DeleteInstitution
 {
 
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public DeleteInstitutionCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public DeleteInstitutionCommandHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
     }
 
     public async Task<Response<string>> Handle(DeleteInstitutionCommand request, CancellationToken cancellation)
@@ -21,7 +19,7 @@ public class DeleteInstitutionCommandHandler : IRequestHandler<DeleteInstitution
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             InstitutionRepo.Delete(InstitutionToDelete);
-            await _unitOfWork.SaveChangesAsync(cancellation);
+            _ = await _unitOfWork.SaveChangesAsync(cancellation);
             return Response<string>.SuccessResponse(Messages.DeletedSuccessfully);
         }
         catch (Exception ex)

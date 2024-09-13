@@ -10,9 +10,9 @@ public class WorkFlowStepViewModel
     public bool Terminal { get; private set; }
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public VerificationStatus VerificationStatus { get; private set; }
-    public List<WorkFlowStepActionViewModel> Actions { get; set; } = new List<WorkFlowStepActionViewModel>();
-    public List<StepUserViewModel> Users { get; set; } = new List<StepUserViewModel>();
-    public List<StepRoleViewModel> Roles { get; set; } = new List<StepRoleViewModel>();
+    public List<WorkFlowStepActionViewModel> Actions { get; set; } = [];
+    public List<StepUserViewModel> Users { get; set; } = [];
+    public List<StepRoleViewModel> Roles { get; set; } = [];
 
     public WorkFlowStepViewModel(Guid id, int order, string name, bool terminal, VerificationStatus verificationStatus)
     {
@@ -26,7 +26,7 @@ public class WorkFlowStepViewModel
     {
         public Mapping()
         {
-            CreateMap<WorkFlowStep, WorkFlowStepViewModel>()
+            _ = CreateMap<WorkFlowStep, WorkFlowStepViewModel>()
                 .ForMember(x => x.Roles, options => options.MapFrom(prop => prop.Roles.Where(x => x.ToDate == null)))
                 .ForMember(x => x.Users, options => options.MapFrom(prop => prop.Users.Where(x => x.ToDate == null)));
         }

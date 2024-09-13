@@ -2,13 +2,13 @@
 public record CreatePersonOccupationCommand : IRequest<Response<PersonQueryViewModel>>
 {
 
-    public long SubmissionNo { get; set; }
+    public Guid Id { get; set; }
     public List<PersonOccupationModel> Occupations { get; set; }
 
 
-    public CreatePersonOccupationCommand(long submissionNo, List<PersonOccupationModel> occupations)
+    public CreatePersonOccupationCommand(Guid id, List<PersonOccupationModel> occupations)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
         Occupations = occupations;
     }
 

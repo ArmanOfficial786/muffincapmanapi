@@ -20,7 +20,7 @@ public class CreatePersonAddressCommandHandler : IRequestHandler<CreatePersonAdd
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Addresses)
+                .GetAll(x => x.Id == request.Id, null, x => x.Person, x => x.Person.Addresses)
                 .FirstOrDefault();
 
             if (userReg == null)
@@ -50,7 +50,7 @@ public class CreatePersonAddressCommandHandler : IRequestHandler<CreatePersonAdd
                                     address.WardNo, address.AddressLine1, address.AddressLine2);
                 person.AddAddresses(addressDetail);
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

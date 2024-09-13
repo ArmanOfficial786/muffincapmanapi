@@ -20,7 +20,7 @@ public class CreatePersonContactCommandHandler : IRequestHandler<CreatePersonCon
 
 #pragma warning disable CS8602
             var userReg = userRegRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Contacts)
+                .GetAll(x => x.Id == request.Id, null, x => x.Person, x => x.Person.Contacts)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -44,7 +44,7 @@ public class CreatePersonContactCommandHandler : IRequestHandler<CreatePersonCon
                 DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                 person.AddContact(contactDetail);
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

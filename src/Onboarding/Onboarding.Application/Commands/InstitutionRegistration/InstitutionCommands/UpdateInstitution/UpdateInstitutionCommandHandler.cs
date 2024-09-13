@@ -17,14 +17,14 @@ public class UpdateInstitutionCommandHandler : IRequestHandler<UpdateInstitution
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution)
+                .GetAll(x => x.Id == request.Id, null, x => x.Institution)
                 .FirstOrDefault();
             if (userReg == null || userReg.Institution == null)
                 return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
 
             var InstitutionToUpdate = userReg.Institution;
             InstitutionToUpdate.UpdateInstitution(request.Name, request.Boid, request.TelNo, request.Pan);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<InstitutionQueryViewModel>.SuccessResponse(_mapper.Map<InstitutionQueryViewModel>(InstitutionToUpdate), Messages.UpdatedSuccessfully);
 
         }

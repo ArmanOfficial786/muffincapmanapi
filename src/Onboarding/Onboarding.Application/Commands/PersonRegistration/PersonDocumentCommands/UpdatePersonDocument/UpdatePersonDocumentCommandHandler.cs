@@ -18,7 +18,7 @@ public class UpdatePersonDocumentCommandHandler : IRequestHandler<Updatenstituti
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Documents)
+                .GetAll(x => x.Id == request.Id, null, x => x.Person, x => x.Person.Documents)
                 .FirstOrDefault();
 
             if (userReg == null || userReg.Person == null || userReg.Person.Documents == null)
@@ -62,7 +62,7 @@ public class UpdatePersonDocumentCommandHandler : IRequestHandler<Updatenstituti
                         document.File, documentType);
                 }
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.UpdatedSuccessfully);
 

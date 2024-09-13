@@ -3,9 +3,9 @@ public class UpdateSchemeParameterCommandValidator : AbstractValidator<UpdateSch
 {
     public UpdateSchemeParameterCommandValidator()
     {
-        RuleFor(x => x.Id).NotEmpty();
-        RuleFor(x => x.ParameterName).MaximumLength(256);
-        RuleFor(x => x.ParameterValue).MaximumLength(256);
+        _ = RuleFor(x => x.Id).NotEmpty();
+        _ = RuleFor(x => x.ParameterName).MaximumLength(256);
+        _ = RuleFor(x => x.ParameterValue).MaximumLength(256);
 
     }
 }

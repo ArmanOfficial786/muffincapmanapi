@@ -2,11 +2,9 @@
 internal class DeleteInstitutionContactPersonInfoCommandHandler : IRequestHandler<DeleteInstitutionContactPersonInfoCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public DeleteInstitutionContactPersonInfoCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public DeleteInstitutionContactPersonInfoCommandHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
     }
 
     public async Task<Response<string>> Handle(DeleteInstitutionContactPersonInfoCommand request, CancellationToken cancellationToken)
@@ -21,7 +19,7 @@ internal class DeleteInstitutionContactPersonInfoCommandHandler : IRequestHandle
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             addressToDelete.Terminate();
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse("Successfully Deleted");
 
         }

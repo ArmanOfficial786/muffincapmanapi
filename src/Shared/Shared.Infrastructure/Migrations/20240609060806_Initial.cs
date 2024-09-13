@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -13,28 +12,28 @@ public partial class Initial : Migration
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.EnsureSchema(
+        _ = migrationBuilder.EnsureSchema(
             name: "security");
 
-        migrationBuilder.EnsureSchema(
+        _ = migrationBuilder.EnsureSchema(
             name: "common");
 
-        migrationBuilder.EnsureSchema(
+        _ = migrationBuilder.EnsureSchema(
             name: "lookup");
 
-        migrationBuilder.EnsureSchema(
+        _ = migrationBuilder.EnsureSchema(
             name: "onboarding");
 
-        migrationBuilder.EnsureSchema(
+        _ = migrationBuilder.EnsureSchema(
             name: "workflow");
 
-        migrationBuilder.EnsureSchema(
+        _ = migrationBuilder.EnsureSchema(
             name: "mutual_fund");
 
-        migrationBuilder.EnsureSchema(
+        _ = migrationBuilder.EnsureSchema(
             name: "open_end");
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "applications",
             schema: "security",
             columns: table => new
@@ -46,10 +45,10 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_applications", x => x.id);
+                _ = table.PrimaryKey("pk_applications", x => x.id);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "banks",
             schema: "common",
             columns: table => new
@@ -63,10 +62,10 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_banks", x => x.id);
+                _ = table.PrimaryKey("pk_banks", x => x.id);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "companies",
             schema: "security",
             columns: table => new
@@ -86,10 +85,10 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_companies", x => x.id);
+                _ = table.PrimaryKey("pk_companies", x => x.id);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "countries",
             schema: "common",
             columns: table => new
@@ -103,10 +102,10 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_countries", x => x.id);
+                _ = table.PrimaryKey("pk_countries", x => x.id);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "institutions",
             schema: "common",
             columns: table => new
@@ -119,10 +118,10 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_institutions", x => x.id);
+                _ = table.PrimaryKey("pk_institutions", x => x.id);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "institutions",
             schema: "onboarding",
             columns: table => new
@@ -135,10 +134,10 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_institutions", x => x.id);
+                _ = table.PrimaryKey("pk_institutions", x => x.id);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "persons",
             schema: "common",
             columns: table => new
@@ -154,10 +153,10 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_persons", x => x.id);
+                _ = table.PrimaryKey("pk_persons", x => x.id);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "persons",
             schema: "onboarding",
             columns: table => new
@@ -173,10 +172,10 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_persons", x => x.id);
+                _ = table.PrimaryKey("pk_persons", x => x.id);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "source_of_funds",
             schema: "lookup",
             columns: table => new
@@ -187,10 +186,10 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_source_of_funds", x => x.id);
+                _ = table.PrimaryKey("pk_source_of_funds", x => x.id);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "source_of_funds",
             schema: "onboarding",
             columns: table => new
@@ -201,10 +200,10 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_source_of_funds", x => x.id);
+                _ = table.PrimaryKey("pk_source_of_funds", x => x.id);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "document_types",
             schema: "lookup",
             columns: table => new
@@ -223,8 +222,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_document_types", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_document_types", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_document_types_company_company_id",
                     column: x => x.company_id,
                     principalSchema: "security",
@@ -233,7 +232,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "institution_designations",
             schema: "lookup",
             columns: table => new
@@ -247,8 +246,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_institution_designations", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_institution_designations", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_institution_designations_company_company_id",
                     column: x => x.company_id,
                     principalSchema: "security",
@@ -257,7 +256,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "occupation_types",
             schema: "lookup",
             columns: table => new
@@ -270,8 +269,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_occupation_types", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_occupation_types", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_occupation_types_company_company_id",
                     column: x => x.company_id,
                     principalSchema: "security",
@@ -280,7 +279,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "relation_types",
             schema: "lookup",
             columns: table => new
@@ -293,8 +292,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_relation_types", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_relation_types", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_relation_types_company_company_id",
                     column: x => x.company_id,
                     principalSchema: "security",
@@ -303,7 +302,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "users",
             schema: "security",
             columns: table => new
@@ -338,15 +337,15 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_users", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_users", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_users_companies_company_id",
                     column: x => x.company_id,
                     principalSchema: "security",
                     principalTable: "companies",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_users_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
@@ -355,7 +354,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Restrict);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "provinces",
             schema: "common",
             columns: table => new
@@ -367,8 +366,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_provinces", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_provinces", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_provinces_countries_country_id",
                     column: x => x.country_id,
                     principalSchema: "common",
@@ -377,7 +376,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "institution_contacts",
             schema: "common",
             columns: table => new
@@ -393,14 +392,14 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_institution_contacts", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_institution_contacts", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_institution_contacts_countries_country_id",
                     column: x => x.country_id,
                     principalSchema: "common",
                     principalTable: "countries",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_contacts_institutions_institution_id",
                     column: x => x.institution_id,
                     principalSchema: "common",
@@ -409,7 +408,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "institution_contacts",
             schema: "onboarding",
             columns: table => new
@@ -425,14 +424,14 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_institution_contacts", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_institution_contacts", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_institution_contacts_countries_country_id",
                     column: x => x.country_id,
                     principalSchema: "common",
                     principalTable: "countries",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_contacts_institutions_institution_id",
                     column: x => x.institution_id,
                     principalSchema: "onboarding",
@@ -441,7 +440,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "person_bank_accounts",
             schema: "common",
             columns: table => new
@@ -455,15 +454,15 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_person_bank_accounts", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_person_bank_accounts", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_person_bank_accounts_banks_bank_id",
                     column: x => x.bank_id,
                     principalSchema: "common",
                     principalTable: "banks",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_bank_accounts_person_person_id",
                     column: x => x.person_id,
                     principalSchema: "common",
@@ -472,7 +471,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "person_contacts",
             schema: "common",
             columns: table => new
@@ -488,15 +487,15 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_person_contacts", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_person_contacts", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_person_contacts_countries_country_id",
                     column: x => x.country_id,
                     principalSchema: "common",
                     principalTable: "countries",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_contacts_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "common",
@@ -505,7 +504,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "person_contacts",
             schema: "onboarding",
             columns: table => new
@@ -521,14 +520,14 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_person_contacts", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_person_contacts", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_person_contacts_countries_country_id",
                     column: x => x.country_id,
                     principalSchema: "common",
                     principalTable: "countries",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_contacts_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "onboarding",
@@ -537,7 +536,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "institution_documents",
             schema: "common",
             columns: table => new
@@ -555,15 +554,15 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_institution_documents", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_institution_documents", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_institution_documents_document_types_document_type_id",
                     column: x => x.document_type_id,
                     principalSchema: "lookup",
                     principalTable: "document_types",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_documents_institutions_institution_id",
                     column: x => x.institution_id,
                     principalSchema: "common",
@@ -572,7 +571,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "institution_documents",
             schema: "onboarding",
             columns: table => new
@@ -590,15 +589,15 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_institution_documents", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_institution_documents", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_institution_documents_document_types_document_type_id",
                     column: x => x.document_type_id,
                     principalSchema: "lookup",
                     principalTable: "document_types",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_documents_institutions_institution_id",
                     column: x => x.institution_id,
                     principalSchema: "onboarding",
@@ -607,7 +606,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "person_documents",
             schema: "common",
             columns: table => new
@@ -624,15 +623,15 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_person_documents", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_person_documents", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_person_documents_document_types_document_type_id",
                     column: x => x.document_type_id,
                     principalSchema: "lookup",
                     principalTable: "document_types",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_documents_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "common",
@@ -641,7 +640,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "person_documents",
             schema: "onboarding",
             columns: table => new
@@ -658,15 +657,15 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_person_documents", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_person_documents", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_person_documents_document_types_document_type_id",
                     column: x => x.document_type_id,
                     principalSchema: "lookup",
                     principalTable: "document_types",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_documents_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "onboarding",
@@ -675,7 +674,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "institution_contact_persons",
             schema: "common",
             columns: table => new
@@ -690,22 +689,22 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_institution_contact_persons", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_institution_contact_persons", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_institution_contact_persons_institution_designations_institution_designation_id",
                     column: x => x.institution_designation_id,
                     principalSchema: "lookup",
                     principalTable: "institution_designations",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_contact_persons_institutions_institution_id",
                     column: x => x.institution_id,
                     principalSchema: "common",
                     principalTable: "institutions",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_contact_persons_person_person_id",
                     column: x => x.person_id,
                     principalSchema: "common",
@@ -714,7 +713,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "institution_contact_persons",
             schema: "onboarding",
             columns: table => new
@@ -729,22 +728,22 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_institution_contact_persons", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_institution_contact_persons", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_institution_contact_persons_dirty_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "onboarding",
                     principalTable: "persons",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_contact_persons_institution_designations_institution_designation_id",
                     column: x => x.institution_designation_id,
                     principalSchema: "lookup",
                     principalTable: "institution_designations",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_contact_persons_institutions_institution_id",
                     column: x => x.institution_id,
                     principalSchema: "onboarding",
@@ -753,7 +752,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "person_occupations",
             schema: "common",
             columns: table => new
@@ -768,14 +767,14 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_person_occupations", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_person_occupations", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_person_occupations_occupation_types_occupation_id",
                     column: x => x.occupation_id,
                     principalSchema: "lookup",
                     principalTable: "occupation_types",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_occupations_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "common",
@@ -784,7 +783,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "person_occupations",
             schema: "onboarding",
             columns: table => new
@@ -799,14 +798,14 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_person_occupations", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_person_occupations", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_person_occupations_occupation_types_occupation_id",
                     column: x => x.occupation_id,
                     principalSchema: "lookup",
                     principalTable: "occupation_types",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_occupations_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "onboarding",
@@ -815,7 +814,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "person_relatives",
             schema: "common",
             columns: table => new
@@ -828,22 +827,22 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_person_relatives", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_person_relatives", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_person_relatives_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "common",
                     principalTable: "persons",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_relatives_persons_relative_id",
                     column: x => x.relative_id,
                     principalSchema: "common",
                     principalTable: "persons",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_relatives_relation_types_relation_type_id",
                     column: x => x.relation_type_id,
                     principalSchema: "lookup",
@@ -852,7 +851,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Restrict);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "person_relatives",
             schema: "onboarding",
             columns: table => new
@@ -865,22 +864,22 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_person_relatives", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_person_relatives", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_person_relatives_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "onboarding",
                     principalTable: "persons",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_relatives_persons_relative_id",
                     column: x => x.relative_id,
                     principalSchema: "onboarding",
                     principalTable: "persons",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_relatives_relation_types_relation_type_id",
                     column: x => x.relation_type_id,
                     principalSchema: "lookup",
@@ -889,7 +888,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Restrict);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "login_logs",
             schema: "security",
             columns: table => new
@@ -905,8 +904,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_login_logs", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_login_logs", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_login_logs_users_user_id",
                     column: x => x.user_id,
                     principalSchema: "security",
@@ -915,7 +914,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "roles",
             schema: "security",
             columns: table => new
@@ -932,8 +931,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_roles", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_roles", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_roles_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
@@ -941,7 +940,7 @@ public partial class Initial : Migration
                     principalColumn: "id");
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "schemes",
             schema: "mutual_fund",
             columns: table => new
@@ -968,20 +967,20 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_schemes", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_schemes", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_schemes_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_schemes_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_schemes_company_company_id",
                     column: x => x.company_id,
                     principalSchema: "security",
@@ -990,7 +989,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Restrict);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "user_claims",
             schema: "security",
             columns: table => new
@@ -1003,8 +1002,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_user_claims", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_user_claims", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_user_claims_users_user_id",
                     column: x => x.user_id,
                     principalSchema: "security",
@@ -1013,7 +1012,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "user_logins",
             schema: "security",
             columns: table => new
@@ -1025,8 +1024,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_user_logins", x => new { x.login_provider, x.provider_key });
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_user_logins", x => new { x.login_provider, x.provider_key });
+                _ = table.ForeignKey(
                     name: "fk_user_logins_users_user_id",
                     column: x => x.user_id,
                     principalSchema: "security",
@@ -1035,7 +1034,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "user_statuses",
             schema: "security",
             columns: table => new
@@ -1048,8 +1047,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_user_statuses", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_user_statuses", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_user_statuses_users_user_id",
                     column: x => x.user_id,
                     principalSchema: "security",
@@ -1058,7 +1057,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Restrict);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "user_tokens",
             schema: "security",
             columns: table => new
@@ -1070,8 +1069,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_user_tokens", x => new { x.user_id, x.login_provider, x.name });
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_user_tokens", x => new { x.user_id, x.login_provider, x.name });
+                _ = table.ForeignKey(
                     name: "fk_user_tokens_users_user_id",
                     column: x => x.user_id,
                     principalSchema: "security",
@@ -1080,7 +1079,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "municipalities",
             schema: "common",
             columns: table => new
@@ -1092,8 +1091,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_municipalities", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_municipalities", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_municipalities_provinces_province_id",
                     column: x => x.province_id,
                     principalSchema: "common",
@@ -1102,7 +1101,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "AspNetUserRoles",
             columns: table => new
             {
@@ -1111,15 +1110,15 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_asp_net_user_roles", x => new { x.user_id, x.role_id });
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_asp_net_user_roles", x => new { x.user_id, x.role_id });
+                _ = table.ForeignKey(
                     name: "fk_asp_net_user_roles_asp_net_roles_role_id",
                     column: x => x.role_id,
                     principalSchema: "security",
                     principalTable: "roles",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_asp_net_user_roles_asp_net_users_user_id",
                     column: x => x.user_id,
                     principalSchema: "security",
@@ -1128,7 +1127,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "company_roles",
             schema: "security",
             columns: table => new
@@ -1146,27 +1145,27 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_company_roles", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_company_roles", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_company_roles_asp_net_roles_role_id",
                     column: x => x.role_id,
                     principalSchema: "security",
                     principalTable: "roles",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_company_roles_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_company_roles_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_company_roles_company_company_id",
                     column: x => x.company_id,
                     principalSchema: "security",
@@ -1175,7 +1174,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "role_claims",
             schema: "security",
             columns: table => new
@@ -1188,8 +1187,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_role_claims", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_role_claims", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_role_claims_roles_role_id",
                     column: x => x.role_id,
                     principalSchema: "security",
@@ -1198,7 +1197,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "user_roles",
             schema: "security",
             columns: table => new
@@ -1216,28 +1215,28 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_user_roles", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_user_roles", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_user_roles_roles_role_id",
                     column: x => x.role_id,
                     principalSchema: "security",
                     principalTable: "roles",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_user_roles_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_user_roles_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_user_roles_users_user_id",
                     column: x => x.user_id,
                     principalSchema: "security",
@@ -1246,7 +1245,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "scheme_charges",
             schema: "mutual_fund",
             columns: table => new
@@ -1268,20 +1267,20 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_scheme_charges", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_scheme_charges", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_scheme_charges_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_charges_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_charges_schemes_scheme_id",
                     column: x => x.scheme_id,
                     principalSchema: "mutual_fund",
@@ -1290,7 +1289,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Restrict);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "scheme_navs",
             schema: "mutual_fund",
             columns: table => new
@@ -1311,20 +1310,20 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_scheme_navs", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_scheme_navs", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_scheme_navs_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_navs_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_navs_schemes_scheme_id",
                     column: x => x.scheme_id,
                     principalSchema: "mutual_fund",
@@ -1333,7 +1332,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Restrict);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "scheme_parameters",
             schema: "mutual_fund",
             columns: table => new
@@ -1352,20 +1351,20 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_scheme_parameters", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_scheme_parameters", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_scheme_parameters_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_parameters_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_parameters_schemes_scheme_id",
                     column: x => x.scheme_id,
                     principalSchema: "mutual_fund",
@@ -1374,7 +1373,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Restrict);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "institution_addresses",
             schema: "common",
             columns: table => new
@@ -1395,28 +1394,28 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_institution_addresses", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_institution_addresses", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_institution_addresses_countries_country_id",
                     column: x => x.country_id,
                     principalSchema: "common",
                     principalTable: "countries",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_addresses_institutions_institution_id",
                     column: x => x.institution_id,
                     principalSchema: "common",
                     principalTable: "institutions",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_addresses_municipalities_municipality_id",
                     column: x => x.municipality_id,
                     principalSchema: "common",
                     principalTable: "municipalities",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_addresses_provinces_province_id",
                     column: x => x.province_id,
                     principalSchema: "common",
@@ -1424,7 +1423,7 @@ public partial class Initial : Migration
                     principalColumn: "id");
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "institution_addresses",
             schema: "onboarding",
             columns: table => new
@@ -1445,28 +1444,28 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_institution_addresses", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_institution_addresses", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_institution_addresses_countries_country_id",
                     column: x => x.country_id,
                     principalSchema: "common",
                     principalTable: "countries",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_addresses_institutions_institution_id",
                     column: x => x.institution_id,
                     principalSchema: "onboarding",
                     principalTable: "institutions",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_addresses_municipalities_municipality_id",
                     column: x => x.municipality_id,
                     principalSchema: "common",
                     principalTable: "municipalities",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_institution_addresses_provinces_province_id",
                     column: x => x.province_id,
                     principalSchema: "common",
@@ -1474,7 +1473,7 @@ public partial class Initial : Migration
                     principalColumn: "id");
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "person_addresses",
             schema: "common",
             columns: table => new
@@ -1495,28 +1494,28 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_person_addresses", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_person_addresses", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_person_addresses_countries_country_id",
                     column: x => x.country_id,
                     principalSchema: "common",
                     principalTable: "countries",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_addresses_municipalities_municipality_id",
                     column: x => x.municipality_id,
                     principalSchema: "common",
                     principalTable: "municipalities",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_addresses_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "common",
                     principalTable: "persons",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_addresses_provinces_province_id",
                     column: x => x.province_id,
                     principalSchema: "common",
@@ -1524,7 +1523,7 @@ public partial class Initial : Migration
                     principalColumn: "id");
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "person_addresses",
             schema: "onboarding",
             columns: table => new
@@ -1545,28 +1544,28 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_person_addresses", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_person_addresses", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_person_addresses_countries_country_id",
                     column: x => x.country_id,
                     principalSchema: "common",
                     principalTable: "countries",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_addresses_municipalities_municipality_id",
                     column: x => x.municipality_id,
                     principalSchema: "common",
                     principalTable: "municipalities",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_addresses_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "onboarding",
                     principalTable: "persons",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_person_addresses_provinces_province_id",
                     column: x => x.province_id,
                     principalSchema: "common",
@@ -1574,7 +1573,7 @@ public partial class Initial : Migration
                     principalColumn: "id");
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "agents",
             schema: "security",
             columns: table => new
@@ -1600,27 +1599,27 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_agents", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_agents", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_agents_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_agents_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_agents_company_company_id",
                     column: x => x.company_id,
                     principalSchema: "security",
                     principalTable: "companies",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_agents_company_role_role_id",
                     column: x => x.role_id,
                     principalSchema: "security",
@@ -1629,7 +1628,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Restrict);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "agent_roles",
             schema: "security",
             columns: table => new
@@ -1647,28 +1646,28 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_agent_roles", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_agent_roles", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_agent_roles_agents_agent_id",
                     column: x => x.agent_id,
                     principalSchema: "security",
                     principalTable: "agents",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_agent_roles_asp_net_roles_role_id",
                     column: x => x.role_id,
                     principalSchema: "security",
                     principalTable: "roles",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_agent_roles_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_agent_roles_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
@@ -1676,7 +1675,7 @@ public partial class Initial : Migration
                     principalColumn: "id");
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "scheme_agents",
             schema: "mutual_fund",
             columns: table => new
@@ -1694,27 +1693,27 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_scheme_agents", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_scheme_agents", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_scheme_agents_agent_agent_id",
                     column: x => x.agent_id,
                     principalSchema: "security",
                     principalTable: "agents",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_agents_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_agents_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_agents_scheme_scheme_id",
                     column: x => x.scheme_id,
                     principalSchema: "mutual_fund",
@@ -1723,7 +1722,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "user_registrations",
             schema: "onboarding",
             columns: table => new
@@ -1749,40 +1748,40 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_user_registrations", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_user_registrations", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_user_registrations_agent_agent_id",
                     column: x => x.agent_id,
                     principalSchema: "security",
                     principalTable: "agents",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_user_registrations_dirty_institutions_institution_id",
                     column: x => x.institution_id,
                     principalSchema: "onboarding",
                     principalTable: "institutions",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_user_registrations_dirty_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "onboarding",
                     principalTable: "persons",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_user_registrations_scheme_scheme_id",
                     column: x => x.scheme_id,
                     principalSchema: "mutual_fund",
                     principalTable: "schemes",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_user_registrations_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_user_registrations_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
@@ -1790,7 +1789,7 @@ public partial class Initial : Migration
                     principalColumn: "id");
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "branches",
             schema: "security",
             columns: table => new
@@ -1813,28 +1812,28 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_branches", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_branches", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_branches_agent_roles_role_id",
                     column: x => x.role_id,
                     principalSchema: "security",
                     principalTable: "agent_roles",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_branches_agents_agent_id",
                     column: x => x.agent_id,
                     principalSchema: "security",
                     principalTable: "agents",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_branches_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_branches_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
@@ -1842,7 +1841,7 @@ public partial class Initial : Migration
                     principalColumn: "id");
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "otps",
             schema: "onboarding",
             columns: table => new
@@ -1857,8 +1856,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_otps", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_otps", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_otps_user_registrations_user_registration_id",
                     column: x => x.user_registration_id,
                     principalSchema: "onboarding",
@@ -1867,7 +1866,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "branch_roles",
             schema: "security",
             columns: table => new
@@ -1885,27 +1884,27 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_branch_roles", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_branch_roles", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_branch_roles_asp_net_roles_role_id",
                     column: x => x.role_id,
                     principalSchema: "security",
                     principalTable: "roles",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_branch_roles_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_branch_roles_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_branch_roles_branches_branch_id",
                     column: x => x.branch_id,
                     principalSchema: "security",
@@ -1914,7 +1913,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "branch_users",
             schema: "security",
             columns: table => new
@@ -1928,15 +1927,15 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_branch_users", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_branch_users", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_branch_users_asp_net_users_user_id",
                     column: x => x.user_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_branch_users_branches_branch_id",
                     column: x => x.branch_id,
                     principalSchema: "security",
@@ -1945,7 +1944,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "scheme_customers",
             schema: "open_end",
             columns: table => new
@@ -1967,39 +1966,39 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_scheme_customers", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_scheme_customers", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_scheme_customers_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_customers_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_customers_branch_branch_id",
                     column: x => x.branch_id,
                     principalSchema: "security",
                     principalTable: "branches",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_customers_institutions_institution_id",
                     column: x => x.institution_id,
                     principalSchema: "common",
                     principalTable: "institutions",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_customers_persons_person_id",
                     column: x => x.person_id,
                     principalSchema: "common",
                     principalTable: "persons",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_customers_schemes_scheme_id",
                     column: x => x.scheme_id,
                     principalSchema: "mutual_fund",
@@ -2008,7 +2007,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "scheme_customer_sips",
             schema: "open_end",
             columns: table => new
@@ -2028,20 +2027,20 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_scheme_customer_sips", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_scheme_customer_sips", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_scheme_customer_sips_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_customer_sips_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_customer_sips_scheme_customers_scheme_customer_id",
                     column: x => x.scheme_customer_id,
                     principalSchema: "open_end",
@@ -2050,7 +2049,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "scheme_customer_units",
             schema: "open_end",
             columns: table => new
@@ -2071,20 +2070,20 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_scheme_customer_units", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_scheme_customer_units", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_scheme_customer_units_asp_net_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_customer_units_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_customer_units_scheme_customers_scheme_customer_id",
                     column: x => x.scheme_customer_id,
                     principalSchema: "open_end",
@@ -2093,7 +2092,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "scheme_unit_transactions",
             schema: "open_end",
             columns: table => new
@@ -2105,8 +2104,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_scheme_unit_transactions", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_scheme_unit_transactions", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_scheme_unit_transactions_scheme_customers_scheme_customer_id",
                     column: x => x.scheme_customer_id,
                     principalSchema: "open_end",
@@ -2115,7 +2114,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "scheme_customer_sip_parameters",
             schema: "open_end",
             columns: table => new
@@ -2129,8 +2128,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_scheme_customer_sip_parameters", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_scheme_customer_sip_parameters", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_scheme_customer_sip_parameters_scheme_customer_sips_customer_sip_id",
                     column: x => x.customer_sip_id,
                     principalSchema: "open_end",
@@ -2139,7 +2138,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "scheme_unit_transaction_details",
             schema: "open_end",
             columns: table => new
@@ -2152,8 +2151,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_scheme_unit_transaction_details", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_scheme_unit_transaction_details", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_scheme_unit_transaction_details_scheme_unit_transactions_unit_transaction_id",
                     column: x => x.unit_transaction_id,
                     principalSchema: "open_end",
@@ -2162,7 +2161,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "scheme_unit_transaction_payment",
             schema: "open_end",
             columns: table => new
@@ -2180,8 +2179,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_scheme_unit_transaction_payment", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_scheme_unit_transaction_payment", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_scheme_unit_transaction_payment_scheme_unit_transactions_unit_transaction_id",
                     column: x => x.unit_transaction_id,
                     principalSchema: "open_end",
@@ -2190,7 +2189,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "scheme_customer_sips_intervals",
             schema: "open_end",
             columns: table => new
@@ -2208,15 +2207,15 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_scheme_customer_sips_intervals", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_scheme_customer_sips_intervals", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_scheme_customer_sips_intervals_scheme_customer_sips_customer_sip_id",
                     column: x => x.customer_sip_id,
                     principalSchema: "open_end",
                     principalTable: "scheme_customer_sips",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_scheme_customer_sips_intervals_unit_transaction_detail_transaction_detail_id",
                     column: x => x.transaction_detail_id,
                     principalSchema: "open_end",
@@ -2225,7 +2224,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Restrict);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "menus",
             schema: "security",
             columns: table => new
@@ -2243,8 +2242,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_menus", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_menus", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_menus_menus_parent_id",
                     column: x => x.parent_id,
                     principalSchema: "security",
@@ -2252,7 +2251,7 @@ public partial class Initial : Migration
                     principalColumn: "id");
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "modules",
             schema: "security",
             columns: table => new
@@ -2269,21 +2268,21 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_modules", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_modules", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_modules_applications_application_id",
                     column: x => x.application_id,
                     principalSchema: "security",
                     principalTable: "applications",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_modules_menu_menu_id",
                     column: x => x.menu_id,
                     principalSchema: "security",
                     principalTable: "menus",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_modules_menus_module_id",
                     column: x => x.module_id,
                     principalSchema: "security",
@@ -2292,7 +2291,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Restrict);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "module_permissions",
             schema: "security",
             columns: table => new
@@ -2303,8 +2302,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_module_permissions", x => new { x.id, x.permission });
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_module_permissions", x => new { x.id, x.permission });
+                _ = table.ForeignKey(
                     name: "fk_module_permissions_modules_module_id",
                     column: x => x.module_id,
                     principalSchema: "security",
@@ -2313,7 +2312,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "module_requests",
             schema: "workflow",
             columns: table => new
@@ -2324,8 +2323,8 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_module_requests", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_module_requests", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_module_requests_modules_module_id",
                     column: x => x.module_id,
                     principalSchema: "security",
@@ -2334,7 +2333,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "setups",
             schema: "workflow",
             columns: table => new
@@ -2351,21 +2350,21 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_setups", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_setups", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_setups_modules_module_id",
                     column: x => x.module_id,
                     principalSchema: "security",
                     principalTable: "modules",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_setups_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_setups_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
@@ -2373,7 +2372,7 @@ public partial class Initial : Migration
                     principalColumn: "id");
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "role_module_permissions",
             schema: "security",
             columns: table => new
@@ -2384,15 +2383,15 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_role_module_permissions", x => new { x.role_id, x.module_permission_id });
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_role_module_permissions", x => new { x.role_id, x.module_permission_id });
+                _ = table.ForeignKey(
                     name: "fk_role_module_permissions_module_permissions_module_permission_id_module_permission_permission",
                     columns: x => new { x.module_permission_id, x.module_permission_permission },
                     principalSchema: "security",
                     principalTable: "module_permissions",
                     principalColumns: new[] { "id", "permission" },
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_role_module_permissions_roles_role_id",
                     column: x => x.role_id,
                     principalSchema: "security",
@@ -2401,7 +2400,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "user_module_permissions",
             schema: "security",
             columns: table => new
@@ -2412,15 +2411,15 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_user_module_permissions", x => new { x.user_id, x.module_permission_id });
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_user_module_permissions", x => new { x.user_id, x.module_permission_id });
+                _ = table.ForeignKey(
                     name: "fk_user_module_permissions_module_permissions_module_permission_id_module_permission_permission",
                     columns: x => new { x.module_permission_id, x.module_permission_permission },
                     principalSchema: "security",
                     principalTable: "module_permissions",
                     principalColumns: new[] { "id", "permission" },
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_user_module_permissions_users_user_id",
                     column: x => x.user_id,
                     principalSchema: "security",
@@ -2429,7 +2428,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "steps",
             schema: "workflow",
             columns: table => new
@@ -2449,20 +2448,20 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_steps", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_steps", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_steps_setups_work_flow_setup_id",
                     column: x => x.work_flow_setup_id,
                     principalSchema: "workflow",
                     principalTable: "setups",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_steps_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_steps_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
@@ -2470,7 +2469,7 @@ public partial class Initial : Migration
                     principalColumn: "id");
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "role_steps",
             schema: "workflow",
             columns: table => new
@@ -2488,27 +2487,27 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_role_steps", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_role_steps", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_role_steps_roles_role_id",
                     column: x => x.role_id,
                     principalSchema: "security",
                     principalTable: "roles",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_role_steps_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_role_steps_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_role_steps_work_flow_step_step_id",
                     column: x => x.step_id,
                     principalSchema: "workflow",
@@ -2517,7 +2516,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "step_actions",
             schema: "workflow",
             columns: table => new
@@ -2539,26 +2538,26 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_step_actions", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_step_actions", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_step_actions_steps_step_id",
                     column: x => x.step_id,
                     principalSchema: "workflow",
                     principalTable: "steps",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_step_actions_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_step_actions_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_step_actions_work_flow_step_next_step_id",
                     column: x => x.next_step_id,
                     principalSchema: "workflow",
@@ -2567,7 +2566,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "user_steps",
             schema: "workflow",
             columns: table => new
@@ -2585,27 +2584,27 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_user_steps", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_user_steps", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_user_steps_users_entry_by_id",
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_user_steps_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_user_steps_users_user_id",
                     column: x => x.user_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_user_steps_work_flow_step_step_id",
                     column: x => x.step_id,
                     principalSchema: "workflow",
@@ -2614,7 +2613,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.CreateTable(
+        _ = migrationBuilder.CreateTable(
             name: "module_request_processing",
             schema: "workflow",
             columns: table => new
@@ -2629,27 +2628,27 @@ public partial class Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_module_request_processing", x => x.id);
-                table.ForeignKey(
+                _ = table.PrimaryKey("pk_module_request_processing", x => x.id);
+                _ = table.ForeignKey(
                     name: "fk_module_request_processing_module_requests_module_request_id",
                     column: x => x.module_request_id,
                     principalSchema: "workflow",
                     principalTable: "module_requests",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_module_request_processing_users_action_by_id",
                     column: x => x.action_by_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_module_request_processing_users_forward_user_id",
                     column: x => x.forward_user_id,
                     principalSchema: "security",
                     principalTable: "users",
                     principalColumn: "id");
-                table.ForeignKey(
+                _ = table.ForeignKey(
                     name: "fk_module_request_processing_work_flow_step_action_action_id",
                     column: x => x.action_id,
                     principalSchema: "workflow",
@@ -2658,7 +2657,7 @@ public partial class Initial : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
-        migrationBuilder.InsertData(
+        _ = migrationBuilder.InsertData(
             schema: "security",
             table: "applications",
             columns: new[] { "id", "code", "desc", "name" },
@@ -2677,7 +2676,7 @@ public partial class Initial : Migration
                 { new Guid("fdd7c968-47e9-44c8-8380-16be8e7ba2b7"), 1, "Workflow", "Workflow" }
             });
 
-        migrationBuilder.InsertData(
+        _ = migrationBuilder.InsertData(
             schema: "common",
             table: "countries",
             columns: new[] { "id", "cd2", "cd3", "dial_code", "name" },
@@ -2925,7 +2924,7 @@ public partial class Initial : Migration
                 { 240, "ZW", "ZWE", "263", "Zimbabwe" }
             });
 
-        migrationBuilder.InsertData(
+        _ = migrationBuilder.InsertData(
             schema: "security",
             table: "menus",
             columns: new[] { "id", "active", "color", "icon", "menu_id", "menu_text", "order_no", "parent_id", "tool_tip", "url" },
@@ -2955,13 +2954,13 @@ public partial class Initial : Migration
                 { new Guid("f413d6cf-dc5f-46b5-867f-0cef19b25323"), true, "blue", "FaUserPen", null, "SIP Amendment", 3, new Guid("11cccec7-3515-4d60-99f6-2a1e7a91bfe5"), "SIP Amendment", "/customer-management/sip-amendment" }
             });
 
-        migrationBuilder.InsertData(
+        _ = migrationBuilder.InsertData(
             schema: "security",
             table: "modules",
             columns: new[] { "id", "application_id", "code", "description", "from_date", "menu_id", "module_id", "name", "to_date" },
             values: new object[] { new Guid("050aec59-e40b-423b-8b66-91d6f7036365"), new Guid("a91d7c3d-170f-4437-8991-e2515cc8dd15"), 12, "Verification", new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified), new Guid("6f19e108-0047-474b-af6e-a061b937540a"), null, "Verification", null });
 
-        migrationBuilder.InsertData(
+        _ = migrationBuilder.InsertData(
             schema: "common",
             table: "provinces",
             columns: new[] { "id", "country_id", "name" },
@@ -2976,7 +2975,7 @@ public partial class Initial : Migration
                 { 7, 147, "Sudurpaschim Province" }
             });
 
-        migrationBuilder.InsertData(
+        _ = migrationBuilder.InsertData(
             schema: "security",
             table: "modules",
             columns: new[] { "id", "application_id", "code", "description", "from_date", "menu_id", "module_id", "name", "to_date" },
@@ -3000,7 +2999,7 @@ public partial class Initial : Migration
                 { new Guid("e3c916fb-608f-42b3-87db-1c46ae5b5148"), new Guid("89de1083-5d8b-401c-8914-7f6cc1363fdf"), 0, "Collection Center Role", new DateTime(2024, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified), new Guid("45bda341-5e70-495c-aecd-075efef1885b"), null, "AgentRole", null }
             });
 
-        migrationBuilder.InsertData(
+        _ = migrationBuilder.InsertData(
             schema: "common",
             table: "municipalities",
             columns: new[] { "id", "name", "province_id" },
@@ -3203,43 +3202,43 @@ public partial class Initial : Migration
                 { 595, "Durgathali Rural Municipality", 7 }
             });
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_agent_roles_agent_id",
             schema: "security",
             table: "agent_roles",
             column: "agent_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_agent_roles_entry_by_id",
             schema: "security",
             table: "agent_roles",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_agent_roles_role_id",
             schema: "security",
             table: "agent_roles",
             column: "role_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_agent_roles_updated_by_id",
             schema: "security",
             table: "agent_roles",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_agents_company_id",
             schema: "security",
             table: "agents",
             column: "company_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_agents_entry_by_id",
             schema: "security",
             table: "agents",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_agents_referral_code",
             schema: "security",
             table: "agents",
@@ -3247,266 +3246,266 @@ public partial class Initial : Migration
             unique: true,
             filter: "[referral_code] IS NOT NULL");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_agents_role_id",
             schema: "security",
             table: "agents",
             column: "role_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_agents_updated_by_id",
             schema: "security",
             table: "agents",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_applications_name",
             schema: "security",
             table: "applications",
             column: "name",
             unique: true);
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_asp_net_user_roles_role_id",
             table: "AspNetUserRoles",
             column: "role_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_branch_roles_branch_id",
             schema: "security",
             table: "branch_roles",
             column: "branch_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_branch_roles_entry_by_id",
             schema: "security",
             table: "branch_roles",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_branch_roles_role_id",
             schema: "security",
             table: "branch_roles",
             column: "role_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_branch_roles_updated_by_id",
             schema: "security",
             table: "branch_roles",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_branch_users_branch_id",
             schema: "security",
             table: "branch_users",
             column: "branch_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_branch_users_user_id",
             schema: "security",
             table: "branch_users",
             column: "user_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_branches_agent_id",
             schema: "security",
             table: "branches",
             column: "agent_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_branches_entry_by_id",
             schema: "security",
             table: "branches",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_branches_role_id",
             schema: "security",
             table: "branches",
             column: "role_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_branches_updated_by_id",
             schema: "security",
             table: "branches",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_company_roles_company_id",
             schema: "security",
             table: "company_roles",
             column: "company_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_company_roles_entry_by_id",
             schema: "security",
             table: "company_roles",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_company_roles_role_id",
             schema: "security",
             table: "company_roles",
             column: "role_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_company_roles_updated_by_id",
             schema: "security",
             table: "company_roles",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_document_types_company_id",
             schema: "lookup",
             table: "document_types",
             column: "company_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_addresses_country_id",
             schema: "common",
             table: "institution_addresses",
             column: "country_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_addresses_institution_id",
             schema: "common",
             table: "institution_addresses",
             column: "institution_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_addresses_municipality_id",
             schema: "common",
             table: "institution_addresses",
             column: "municipality_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_addresses_province_id",
             schema: "common",
             table: "institution_addresses",
             column: "province_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_addresses_country_id",
             schema: "onboarding",
             table: "institution_addresses",
             column: "country_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_addresses_institution_id",
             schema: "onboarding",
             table: "institution_addresses",
             column: "institution_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_addresses_municipality_id",
             schema: "onboarding",
             table: "institution_addresses",
             column: "municipality_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_addresses_province_id",
             schema: "onboarding",
             table: "institution_addresses",
             column: "province_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_contact_persons_institution_designation_id",
             schema: "common",
             table: "institution_contact_persons",
             column: "institution_designation_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_contact_persons_institution_id",
             schema: "common",
             table: "institution_contact_persons",
             column: "institution_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_contact_persons_person_id",
             schema: "common",
             table: "institution_contact_persons",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_contact_persons_institution_designation_id",
             schema: "onboarding",
             table: "institution_contact_persons",
             column: "institution_designation_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_contact_persons_institution_id",
             schema: "onboarding",
             table: "institution_contact_persons",
             column: "institution_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_contact_persons_person_id",
             schema: "onboarding",
             table: "institution_contact_persons",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_contacts_country_id",
             schema: "common",
             table: "institution_contacts",
             column: "country_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_contacts_institution_id",
             schema: "common",
             table: "institution_contacts",
             column: "institution_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_contacts_country_id",
             schema: "onboarding",
             table: "institution_contacts",
             column: "country_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_contacts_institution_id",
             schema: "onboarding",
             table: "institution_contacts",
             column: "institution_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_designations_company_id",
             schema: "lookup",
             table: "institution_designations",
             column: "company_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_documents_document_type_id",
             schema: "common",
             table: "institution_documents",
             column: "document_type_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_documents_institution_id",
             schema: "common",
             table: "institution_documents",
             column: "institution_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_documents_document_type_id",
             schema: "onboarding",
             table: "institution_documents",
             column: "document_type_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institution_documents_institution_id",
             schema: "onboarding",
             table: "institution_documents",
             column: "institution_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institutions_boid",
             schema: "common",
             table: "institutions",
             column: "boid",
             unique: true);
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_institutions_pan",
             schema: "common",
             table: "institutions",
@@ -3514,13 +3513,13 @@ public partial class Initial : Migration
             unique: true,
             filter: "[pan] IS NOT NULL");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_login_logs_user_id",
             schema: "security",
             table: "login_logs",
             column: "user_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_menus_menu_id",
             schema: "security",
             table: "menus",
@@ -3528,61 +3527,61 @@ public partial class Initial : Migration
             unique: true,
             filter: "[menu_id] IS NOT NULL");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_menus_parent_id",
             schema: "security",
             table: "menus",
             column: "parent_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_module_permissions_module_id",
             schema: "security",
             table: "module_permissions",
             column: "module_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_module_request_processing_action_by_id",
             schema: "workflow",
             table: "module_request_processing",
             column: "action_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_module_request_processing_action_id",
             schema: "workflow",
             table: "module_request_processing",
             column: "action_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_module_request_processing_forward_user_id",
             schema: "workflow",
             table: "module_request_processing",
             column: "forward_user_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_module_request_processing_module_request_id",
             schema: "workflow",
             table: "module_request_processing",
             column: "module_request_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_module_requests_module_id",
             schema: "workflow",
             table: "module_requests",
             column: "module_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_modules_application_id",
             schema: "security",
             table: "modules",
             column: "application_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_modules_menu_id",
             schema: "security",
             table: "modules",
             column: "menu_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_modules_module_id",
             schema: "security",
             table: "modules",
@@ -3590,193 +3589,193 @@ public partial class Initial : Migration
             unique: true,
             filter: "[module_id] IS NOT NULL");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_municipalities_province_id",
             schema: "common",
             table: "municipalities",
             column: "province_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_occupation_types_company_id",
             schema: "lookup",
             table: "occupation_types",
             column: "company_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_otps_user_registration_id",
             schema: "onboarding",
             table: "otps",
             column: "user_registration_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_addresses_country_id",
             schema: "common",
             table: "person_addresses",
             column: "country_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_addresses_municipality_id",
             schema: "common",
             table: "person_addresses",
             column: "municipality_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_addresses_person_id",
             schema: "common",
             table: "person_addresses",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_addresses_province_id",
             schema: "common",
             table: "person_addresses",
             column: "province_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_addresses_country_id",
             schema: "onboarding",
             table: "person_addresses",
             column: "country_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_addresses_municipality_id",
             schema: "onboarding",
             table: "person_addresses",
             column: "municipality_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_addresses_person_id",
             schema: "onboarding",
             table: "person_addresses",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_addresses_province_id",
             schema: "onboarding",
             table: "person_addresses",
             column: "province_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_bank_accounts_bank_id",
             schema: "common",
             table: "person_bank_accounts",
             column: "bank_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_bank_accounts_person_id",
             schema: "common",
             table: "person_bank_accounts",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_contacts_country_id",
             schema: "common",
             table: "person_contacts",
             column: "country_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_contacts_person_id",
             schema: "common",
             table: "person_contacts",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_contacts_country_id",
             schema: "onboarding",
             table: "person_contacts",
             column: "country_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_contacts_person_id",
             schema: "onboarding",
             table: "person_contacts",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_documents_document_type_id",
             schema: "common",
             table: "person_documents",
             column: "document_type_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_documents_person_id",
             schema: "common",
             table: "person_documents",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_documents_document_type_id",
             schema: "onboarding",
             table: "person_documents",
             column: "document_type_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_documents_person_id",
             schema: "onboarding",
             table: "person_documents",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_occupations_occupation_id",
             schema: "common",
             table: "person_occupations",
             column: "occupation_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_occupations_person_id",
             schema: "common",
             table: "person_occupations",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_occupations_occupation_id",
             schema: "onboarding",
             table: "person_occupations",
             column: "occupation_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_occupations_person_id",
             schema: "onboarding",
             table: "person_occupations",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_relatives_person_id",
             schema: "common",
             table: "person_relatives",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_relatives_relation_type_id",
             schema: "common",
             table: "person_relatives",
             column: "relation_type_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_relatives_relative_id",
             schema: "common",
             table: "person_relatives",
             column: "relative_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_relatives_person_id",
             schema: "onboarding",
             table: "person_relatives",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_relatives_relation_type_id",
             schema: "onboarding",
             table: "person_relatives",
             column: "relation_type_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_person_relatives_relative_id",
             schema: "onboarding",
             table: "person_relatives",
             column: "relative_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_persons_boid",
             schema: "common",
             table: "persons",
@@ -3784,61 +3783,61 @@ public partial class Initial : Migration
             unique: true,
             filter: "[boid] IS NOT NULL");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_provinces_country_id",
             schema: "common",
             table: "provinces",
             column: "country_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_relation_types_company_id",
             schema: "lookup",
             table: "relation_types",
             column: "company_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_role_claims_role_id",
             schema: "security",
             table: "role_claims",
             column: "role_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_role_module_permissions_module_permission_id_module_permission_permission",
             schema: "security",
             table: "role_module_permissions",
             columns: new[] { "module_permission_id", "module_permission_permission" });
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_role_steps_entry_by_id",
             schema: "workflow",
             table: "role_steps",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_role_steps_role_id",
             schema: "workflow",
             table: "role_steps",
             column: "role_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_role_steps_step_id",
             schema: "workflow",
             table: "role_steps",
             column: "step_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_role_steps_updated_by_id",
             schema: "workflow",
             table: "role_steps",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_roles_entry_by_id",
             schema: "security",
             table: "roles",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "RoleNameIndex",
             schema: "security",
             table: "roles",
@@ -3846,403 +3845,403 @@ public partial class Initial : Migration
             unique: true,
             filter: "[normalized_name] IS NOT NULL");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_agents_agent_id",
             schema: "mutual_fund",
             table: "scheme_agents",
             column: "agent_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_agents_entry_by_id",
             schema: "mutual_fund",
             table: "scheme_agents",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_agents_scheme_id",
             schema: "mutual_fund",
             table: "scheme_agents",
             column: "scheme_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_agents_updated_by_id",
             schema: "mutual_fund",
             table: "scheme_agents",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_charges_entry_by_id",
             schema: "mutual_fund",
             table: "scheme_charges",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_charges_scheme_id",
             schema: "mutual_fund",
             table: "scheme_charges",
             column: "scheme_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_charges_updated_by_id",
             schema: "mutual_fund",
             table: "scheme_charges",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customer_sip_parameters_customer_sip_id",
             schema: "open_end",
             table: "scheme_customer_sip_parameters",
             column: "customer_sip_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customer_sips_entry_by_id",
             schema: "open_end",
             table: "scheme_customer_sips",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customer_sips_scheme_customer_id",
             schema: "open_end",
             table: "scheme_customer_sips",
             column: "scheme_customer_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customer_sips_updated_by_id",
             schema: "open_end",
             table: "scheme_customer_sips",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customer_sips_intervals_customer_sip_id",
             schema: "open_end",
             table: "scheme_customer_sips_intervals",
             column: "customer_sip_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customer_sips_intervals_transaction_detail_id",
             schema: "open_end",
             table: "scheme_customer_sips_intervals",
             column: "transaction_detail_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customer_units_entry_by_id",
             schema: "open_end",
             table: "scheme_customer_units",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customer_units_scheme_customer_id",
             schema: "open_end",
             table: "scheme_customer_units",
             column: "scheme_customer_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customer_units_updated_by_id",
             schema: "open_end",
             table: "scheme_customer_units",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customers_branch_id",
             schema: "open_end",
             table: "scheme_customers",
             column: "branch_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customers_entry_by_id",
             schema: "open_end",
             table: "scheme_customers",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customers_institution_id",
             schema: "open_end",
             table: "scheme_customers",
             column: "institution_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customers_person_id",
             schema: "open_end",
             table: "scheme_customers",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customers_scheme_id",
             schema: "open_end",
             table: "scheme_customers",
             column: "scheme_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_customers_updated_by_id",
             schema: "open_end",
             table: "scheme_customers",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_navs_entry_by_id",
             schema: "mutual_fund",
             table: "scheme_navs",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_navs_nav_date",
             schema: "mutual_fund",
             table: "scheme_navs",
             column: "nav_date");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_navs_scheme_id",
             schema: "mutual_fund",
             table: "scheme_navs",
             column: "scheme_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_navs_updated_by_id",
             schema: "mutual_fund",
             table: "scheme_navs",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_parameters_entry_by_id",
             schema: "mutual_fund",
             table: "scheme_parameters",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_parameters_scheme_id",
             schema: "mutual_fund",
             table: "scheme_parameters",
             column: "scheme_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_parameters_updated_by_id",
             schema: "mutual_fund",
             table: "scheme_parameters",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_unit_transaction_details_unit_transaction_id",
             schema: "open_end",
             table: "scheme_unit_transaction_details",
             column: "unit_transaction_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_unit_transaction_payment_unit_transaction_id",
             schema: "open_end",
             table: "scheme_unit_transaction_payment",
             column: "unit_transaction_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_scheme_unit_transactions_scheme_customer_id",
             schema: "open_end",
             table: "scheme_unit_transactions",
             column: "scheme_customer_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_schemes_company_id",
             schema: "mutual_fund",
             table: "schemes",
             column: "company_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_schemes_entry_by_id",
             schema: "mutual_fund",
             table: "schemes",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_schemes_updated_by_id",
             schema: "mutual_fund",
             table: "schemes",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_setups_entry_by_id",
             schema: "workflow",
             table: "setups",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_setups_module_id",
             schema: "workflow",
             table: "setups",
             column: "module_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_setups_updated_by_id",
             schema: "workflow",
             table: "setups",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_step_actions_entry_by_id",
             schema: "workflow",
             table: "step_actions",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_step_actions_next_step_id",
             schema: "workflow",
             table: "step_actions",
             column: "next_step_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_step_actions_step_id",
             schema: "workflow",
             table: "step_actions",
             column: "step_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_step_actions_updated_by_id",
             schema: "workflow",
             table: "step_actions",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_steps_entry_by_id",
             schema: "workflow",
             table: "steps",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_steps_updated_by_id",
             schema: "workflow",
             table: "steps",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_steps_work_flow_setup_id",
             schema: "workflow",
             table: "steps",
             column: "work_flow_setup_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_claims_user_id",
             schema: "security",
             table: "user_claims",
             column: "user_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_logins_user_id",
             schema: "security",
             table: "user_logins",
             column: "user_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_module_permissions_module_permission_id_module_permission_permission",
             schema: "security",
             table: "user_module_permissions",
             columns: new[] { "module_permission_id", "module_permission_permission" });
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_registrations_agent_id",
             schema: "onboarding",
             table: "user_registrations",
             column: "agent_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_registrations_entry_by_id",
             schema: "onboarding",
             table: "user_registrations",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_registrations_institution_id",
             schema: "onboarding",
             table: "user_registrations",
             column: "institution_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_registrations_person_id",
             schema: "onboarding",
             table: "user_registrations",
             column: "person_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_registrations_scheme_id",
             schema: "onboarding",
             table: "user_registrations",
             column: "scheme_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_registrations_updated_by_id",
             schema: "onboarding",
             table: "user_registrations",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_roles_entry_by_id",
             schema: "security",
             table: "user_roles",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_roles_role_id",
             schema: "security",
             table: "user_roles",
             column: "role_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_roles_updated_by_id",
             schema: "security",
             table: "user_roles",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_roles_user_id",
             schema: "security",
             table: "user_roles",
             column: "user_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_statuses_user_id",
             schema: "security",
             table: "user_statuses",
             column: "user_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_steps_entry_by_id",
             schema: "workflow",
             table: "user_steps",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_steps_step_id",
             schema: "workflow",
             table: "user_steps",
             column: "step_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_steps_updated_by_id",
             schema: "workflow",
             table: "user_steps",
             column: "updated_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_user_steps_user_id",
             schema: "workflow",
             table: "user_steps",
             column: "user_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "EmailIndex",
             schema: "security",
             table: "users",
             column: "normalized_email");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_users_company_id",
             schema: "security",
             table: "users",
             column: "company_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "ix_users_entry_by_id",
             schema: "security",
             table: "users",
             column: "entry_by_id");
 
-        migrationBuilder.CreateIndex(
+        _ = migrationBuilder.CreateIndex(
             name: "UserNameIndex",
             schema: "security",
             table: "users",
@@ -4250,7 +4249,7 @@ public partial class Initial : Migration
             unique: true,
             filter: "[normalized_user_name] IS NOT NULL");
 
-        migrationBuilder.AddForeignKey(
+        _ = migrationBuilder.AddForeignKey(
             name: "fk_menus_modules_menu_id",
             schema: "security",
             table: "menus",
@@ -4264,319 +4263,319 @@ public partial class Initial : Migration
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropForeignKey(
+        _ = migrationBuilder.DropForeignKey(
             name: "fk_menus_modules_menu_id",
             schema: "security",
             table: "menus");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "AspNetUserRoles");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "branch_roles",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "branch_users",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "institution_addresses",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "institution_addresses",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "institution_contact_persons",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "institution_contact_persons",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "institution_contacts",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "institution_contacts",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "institution_documents",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "institution_documents",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "login_logs",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "module_request_processing",
             schema: "workflow");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "otps",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "person_addresses",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "person_addresses",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "person_bank_accounts",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "person_contacts",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "person_contacts",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "person_documents",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "person_documents",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "person_occupations",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "person_occupations",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "person_relatives",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "person_relatives",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "role_claims",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "role_module_permissions",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "role_steps",
             schema: "workflow");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "scheme_agents",
             schema: "mutual_fund");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "scheme_charges",
             schema: "mutual_fund");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "scheme_customer_sip_parameters",
             schema: "open_end");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "scheme_customer_sips_intervals",
             schema: "open_end");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "scheme_customer_units",
             schema: "open_end");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "scheme_navs",
             schema: "mutual_fund");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "scheme_parameters",
             schema: "mutual_fund");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "scheme_unit_transaction_payment",
             schema: "open_end");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "source_of_funds",
             schema: "lookup");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "source_of_funds",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "user_claims",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "user_logins",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "user_module_permissions",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "user_roles",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "user_statuses",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "user_steps",
             schema: "workflow");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "user_tokens",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "institution_designations",
             schema: "lookup");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "module_requests",
             schema: "workflow");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "step_actions",
             schema: "workflow");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "user_registrations",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "municipalities",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "banks",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "document_types",
             schema: "lookup");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "occupation_types",
             schema: "lookup");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "relation_types",
             schema: "lookup");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "scheme_customer_sips",
             schema: "open_end");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "scheme_unit_transaction_details",
             schema: "open_end");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "module_permissions",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "steps",
             schema: "workflow");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "institutions",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "persons",
             schema: "onboarding");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "provinces",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "scheme_unit_transactions",
             schema: "open_end");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "setups",
             schema: "workflow");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "countries",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "scheme_customers",
             schema: "open_end");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "branches",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "institutions",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "persons",
             schema: "common");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "schemes",
             schema: "mutual_fund");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "agent_roles",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "agents",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "company_roles",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "roles",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "users",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "companies",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "modules",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "applications",
             schema: "security");
 
-        migrationBuilder.DropTable(
+        _ = migrationBuilder.DropTable(
             name: "menus",
             schema: "security");
     }

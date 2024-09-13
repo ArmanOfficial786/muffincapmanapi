@@ -3,7 +3,6 @@ internal class PersonContactConfiguration : IEntityTypeConfiguration<DirtyPerson
 {
     public void Configure(EntityTypeBuilder<DirtyPersonContact> builder)
     {
-        builder.ToTable("person_contacts", Schemas.Onboarding);
-
+        _ = builder.ToTable("person_contacts", Schemas.Onboarding);
     }
 }

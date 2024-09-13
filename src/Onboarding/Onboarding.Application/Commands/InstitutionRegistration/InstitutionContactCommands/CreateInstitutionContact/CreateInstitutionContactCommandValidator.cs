@@ -4,21 +4,20 @@ public class CreateInstitutionContactCommandValidator : AbstractValidator<Create
 {
     public CreateInstitutionContactCommandValidator()
     {
-        RuleFor(x => x.SubmissionNo).NotNull();
-        RuleForEach(x => x.Contacts).NotEmpty();
-        RuleForEach(x => x.Contacts).SetValidator(new InstitutionContactModelValidator());
+        _ = RuleForEach(x => x.Contacts).NotEmpty();
+        _ = RuleForEach(x => x.Contacts).SetValidator(new InstitutionContactModelValidator());
     }
 }
 public class InstitutionContactModelValidator : AbstractValidator<ContactViewModel>
 {
     public InstitutionContactModelValidator()
     {
-        RuleFor(x => x.ContactValue).MaximumLength(50);
-        RuleFor(x => x.ContactType == ContactType.Phone || x.ContactType == ContactType.Mobile)
+        _ = RuleFor(x => x.ContactValue).MaximumLength(50);
+        _ = RuleFor(x => x.ContactType == ContactType.Phone || x.ContactType == ContactType.Mobile)
            .NotNull()
            .DependentRules(() =>
            {
-               RuleFor(x => x.CountryCode).NotEmpty().WithMessage("Country is required!");
+               _ = RuleFor(x => x.CountryCode).NotEmpty().WithMessage("Country is required!");
            });
     }
 }

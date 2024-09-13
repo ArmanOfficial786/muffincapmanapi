@@ -1,6 +1,4 @@
-﻿using Security.Domain.Entities.BaseEntities;
-
-namespace Shared.Domain.Entities.PersonEntities;
+﻿namespace Shared.Domain.Entities.PersonEntities;
 
 public abstract class BaseRelative : BaseEntity
 {
@@ -16,4 +14,10 @@ public abstract class BaseRelative : BaseEntity
     }
 #pragma warning disable CS8618
     protected BaseRelative() { }
+
+    public void UpdateRelative(bool? nominee, RelationType relationType)
+    {
+        Nominee = nominee;
+        RelationType = relationType;
+    }
 }

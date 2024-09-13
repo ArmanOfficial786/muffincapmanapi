@@ -1,6 +1,4 @@
-﻿using AutoMapper.QueryableExtensions;
-using MutualFund.Application.ViewModels.MutualNav;
-using MutualFund.Application.ViewModels.MutualScheme;
+﻿using MutualFund.Application.ViewModels.MutualNav;
 using MutualFund.Domain.Entities.NavEntities;
 using Shared.Domain.Constants;
 
@@ -16,7 +14,7 @@ public class GetAllNavQueryHandler : IRequestHandler<GetAllNavQuery, Response<Li
         _mapper = mapper;
     }
     public async Task<Response<List<NavViewModel>>> Handle(GetAllNavQuery request, CancellationToken cancellationToken)
-    {       
+    {
         try
         {
             var repo = _unitOfWork.Repository<Nav>();

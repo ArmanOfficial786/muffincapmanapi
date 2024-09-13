@@ -2,12 +2,12 @@
 public class UpdateInstitutionAddressCommand : IRequest<Response<InstitutionQueryViewModel>>
 {
 
-    public long SubmissionNo { get; set; }
-    public List<UpdateInstitutionAddressModel> Address { get; set; } = new();
+    public Guid Id { get; set; }
+    public List<UpdateInstitutionAddressModel> Address { get; set; } = [];
 
-    public UpdateInstitutionAddressCommand(long submissionNo)
+    public UpdateInstitutionAddressCommand(Guid id)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
     }
 }
 

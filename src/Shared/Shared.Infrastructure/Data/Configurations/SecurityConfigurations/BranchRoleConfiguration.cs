@@ -3,6 +3,6 @@ public class BranchRoleConfiguration : IEntityTypeConfiguration<BranchRole>
 {
     public void Configure(EntityTypeBuilder<BranchRole> builder)
     {
-        builder.ToTable("branch_roles", Schemas.Security);
+        _ = builder.ToTable("branch_roles", Schemas.Security);
     }
 }

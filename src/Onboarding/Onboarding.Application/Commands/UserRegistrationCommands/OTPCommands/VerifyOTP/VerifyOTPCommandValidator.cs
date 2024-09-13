@@ -3,6 +3,6 @@ public class VerifyOTPCommandValidator : AbstractValidator<VerifyOTPCommand>
 {
     public VerifyOTPCommandValidator()
     {
-        RuleFor(x => x.otp).NotEmpty().Length(4);
+        _ = RuleFor(x => x.otp).NotEmpty().Length(4);
     }
 }

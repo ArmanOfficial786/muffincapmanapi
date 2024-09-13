@@ -1,11 +1,11 @@
 ﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionContactCommands.UpdateInstitutionContact;
 public class UpdateInstitutionContactCommand : IRequest<Response<InstitutionQueryViewModel>>
 {
-    public long SubmissionNo { get; set; }
-    public List<UpdateInstitutionContactModel> Contacts { get; set; } = new();
-    public UpdateInstitutionContactCommand(long submissionNo)
+    public Guid Id { get; set; }
+    public List<UpdateInstitutionContactModel> Contacts { get; set; } = [];
+    public UpdateInstitutionContactCommand(Guid id)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
     }
 }
 public class UpdateInstitutionContactModel

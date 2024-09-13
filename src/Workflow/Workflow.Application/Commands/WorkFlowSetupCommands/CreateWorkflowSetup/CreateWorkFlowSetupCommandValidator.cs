@@ -3,7 +3,7 @@ public class CreateWorkFlowSetupCommandValidator : AbstractValidator<CreateWorkF
 {
     public CreateWorkFlowSetupCommandValidator()
     {
-        RuleFor(x => x.ModuleId)
+        _ = RuleFor(x => x.ModuleId)
             .NotNull();
     }
 }

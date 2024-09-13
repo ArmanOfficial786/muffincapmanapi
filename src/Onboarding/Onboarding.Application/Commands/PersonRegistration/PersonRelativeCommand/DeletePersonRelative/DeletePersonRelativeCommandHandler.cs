@@ -2,11 +2,9 @@
 public class DeletePersonRelativeCommandHandler : IRequestHandler<DeletePersonRelativeCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public DeletePersonRelativeCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public DeletePersonRelativeCommandHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
     }
 
     public async Task<Response<string>> Handle(DeletePersonRelativeCommand request, CancellationToken cancellationToken)
@@ -17,7 +15,7 @@ public class DeletePersonRelativeCommandHandler : IRequestHandler<DeletePersonRe
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
             var userReg = userRepo
-               .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Relatives)
+               .GetAll(x => x.Id == request.UserId, null, x => x.Person, x => x.Person.Relatives)
                .FirstOrDefault();
             var relativeToDelete = await relativeRepo.GetByIdAsync(request.Id);
             var person = userReg.Person;
@@ -26,7 +24,7 @@ public class DeletePersonRelativeCommandHandler : IRequestHandler<DeletePersonRe
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             person.RemoveRelative(relativeToDelete);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse("Successfully Deleted");
 
         }

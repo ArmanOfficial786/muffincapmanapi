@@ -3,11 +3,8 @@ public class UpdateInstitutionDocumentCommandValidator : AbstractValidator<Updat
 {
     public UpdateInstitutionDocumentCommandValidator()
     {
-        RuleFor(x => x.SubmissionNo)
-            .NotNull()
-            .NotEmpty();
-        RuleForEach(x => x.Documents).NotEmpty();
-        RuleForEach(x => x.Documents)
+        _ = RuleForEach(x => x.Documents).NotEmpty();
+        _ = RuleForEach(x => x.Documents)
            .SetValidator(new UpdateDocumentModelValidator());
     }
 }
@@ -16,10 +13,10 @@ public class UpdateDocumentModelValidator : AbstractValidator<UpdateInstitutionD
 {
     public UpdateDocumentModelValidator()
     {
-        RuleFor(x => x.DocumentNo)
+        _ = RuleFor(x => x.DocumentNo)
             .NotNull()
             .MaximumLength(50);
-        RuleFor(x => x.IssuedBy)
+        _ = RuleFor(x => x.IssuedBy)
             .MaximumLength(30);
     }
 }

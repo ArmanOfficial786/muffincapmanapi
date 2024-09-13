@@ -1,4 +1,6 @@
-﻿using Shared.Application;
+﻿using Microsoft.Extensions.Options;
+using Shared.Application;
+using Shared.Application.Configuration;
 
 namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
 public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRegistrationCommand, Response<UserRegistrationQueryViewModel>>
@@ -8,20 +10,23 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
     private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
     private readonly ITokenClaimsService _tokenClaimsService;
-    private readonly ISender _sender;
+    private readonly AppConfig _appConfig;
+    private readonly IHashService _hashService;
     public CreateUserRegistrationCommandHandler(
         IUnitOfWork unitOfWork,
         IMapper mapper,
         ICurrentUserService currentUserService,
-        TokenClaimServiceResolver resolver,
-        ISender sender
+        ITokenClaimsService tokenClaimsService,
+        IOptions<AppConfig> appOptions,
+        IHashService hashService
     )
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _currentUserService = currentUserService;
-        _tokenClaimsService = resolver("onboarding");
-        _sender = sender;
+        _tokenClaimsService = tokenClaimsService;
+        _appConfig = appOptions.Value;
+        _hashService = hashService;
     }
 
     public async Task<Response<UserRegistrationQueryViewModel>> Handle(CreateUserRegistrationCommand request, CancellationToken cancellationToken)
@@ -31,10 +36,17 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             var userRepo = _unitOfWork.Repository<UserRegistration>();
             var agentRepo = _unitOfWork.Repository<Agent>();
             var companyRepo = _unitOfWork.Repository<Company>();
-            var otpRepo = _unitOfWork.Repository<OTP>();
+            var customerUserRepo = _unitOfWork.Repository<CustomerUser>();
+
+            CustomerUser? existingCustomer = await customerUserRepo.GetSingleOrDefaultAsync(x => x.UserName == request.Boid, true, cancellationToken);
+            if (existingCustomer != null)
+            {
+                return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.BOIDAlreadyExists);
+            }
             var bytes = new byte[4];
             rng.GetBytes(bytes);
-            var generatedOTP = BitConverter.ToUInt16(bytes, 0).ToString().Substring(0, 4);
+            string generatedOTP = BitConverter.ToUInt32(bytes, 0).ToString().Substring(0, 6);
+            string hashedOTP = _hashService.GetSHA256Hash(generatedOTP);
 
             Agent? agent = agentRepo.GetAll(x => x.ReferralCode == request.ReferralCode).SingleOrDefault();
             var id = _currentUserService.AgentId;
@@ -45,44 +57,60 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
             var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == request.CompanyId, false, cancellationToken))!;
 
             var agentByCurrentService = (await agentRepo.GetSingleOrDefaultAsync(x => x.Id == id, false, cancellationToken))!;
-            var existingUser = userRepo.GetAll(x => x.Boid == request.Boid, null, x => x.Otps, x => x.Person, x => x.Institution).SingleOrDefault();
+
+            var existingUser = userRepo
+                                .GetAll(
+                                    x => x.Boid == request.Boid && x.OtpType == request.OtpType && x.OtpContact == request.OtpContact, 
+                                    null, 
+                                    x => x.Otps, 
+                                    x => x.Person, 
+                                    x => x.Institution)
+                                .SingleOrDefault();
             if (existingUser != null)
             {
-                var existingUserOTP = await otpRepo
-                    .GetSingleOrDefaultAsync(x => x.UserRegistration.Id == existingUser.Id && x.AttemptCount < 5
-                        && x.Status == OTPStatus.Issued, false, cancellationToken);
+                var existingUserOTP = existingUser.Otps.SingleOrDefault(x => x.AttemptCount < 5 && x.Status == OTPStatus.Issued);
                 if (existingUserOTP != null)
                 {
                     existingUserOTP.UpdateStatus(OTPStatus.Invalid);
                 }
-                OTP? otpEntity = new(generatedOTP, existingUser);
+                OTP? otpEntity = new(
+                    hashedOTP,
+                    existingUser,
+                    DateTime.UtcNow
+                        .AddDays(_appConfig.OTPLifeTime.Day)
+                        .AddHours(_appConfig.OTPLifeTime.Hour)
+                        .AddMinutes(_appConfig.OTPLifeTime.Minute)
+                );
                 var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);
                 existingUser.AddDomainEvent(evnt);
-                existingUser.saveOTP(otpEntity);
-                _unitOfWork.SaveChanges();
+                existingUser.SaveOTP(otpEntity);
+                _ = _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(existingUser);
                 // token creation
-                User user = new User(company, "", "", null, "", "", null, null);
-                TokenInfo tokenInfo = new(user.Id, user.UserName, user.FullName, user.Email, company.Id,
-                    null, null, null);
+                TokenInfo tokenInfo = new(null, existingUser.Boid, null, existingUser.OtpType == OtpType.Email ? existingUser.OtpContact : null, company.Id, null, null, null);
                 usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(tokenInfo);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, "OTP has been sent!");
             }
             else
             {
-                UserRegistration? entity = new(0, request.Boid, request.OtpType ?? 0, request.OtpContact, 0, Status.Active,
-                    VerificationStatus.Saved, agent ?? agentByCurrentService, company);
+                UserRegistration? entity = new(request.Boid, request.OtpType ?? 0, request.OtpContact, 0, Status.Active,
+                    agent ?? agentByCurrentService, company);
                 userRepo.Insert(entity);
-                OTP? otpEntity = new(generatedOTP, entity);
-                entity.saveOTP(otpEntity);
+                OTP? otpEntity = new(
+                    hashedOTP,
+                    entity,
+                    DateTime.UtcNow
+                        .AddDays(_appConfig.OTPLifeTime.Day)
+                        .AddHours(_appConfig.OTPLifeTime.Hour)
+                        .AddMinutes(_appConfig.OTPLifeTime.Minute)
+                );
+                entity.SaveOTP(otpEntity);
                 var evnt = new SendOtpEvent(generatedOTP, request.OtpType, request.OtpContact);
                 entity.AddDomainEvent(evnt);
-                _unitOfWork.SaveChanges();
+                _ = _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(entity);
                 // token creation
-                User user = new User(company, "", "", null, "", "", null, null);
-                TokenInfo tokenInfo = new(user.Id, user.UserName, user.FullName, user.Email, user.Company.Id,
-                    null, null, null);
+                TokenInfo tokenInfo = new(null, entity.Boid, null, entity.OtpType == OtpType.Email ? entity.OtpContact : null, company.Id, null, null, null);
                 usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(tokenInfo);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, Messages.SavedSuccessfully);
             }

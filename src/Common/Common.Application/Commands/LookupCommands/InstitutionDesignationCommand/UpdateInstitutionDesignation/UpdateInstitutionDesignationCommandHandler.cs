@@ -22,7 +22,7 @@ public class UpdateInstitutionDesignationCommandHandler : IRequestHandler<Update
                 return Response<InstitutionDesignationViewModel>.FailureResponse(Errors.NotFound);
             }
             entityToUpdate.updateInstitutionDes(request.NameEng, request.NameAlt, request.Description);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             var resp = _mapper.Map<InstitutionDesignationViewModel>(entityToUpdate);
             return Response<InstitutionDesignationViewModel>.SuccessResponse(resp, Messages.UpdatedSuccessfully);

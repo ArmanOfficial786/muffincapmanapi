@@ -3,7 +3,7 @@ public class CreateCompanyRoleCommandValidator : AbstractValidator<CreateCompany
 {
     public CreateCompanyRoleCommandValidator()
     {
-        RuleFor(x => x.Name).NotEmpty();
-        RuleFor(x => x.Desc).NotEmpty();
+        _ = RuleFor(x => x.Name).NotEmpty();
+        _ = RuleFor(x => x.Desc).NotEmpty();
     }
 }

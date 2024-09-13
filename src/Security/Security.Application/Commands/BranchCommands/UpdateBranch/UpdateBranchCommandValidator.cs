@@ -3,11 +3,11 @@ public class UpdateBranchCommandValidator : AbstractValidator<UpdateBranchComman
 {
     public UpdateBranchCommandValidator()
     {
-        RuleFor(x => x.Id).NotNull();
-        RuleFor(x => x.EngName).NotEmpty().MaximumLength(256);
-        RuleFor(x => x.NepName).NotEmpty().MaximumLength(256);
-        RuleFor(x => x.EngAddress).NotEmpty().MaximumLength(500);
-        RuleFor(x => x.NepAddress).NotEmpty().MaximumLength(500);
-        RuleFor(x => x.AgentRole).NotEmpty();
+        _ = RuleFor(x => x.Id).NotNull();
+        _ = RuleFor(x => x.EngName).NotEmpty().MaximumLength(256);
+        _ = RuleFor(x => x.NepName).NotEmpty().MaximumLength(256);
+        _ = RuleFor(x => x.EngAddress).NotEmpty().MaximumLength(500);
+        _ = RuleFor(x => x.NepAddress).NotEmpty().MaximumLength(500);
+        _ = RuleFor(x => x.AgentRole).NotEmpty();
     }
 }

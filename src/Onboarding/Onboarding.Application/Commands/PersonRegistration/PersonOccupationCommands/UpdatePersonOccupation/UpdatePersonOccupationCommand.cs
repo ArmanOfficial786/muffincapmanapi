@@ -2,11 +2,11 @@
 public record UpdatePersonOccupationCommand : IRequest<Response<PersonQueryViewModel>>
 {
 
-    public long SubmissionNo { get; set; }
-    public List<UpdatePersonOccupationModel> Occupations { get; set; } = new();
-    public UpdatePersonOccupationCommand(long submissionNo)
+    public Guid Id { get; set; }
+    public List<UpdatePersonOccupationModel> Occupations { get; set; } = [];
+    public UpdatePersonOccupationCommand(Guid id)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
     }
 
 }

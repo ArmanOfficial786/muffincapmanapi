@@ -2,11 +2,9 @@
 public class DeletePersonAddressCommandHandler : IRequestHandler<DeletePersonAddressCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public DeletePersonAddressCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public DeletePersonAddressCommandHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
     }
 
     public async Task<Response<string>> Handle(DeletePersonAddressCommand request, CancellationToken cancellationToken)
@@ -22,7 +20,7 @@ public class DeletePersonAddressCommandHandler : IRequestHandler<DeletePersonAdd
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             addressToDelete.Terminate();
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse("Successfully Deleted");
 
         }

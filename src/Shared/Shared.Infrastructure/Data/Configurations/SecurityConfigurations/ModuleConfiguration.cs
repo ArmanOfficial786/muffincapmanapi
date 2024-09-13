@@ -5,7 +5,7 @@ public class ModuleConfiguration : IEntityTypeConfiguration<Module>
 {
     public void Configure(EntityTypeBuilder<Module> builder)
     {
-        builder.ToTable("modules", Schemas.Security);
+        _ = builder.ToTable("modules", Schemas.Security);
 
         var seedModules = new List<Module>
         {
@@ -28,7 +28,7 @@ public class ModuleConfiguration : IEntityTypeConfiguration<Module>
             SeedModule.SchemeParamSetup,
         };
 
-        builder.HasData(seedModules);
+        _ = builder.HasData(seedModules);
     }
 }
 

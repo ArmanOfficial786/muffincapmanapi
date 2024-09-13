@@ -24,7 +24,7 @@ public class UpdateWorkFlowStepActionCommandHandler : IRequestHandler<UpdateWork
             }
             actionToUpdate.UpdateStepAction(request.Name, request.HasRemarks, request.HasDocument, nextstep,
                 request.ActionType);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var actionVm = _mapper.Map<WorkFlowStepActionViewModel>(actionToUpdate);
             return Response<WorkFlowStepActionViewModel>.SuccessResponse(actionVm, Messages.SavedSuccessfully);
 

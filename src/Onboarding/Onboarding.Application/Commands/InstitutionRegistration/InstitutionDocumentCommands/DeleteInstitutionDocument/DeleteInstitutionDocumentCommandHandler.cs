@@ -2,11 +2,9 @@
 public class DeleteInstitutionDocumentCommandHandler : IRequestHandler<DeleteInstitutionDocumentCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public DeleteInstitutionDocumentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public DeleteInstitutionDocumentCommandHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
     }
 
     public async Task<Response<string>> Handle(DeleteInstitutionDocumentCommand request, CancellationToken cancellationToken)
@@ -22,7 +20,7 @@ public class DeleteInstitutionDocumentCommandHandler : IRequestHandler<DeleteIns
                 return Response<string>.FailureResponse(Errors.NotFound);
             }
             documentToDelete.Terminate();
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse("Successfully Deleted");
 
         }

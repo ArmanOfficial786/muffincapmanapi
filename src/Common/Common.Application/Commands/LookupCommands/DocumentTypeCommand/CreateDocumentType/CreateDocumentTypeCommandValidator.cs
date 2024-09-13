@@ -3,10 +3,10 @@ public class CreateDocumentTypeCommandValidator : AbstractValidator<CreateDocume
 {
     public CreateDocumentTypeCommandValidator()
     {
-        RuleFor(x => x.NameEng)
+        _ = RuleFor(x => x.NameEng)
             .NotEmpty()
             .MaximumLength(256);
-        RuleFor(x => x.NameAlt)
+        _ = RuleFor(x => x.NameAlt)
             .NotEmpty()
             .MaximumLength(256);
     }

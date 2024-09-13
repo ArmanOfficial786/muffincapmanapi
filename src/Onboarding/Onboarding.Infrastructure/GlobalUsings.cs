@@ -1,9 +1,9 @@
 ﻿global using AutoMapper;
 global using Microsoft.EntityFrameworkCore;
+global using Microsoft.Extensions.DependencyInjection;
 global using Onboarding.Domain.Entities;
+global using Onboarding.Infrastructure.Repositories;
+global using Onboarding.Infrastructure.Services;
+global using Shared.Application.Interfaces;
 global using Shared.Infrastructure.Data;
 global using Shared.Infrastructure.Repositories;
-global using Microsoft.Extensions.DependencyInjection;
-global using Onboarding.Infrastructure.Repositories;
-global using Shared.Application.Interfaces;
-global using Onboarding.Infrastructure.Services;

@@ -66,8 +66,9 @@ public class User : IdentityUser<Guid>
 #pragma warning disable CS8618
     private User() { }
 
-    private void AddStatus( UserStatus status ) {
-        _userStatuses.Add( status );
+    private void AddStatus(UserStatus status)
+    {
+        _userStatuses.Add(status);
     }
 
     public void AddToBranch(Branch branch)
@@ -96,7 +97,7 @@ public class User : IdentityUser<Guid>
 
     public void RemoveModulePermission(Guid modulePermissionId)
     {
-        _userModulePermissions.Remove(_userModulePermissions.Single(x => x.ModulePermissionId == modulePermissionId));
+        _ = _userModulePermissions.Remove(_userModulePermissions.Single(x => x.ModulePermissionId == modulePermissionId));
     }
 
     public void Terminate(string? remarks)

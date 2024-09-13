@@ -20,7 +20,7 @@ public class UpdateInstitutionAddressCommandHandler : IRequestHandler<UpdateInst
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Institution, x => x.Institution.InstitutionAddresses)
+                .GetAll(x => x.Id == request.Id, null, x => x.Institution, x => x.Institution.InstitutionAddresses)
                 .FirstOrDefault();
 
             if (userReg == null || userReg.Institution == null || userReg.Institution.InstitutionAddresses == null)
@@ -70,7 +70,7 @@ public class UpdateInstitutionAddressCommandHandler : IRequestHandler<UpdateInst
                                          address.WardNo, address.AddressLine1, address.AddressLine2);
                 }
             }
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<InstitutionQueryViewModel>(Institution);
             return Response<InstitutionQueryViewModel>.SuccessResponse(view, Messages.UpdatedSuccessfully);
 

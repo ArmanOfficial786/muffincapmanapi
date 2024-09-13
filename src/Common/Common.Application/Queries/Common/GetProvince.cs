@@ -1,6 +1,4 @@
-﻿using AutoMapper.Execution;
-
-namespace Common.Application.Queries.Common;
+﻿namespace Common.Application.Queries.Common;
 public record GetProvinceQuery : IRequest<Response<List<ProvinceViewModel>>>;
 
 public class GetProvinceHandler : IRequestHandler<GetProvinceQuery, Response<List<ProvinceViewModel>>>
@@ -18,11 +16,12 @@ public class GetProvinceHandler : IRequestHandler<GetProvinceQuery, Response<Lis
     {
         try
         {
-        var repo = _unitOfWork.Repository<Province>();
-        await Task.Delay(0, cancellationtoken);
+            var repo = _unitOfWork.Repository<Province>();
+            await Task.Delay(0, cancellationtoken);
             var provinces = repo.GetAll();
             var provinceVM = _mapper.Map<List<ProvinceViewModel>>(provinces);
-            if(provinceVM == null) {
+            if (provinceVM == null)
+            {
                 return Response<List<ProvinceViewModel>>.FailureResponse(Errors.NotFound);
             }
             return Response<List<ProvinceViewModel>>.SuccessResponse(provinceVM);

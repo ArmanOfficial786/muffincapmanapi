@@ -3,16 +3,14 @@ public class UpdateInstitutionsCommandValidator : AbstractValidator<UpdateInstit
 {
     public UpdateInstitutionsCommandValidator()
     {
-        RuleFor(x => x.Id).NotNull();
-        RuleFor(x => x.SubmissionNo)
-            .NotNull();
-        RuleFor(x => x.Name)
+        _ = RuleFor(x => x.Id).NotNull();
+        _ = RuleFor(x => x.Name)
             .MaximumLength(500);
-        RuleFor(x => x.Boid)
+        _ = RuleFor(x => x.Boid)
             .Length(16);
-        RuleFor(x => x.TelNo)
+        _ = RuleFor(x => x.TelNo)
             .MaximumLength(25);
-        RuleFor(x => x.Pan)
+        _ = RuleFor(x => x.Pan)
             .Length(9);
 
     }

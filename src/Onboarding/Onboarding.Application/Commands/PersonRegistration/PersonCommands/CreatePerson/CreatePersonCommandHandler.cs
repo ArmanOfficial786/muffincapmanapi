@@ -16,7 +16,7 @@ public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, R
         {
             var userRepo = _unitOfWork.Repository<UserRegistration>();
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo && x.ToDate == null, null, x => x.Person)
+                .GetAll(x => x.Id == request.Id && x.ToDate == null, null, x => x.Person)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -25,7 +25,7 @@ public class CreatePersonCommandHandler : IRequestHandler<CreatePersonCommand, R
             DirtyPerson? person = new(request.FirstName, request.MiddleName, request.LastName, request.Gender, request.Dob, request.Photo,
                 request.Boid);
             userReg.SetPerson(person);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<PersonQueryViewModel>(person);
             return Response<PersonQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

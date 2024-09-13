@@ -34,7 +34,7 @@ public class UpdateAgentCommandHandler : IRequestHandler<UpdateAgentCommand, Res
 
             agent.Update(request.EngName, request.NepName, request.EngAddress, request.NepAddress, request.Pan, request.ReferralCode ?? "", request.RegNo, role);
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return Response<AgentViewModel>.SuccessResponse(_mapper.Map<AgentViewModel>(agent));
         }

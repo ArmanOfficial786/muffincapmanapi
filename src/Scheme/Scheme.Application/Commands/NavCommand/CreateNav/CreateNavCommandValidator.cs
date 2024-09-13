@@ -3,10 +3,10 @@ public class CreateNavCommandValidator : AbstractValidator<CreateNavCommand>
 {
     public CreateNavCommandValidator()
     {
-        RuleFor(x => x.NavValue).NotEmpty();
-        RuleFor(x => x.NavDate).NotEmpty();
-        RuleFor(x => x.RedemptionComplete).NotEmpty();
-        RuleFor(x => x.AllocationComplete).NotEmpty();
+        _ = RuleFor(x => x.NavValue).NotEmpty();
+        _ = RuleFor(x => x.NavDate).NotEmpty();
+        _ = RuleFor(x => x.RedemptionComplete).NotEmpty();
+        _ = RuleFor(x => x.AllocationComplete).NotEmpty();
 
     }
 }

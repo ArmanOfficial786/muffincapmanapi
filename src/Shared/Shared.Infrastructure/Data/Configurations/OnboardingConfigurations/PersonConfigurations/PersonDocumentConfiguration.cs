@@ -3,8 +3,8 @@ internal class PersonDocumentConfiguration : IEntityTypeConfiguration<DirtyPerso
 {
     public void Configure(EntityTypeBuilder<DirtyPersonDocument> builder)
     {
-        builder.ToTable("person_documents", Schemas.Onboarding);
-        builder.HasOne(x => x.DocumentType)
+        _ = builder.ToTable("person_documents", Schemas.Onboarding);
+        _ = builder.HasOne(x => x.DocumentType)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
     }

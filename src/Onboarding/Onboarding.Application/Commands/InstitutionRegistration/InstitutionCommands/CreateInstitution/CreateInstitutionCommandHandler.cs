@@ -18,7 +18,7 @@ public class CreateInstitutionCommandHandler : IRequestHandler<CreateInstitution
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo && x.ToDate == null, null, x => x.Institution)
+                .GetAll(x => x.Id == request.Id && x.ToDate == null, null, x => x.Institution)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -27,7 +27,7 @@ public class CreateInstitutionCommandHandler : IRequestHandler<CreateInstitution
 
             DirtyInstitution? institution = new(request.Name, request.Boid, request.TelNo, request.Pan);
             userReg.SetInstitution(institution);
-            await _unitOfWork.SaveChangesAsync();
+            _ = await _unitOfWork.SaveChangesAsync();
             var view = _mapper.Map<InstitutionQueryViewModel>(institution);
             return Response<InstitutionQueryViewModel>.SuccessResponse(view, Messages.SavedSuccessfully);
 

@@ -2,8 +2,8 @@
 using MutualFund.Application.Commands.SchemeChargeCommand.CreateSchemeCharge;
 using MutualFund.Application.Commands.SchemeChargeCommand.DeleteSchemeCharge;
 using MutualFund.Application.Commands.SchemeChargeCommand.UpdateSchemeCharge;
-using MutualFund.Application.Queries.SchemeChargeQueries.GetAllSchemeCharge;
 using MutualFund.Application.Queries.SchemeChargeQueries.GeSchemeChargeById;
+using MutualFund.Application.Queries.SchemeChargeQueries.GetAllSchemeCharge;
 using MutualFund.Application.ViewModels.MutualScheme;
 
 namespace MutualFund.Api.Controllers.Scheme;

@@ -4,13 +4,13 @@ public class WorkFlowSetupViewModel
     public Guid Id { get; set; }
     public Guid ModuleId { get; set; }
 
-    public List<WorkFlowStepViewModel> Steps { get; set; } = new List<WorkFlowStepViewModel>();
+    public List<WorkFlowStepViewModel> Steps { get; set; } = [];
 
     public class Mapping : Profile
     {
         public Mapping()
         {
-            CreateMap<WorkFlowSetup, WorkFlowSetupViewModel>();
+            _ = CreateMap<WorkFlowSetup, WorkFlowSetupViewModel>();
         }
     }
 

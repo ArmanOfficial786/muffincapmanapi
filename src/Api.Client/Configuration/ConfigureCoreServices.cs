@@ -1,17 +1,17 @@
-﻿ using Api.Client.Utils;
+﻿using Api.Client.Utils;
 using Shared.Application.Interfaces;
 using Shared.Infrastructure.Repositories;
 
-namespace Api.Office.Configuration;
+namespace Api.Client.Configuration;
 
 public static class ConfigureCoreServices
 {
     public static IServiceCollection AddCoreServices(this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddScoped(typeof(IRepository<>), typeof(GenericRepository<>));
+        _ = services.AddScoped(typeof(IRepository<>), typeof(GenericRepository<>));
 
-        services.AddScoped<ICurrentUserService, CurrentUserService>();
+        _ = services.AddScoped<ICurrentUserService, CurrentUserService>();
 
         return services;
     }

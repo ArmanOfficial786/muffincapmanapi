@@ -19,7 +19,7 @@ public class DeleteAgentRoleCommandHandler : IRequestHandler<DeleteAgentRoleComm
 
             agentRole.Terminate();
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Response<string>.SuccessResponse("Successfully Deleted");
         }
         catch (Exception ex)

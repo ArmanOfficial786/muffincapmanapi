@@ -3,7 +3,7 @@ public class RelationTypeConfiguration : IEntityTypeConfiguration<RelationType>
 {
     public void Configure(EntityTypeBuilder<RelationType> builder)
     {
-        builder.ToTable("relation_types", Schemas.Lookup);
-        builder.HasKey(x => x.Id);
+        _ = builder.ToTable("relation_types", Schemas.Lookup);
+        _ = builder.HasKey(x => x.Id);
     }
 }

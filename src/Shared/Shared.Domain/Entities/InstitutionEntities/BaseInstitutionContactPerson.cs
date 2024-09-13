@@ -1,6 +1,4 @@
-﻿using Security.Domain.Entities.BaseEntities;
-
-namespace Shared.Domain.Entities.InstitutionEntities;
+﻿namespace Shared.Domain.Entities.InstitutionEntities;
 
 public abstract class BaseInstitutionContactPerson : BaseDatedEntity
 {
@@ -15,4 +13,10 @@ public abstract class BaseInstitutionContactPerson : BaseDatedEntity
     }
 #pragma warning disable CS8618
     protected BaseInstitutionContactPerson() { }
+
+    public void UpdateInstitutionContactPerson(int seqNo, InstitutionDesignation institutionDesignation)
+    {
+        SeqNo = seqNo;
+        InstitutionDesignation = institutionDesignation;
+    }
 }

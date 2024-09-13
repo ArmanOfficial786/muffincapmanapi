@@ -1,19 +1,22 @@
-﻿using Api.Office.Configuration;
+﻿using System.Text.Json.Serialization;
+using Api.Client.Configuration;
 using Common.Application;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
+using MutualFund.Application;
 using Onboarding.Application;
 using Onboarding.Infrastructure;
-using Onboarding.Infrastructure.Services;
+using OpenEnd.Application;
+using OpenEnd.Infrastructure;
+using Payment.Application;
+using Security.Application;
+using Security.Infrastructure;
+using Serilog;
 using Shared.Application;
 using Shared.Application.Configuration;
-using Shared.Application.Interfaces;
-using Shared.Infrastructure.Services;
-using System.Text.Json.Serialization;
-using MutualFund.Application;
-using Microsoft.EntityFrameworkCore;
 using Shared.Infrastructure.Data;
-using OpenEnd.Application;
 using Workflow.Application;
 using Workflow.Infrastructure;
 
@@ -25,32 +28,44 @@ public static class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
-        // Add services to the container.
-
-        builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("AppConfig"));
-        builder.Services.Configure<MailConfig>(builder.Configuration.GetSection("SMTPConfig"));
+        if (builder.Configuration["Sentry:DSN"] != null)
+            _ = builder.WebHost.UseSentry();
 
         var WebURL = builder.Configuration["AppConfig:WebURL"] ?? "";
         var CORSAllow = builder.Configuration["AppConfig:CORSAllow"] ?? "";
 
-        builder.Services.AddCors(options =>
+        builder.Services.AddSerilog((services, lc) => lc
+            .MinimumLevel.Information()
+            .ReadFrom.Configuration(builder.Configuration)
+            .ReadFrom.Services(services)
+            .Enrich.FromLogContext()
+            .WriteTo.File(
+               System.IO.Path.Combine("C:", "LogFiles", "Application", "diagnostics.txt"),
+               rollingInterval: RollingInterval.Day,
+               fileSizeLimitBytes: 10 * 1024 * 1024,
+               retainedFileCountLimit: 2,
+               rollOnFileSizeLimit: true,
+               shared: true,
+               flushToDiskInterval: TimeSpan.FromSeconds(1)));
+
+        _ = builder.Services.AddCors(options =>
         {
             options.AddPolicy(name: "AllowMuffinsCapmanWeb",
                   policy =>
                   {
-                      policy
+                      _ = policy
                       .WithOrigins(CORSAllow)
                       .WithHeaders("Authorization", "Content-Type")
                       .AllowAnyMethod();
                   });
         });
 
-        builder.Services.AddControllers().AddJsonOptions(options =>
+        _ = builder.Services.AddControllers().AddJsonOptions(options =>
                 options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-        builder.Services.AddEndpointsApiExplorer();
+        _ = builder.Services.AddEndpointsApiExplorer();
 
-        builder.Services.AddSwaggerGen(options =>
+        _ = builder.Services.AddSwaggerGen(options =>
             options.MapType<DateOnly>(() => new OpenApiSchema
             {
                 Type = "string",
@@ -58,34 +73,36 @@ public static class Program
                 Example = new OpenApiString("2024-01-01")
             })
         );
-        builder.Services.AddCoreServices(builder.Configuration);
-        builder.Services.AddSharedApplicationService();
-        builder.Services.AddInfrastructure(builder.Configuration);
-        builder.Services.AddCommonApplicationService();
+
+        /* Onboarding infrastructure (AddOnboardingInfrastructure) must be injected below 
+         * Shared infrastructure (AddInfrastructure) as JWT service implementation for CLIENT
+         * is injected in Onboarding infrastructure
+         */
+        _ = builder.Services.AddCoreServices(builder.Configuration);
+        builder.Services.AddSharedApplication(builder.Configuration);
+        builder.Services.AddSharedInfrastructure(builder.Configuration);
+        builder.Services.AddCommonApplication();
         builder.Services.AddOnboardingApplication();
         builder.Services.AddOnboardingInfrastructure();
-        builder.Services.AddMutualFund();
-        builder.Services.AddOpenEndSIP();
+        builder.Services.AddMutualFundApplication();
+        builder.Services.AddOpenEndApplication();
         builder.Services.AddWorkFlowApplication();
-        builder.Services.AddWorkflowInfrastructure();
+        _ = builder.Services.AddWorkflowInfrastructure();
+        builder.Services.AddSecurityInfrastructure();
+        builder.Services.AddOpenEndInfrastructure();
+        builder.Services.AddPaymentApplication(builder.Configuration);
 
-        builder.Services.AddTransient<TokenClaimServiceResolver>(serviceProvider => key =>
-        {
-            return key switch
-            {
-                "onboarding" => serviceProvider.GetService<OnboardingTokenClaimService>()!,
-                _ => serviceProvider.GetService<IdentityTokenClaimService>()!,
-            };
-        });
-
+        builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
+            options.TokenLifespan = TimeSpan.FromMinutes(double.Parse(builder.Configuration["AppConfig:PasswordResetTokenLifeTime:Minute"]!))
+        );
 
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
         {
-            app.UseSwagger();
-            app.UseSwaggerUI();
+            _ = app.UseSwagger();
+            _ = app.UseSwaggerUI();
 
             using (var scope = app.Services.CreateScope())
             {
@@ -94,14 +111,14 @@ public static class Program
             }
         }
 
-        app.UseHttpsRedirection();
+        _ = app.UseHttpsRedirection();
 
-        app.UseExceptionHandler(options => { });
-        app.UseCors("AllowMuffinsCapmanWeb");
-        app.UseAuthentication();
-        app.UseAuthorization();
+        _ = app.UseExceptionHandler(options => { });
+        _ = app.UseCors("AllowMuffinsCapmanWeb");
+        _ = app.UseAuthentication();
+        _ = app.UseAuthorization();
 
-        app.MapControllers();
+        _ = app.MapControllers();
 
         app.Run();
     }
