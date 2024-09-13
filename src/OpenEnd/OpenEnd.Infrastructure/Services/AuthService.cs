@@ -88,7 +88,7 @@ public class AuthService : IAuthService
                 }
                 TokenInfo tokenInfo = new(user.Id, username, null, user.Email,
                     company.Id, null, null, user.Customer.Id);
-                return AuthResponse.SuccessResponse(new(null, user.Email, user.UserName), await _tokenClaimsService.GetTokenAsync(tokenInfo));
+                return AuthResponse.SuccessResponse(new(null, user.Email, user.UserName), _tokenClaimsService.GetToken(tokenInfo));
             }
             return AuthResponse.Failure();
         }

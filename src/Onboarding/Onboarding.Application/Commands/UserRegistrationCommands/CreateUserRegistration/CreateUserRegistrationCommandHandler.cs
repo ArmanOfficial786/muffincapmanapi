@@ -88,7 +88,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(existingUser);
                 // token creation
                 TokenInfo tokenInfo = new(null, existingUser.Boid, null, existingUser.OtpType == OtpType.Email ? existingUser.OtpContact : null, company.Id, null, null, null);
-                usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(tokenInfo);
+                usersVM.AccessToken = _tokenClaimsService.GetToken(tokenInfo);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, "OTP has been sent!");
             }
             else
@@ -111,7 +111,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(entity);
                 // token creation
                 TokenInfo tokenInfo = new(null, entity.Boid, null, entity.OtpType == OtpType.Email ? entity.OtpContact : null, company.Id, null, null, null);
-                usersVM.AccessToken = await _tokenClaimsService.GetTokenAsync(tokenInfo);
+                usersVM.AccessToken = _tokenClaimsService.GetToken(tokenInfo);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, Messages.SavedSuccessfully);
             }
         }
