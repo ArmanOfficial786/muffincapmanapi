@@ -5,6 +5,7 @@ public class Errors
 {
     public static ErrorDTO GenericError = new("9999", "Unexpected Error has Occured. Contact your Admin.");
     public static ErrorDTO NotFound = new("9100", "Not Found");
+    public static ErrorDTO InvalidScheme = new("9101", "Please provide Valid SchemeId");
     public static ErrorDTO InvalidCountry = new("9101", "Please provide Valid CountryCode");
     public static ErrorDTO InvalidOccupation = new("9102", "Please provide Valid Occupation Type");
     public static ErrorDTO InvalidDocument = new("9103", "Please provide Valid Document Type");
