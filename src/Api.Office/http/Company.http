@@ -1,0 +1,26 @@
+@contentType = application/json
+
+#####################################
+### Request: POST /security/Company
+#####################################
+
+
+POST http://{{BaseURL}}/security/Company
+Content-Type: {{contentType}}
+
+{
+  "engName": "Professional Computer System Pvt Ltd.",
+  "nepName": "प्रोफेसनल कम्प्युटर सिस्टम प्रा लि",
+  "engAddress": "Chakupat, Lalitpur, Nepal",
+  "nepAddress": "चाकुपाट, ललितपुर, नेपाल",
+  "phone1": "9876543210",
+  "phone2": "01-5261645",
+  "email": "admin@pcs.com.np",
+  "pan": "500166088",
+  "regNo": "512-361-5234",
+  "url": "https://pcs.com.np",
+  "mainUserUsername": "pcsadmin",
+  "mainUserEmail": "pcscapital@pcs.com.np",
+  "mainUserContact": "9876543210"
+}
+

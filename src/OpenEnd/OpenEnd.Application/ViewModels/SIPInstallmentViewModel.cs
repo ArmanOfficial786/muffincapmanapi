@@ -1,4 +1,5 @@
 ﻿namespace OpenEnd.Application.ViewModels;
+
 public class SIPInstallmentViewModel
 {
     public Guid Id { get; set; }
@@ -16,9 +17,16 @@ public class SIPInstallmentViewModel
     {
         public Mapping()
         {
-            _ = CreateMap<CustomerSIPInstallment, SIPInstallmentViewModel>()
-                .ForMember(x => x.ActionDate, options => options.MapFrom(i => i.TransactionDetail.Transaction.TransactionDate))
-                .ForMember(x => x.Status, options => options.MapFrom(i => i.TransactionDetail.Transaction.TransactionStatus));
+            _ = CreateMap<SIPInstallment, SIPInstallmentViewModel>()
+                .ForMember(
+                    x => x.ActionDate,
+                    options => options.MapFrom(i => i.TransactionDetail.Transaction.TransactionDate)
+                )
+                .ForMember(
+                    x => x.Status,
+                    options =>
+                        options.MapFrom(i => i.TransactionDetail.Transaction.TransactionStatus)
+                );
         }
     }
 }

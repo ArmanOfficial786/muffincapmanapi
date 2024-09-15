@@ -8,27 +8,38 @@ namespace MutualFund.Domain.Entities.SchemeEntities;
 public class Scheme : AuditableEntity
 {
     public Company Company { get; private set; }
+
     [MaxLength(256)]
     public string SchemeNameEng { get; private set; }
+
     [MaxLength(500)]
     public string AddressEng1 { get; private set; }
+
     [MaxLength(500)]
     public string AddressEng2 { get; private set; }
+
     [MaxLength(20)]
     public string PhoneNumberEng { get; private set; }
+
     [MaxLength(256)]
     public string SchemeNameNep { get; private set; }
+
     [MaxLength(500)]
     public string AddressNep1 { get; private set; }
+
     [MaxLength(500)]
     public string AddressNep2 { get; private set; }
+
     [MaxLength(20)]
     public string PhoneNumberNep { get; private set; }
+
     [MaxLength(9)]
     [MinLength(9)]
     public string Pan { get; private set; }
+
     [MaxLength(256)]
     public string Email { get; private set; }
+
     [MaxLength(500)]
     public string Image { get; private set; }
 
@@ -47,22 +58,24 @@ public class Scheme : AuditableEntity
     public IReadOnlyCollection<Nav> SchemeNAVs => _schemeNAVs.AsReadOnly();
 
     private readonly List<SchemeAgent> _schemeAgents = [];
+
     [NotMapped]
     public IReadOnlyCollection<SchemeAgent> SchemeAgents => _schemeAgents.AsReadOnly();
 
     public Scheme(
-                  Company company,
-                  string schemeNameEng,
-                  string addressEng1,
-                  string addressEng2,
-                  string phoneNumberEng,
-                  string schemeNameNep,
-                  string addressNep1,
-                  string addressNep2,
-                  string phoneNumberNep,
-                  string pan,
-                  string email,
-                  string image)
+        Company company,
+        string schemeNameEng,
+        string addressEng1,
+        string addressEng2,
+        string phoneNumberEng,
+        string schemeNameNep,
+        string addressNep1,
+        string addressNep2,
+        string phoneNumberNep,
+        string pan,
+        string email,
+        string image
+    )
     {
         Company = company;
         SchemeNameEng = schemeNameEng;
@@ -80,18 +93,20 @@ public class Scheme : AuditableEntity
 
 #pragma warning disable CS8618
     public Scheme() { }
+
     public void Update(
-                  string schemeNameEng,
-                  string addressEng1,
-                  string addressEng2,
-                  string phoneNumberEng,
-                  string schemeNameNep,
-                  string addressNep1,
-                  string addressNep2,
-                  string phoneNumberNep,
-                  string pan,
-                  string email,
-                  string image)
+        string schemeNameEng,
+        string addressEng1,
+        string addressEng2,
+        string phoneNumberEng,
+        string schemeNameNep,
+        string addressNep1,
+        string addressNep2,
+        string phoneNumberNep,
+        string pan,
+        string email,
+        string image
+    )
     {
         SchemeNameEng = schemeNameEng;
         AddressEng1 = addressEng1;
@@ -105,6 +120,7 @@ public class Scheme : AuditableEntity
         Email = email;
         Image = image;
     }
+
     public void Update(Scheme other)
     {
         SchemeNameEng = other.SchemeNameEng;
@@ -118,7 +134,6 @@ public class Scheme : AuditableEntity
         Pan = other.Pan;
         Email = other.Email;
         Image = other.Image;
-
     }
 
     public void AddSchemeCharge(SchemeCharge schemeCharge)

@@ -2356,7 +2356,7 @@ namespace Shared.Infrastructure.Migrations
                     b.ToTable("sip_amendments", "open_end");
                 });
 
-            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPInstallment", b =>
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.SIPInstallment", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2395,6 +2395,10 @@ namespace Shared.Infrastructure.Migrations
                     b.Property<int>("Year")
                         .HasColumnType("int")
                         .HasColumnName("year");
+
+                    b.Property<int>("installmentStatus")
+                        .HasColumnType("int")
+                        .HasColumnName("installment_status");
 
                     b.HasKey("Id")
                         .HasName("pk_sip_installments");
@@ -9725,7 +9729,7 @@ namespace Shared.Infrastructure.Migrations
                     b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPInstallment", b =>
+            modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.SIPInstallment", b =>
                 {
                     b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", null)
                         .WithMany("Installments")

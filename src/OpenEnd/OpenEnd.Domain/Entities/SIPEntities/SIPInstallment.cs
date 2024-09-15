@@ -1,12 +1,20 @@
 ﻿namespace OpenEnd.Domain.Entities.SIPEntities;
-public class CustomerSIPInstallment : BaseDatedEntity
+
+public class SIPInstallment : BaseDatedEntity
 {
     public int Year { get; private set; }
     public int SeqNo { get; private set; }
     public decimal Amount { get; private set; }
     public DateOnly InstallmentDate { get; private set; }
+    public InstallmentStatus installmentStatus { get; private set; } = InstallmentStatus.Unpaid;
     public UnitTransactionDetail TransactionDetail { get; private set; }
-    public CustomerSIPInstallment(decimal amount, SIPIntervalType intervalType, DateOnly intervalDate, UnitTransactionDetail transactionDetail)
+
+    public SIPInstallment(
+        decimal amount,
+        SIPIntervalType intervalType,
+        DateOnly intervalDate,
+        UnitTransactionDetail transactionDetail
+    )
     {
         Amount = amount;
         InstallmentDate = intervalDate;
@@ -28,5 +36,5 @@ public class CustomerSIPInstallment : BaseDatedEntity
         };
     }
 #pragma warning disable CS8618
-    private CustomerSIPInstallment() { }
+    private SIPInstallment() { }
 }

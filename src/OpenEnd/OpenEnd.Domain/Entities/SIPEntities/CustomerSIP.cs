@@ -12,10 +12,11 @@ public class CustomerSIP : AuditableEntity
     public SIPPaymentType? PaymentType { get; private set; } // null means payment is done manually
     public SchemeCustomer SchemeCustomer { get; private set; }
     public Status status { get; private set; } = Status.Inactive;
-    private readonly List<CustomerSIPInstallment> _installments = [];
-    public IReadOnlyCollection<CustomerSIPInstallment> Installments => _installments.AsReadOnly();
+    private readonly List<SIPInstallment> _installments = [];
+    public IReadOnlyCollection<SIPInstallment> Installments => _installments.AsReadOnly();
     private readonly List<CustomerSIPAmendment> _amendments = [];
     public IReadOnlyCollection<CustomerSIPAmendment> Amendments => _amendments.AsReadOnly();
+
     public CustomerSIP(
         SchemeCustomer schemeCustomer,
         DateOnly startDate,
@@ -46,13 +47,20 @@ public class CustomerSIP : AuditableEntity
     public void AddInstallment(UnitTransactionDetail tranDetail, DateOnly installmentDate)
     {
         var amendment = _amendments.SingleOrDefault(a =>
-            DateOnly.FromDateTime(a.FromDate) <= installmentDate && (a.ToDate == null || a.ToDate >= installmentDate));
+            DateOnly.FromDateTime(a.FromDate) <= installmentDate
+            && (a.ToDate == null || a.ToDate >= installmentDate)
+        );
         if (amendment == null)
         {
             throw new InvalidInstallmentException();
         }
 
-        var interval = new CustomerSIPInstallment(amendment.Amount, amendment.IntervalType, installmentDate, tranDetail);
+        var interval = new SIPInstallment(
+            amendment.Amount,
+            amendment.IntervalType,
+            installmentDate,
+            tranDetail
+        );
         _installments.Add(interval);
     }
 
@@ -74,9 +82,15 @@ public class CustomerSIP : AuditableEntity
         {
             intervalDate = IntervalType switch
             {
-                SIPIntervalType.Monthly => _installments.MaxBy(i => i.InstallmentDate)!.InstallmentDate.AddMonths(1),
-                SIPIntervalType.Quarterly => _installments.MaxBy(i => i.InstallmentDate)!.InstallmentDate.AddMonths(4),
-                SIPIntervalType.Yearly => _installments.MaxBy(i => i.InstallmentDate)!.InstallmentDate.AddYears(1),
+                SIPIntervalType.Monthly => _installments
+                    .MaxBy(i => i.InstallmentDate)!
+                    .InstallmentDate.AddMonths(1),
+                SIPIntervalType.Quarterly => _installments
+                    .MaxBy(i => i.InstallmentDate)!
+                    .InstallmentDate.AddMonths(4),
+                SIPIntervalType.Yearly => _installments
+                    .MaxBy(i => i.InstallmentDate)!
+                    .InstallmentDate.AddYears(1),
                 _ => throw new Exception("Invalid Interval type"),
             };
         }
