@@ -63,7 +63,8 @@ public class CustomerSIPService : ICustomerSIPService
             .Set<SIPInstallment>()
             .Where(i =>
                 i.SIP.Id == sipId
-                && i.installmentStatus == InstallmentStatus.Pending
+                && (i.installmentStatus == InstallmentStatus.Unpaid
+                    || i.installmentStatus == InstallmentStatus.Pending)
             )
             .OrderBy(i => i.InstallmentDate)
             .FirstOrDefaultAsync();

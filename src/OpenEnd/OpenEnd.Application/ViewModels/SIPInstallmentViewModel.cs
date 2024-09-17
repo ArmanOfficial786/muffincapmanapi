@@ -36,14 +36,13 @@ public class SIPInstallmentViewModel
         {
             return installment.SIPAmendment.IntervalType switch
             {
-                SIPIntervalType.Quarterly  => installment.InstallmentDate.ToString("yyyy MMM"),
+                SIPIntervalType.Quarterly => installment.InstallmentDate.ToString("yyyy MMM"),
                 SIPIntervalType.Monthly => installment.InstallmentDate.ToString("yyyy MMM"),
                 SIPIntervalType.HalfYearly => installment.InstallmentDate.ToString("yyyy MMM"),
                 SIPIntervalType.Yearly => installment.InstallmentDate.ToString("yyyy"),
                 _ => throw new InvalidInstallmentException(),
             };
         }
-
 
         private TransactionStatus? MapStatus(SIPInstallment installment, SIPInstallmentViewModel vm)
         {
