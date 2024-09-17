@@ -63,7 +63,8 @@ public class CustomerSIPService : ICustomerSIPService
             .Set<SIPInstallment>()
             .Where(i =>
                 i.SIP.Id == sipId
-                && i.installmentStatus == InstallmentStatus.Pending
+                && (i.installmentStatus == InstallmentStatus.Unpaid
+                    || i.installmentStatus == InstallmentStatus.Pending)
             )
             .OrderBy(i => i.InstallmentDate)
             .FirstOrDefaultAsync();
@@ -77,6 +78,8 @@ public class CustomerSIPService : ICustomerSIPService
             return await _context
                 .Set<CustomerSIP>()
                 .Where(sip => sip.Id == sipId)
+                .Include(sip => sip.Installments.Where(i => i.InstallmentDate == lastInstallment))
+                    .ThenInclude(i => i.SIPAmendment)
                 .Include(sip => sip.Installments.Where(i => i.InstallmentDate == lastInstallment))
                 .ThenInclude(i => i.TransactionDetail)
                 .ThenInclude(td => td!.Transaction)
