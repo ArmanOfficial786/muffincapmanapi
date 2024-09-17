@@ -1,4 +1,5 @@
 ﻿namespace Onboarding.Api.Controllers.Person;
+
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
 [Authorize]
@@ -10,20 +11,27 @@ public class DirtyPersonDocumentController : ControllerBase
     {
         _sender = sender;
     }
+
     [HttpPost]
-    public async Task<ActionResult<Response<PersonQueryViewModel>>> save([FromBody] CreatePersonDocumentCommand request)
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> save(
+        [FromBody] CreatePersonDocumentCommand request
+    )
     {
         return await _sender.Send(request);
     }
+
     [HttpPut]
-    public async Task<ActionResult<Response<PersonQueryViewModel>>> Update([FromBody] UpdatenstitutionDocumentCommand request)
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> Update(
+        [FromBody] UpdatenstitutionDocumentCommand request
+    )
     {
-        return await _sender.Send(request); ;
+        return await _sender.Send(request);
+        ;
     }
-    [HttpDelete("{Id}")]
+
+    [HttpDelete("{id}")]
     public async Task<Response<string>> Delete(Guid id)
     {
         return await _sender.Send(new DeletePersonDocumentCommand(id));
     }
-
 }

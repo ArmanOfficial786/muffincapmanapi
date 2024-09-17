@@ -75,18 +75,25 @@ public class AuthService : IAuthService
                 return AuthResponse.Failure();
             }
 
-            var user = await _userManager.Users.Include(user => user.Company)
-                .Include(user => user.BranchUsers).ThenInclude(bu => bu.Branch).ThenInclude(b => b.Agent)
+            var user = await _userManager.Users
+                .Where(user => user.UserStatuses.Any(s => !s.ToDate.HasValue || s.ToDate.Value > DateTime.UtcNow))
+                .Include(user => user.Company)
+                .Include(user => user.BranchUsers)
+                    .ThenInclude(bu => bu.Branch)
+                        .ThenInclude(b => b.Agent)
                 .SingleOrDefaultAsync(user => user.UserName == username);
+
             if (user == null)
             {
                 return AuthResponse.Failure();
             }
+
+            var roles = await _userManager.GetRolesAsync(user);
             TokenInfo tokenInfo = new(user.Id, user.UserName, user.FullName, user.Email, user.Company.Id,
                     user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Agent.Id.ToString(),
-                    user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Id.ToString(), null);
+                    user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Id.ToString(), null, roles);
 
-            var token = await _tokenClaimService.GetTokenAsync(tokenInfo);
+            var token = _tokenClaimService.GetToken(tokenInfo);
             var userVM = new UserVM(user!.FullName, user.Email, user.UserName);
             return AuthResponse.SuccessResponse(userVM, token);
         }

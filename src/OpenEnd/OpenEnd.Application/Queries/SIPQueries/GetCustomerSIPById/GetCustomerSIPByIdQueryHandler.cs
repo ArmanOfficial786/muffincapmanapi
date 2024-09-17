@@ -1,6 +1,4 @@
-﻿using System.Diagnostics.Eventing.Reader;
-
-namespace OpenEnd.Application.Queries.SIPQueries.GetCustomerSIPById;
+﻿namespace OpenEnd.Application.Queries.SIPQueries.GetCustomerSIPById;
 public class GetBranchByIdQueryHandler : IRequestHandler<GetCustomerSIPByIdQuery, Response<CustomerSIPViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
