@@ -45,7 +45,7 @@ public class CustomerSIP : AuditableEntity
     /// <param name="installmentDate"></param>
     /// <exception cref="InvalidInstallmentException"></exception>
     /// <exception cref="Exception"></exception>
-    public void AddInstallment(UnitTransactionDetail? tranDetail, DateOnly installmentDate)
+    public void AddInstallment(DateOnly installmentDate, UnitTransactionDetail? tranDetail = null)
     {
         var amendment = _amendments.SingleOrDefault(a =>
             DateOnly.FromDateTime(a.FromDate) <= installmentDate
@@ -58,6 +58,7 @@ public class CustomerSIP : AuditableEntity
 
         var interval = new SIPInstallment(
             this,
+            amendment,
             amendment.Amount,
             amendment.IntervalType,
             installmentDate,
@@ -107,6 +108,9 @@ public class CustomerSIP : AuditableEntity
                     SIPIntervalType.Quarterly => _installments
                         .MaxBy(i => i.InstallmentDate)!
                         .InstallmentDate.AddMonths(3),
+                    SIPIntervalType.HalfYearly => _installments
+                        .MaxBy(i => i.InstallmentDate)!
+                        .InstallmentDate.AddMonths(6),
                     SIPIntervalType.Yearly => _installments
                         .MaxBy(i => i.InstallmentDate)!
                         .InstallmentDate.AddYears(1),
@@ -129,7 +133,9 @@ public class CustomerSIP : AuditableEntity
                     installmentDate = newAmendment.StartDate.AddMonths(monthGap);
                 }
             }
-            AddInstallment(null, installmentDate);
+            if (installmentDate > DateOnly.FromDateTime(DateTime.UtcNow.AddDays(7))) // TODO: Configure from Appsettings or db later
+                break;
+            AddInstallment(installmentDate);
         } while (installmentDate < DateOnly.FromDateTime(DateTime.UtcNow));
     }
 
@@ -142,28 +148,14 @@ public class CustomerSIP : AuditableEntity
     /// <exception cref="Exception"></exception>
     public void AddFirstInstallment(UnitTransactionDetail tranDetail)
     {
-        DateOnly intervalDate;
-        if (_installments.Count == 0)
-        {
-            intervalDate = DateOnly.FromDateTime(DateTime.UtcNow);
-        }
-        else
-        {
-            intervalDate = IntervalType switch
-            {
-                SIPIntervalType.Monthly => _installments
-                    .MaxBy(i => i.InstallmentDate)!
-                    .InstallmentDate.AddMonths(1),
-                SIPIntervalType.Quarterly => _installments
-                    .MaxBy(i => i.InstallmentDate)!
-                    .InstallmentDate.AddMonths(3),
-                SIPIntervalType.Yearly => _installments
-                    .MaxBy(i => i.InstallmentDate)!
-                    .InstallmentDate.AddYears(1),
-                _ => throw new Exception("Invalid Interval type"),
-            };
-        }
-        AddInstallment(tranDetail, intervalDate);
+        var amendment = _amendments.SingleOrDefault(a =>
+            DateOnly.FromDateTime(a.FromDate) <= DateOnly.FromDateTime(DateTime.UtcNow)
+            && (a.ToDate == null || a.ToDate >= DateOnly.FromDateTime(DateTime.UtcNow))
+        )
+            ?? throw new InvalidInstallmentException();
+
+        DateOnly intervalDate = amendment.StartDate;
+        AddInstallment(intervalDate, tranDetail);
     }
 
     /// <summary>

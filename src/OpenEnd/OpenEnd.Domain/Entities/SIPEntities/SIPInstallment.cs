@@ -9,9 +9,11 @@ public class SIPInstallment : BaseDatedEntity
     public DateOnly InstallmentDate { get; private set; }
     public InstallmentStatus installmentStatus { get; private set; } = InstallmentStatus.Unpaid;
     public UnitTransactionDetail? TransactionDetail { get; private set; }
+    public CustomerSIPAmendment SIPAmendment { get; private set; }
 
     public SIPInstallment(
         CustomerSIP sip,
+        CustomerSIPAmendment sipAmendment,
         decimal amount,
         SIPIntervalType intervalType,
         DateOnly intervalDate,
@@ -19,6 +21,7 @@ public class SIPInstallment : BaseDatedEntity
     )
     {
         SIP = sip;
+        SIPAmendment = sipAmendment;
         Amount = amount;
         InstallmentDate = intervalDate;
         TransactionDetail = transactionDetail;

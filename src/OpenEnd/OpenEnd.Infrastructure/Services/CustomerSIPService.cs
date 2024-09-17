@@ -78,6 +78,8 @@ public class CustomerSIPService : ICustomerSIPService
                 .Set<CustomerSIP>()
                 .Where(sip => sip.Id == sipId)
                 .Include(sip => sip.Installments.Where(i => i.InstallmentDate == lastInstallment))
+                    .ThenInclude(i => i.SIPAmendment)
+                .Include(sip => sip.Installments.Where(i => i.InstallmentDate == lastInstallment))
                 .ThenInclude(i => i.TransactionDetail)
                 .ThenInclude(td => td!.Transaction)
                 .ThenInclude(t => t.Payments)

@@ -2380,6 +2380,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("date")
                         .HasColumnName("installment_date");
 
+                    b.Property<Guid>("SIPAmendmentId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("sip_amendment_id");
+
                     b.Property<Guid>("SIPId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("sip_id");
@@ -2406,6 +2410,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_sip_installments");
+
+                    b.HasIndex("SIPAmendmentId")
+                        .HasDatabaseName("ix_sip_installments_sip_amendment_id");
 
                     b.HasIndex("SIPId")
                         .HasDatabaseName("ix_sip_installments_sip_id");
@@ -9735,6 +9742,13 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.SIPInstallment", b =>
                 {
+                    b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIPAmendment", "SIPAmendment")
+                        .WithMany()
+                        .HasForeignKey("SIPAmendmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_sip_installments_sip_amendments_sip_amendment_id");
+
                     b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", "SIP")
                         .WithMany("Installments")
                         .HasForeignKey("SIPId")
@@ -9749,6 +9763,8 @@ namespace Shared.Infrastructure.Migrations
                         .HasConstraintName("fk_sip_installments_unit_transaction_detail_transaction_detail_id");
 
                     b.Navigation("SIP");
+
+                    b.Navigation("SIPAmendment");
 
                     b.Navigation("TransactionDetail");
                 });

@@ -8,6 +8,8 @@ internal class CustomerSIPInstallmentConfiguration : IEntityTypeConfiguration<SI
 
         _ = builder.HasOne(x => x.TransactionDetail).WithMany().OnDelete(DeleteBehavior.Restrict);
 
+        _ = builder.HasOne(x => x.SIPAmendment).WithMany().OnDelete(DeleteBehavior.Restrict);
+
         _ = builder.Property(x => x.Amount).HasPrecision(18, 2);
     }
 }

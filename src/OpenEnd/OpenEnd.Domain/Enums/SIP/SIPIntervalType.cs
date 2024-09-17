@@ -3,5 +3,6 @@ public enum SIPIntervalType
 {
     Monthly,
     Quarterly,
+    HalfYearly,
     Yearly
 }
