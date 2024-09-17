@@ -7,10 +7,10 @@ public class SIPInstallmentViewModel
     public decimal Amount { get; set; }
     public DateTime? ActionDate { get; set; }
     public TransactionStatus Status { get; set; }
-    public PaymentMode PaymentMode { get; set; }
-    public DateOnly PaymentDate { get; set; }
+    public PaymentMode? PaymentMode { get; set; }
+    public DateOnly? PaymentDate { get; set; }
     public VerificationStatus VerificationStatus { get; set; }
-    public Guid TxnId { get; set; }
+    public Guid? TxnId { get; set; }
     public string? VendorTxnId { get; set; }
 
     public class Mapping : Profile

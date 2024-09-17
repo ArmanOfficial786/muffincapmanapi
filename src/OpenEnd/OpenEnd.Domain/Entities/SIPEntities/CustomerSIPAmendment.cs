@@ -8,14 +8,12 @@ public class CustomerSIPAmendment : AuditableEntity
     public SIPPaymentType? PaymentType { get; private set; } // null means payment is done manually
     public CustomerSIPAmendment(
         DateOnly? endDate,
-        SIPType sipType,
         SIPIntervalType intervalType,
         decimal amount,
         SIPPaymentType? paymentType
     )
     {
         EndDate = endDate;
-        SIPType = sipType;
         IntervalType = intervalType;
         Amount = amount;
         PaymentType = paymentType;

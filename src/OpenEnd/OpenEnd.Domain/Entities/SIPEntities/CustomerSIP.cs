@@ -31,7 +31,7 @@ public class CustomerSIP : AuditableEntity
         IntervalType = intervalType;
         Amount = amount;
 
-        _amendments.Add(new(EndDate, SIPType, IntervalType, Amount, PaymentType));
+        _amendments.Add(new(EndDate, IntervalType, Amount, PaymentType));
     }
 
 #pragma warning disable CS8618

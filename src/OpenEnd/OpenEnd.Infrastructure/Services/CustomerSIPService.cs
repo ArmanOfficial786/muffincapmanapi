@@ -50,9 +50,9 @@ public class CustomerSIPService : ICustomerSIPService
             return [];
         var installments = sip.Installments;
 
-        // sip.AddRemainingInstallments();
+        sip.AddRemainingInstallments();
 
-        // await _context.SaveChangesAsync();
+        await _context.SaveChangesAsync();
 
         return _mapper.Map<List<SIPInstallmentViewModel>>(sip.Installments);
     }
@@ -76,7 +76,7 @@ public class CustomerSIPService : ICustomerSIPService
             var lastInstallment = await _context
                 .Set<SIPInstallment>()
                 .Where(i => i.SIP.Id == sipId) // Assuming you have a foreign key relation to filter by CustomerSIP
-                .MaxAsync(i => i.InstallmentDate);
+                .MaxAsync(i => (DateOnly?)i.InstallmentDate);
             return await _context
                 .Set<CustomerSIP>()
                 .Where(sip => sip.Id == sipId)

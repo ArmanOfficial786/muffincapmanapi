@@ -34,13 +34,13 @@ public class CreateCustomerSIPAmendmentCommandHandler : IRequestHandler<CreateCu
         try
         {
             var customersipRepo = _unitOfWork.Repository<CustomerSIP>();
-            var customersipr = await customersipRepo.GetByIdAsync(request.CustomerSIPID);
-            if (customersipr == null)
+            var sip = await customersipRepo.GetByIdAsync(request.SipId);
+            if (sip == null)
             {
                 return Response<CustomerSIPAmendmentViewModel>.FailureResponse(Errors.NotFound);
             }
             var amendmentRepo = _unitOfWork.Repository<CustomerSIPAmendment>();
-            CustomerSIPAmendment entity = new(request.EndDate, request.SIPType, request.IntervalType, request.Amount, request.PaymentType);
+            CustomerSIPAmendment entity = new(request.EndDate, request.IntervalType, request.Amount, sip.PaymentType);
             _ = await amendmentRepo.InsertAsync(entity);
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<CustomerSIPAmendmentViewModel>(entity);
