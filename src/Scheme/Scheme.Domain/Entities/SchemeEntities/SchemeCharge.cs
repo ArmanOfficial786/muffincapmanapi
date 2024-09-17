@@ -8,6 +8,7 @@ public class SchemeCharge : AuditableEntity
     public decimal Rate { get; private set; }
     public decimal RangeFrom { get; private set; }
     public decimal RangeTo { get; private set; }
+    public int? DurationInMonths { get; private set; }
     public SchemeCharge(SchemeChargeType ChargeType, CalculationMode calculationMode, decimal rate, decimal rangeFrom, decimal rangeTo)
     {
         this.ChargeType = ChargeType;

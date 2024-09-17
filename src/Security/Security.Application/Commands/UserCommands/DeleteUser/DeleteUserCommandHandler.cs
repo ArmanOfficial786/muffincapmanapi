@@ -19,7 +19,7 @@ public class DeleteUserCommandHandler : IRequestHandler<DeleteUserCommand, Respo
             var user = userRepo
                 .GetAll(x => x.Company.Id == companyId && x.Id == request.Id, null, x => x.UserStatuses).First();
 
-            var userStatus = user.UserStatuses.SingleOrDefault(x => x.ToDate == null);
+            var userStatus = user.UserStatuses.SingleOrDefault(x => x.IsActive);
 
             if (user == null || userStatus == null)
             {

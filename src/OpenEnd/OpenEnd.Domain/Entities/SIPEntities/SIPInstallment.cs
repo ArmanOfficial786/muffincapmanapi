@@ -1,19 +1,28 @@
-﻿using OpenEnd.Domain.Entities.TransactionEntities;
+﻿namespace OpenEnd.Domain.Entities.SIPEntities;
 
-namespace OpenEnd.Domain.Entities.SIPEntities;
-public class CustomerSIPInterval : BaseDatedEntity
+public class SIPInstallment : BaseDatedEntity
 {
+    public CustomerSIP SIP { get; private set; }
     public int Year { get; private set; }
     public int SeqNo { get; private set; }
     public decimal Amount { get; private set; }
-    public DateOnly IntervalDate { get; private set; }
-    public UnitTransactionDetail TransactionDetail { get; private set; }
-    public CustomerSIPInterval(decimal amount, SIPIntervalType intervalType, DateOnly intervalDate, UnitTransactionDetail transactionDetail)
+    public DateOnly InstallmentDate { get; private set; }
+    public InstallmentStatus installmentStatus { get; private set; } = InstallmentStatus.Unpaid;
+    public UnitTransactionDetail? TransactionDetail { get; private set; }
+
+    public SIPInstallment(
+        CustomerSIP sip,
+        decimal amount,
+        SIPIntervalType intervalType,
+        DateOnly intervalDate,
+        UnitTransactionDetail? transactionDetail
+    )
     {
+        SIP = sip;
         Amount = amount;
-        IntervalDate = intervalDate;
+        InstallmentDate = intervalDate;
         TransactionDetail = transactionDetail;
-        Year = IntervalDate.Year;
+        Year = InstallmentDate.Year;
         SeqNo = intervalType switch
         {
             SIPIntervalType.Monthly => intervalDate.Month,
@@ -30,5 +39,5 @@ public class CustomerSIPInterval : BaseDatedEntity
         };
     }
 #pragma warning disable CS8618
-    private CustomerSIPInterval() { }
+    private SIPInstallment() { }
 }

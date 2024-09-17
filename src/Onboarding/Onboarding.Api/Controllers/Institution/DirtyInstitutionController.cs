@@ -11,20 +11,26 @@ public class DirtyInstitutionController : ControllerBase
     {
         _sender = sender;
     }
+
     [HttpPost]
-    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitution([FromBody] CreateInstitutionCommand request)
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitution(
+        [FromBody] CreateInstitutionCommand request
+    )
     {
         return await _sender.Send(request);
     }
 
     [HttpPut]
-    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> Update([FromBody] UpdateInstitutionCommand request)
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> Update(
+        [FromBody] UpdateInstitutionCommand request
+    )
     {
         return await _sender.Send(request);
     }
-    [HttpDelete("{InstitutionId}")]
-    public async Task<Response<string>> DeleteInstitutionContact(Guid institutionId)
+
+    [HttpDelete("{id}")]
+    public async Task<Response<string>> DeleteInstitutionContact(Guid id)
     {
-        return await _sender.Send(new DeleteInstitutionCommand(institutionId));
+        return await _sender.Send(new DeleteInstitutionCommand(id));
     }
 }

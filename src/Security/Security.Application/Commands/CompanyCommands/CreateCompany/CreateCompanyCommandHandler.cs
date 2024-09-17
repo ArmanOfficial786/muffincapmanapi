@@ -42,7 +42,19 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
                 request.Pan,
                 request.RegNo);
 
-            Agent agent = new("Main Agent", "प्रमुख एजेन्ट", request.EngAddress, request.NepAddress, request.Pan, request.RegNo, true, "main-agent", null, company);
+            Agent agent = new(
+                "Main Agent",
+                "प्रमुख एजेन्ट",
+                request.EngAddress,
+                request.NepAddress,
+                request.Pan,
+                request.RegNo,
+                true,
+                string.Join("", company.EngName.Split(" ")) + "main-agent",
+                null,
+                company
+            );
+
             Branch branch = new("Main Branch", "मु्ख्य शाखा", request.EngAddress, request.NepAddress, agent, true, null);
 
             agent.AddBranch(branch);

@@ -12,9 +12,10 @@ public class TokenInfo
     public string? AgentId { get; }
     public string? BranchId { get; }
     public Guid? CustomerId { get; }
+    public IList<string> Roles { get; set; }
 
     public TokenInfo(Guid? userId, string? userName, string? fullName, string? email,
-        int? companyId, string? agentId, string? branchId, Guid? customerId)
+        int? companyId, string? agentId, string? branchId, Guid? customerId, IList<string>? roles = null)
     {
         UserId = userId;
         UserName = userName;
@@ -24,5 +25,6 @@ public class TokenInfo
         AgentId = agentId;
         BranchId = branchId;
         CustomerId = customerId;
+        Roles = roles ?? [];
     }
 }

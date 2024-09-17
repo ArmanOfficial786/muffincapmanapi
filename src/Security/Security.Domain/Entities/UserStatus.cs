@@ -5,6 +5,8 @@ public class UserStatus
     public Guid Id { get; private set; }
     public DateTime FromDate { get; private set; } = DateTime.UtcNow;
     public DateTime? ToDate { get; private set; }
+    public bool IsActive => !ToDate.HasValue || ToDate.Value > DateTime.UtcNow;
+
     [MaxLength(500)]
     public string? Remarks { get; private set; }
 
