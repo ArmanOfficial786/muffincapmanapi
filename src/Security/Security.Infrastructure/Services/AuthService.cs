@@ -148,7 +148,12 @@ public class AuthService : IAuthService
             IdentityResult result = await _userManager.ResetPasswordAsync(user, token, password);
             if(!result.Succeeded)
             {
-                return Response<string>.FailureResponse(Errors.PasswordResetFailed);
+                if (result.Errors.First().Code == "InvalidToken")
+                {
+                    return Response<string>.FailureResponse(Errors.Custom("Token expired. Please request another."));
+                }
+                ErrorDTO[] errs = result.Errors.Select(e => Errors.Custom(e.Description)).ToArray();
+                return Response<string>.FailureResponse(errs);
             }
             return Response<string>.SuccessResponse(Messages.UpdatedSuccessfully);
         }
