@@ -40,7 +40,7 @@ public class CreateCustomerSIPAmendmentCommandHandler : IRequestHandler<CreateCu
                 return Response<CustomerSIPAmendmentViewModel>.FailureResponse(Errors.NotFound);
             }
             var amendmentRepo = _unitOfWork.Repository<CustomerSIPAmendment>();
-            CustomerSIPAmendment entity = new(request.EndDate, request.IntervalType, request.Amount, sip.PaymentType);
+            CustomerSIPAmendment entity = new(request.StartDate, request.EndDate, request.IntervalType, request.Amount, sip.PaymentType);
             _ = await amendmentRepo.InsertAsync(entity);
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             var resp = _mapper.Map<CustomerSIPAmendmentViewModel>(entity);

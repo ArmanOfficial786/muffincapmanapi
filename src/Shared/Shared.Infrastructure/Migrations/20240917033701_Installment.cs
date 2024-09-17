@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -14,16 +13,16 @@ public partial class Installment : Migration
         migrationBuilder.DropForeignKey(
             name: "fk_unit_transaction_details_unit_transactions_unit_transaction_id",
             schema: "open_end",
-            table: "unit_transaction_details"
-        );
+            table: "unit_transaction_details");
 
-        migrationBuilder.DropTable(name: "sip_intervals", schema: "open_end");
+        migrationBuilder.DropTable(
+            name: "sip_intervals",
+            schema: "open_end");
 
         migrationBuilder.DropIndex(
             name: "ix_unit_transaction_details_unit_transaction_id",
             schema: "open_end",
-            table: "unit_transaction_details"
-        );
+            table: "unit_transaction_details");
 
         migrationBuilder.AddColumn<Guid>(
             name: "transaction_id",
@@ -31,26 +30,29 @@ public partial class Installment : Migration
             table: "unit_transaction_details",
             type: "uniqueidentifier",
             nullable: false,
-            defaultValue: new Guid("00000000-0000-0000-0000-000000000000")
-        );
+            defaultValue: new Guid("00000000-0000-0000-0000-000000000000"));
 
-        migrationBuilder.Sql(
-            "update open_end.unit_transaction_details set transaction_id = unit_transaction_id;"
-        );
+        migrationBuilder.Sql("update open_end.unit_transaction_details set transaction_id = unit_transaction_id;");
 
         migrationBuilder.DropColumn(
             name: "unit_transaction_id",
             schema: "open_end",
-            table: "unit_transaction_details"
-        );
+            table: "unit_transaction_details");
+
+        migrationBuilder.AddColumn<DateOnly>(
+            name: "start_date",
+            schema: "open_end",
+            table: "sip_amendments",
+            type: "date",
+            nullable: false,
+            defaultValue: new DateOnly(1, 1, 1));
 
         migrationBuilder.AddColumn<int>(
             name: "duration_in_months",
             schema: "mutual_fund",
             table: "scheme_charges",
             type: "int",
-            nullable: true
-        );
+            nullable: true);
 
         migrationBuilder.CreateTable(
             name: "sip_installments",
@@ -61,20 +63,12 @@ public partial class Installment : Migration
                 sip_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 year = table.Column<int>(type: "int", nullable: false),
                 seq_no = table.Column<int>(type: "int", nullable: false),
-                amount = table.Column<decimal>(
-                    type: "decimal(18,2)",
-                    precision: 18,
-                    scale: 2,
-                    nullable: false
-                ),
+                amount = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
                 installment_date = table.Column<DateOnly>(type: "date", nullable: false),
                 installment_status = table.Column<int>(type: "int", nullable: false),
-                transaction_detail_id = table.Column<Guid>(
-                    type: "uniqueidentifier",
-                    nullable: true
-                ),
+                transaction_detail_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                to_date = table.Column<DateOnly>(type: "date", nullable: true),
+                to_date = table.Column<DateOnly>(type: "date", nullable: true)
             },
             constraints: table =>
             {
@@ -85,39 +79,33 @@ public partial class Installment : Migration
                     principalSchema: "open_end",
                     principalTable: "sips",
                     principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade
-                );
+                    onDelete: ReferentialAction.Cascade);
                 table.ForeignKey(
                     name: "fk_sip_installments_unit_transaction_detail_transaction_detail_id",
                     column: x => x.transaction_detail_id,
                     principalSchema: "open_end",
                     principalTable: "unit_transaction_details",
                     principalColumn: "id",
-                    onDelete: ReferentialAction.Restrict
-                );
-            }
-        );
+                    onDelete: ReferentialAction.Restrict);
+            });
 
         migrationBuilder.CreateIndex(
             name: "ix_unit_transaction_details_transaction_id",
             schema: "open_end",
             table: "unit_transaction_details",
-            column: "transaction_id"
-        );
+            column: "transaction_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_sip_installments_sip_id",
             schema: "open_end",
             table: "sip_installments",
-            column: "sip_id"
-        );
+            column: "sip_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_sip_installments_transaction_detail_id",
             schema: "open_end",
             table: "sip_installments",
-            column: "transaction_detail_id"
-        );
+            column: "transaction_detail_id");
 
         migrationBuilder.AddForeignKey(
             name: "fk_unit_transaction_details_unit_transactions_transaction_id",
@@ -127,8 +115,7 @@ public partial class Installment : Migration
             principalSchema: "open_end",
             principalTable: "unit_transactions",
             principalColumn: "id",
-            onDelete: ReferentialAction.Cascade
-        );
+            onDelete: ReferentialAction.Cascade);
     }
 
     /// <inheritdoc />
@@ -137,40 +124,40 @@ public partial class Installment : Migration
         migrationBuilder.DropForeignKey(
             name: "fk_unit_transaction_details_unit_transactions_transaction_id",
             schema: "open_end",
-            table: "unit_transaction_details"
-        );
+            table: "unit_transaction_details");
 
-        migrationBuilder.DropTable(name: "sip_installments", schema: "open_end");
+        migrationBuilder.DropTable(
+            name: "sip_installments",
+            schema: "open_end");
 
         migrationBuilder.DropIndex(
             name: "ix_unit_transaction_details_transaction_id",
             schema: "open_end",
-            table: "unit_transaction_details"
-        );
+            table: "unit_transaction_details");
+
+        migrationBuilder.DropColumn(
+            name: "start_date",
+            schema: "open_end",
+            table: "sip_amendments");
 
         migrationBuilder.DropColumn(
             name: "duration_in_months",
             schema: "mutual_fund",
-            table: "scheme_charges"
-        );
+            table: "scheme_charges");
 
         migrationBuilder.AddColumn<Guid>(
             name: "unit_transaction_id",
             schema: "open_end",
             table: "unit_transaction_details",
             type: "uniqueidentifier",
-            nullable: true
-        );
+            nullable: true);
 
-        migrationBuilder.Sql(
-            "update open_end.unit_transaction_details set unit_transaction_id = transaction_id;"
-        );
+        migrationBuilder.Sql("update open_end.unit_transaction_details set unit_transaction_id = transaction_id;");
 
         migrationBuilder.DropColumn(
             name: "transaction_id",
             schema: "open_end",
-            table: "unit_transaction_details"
-        );
+            table: "unit_transaction_details");
 
         migrationBuilder.CreateTable(
             name: "sip_intervals",
@@ -178,22 +165,14 @@ public partial class Installment : Migration
             columns: table => new
             {
                 id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                transaction_detail_id = table.Column<Guid>(
-                    type: "uniqueidentifier",
-                    nullable: false
-                ),
-                amount = table.Column<decimal>(
-                    type: "decimal(18,2)",
-                    precision: 18,
-                    scale: 2,
-                    nullable: false
-                ),
+                transaction_detail_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                amount = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
                 customer_sip_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 from_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                 interval_date = table.Column<DateOnly>(type: "date", nullable: false),
                 seq_no = table.Column<int>(type: "int", nullable: false),
                 to_date = table.Column<DateOnly>(type: "date", nullable: true),
-                year = table.Column<int>(type: "int", nullable: false),
+                year = table.Column<int>(type: "int", nullable: false)
             },
             constraints: table =>
             {
@@ -203,39 +182,33 @@ public partial class Installment : Migration
                     column: x => x.customer_sip_id,
                     principalSchema: "open_end",
                     principalTable: "sips",
-                    principalColumn: "id"
-                );
+                    principalColumn: "id");
                 table.ForeignKey(
                     name: "fk_sip_intervals_unit_transaction_detail_transaction_detail_id",
                     column: x => x.transaction_detail_id,
                     principalSchema: "open_end",
                     principalTable: "unit_transaction_details",
                     principalColumn: "id",
-                    onDelete: ReferentialAction.Restrict
-                );
-            }
-        );
+                    onDelete: ReferentialAction.Restrict);
+            });
 
         migrationBuilder.CreateIndex(
             name: "ix_unit_transaction_details_unit_transaction_id",
             schema: "open_end",
             table: "unit_transaction_details",
-            column: "unit_transaction_id"
-        );
+            column: "unit_transaction_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_sip_intervals_customer_sip_id",
             schema: "open_end",
             table: "sip_intervals",
-            column: "customer_sip_id"
-        );
+            column: "customer_sip_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_sip_intervals_transaction_detail_id",
             schema: "open_end",
             table: "sip_intervals",
-            column: "transaction_detail_id"
-        );
+            column: "transaction_detail_id");
 
         migrationBuilder.AddForeignKey(
             name: "fk_unit_transaction_details_unit_transactions_unit_transaction_id",
@@ -244,7 +217,6 @@ public partial class Installment : Migration
             column: "unit_transaction_id",
             principalSchema: "open_end",
             principalTable: "unit_transactions",
-            principalColumn: "id"
-        );
+            principalColumn: "id");
     }
 }

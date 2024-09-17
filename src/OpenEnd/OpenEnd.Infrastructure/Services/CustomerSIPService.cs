@@ -1,7 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
-using OpenEnd.Domain.Entities.SIPEntities;
-
-namespace OpenEnd.Infrastructure.Services;
+﻿namespace OpenEnd.Infrastructure.Services;
 
 public class CustomerSIPService : ICustomerSIPService
 {
@@ -66,7 +63,7 @@ public class CustomerSIPService : ICustomerSIPService
             .Set<SIPInstallment>()
             .Where(i =>
                 i.SIP.Id == sipId
-                && i.installmentStatus == Domain.Enums.SIP.InstallmentStatus.Pending
+                && i.installmentStatus == InstallmentStatus.Pending
             )
             .OrderBy(i => i.InstallmentDate)
             .FirstOrDefaultAsync();

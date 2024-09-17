@@ -12,7 +12,7 @@ using Shared.Infrastructure.Data;
 namespace Shared.Infrastructure.Migrations
 {
     [DbContext(typeof(MuffinsCapmanDbContext))]
-    [Migration("20240916072212_Installment")]
+    [Migration("20240917033701_Installment")]
     partial class Installment
     {
         /// <inheritdoc />
@@ -2327,6 +2327,10 @@ namespace Shared.Infrastructure.Migrations
                     b.Property<int>("SIPType")
                         .HasColumnType("int")
                         .HasColumnName("sip_type");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date")
+                        .HasColumnName("start_date");
 
                     b.Property<DateOnly?>("ToDate")
                         .HasColumnType("date")

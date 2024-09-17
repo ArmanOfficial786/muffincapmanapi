@@ -1,4 +1,5 @@
-﻿using Shared.Domain.Enums;
+﻿using System.Diagnostics.SymbolStore;
+using Shared.Domain.Enums;
 
 namespace OpenEnd.Domain.Entities.SIPEntities;
 
@@ -31,7 +32,7 @@ public class CustomerSIP : AuditableEntity
         IntervalType = intervalType;
         Amount = amount;
 
-        _amendments.Add(new(EndDate, IntervalType, Amount, PaymentType));
+        _amendments.Add(new(StartDate, EndDate, IntervalType, Amount, PaymentType));
     }
 
 #pragma warning disable CS8618
@@ -74,31 +75,62 @@ public class CustomerSIP : AuditableEntity
     /// <exception cref="Exception"></exception>
     public void AddRemainingInstallments()
     {
-        DateOnly intervalDate;
+        DateOnly installmentDate;
         do
         {
             if (_installments.Count == 0)
             {
-                intervalDate = DateOnly.FromDateTime(DateTime.UtcNow);
+                var amendment = _amendments.FirstOrDefault();
+                if (amendment == null)
+                {
+                    throw new InvalidInstallmentException();
+                }
+
+                installmentDate = amendment.StartDate;
             }
             else
             {
-                intervalDate = IntervalType switch
+                var lastInstallment = _installments.MaxBy(i => i.InstallmentDate)
+                    ?? throw new InvalidInstallmentException();
+
+                var amendment = _amendments.SingleOrDefault(a =>
+                    DateOnly.FromDateTime(a.FromDate) <= lastInstallment.InstallmentDate
+                    && (a.ToDate == null || a.ToDate >= lastInstallment.InstallmentDate)
+                )
+                    ?? throw new InvalidInstallmentException();
+
+                var defaultNextInstallmentDate = amendment.IntervalType switch
                 {
                     SIPIntervalType.Monthly => _installments
                         .MaxBy(i => i.InstallmentDate)!
                         .InstallmentDate.AddMonths(1),
                     SIPIntervalType.Quarterly => _installments
                         .MaxBy(i => i.InstallmentDate)!
-                        .InstallmentDate.AddMonths(4),
+                        .InstallmentDate.AddMonths(3),
                     SIPIntervalType.Yearly => _installments
                         .MaxBy(i => i.InstallmentDate)!
                         .InstallmentDate.AddYears(1),
                     _ => throw new Exception("Invalid Interval type"),
                 };
+
+                var newAmendment = _amendments.SingleOrDefault(a =>
+                    DateOnly.FromDateTime(a.FromDate) <= defaultNextInstallmentDate
+                    && (a.ToDate == null || a.ToDate >= defaultNextInstallmentDate)
+                )
+                    ?? throw new InvalidInstallmentException();
+
+                if (amendment == newAmendment)
+                {
+                    installmentDate = defaultNextInstallmentDate;
+                }
+                else
+                {
+                    var monthGap = defaultNextInstallmentDate.Month - newAmendment.StartDate.Month;
+                    installmentDate = newAmendment.StartDate.AddMonths(monthGap);
+                }
             }
-            AddInstallment(null, intervalDate);
-        } while (intervalDate < DateOnly.FromDateTime(DateTime.UtcNow));
+            AddInstallment(null, installmentDate);
+        } while (installmentDate < DateOnly.FromDateTime(DateTime.UtcNow));
     }
 
     // Only when first installment is missing or to just add one installment
@@ -124,7 +156,7 @@ public class CustomerSIP : AuditableEntity
                     .InstallmentDate.AddMonths(1),
                 SIPIntervalType.Quarterly => _installments
                     .MaxBy(i => i.InstallmentDate)!
-                    .InstallmentDate.AddMonths(4),
+                    .InstallmentDate.AddMonths(3),
                 SIPIntervalType.Yearly => _installments
                     .MaxBy(i => i.InstallmentDate)!
                     .InstallmentDate.AddYears(1),
