@@ -44,7 +44,7 @@ public class CustomerSIP : AuditableEntity
     /// <param name="installmentDate"></param>
     /// <exception cref="InvalidInstallmentException"></exception>
     /// <exception cref="Exception"></exception>
-    public void AddInstallment(UnitTransactionDetail tranDetail, DateOnly installmentDate)
+    public void AddInstallment(UnitTransactionDetail? tranDetail, DateOnly installmentDate)
     {
         var amendment = _amendments.SingleOrDefault(a =>
             DateOnly.FromDateTime(a.FromDate) <= installmentDate
@@ -56,12 +56,49 @@ public class CustomerSIP : AuditableEntity
         }
 
         var interval = new SIPInstallment(
+            this,
             amendment.Amount,
             amendment.IntervalType,
             installmentDate,
             tranDetail
         );
         _installments.Add(interval);
+    }
+
+    /// <summary>
+    /// Add the installment of specific date
+    /// </summary>
+    /// <param name="tranDetail"></param>
+    /// <param name="installmentDate"></param>
+    /// <exception cref="InvalidInstallmentException"></exception>
+    /// <exception cref="Exception"></exception>
+    public void AddRemainingInstallments()
+    {
+        DateOnly intervalDate;
+        do
+        {
+            if (_installments.Count == 0)
+            {
+                intervalDate = DateOnly.FromDateTime(DateTime.UtcNow);
+            }
+            else
+            {
+                intervalDate = IntervalType switch
+                {
+                    SIPIntervalType.Monthly => _installments
+                        .MaxBy(i => i.InstallmentDate)!
+                        .InstallmentDate.AddMonths(1),
+                    SIPIntervalType.Quarterly => _installments
+                        .MaxBy(i => i.InstallmentDate)!
+                        .InstallmentDate.AddMonths(4),
+                    SIPIntervalType.Yearly => _installments
+                        .MaxBy(i => i.InstallmentDate)!
+                        .InstallmentDate.AddYears(1),
+                    _ => throw new Exception("Invalid Interval type"),
+                };
+            }
+            AddInstallment(null, intervalDate);
+        } while (intervalDate < DateOnly.FromDateTime(DateTime.UtcNow));
     }
 
     // Only when first installment is missing or to just add one installment

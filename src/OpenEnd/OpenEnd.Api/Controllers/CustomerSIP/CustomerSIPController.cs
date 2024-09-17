@@ -1,6 +1,4 @@
-﻿using OpenEnd.Application.Queries.SIPQueries.GetCustomerSIPById;
-
-namespace OpenEnd.Api.Controllers.CustomerSIP;
+﻿namespace OpenEnd.Api.Controllers.CustomerSIP;
 
 [ApiController]
 [Route("OpenEnd/[controller]")]
@@ -8,6 +6,7 @@ namespace OpenEnd.Api.Controllers.CustomerSIP;
 public class CustomerSIPController : ControllerBase
 {
     private readonly ISender _sender;
+
     public CustomerSIPController(ISender sender)
     {
         _sender = sender;
@@ -28,15 +27,18 @@ public class CustomerSIPController : ControllerBase
     }
 
     [HttpGet("{id}/installments")]
-    public async Task<ActionResult<Response<CustomerSIPViewModel>>> GetInstallments(Guid id)
+    public async Task<ActionResult<Response<List<SIPInstallmentViewModel>>>> GetInstallments(
+        Guid id
+    )
     {
-        var request = new GetCustomerSIPByIdQuery(id);
+        var request = new GetSIPInstallmentsQuery(id);
         return await _sender.Send(request);
     }
 
-
     [HttpPost]
-    public async Task<ActionResult<Response<CustomerSIPViewModel>>> SaveCustomerSIP(CreateCustomerSIPCommand request)
+    public async Task<ActionResult<Response<CustomerSIPViewModel>>> SaveCustomerSIP(
+        CreateCustomerSIPCommand request
+    )
     {
         return await _sender.Send(request);
     }

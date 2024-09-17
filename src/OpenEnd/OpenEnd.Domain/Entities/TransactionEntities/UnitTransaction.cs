@@ -36,14 +36,28 @@ public class UnitTransaction : BaseEntity
     {
         if (paymentResponse.VendorTxnId == null)
             throw new NoVendorTxnIdException();
-        var tranPayment = new UnitTransactionPayment(
-            paymentResponse.VendorTxnId,
-            paymentResponse.Amount,
-            paymentResponse.Reference,
-            PaymentMode.Gateway,
-            paymentResponse.PaymentGateway
+        var existingPament = _payments.SingleOrDefault(payment =>
+            payment.VendorTxnId == paymentResponse.VendorTxnId
         );
-        _payments.Add(tranPayment);
+        UnitTransactionPayment tranPayment;
+        if (existingPament == null)
+        {
+            tranPayment = new UnitTransactionPayment(
+                paymentResponse.VendorTxnId,
+                paymentResponse.Amount,
+                paymentResponse.Reference,
+                PaymentMode.Gateway,
+                paymentResponse.PaymentGateway,
+                paymentResponse.IsSuccess
+            );
+            _payments.Add(tranPayment);
+        }
+        else
+        {
+            existingPament.Update(paymentResponse.IsSuccess);
+            tranPayment = existingPament;
+        }
+
         return tranPayment;
     }
 

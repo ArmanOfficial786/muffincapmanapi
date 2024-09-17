@@ -12,7 +12,7 @@ using Shared.Infrastructure.Data;
 namespace Shared.Infrastructure.Migrations
 {
     [DbContext(typeof(MuffinsCapmanDbContext))]
-    [Migration("20240915035936_Installment")]
+    [Migration("20240916072212_Installment")]
     partial class Installment
     {
         /// <inheritdoc />
@@ -2371,10 +2371,6 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("amount");
 
-                    b.Property<Guid?>("CustomerSIPId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("customer_sip_id");
-
                     b.Property<DateTime>("FromDate")
                         .HasColumnType("datetime2")
                         .HasColumnName("from_date");
@@ -2382,6 +2378,10 @@ namespace Shared.Infrastructure.Migrations
                     b.Property<DateOnly>("InstallmentDate")
                         .HasColumnType("date")
                         .HasColumnName("installment_date");
+
+                    b.Property<Guid>("SIPId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("sip_id");
 
                     b.Property<int>("SeqNo")
                         .HasColumnType("int")
@@ -2391,7 +2391,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("date")
                         .HasColumnName("to_date");
 
-                    b.Property<Guid>("TransactionDetailId")
+                    b.Property<Guid?>("TransactionDetailId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("transaction_detail_id");
 
@@ -2406,8 +2406,8 @@ namespace Shared.Infrastructure.Migrations
                     b.HasKey("Id")
                         .HasName("pk_sip_installments");
 
-                    b.HasIndex("CustomerSIPId")
-                        .HasDatabaseName("ix_sip_installments_customer_sip_id");
+                    b.HasIndex("SIPId")
+                        .HasDatabaseName("ix_sip_installments_sip_id");
 
                     b.HasIndex("TransactionDetailId")
                         .HasDatabaseName("ix_sip_installments_transaction_detail_id");
@@ -9734,17 +9734,20 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.SIPEntities.SIPInstallment", b =>
                 {
-                    b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", null)
+                    b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", "SIP")
                         .WithMany("Installments")
-                        .HasForeignKey("CustomerSIPId")
-                        .HasConstraintName("fk_sip_installments_sips_customer_sip_id");
+                        .HasForeignKey("SIPId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_sip_installments_sips_sip_id");
 
                     b.HasOne("OpenEnd.Domain.Entities.TransactionEntities.UnitTransactionDetail", "TransactionDetail")
                         .WithMany()
                         .HasForeignKey("TransactionDetailId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_sip_installments_unit_transaction_detail_transaction_detail_id");
+
+                    b.Navigation("SIP");
 
                     b.Navigation("TransactionDetail");
                 });

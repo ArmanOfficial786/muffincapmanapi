@@ -2,20 +2,23 @@
 
 public class SIPInstallment : BaseDatedEntity
 {
+    public CustomerSIP SIP { get; private set; }
     public int Year { get; private set; }
     public int SeqNo { get; private set; }
     public decimal Amount { get; private set; }
     public DateOnly InstallmentDate { get; private set; }
     public InstallmentStatus installmentStatus { get; private set; } = InstallmentStatus.Unpaid;
-    public UnitTransactionDetail TransactionDetail { get; private set; }
+    public UnitTransactionDetail? TransactionDetail { get; private set; }
 
     public SIPInstallment(
+        CustomerSIP sip,
         decimal amount,
         SIPIntervalType intervalType,
         DateOnly intervalDate,
-        UnitTransactionDetail transactionDetail
+        UnitTransactionDetail? transactionDetail
     )
     {
+        SIP = sip;
         Amount = amount;
         InstallmentDate = intervalDate;
         TransactionDetail = transactionDetail;
