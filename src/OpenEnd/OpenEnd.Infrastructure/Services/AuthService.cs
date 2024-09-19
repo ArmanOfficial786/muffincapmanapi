@@ -51,9 +51,9 @@ public class AuthService : IAuthService
                 hashedToken = _hashService.GetSHA256Hash(token);
                 customerUser.AddPasswordResetToken(hashedToken,
                     DateTime.UtcNow
-                        .AddDays(_appConfig.FormattedPasswordSetTokenLifeTime.Day)
-                        .AddHours(_appConfig.FormattedPasswordSetTokenLifeTime.Hour)
-                        .AddMinutes(_appConfig.FormattedPasswordSetTokenLifeTime.Minute));
+                        .AddDays(_appConfig.PasswordResetTokenLifeTime.Day)
+                        .AddHours(_appConfig.PasswordResetTokenLifeTime.Hour)
+                        .AddMinutes(_appConfig.PasswordResetTokenLifeTime.Minute));
 
                 CustomerUserPasswordResetTokenCreatedEvent _event = new(username, name, email, mobile, token);
                 customerUser.AddDomainEvent(_event);
@@ -79,7 +79,7 @@ public class AuthService : IAuthService
             var user = customerUserRepo
                 .GetAll(x => x.UserName == username, null, x => x.Customer)
                 .FirstOrDefault();
-            if (user != null && BCrypter.Verify(password, user.PasswordHash))
+            if (user != null && _hashService.VerifyBcryptHash(password, user.PasswordHash!))
             {
                 var company = await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false);
                 if(company == null)
@@ -88,7 +88,7 @@ public class AuthService : IAuthService
                 }
                 TokenInfo tokenInfo = new(user.Id, username, null, user.Email,
                     company.Id, null, null, user.Customer.Id);
-                return AuthResponse.SuccessResponse(new(null, user.Email, user.UserName), await _tokenClaimsService.GetTokenAsync(tokenInfo));
+                return AuthResponse.SuccessResponse(new(null, user.Email, user.UserName), _tokenClaimsService.GetToken(tokenInfo));
             }
             return AuthResponse.Failure();
         }
@@ -109,7 +109,11 @@ public class AuthService : IAuthService
             {
                 return Response<string>.FailureResponse(Errors.PasswordResetFailed);
             }
-            customerUser.Update(customerUser.UserName, BCrypter.HashPassword(password));
+            if (customerUser.PasswordHash != null && _hashService.VerifyBcryptHash(password, customerUser.PasswordHash))
+            {
+                return Response<string>.FailureResponse(Errors.CannotUsePrevPassword);
+            }
+            customerUser.Update(customerUser.UserName, _hashService.GetBcryptHash(password));
             customerUser.RemovePasswordResetToken();
             _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse(Messages.UpdatedSuccessfully);
@@ -131,7 +135,7 @@ public class AuthService : IAuthService
             {
                 return Response<string>.FailureResponse(Errors.PasswordResetFailed);
             }
-            customerUser.Update(customerUser.UserName, BCrypter.HashPassword(password));
+            customerUser.Update(customerUser.UserName, _hashService.GetBcryptHash(password));
             customerUser.RemovePasswordResetToken();
             _ = await _unitOfWork.SaveChangesAsync();
             return Response<string>.SuccessResponse(Messages.UpdatedSuccessfully);

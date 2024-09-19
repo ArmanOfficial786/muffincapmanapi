@@ -13,21 +13,25 @@ public class DirtyPersonOccupationController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Response<PersonQueryViewModel>>> save([FromBody] CreatePersonOccupationCommand request) //CreatePersonOccupationCommand
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> save(
+        [FromBody] CreatePersonOccupationCommand request
+    )
     {
         return await _sender.Send(request);
     }
 
     [HttpPut]
-    public async Task<ActionResult<Response<PersonQueryViewModel>>> Update([FromBody] UpdatePersonOccupationCommand request)
+    public async Task<ActionResult<Response<PersonQueryViewModel>>> Update(
+        [FromBody] UpdatePersonOccupationCommand request
+    )
     {
-        return await _sender.Send(request); ;
+        return await _sender.Send(request);
+        ;
     }
-    [HttpDelete("{Id}")]
+
+    [HttpDelete("{id}")]
     public async Task<Response<string>> Delete(Guid id)
     {
         return await _sender.Send(new DeletePersonOccupationCommand(id));
     }
-
-
 }

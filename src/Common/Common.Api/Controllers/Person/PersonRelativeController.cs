@@ -1,21 +1,23 @@
 ﻿
 
+using Common.Application.Commands.PersonCommands.UpdatePersonRelatives;
+
 namespace Common.Api.Controllers.Person;
 [ApiController]
 [Route("common/[controller]")]
 [Authorize]
 public class PersonRelativeController : ControllerBase
 {
-
+    private readonly ISender _sender;
     private static readonly string[] s = new[]
-   {
+    {
         "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
     };
 
 
-    public PersonRelativeController()
+    public PersonRelativeController(ISender sender)
     {
-
+        _sender = sender;
     }
     [HttpGet]
     public IEnumerable<string> get()
@@ -24,9 +26,9 @@ public class PersonRelativeController : ControllerBase
     }
 
     [HttpPut]
-    public IEnumerable<string> update()
+    public async Task<Response<PersonQueryViewModel>> UpdatePersonRelatives([FromBody] UpdateKYCPersonRelativesCommand request)
     {
-        return s;
+        return await _sender.Send(request);
     }
 
 
@@ -41,6 +43,4 @@ public class PersonRelativeController : ControllerBase
     {
         return s;
     }
-
-
 }

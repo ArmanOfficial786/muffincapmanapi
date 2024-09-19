@@ -3,8 +3,6 @@ public class CreateInstitutionPersonInfoCommandValidator : AbstractValidator<Cre
 {
     public CreateInstitutionPersonInfoCommandValidator()
     {
-        _ = RuleFor(x => x.SubmissionNo)
-            .NotNull().NotEmpty();
         _ = RuleForEach(x => x.Persons).NotEmpty();
         _ = RuleForEach(x => x.Persons).SetValidator(new InstitutionPersonModelValidator());
     }

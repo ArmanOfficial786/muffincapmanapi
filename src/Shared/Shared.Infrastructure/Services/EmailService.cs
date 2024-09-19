@@ -54,9 +54,26 @@ public class EmailService : IEmailService
         await SendEmail(message);
     }
 
-    public async Task<string> RenderTemplateToStringAsync<TModel>(string templatePath, TModel model)
+    public async Task SendEmail<TModel>(string Email, string Subject, string templatePath, TModel model, string[]? attachmentsPath = null)
     {
-        string result = await _engine.CompileRenderAsync(templatePath, model);
-        return result;
+        var message = new MimeMessage();
+        message.To.Add(new MailboxAddress("", Email));
+        message.Subject = Subject;
+
+        var builder = new BodyBuilder
+        {
+            HtmlBody = await _engine.CompileRenderAsync<TModel>(templatePath, model)
+        };
+        if (attachmentsPath != null)
+        {
+            foreach (var item in attachmentsPath)
+            {
+                if (File.Exists(item))
+                    _ = builder.Attachments.Add(item);
+            }
+
+        }
+        message.Body = builder.ToMessageBody();
+        await SendEmail(message);
     }
 }

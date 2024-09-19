@@ -1,11 +1,11 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonContactCommands.UpdatePersonContact;
 public record UpdatePersonContactCommand : IRequest<Response<PersonQueryViewModel>>
 {
-    public long SubmissionNo { get; set; }
+    public Guid Id { get; set; }
     public List<UpdatePersonContactModel> Contacts { get; set; } = [];
-    public UpdatePersonContactCommand(long submissionNo)
+    public UpdatePersonContactCommand(Guid id)
     {
-        SubmissionNo = submissionNo;
+        Id = id;
     }
 }
 public class UpdatePersonContactModel

@@ -18,7 +18,7 @@ public class UpdatePersonOccupationCommandHandler : IRequestHandler<UpdatePerson
             var userRepo = _unitOfWork.Repository<UserRegistration>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Occupations)
+                .GetAll(x => x.Id == request.Id, null, x => x.Person, x => x.Person.Occupations)
                 .FirstOrDefault();
 
             if (userReg == null || userReg.Person == null || userReg.Person.Contacts == null)

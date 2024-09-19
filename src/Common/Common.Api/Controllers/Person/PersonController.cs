@@ -1,4 +1,5 @@
-﻿using Common.Application.Queries.Filters.PersonFilter;
+﻿using Common.Application.Commands.PersonCommands.UpdatePerson;
+using Common.Application.Queries.Filters.PersonFilter;
 
 namespace Common.Api.Controllers.Person;
 [ApiController]
@@ -17,5 +18,9 @@ public class PersonController : ControllerBase
         return await _sender.Send(req);
     }
 
-
+    [HttpPut]
+    public async Task<Response<PersonQueryViewModel>> UpdatePerson([FromBody] UpdateKYCPersonCommand request)
+    {
+        return await _sender.Send(request);
+    }
 }

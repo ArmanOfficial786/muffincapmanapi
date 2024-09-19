@@ -20,7 +20,7 @@ public class CreatePersonContactCommandHandler : IRequestHandler<CreatePersonCon
 
 #pragma warning disable CS8602
             var userReg = userRegRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Contacts)
+                .GetAll(x => x.Id == request.Id, null, x => x.Person, x => x.Person.Contacts)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);

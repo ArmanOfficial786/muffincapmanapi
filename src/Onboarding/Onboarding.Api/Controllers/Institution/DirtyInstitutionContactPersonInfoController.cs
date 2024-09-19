@@ -13,22 +13,31 @@ public class DirtyInstitutionContactPersonInfoController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitutionContactPerson([FromBody] CreateInstitutionContactPersonInfoCommand request)
+    public async Task<
+        ActionResult<Response<InstitutionQueryViewModel>>
+    > SaveInstitutionContactPerson([FromBody] CreateInstitutionContactPersonInfoCommand request)
     {
         return await _sender.Send(request);
     }
-    [HttpDelete("{InstitutionContactPersonId}")]
-    public async Task<Response<string>> DeleteInstitutionContactPersonInfo(Guid institutionContactPersonId)
+
+    [HttpDelete("{id}")]
+    public async Task<Response<string>> DeleteInstitutionContactPersonInfo(Guid id)
     {
-        return await _sender.Send(new DeleteInstitutionContactPersonInfoCommand(institutionContactPersonId));
+        return await _sender.Send(new DeleteInstitutionContactPersonInfoCommand(id));
     }
+
     [HttpPut]
-    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> UpdateInstitutionContactPerson([FromBody] UpdateInstitutionPersonInfoCommand request)
+    public async Task<
+        ActionResult<Response<InstitutionQueryViewModel>>
+    > UpdateInstitutionContactPerson([FromBody] UpdateInstitutionPersonInfoCommand request)
     {
         return await _sender.Send(request);
     }
+
     [HttpGet]
-    public async Task<ActionResult<Response<List<InstitutionContactPersonViewModel>>>> GetInstitutionContactPersonInfo([FromBody] InstitutionContactPersonByInstIdQuery request)
+    public async Task<
+        ActionResult<Response<List<InstitutionContactPersonViewModel>>>
+    > GetInstitutionContactPersonInfo([FromBody] InstitutionContactPersonByInstIdQuery request)
     {
         return await _sender.Send(request);
     }

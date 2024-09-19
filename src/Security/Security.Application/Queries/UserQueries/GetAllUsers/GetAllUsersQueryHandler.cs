@@ -26,7 +26,11 @@ public class GetAllUsersQueryHandler : IRequestHandler<GetAllUsersQuery, Respons
             var filter = _mapper.Map<Filter>(request);
 
             var users = await userRepo
-                .GetPaginatedListAsync<UserListViewModel>(filter, x => x.Company.Id == companyId, cancellationToken);
+                .GetPaginatedListAsync<UserListViewModel>(
+                filter,
+                x => x.Company.Id == companyId && x.UserStatuses.Any(s => !s.ToDate.HasValue || s.ToDate.Value > DateTime.UtcNow),
+                cancellationToken
+            );
 
             return Response<PaginatedData<UserListViewModel>>.SuccessResponse(users);
         }

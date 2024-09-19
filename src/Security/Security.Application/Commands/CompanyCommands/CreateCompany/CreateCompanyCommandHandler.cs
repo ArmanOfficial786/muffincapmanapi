@@ -42,7 +42,19 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
                 request.Pan,
                 request.RegNo);
 
-            Agent agent = new("Main Agent", "प्रमुख एजेन्ट", request.EngAddress, request.NepAddress, request.Pan, request.RegNo, true, "main-agent", null, company);
+            Agent agent = new(
+                "Main Agent",
+                "प्रमुख एजेन्ट",
+                request.EngAddress,
+                request.NepAddress,
+                request.Pan,
+                request.RegNo,
+                true,
+                string.Join("", company.EngName.Split(" ")) + "main-agent",
+                null,
+                company
+            );
+
             Branch branch = new("Main Branch", "मु्ख्य शाखा", request.EngAddress, request.NepAddress, agent, true, null);
 
             agent.AddBranch(branch);
@@ -55,11 +67,12 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
             await _userManager.CreateAsync(user);
             string token = await _userManager.GeneratePasswordResetTokenAsync(user);
             string encodedToken = HttpUtility.UrlEncode(token);
+            string encodedEmail = HttpUtility.UrlEncode(request.MainUserEmail);
             var evt = new UserCreatedEvent(
                 user.FullName!, 
                 user.UserName, 
                 user.Email!, 
-                _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeNewUserUrl, encodedToken, request.Email)
+                _mailConfig.OfficeURL + string.Format(_mailConfig.OfficeNewUserUrl, encodedToken, encodedEmail)
             );
             await _mediator.Publish(evt);
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);

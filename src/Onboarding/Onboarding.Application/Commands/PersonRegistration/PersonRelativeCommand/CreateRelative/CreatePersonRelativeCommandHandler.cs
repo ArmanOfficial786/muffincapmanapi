@@ -23,7 +23,7 @@ public class CreatePersonRelativeCommandHandler : IRequestHandler<CreatePersonRe
             var municipalityRepo = _unitOfWork.Repository<Municipality>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.SubmissionNo == request.SubmissionNo, null, x => x.Person, x => x.Person.Relatives)
+                .GetAll(x => x.Id == request.Id, null, x => x.Person, x => x.Person.Relatives)
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<PersonQueryViewModel>.FailureResponse(Errors.NotFound);

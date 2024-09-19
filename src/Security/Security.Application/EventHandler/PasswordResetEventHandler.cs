@@ -13,9 +13,8 @@ public class PasswordResetEventHandler : INotificationHandler<PasswordResetEvent
         try
         {
             var model = new PasswordResetMailModel(notification.Name, notification.UserName!, new Uri(notification.PasswordLink));
-            var template = await _emailService.RenderTemplateToStringAsync(TemplatesList.UserForgotPasswordEmail, model);
             string Subject = "Password Reset";
-            await _emailService.SendEmail(notification.Email, template, Subject);
+            await _emailService.SendEmail<PasswordResetMailModel>(notification.Email, Subject, TemplatesList.UserForgotPasswordEmail, model);
         }
         catch (Exception ex)
         {

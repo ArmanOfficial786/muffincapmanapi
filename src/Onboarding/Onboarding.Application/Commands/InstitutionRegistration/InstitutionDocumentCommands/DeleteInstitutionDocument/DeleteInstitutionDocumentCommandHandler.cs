@@ -2,11 +2,9 @@
 public class DeleteInstitutionDocumentCommandHandler : IRequestHandler<DeleteInstitutionDocumentCommand, Response<string>>
 {
     private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public DeleteInstitutionDocumentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public DeleteInstitutionDocumentCommandHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
-        _mapper = mapper;
     }
 
     public async Task<Response<string>> Handle(DeleteInstitutionDocumentCommand request, CancellationToken cancellationToken)

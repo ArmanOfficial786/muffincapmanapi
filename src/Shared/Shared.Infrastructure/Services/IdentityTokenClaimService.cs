@@ -19,14 +19,12 @@ public class IdentityTokenClaimService : ITokenClaimsService
     }
 
 
-    public async Task<string> GetTokenAsync(TokenInfo? info)
+    public string GetToken(TokenInfo? info)
     {
         ArgumentNullException.ThrowIfNull(info);
         ArgumentNullException.ThrowIfNull(info.Email);
         var tokenHandler = new JwtSecurityTokenHandler();
         var key = Encoding.ASCII.GetBytes(_config.ApiKey);
-        var user = await _userManager.FindByEmailAsync(info.Email);
-        ArgumentNullException.ThrowIfNull(user);
         var claims = new List<Claim>
         {
             new Claim(ClaimTypes.Email, info.Email ?? string.Empty),
@@ -41,7 +39,7 @@ public class IdentityTokenClaimService : ITokenClaimsService
 
         if (info.CustomerId == null)
         {
-            var roles = await _userManager.GetRolesAsync(user);
+            var roles = info.Roles;
             foreach (var role in roles)
             {
                 claims.Add(new Claim(ClaimTypes.Role, role));

@@ -4,7 +4,6 @@ public class CreatePersonOccupationCommandValidator : AbstractValidator<CreatePe
 {
     public CreatePersonOccupationCommandValidator()
     {
-        _ = RuleFor(x => x.SubmissionNo).NotNull().NotEmpty();
         _ = RuleForEach(x => x.Occupations).NotEmpty();
         _ = RuleForEach(x => x.Occupations).SetValidator(new PersonOccupationModelValidator());
     }

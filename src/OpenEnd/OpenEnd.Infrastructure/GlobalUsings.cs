@@ -8,7 +8,6 @@ global using Security.Domain.Entities;
 global using Shared.Application;
 global using Shared.Application.Configuration;
 global using Shared.Application.Interfaces;
-global using BCrypter = BCrypt.Net.BCrypt;
 global using Common.Domain.Entities.PersonEntities;
 global using Common.Domain.Entities.InstitutionEntities;
 global using Shared.Domain.Enums;
@@ -23,3 +22,6 @@ global using AutoMapper.QueryableExtensions;
 global using Microsoft.Extensions.DependencyInjection;
 global using OpenEnd.Infrastructure.Services;
 global using Shared.Infrastructure.Data;
+global using OpenEnd.Domain.Entities.SIPEntities;
+global using OpenEnd.Domain.Enums.SIP;
+

@@ -30,7 +30,7 @@ public class GenerateOTPCommandHandler : IRequestHandler<GenerateOTPCommand, Res
             }
             var bytes = new byte[4];
             rng.GetBytes(bytes);
-            var generatedOTP = BitConverter.ToUInt16(bytes, 0).ToString().Substring(0, _appConfig.OTPLength);
+            var generatedOTP = BitConverter.ToUInt16(bytes, 0).ToString().Substring(0, 6);
             string hashedOTP = _hashService.GetSHA256Hash(generatedOTP);
             if (user == null)
             {
@@ -40,9 +40,9 @@ public class GenerateOTPCommandHandler : IRequestHandler<GenerateOTPCommand, Res
                 hashedOTP,
                 user,
                 DateTime.UtcNow
-                    .AddDays(_appConfig.FormattedOTPLifeTime.Day)
-                    .AddHours(_appConfig.FormattedOTPLifeTime.Hour)
-                    .AddMinutes(_appConfig.FormattedOTPLifeTime.Minute)
+                    .AddDays(_appConfig.OTPLifeTime.Day)
+                    .AddHours(_appConfig.OTPLifeTime.Hour)
+                    .AddMinutes(_appConfig.OTPLifeTime.Minute)
             );
             otpRepo.Insert(entity);
             _ = await _unitOfWork.SaveChangesAsync();
