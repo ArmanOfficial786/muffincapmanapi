@@ -68,4 +68,18 @@ public class FileController : ControllerBase
             return Response<FileContentResult>.FailureResponse(Errors.Exception(ex));
         }
     }
+
+    [HttpPost("GetFileForOffice")]
+    public async Task<ActionResult<Response<FileContentResult>>> GetFileForOffice([FromBody] FileViewModel fileGet)
+    {
+        try
+        {
+            var res = await _fileService.GetFileForOffice(fileGet.FileName);
+            return File(res, MimeTypes.GetByExtension(Path.GetExtension(fileGet.FileName)));
+        }
+        catch (Exception ex)
+        {
+            return Response<FileContentResult>.FailureResponse(Errors.Exception(ex));
+        }
+    }
 }

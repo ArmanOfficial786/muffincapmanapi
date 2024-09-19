@@ -107,4 +107,28 @@ public class LocalStorageFileService : IFileService
         string fileOwnerId = fileName.Split("_")[0];
         return fileOwnerId == _currentUserService.UserName;
     }
+
+    public async Task<byte[]> GetFileForOffice(string fileName)
+    {
+        try
+        {
+            //if (HasAccess(fileName))  TODO: find way to authorize office users but not client users
+            //{
+                string path = Path.Combine(_appConfig.FileUploadTarget, fileName);
+                return await File.ReadAllBytesAsync(path);
+            //}
+            //else
+            //{
+            //    throw new UnauthorizedAccessException();
+            //}
+        }
+        catch (FileNotFoundException)
+        {
+            throw new Exception("File already deleted.");
+        }
+        catch
+        {
+            throw;
+        }
+    }
 }
