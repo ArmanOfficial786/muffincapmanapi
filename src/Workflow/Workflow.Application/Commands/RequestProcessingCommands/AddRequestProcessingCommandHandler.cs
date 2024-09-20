@@ -81,7 +81,7 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
                 switch (moduleCode)
                 {
                     case ModuleEnum.KYC:
-                        var evt = new RejectUserRegistrationEvent(moduleReq.ReferenceId);
+                        var evt = new RejectUserRegistrationEvent(moduleReq.ReferenceId, request.Remarks);
                         moduleReq.AddDomainEvent(evt);
                         break;
                     case ModuleEnum.SIPRegistration:
