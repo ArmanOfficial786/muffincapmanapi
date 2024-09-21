@@ -1,4 +1,5 @@
-﻿using Security.Domain.Enums;
+﻿using OpenEnd.Domain.Events;
+using Security.Domain.Enums;
 
 namespace Workflow.Application.Commands.RequestProcessingCommands;
 public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProcessingCommand, Response<string>>
@@ -68,8 +69,26 @@ public class AddRequestProcessingCommandHandler : IRequestHandler<AddRequestProc
                         var evt = new TransferKYCEvent(moduleReq.ReferenceId);
                         moduleReq.AddDomainEvent(evt);
                         break;
+                    case ModuleEnum.SIPRegistration:
+                        var sipRegEvnt = new ApproveSIPRegistrationEvent(moduleReq.ReferenceId);
+                        moduleReq.AddDomainEvent(sipRegEvnt);
+                        break;
                     default: throw new RequestProcessingException();
-
+                }
+            }
+            if (action.NextStep.Terminal && action.ActionType == ActionType.Reject)
+            {
+                switch (moduleCode)
+                {
+                    case ModuleEnum.KYC:
+                        var evt = new RejectUserRegistrationEvent(moduleReq.ReferenceId, request.Remarks);
+                        moduleReq.AddDomainEvent(evt);
+                        break;
+                    case ModuleEnum.SIPRegistration:
+                        var sipRegEvnt = new RejectSIPRegistrationEvent(moduleReq.ReferenceId);
+                        moduleReq.AddDomainEvent(sipRegEvnt);
+                        break;
+                    default: throw new RequestProcessingException();
                 }
             }
             RequestProcessing? entity = new(currentUser, action, forwardUser, request.Remarks);
