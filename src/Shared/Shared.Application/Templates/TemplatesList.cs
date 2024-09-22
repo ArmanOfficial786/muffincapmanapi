@@ -6,4 +6,5 @@ public static class TemplatesList
     public const string CustomerUserForgotPasswordEmail = "CustomerUserForgotPasswordEmail";
     public const string UserCreatedEmail = "UserCreatedEmail";
     public const string UserForgotPasswordEmail = "UserForgotPasswordEmail";
+    public const string RegistrationRejectedEmail = "RegistrationRejectedEmail";
 }
