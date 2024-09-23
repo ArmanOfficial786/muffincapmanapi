@@ -10,5 +10,6 @@ public class Messages
     public const string SavedSuccessfully = "Saved Successfully.";
     public const string UpdatedSuccessfully = "Updated Successfully.";
     public const string DeletedSuccessfully = "Deleted Successfully.";
+    public const string UploadedSuccessfully = "File Uploaded Successfully";
     #endregion
 }

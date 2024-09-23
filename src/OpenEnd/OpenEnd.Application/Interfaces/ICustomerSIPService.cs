@@ -8,4 +8,8 @@ public interface ICustomerSIPService
         Guid sipId,
         CancellationToken cancellationToken
     );
+    Task<List<SIPAmendmentListViewModel>> GetAmendments(
+        Guid sipId,
+        CancellationToken cancellationToken
+    );
 }

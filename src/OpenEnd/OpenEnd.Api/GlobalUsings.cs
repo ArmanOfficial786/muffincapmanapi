@@ -4,6 +4,7 @@ global using Microsoft.AspNetCore.Mvc;
 global using OpenEnd.Application.Commands.SIPCommands.CreateCustomerSIP;
 global using OpenEnd.Application.Queries.SIPQueries.GetAllCustomerSIPs;
 global using OpenEnd.Application.Queries.SIPQueries.GetCustomerSIPById;
+global using OpenEnd.Application.Queries.SIPQueries.GetSIPAmendments;
 global using OpenEnd.Application.Queries.SIPQueries.GetSIPInstallments;
 global using OpenEnd.Application.ViewModels;
 global using Shared.Domain.DTOs;
