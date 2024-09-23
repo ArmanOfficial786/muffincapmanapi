@@ -27,6 +27,9 @@
     <None Update="SeedData\Data\countries.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="SeedData\Data\Lookup\*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="SeedData\Data\security\applications.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -41,6 +44,10 @@
     </None>
     <PackageReference Include="AutoMapper" Version="13.0.1" />
     <PackageReference Include="MimeKit" Version="4.7.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="SeedData\Data\Lookup\" />
   </ItemGroup>
 
 </Project>

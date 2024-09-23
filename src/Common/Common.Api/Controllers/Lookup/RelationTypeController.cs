@@ -24,7 +24,7 @@ public class RelationTypeController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<Response<LookupViewModel>> save([FromBody] CreateRelationTypeCommand request)
+    public async Task<Response<RelationTypeViewModel>> save([FromBody] CreateRelationTypeCommand request)
     {
         return await _sender.Send(request);
     }
