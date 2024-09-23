@@ -71,9 +71,8 @@ public class CreateCustomerSIPCommandHandler
 
             if (schemeCustomer == null)
             {
-                schemeCustomer = new(scheme);
+                schemeCustomer = customer.AddScheme(scheme);
                 schemeCustomer.Submit();
-                customer.AddScheme(schemeCustomer);
             }
 
             var sip = schemeCustomer.AddCustomerSIP(

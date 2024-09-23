@@ -15,10 +15,11 @@ public class Customer : BaseEntity
         Company = company;
 
     }
-
-    public void AddScheme(SchemeCustomer schemeCustomer)
+    public SchemeCustomer AddScheme(Scheme scheme)
     {
+        var schemeCustomer = new SchemeCustomer(scheme, this);
         _schemes.Add(schemeCustomer);
+        return schemeCustomer;
     }
 #pragma warning disable CS8618
     public Customer() { }

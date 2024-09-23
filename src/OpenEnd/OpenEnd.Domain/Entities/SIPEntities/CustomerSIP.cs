@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.SymbolStore;
+using OpenEnd.Domain.Entities.CancellationEntities;
 using Shared.Domain.Enums;
 
 namespace OpenEnd.Domain.Entities.SIPEntities;
@@ -17,7 +18,7 @@ public class CustomerSIP : AuditableEntity
     public IReadOnlyCollection<SIPInstallment> Installments => _installments.AsReadOnly();
     private readonly List<CustomerSIPAmendment> _amendments = [];
     public IReadOnlyCollection<CustomerSIPAmendment> Amendments => _amendments.AsReadOnly();
-
+    public List<SIPCancellation> SIPCancellations { get; private set; } = new List<SIPCancellation>();
     public CustomerSIP(
         SchemeCustomer schemeCustomer,
         DateOnly startDate,
@@ -166,5 +167,11 @@ public class CustomerSIP : AuditableEntity
     {
         _amendments.SingleOrDefault(a => !a.IsTerminated)?.Terminate();
         _amendments.Add(amendment);
+    }
+
+    public void AddCancellation()
+    {
+        var cancellation = new SIPCancellation(this);
+        SIPCancellations.Add(cancellation);
     }
 }
