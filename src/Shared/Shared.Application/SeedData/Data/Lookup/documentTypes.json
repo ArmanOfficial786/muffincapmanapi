@@ -1,0 +1,62 @@
+﻿[
+  {
+    "required": true,
+    "hasIssuedBy": false,
+    "hasIssuedDate": false,
+    "typeCode": "BOID",
+    "note": "Evidence of your existing BOID",
+    "sample": null,
+    "nameEng": "BOID",
+    "nameAlt": "BOID"
+  },
+  {
+    "required": true,
+    "hasIssuedBy": true,
+    "hasIssuedDate": true,
+    "typeCode": "Citizenship",
+    "note": null,
+    "sample": null,
+    "nameEng": "Citizenship",
+    "nameAlt": "नागरिकता"
+  },
+  {
+    "required": false,
+    "hasIssuedBy": true,
+    "hasIssuedDate": true,
+    "typeCode": "ParentCitizenship",
+    "note": "Provide Parental Citizenship in case of minor",
+    "sample": null,
+    "nameEng": "Parental Citizenship",
+    "nameAlt": "अभिभावकको नागरिकता"
+  },
+  {
+    "required": false,
+    "hasIssuedBy": true,
+    "hasIssuedDate": true,
+    "typeCode": "PAN",
+    "note": "Permanent Account Number (PAN)",
+    "sample": null,
+    "nameEng": "PAN",
+    "nameAlt": "प्यान"
+  },
+  {
+    "required": false,
+    "hasIssuedBy": true,
+    "hasIssuedDate": true,
+    "typeCode": "Passport",
+    "note": null,
+    "sample": null,
+    "nameEng": "Passport",
+    "nameAlt": "पासपोर्ट"
+  },
+  {
+    "required": false,
+    "hasIssuedBy": true,
+    "hasIssuedDate": true,
+    "typeCode": "Other",
+    "note": null,
+    "sample": null,
+    "nameEng": "AdditionalDoc",
+    "nameAlt": "अतिरिक्त कागजात"
+  }
+]

@@ -50,14 +50,11 @@ public class CreateUnitTransactionCommandHandler : IRequestHandler<CreateUnitTra
 
             if (schemeCustomer == null)
             {
-                schemeCustomer = new(scheme);
+                schemeCustomer = customer.AddScheme(scheme);         
                 schemeCustomer.Submit();
-                customer.AddScheme(schemeCustomer);
             }
-
             var source = _currentUserService.CustomerId == null ? TransactionSource.Office : TransactionSource.Client;
             var unitTransaction = schemeCustomer.AddTransaction(source);
-
             var tranDetail = unitTransaction.AddDetail(TransactionType.UP, null, request.Amount);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);

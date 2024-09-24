@@ -1,0 +1,32 @@
+﻿[
+  {
+    "relativeTypeCode": "Father",
+    "nameEng": "Father",
+    "nameAlt": "बुवा"
+  },
+  {
+    "relativeTypeCode": "GrandFather",
+    "nameEng": "GrandFather",
+    "nameAlt": "हजुरबुवा"
+  },
+  {
+    "relativeTypeCode": "Mother",
+    "nameEng": "Mother",
+    "nameAlt": "आमा"
+  },
+  {
+    "relativeTypeCode": "GrandMother",
+    "nameEng": "GrandMother",
+    "nameAlt": "हजुरआमा"
+  },
+  {
+    "relativeTypeCode": "Brother",
+    "nameEng": "Brother",
+    "nameAlt": "दाजु/भाई"
+  },
+  {
+    "relativeTypeCode": "Sister",
+    "nameEng": "Sister",
+    "nameAlt": "दिदी/बहिनी"
+  }
+]

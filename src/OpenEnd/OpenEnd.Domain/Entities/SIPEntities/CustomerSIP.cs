@@ -1,5 +1,4 @@
-﻿using System.Diagnostics.SymbolStore;
-using Shared.Domain.Enums;
+﻿using Shared.Domain.Enums;
 
 namespace OpenEnd.Domain.Entities.SIPEntities;
 
@@ -17,6 +16,8 @@ public class CustomerSIP : AuditableEntity
     public IReadOnlyCollection<SIPInstallment> Installments => _installments.AsReadOnly();
     private readonly List<CustomerSIPAmendment> _amendments = [];
     public IReadOnlyCollection<CustomerSIPAmendment> Amendments => _amendments.AsReadOnly();
+    private readonly List<SIPCancellation> _cancellations = [];
+    public IReadOnlyCollection<SIPCancellation> Cancellations => _cancellations.AsReadOnly();
 
     public CustomerSIP(
         SchemeCustomer schemeCustomer,
@@ -32,7 +33,7 @@ public class CustomerSIP : AuditableEntity
         IntervalType = intervalType;
         Amount = amount;
 
-        _amendments.Add(new(StartDate, EndDate, IntervalType, Amount, PaymentType));
+        _ = Amend(StartDate, EndDate, IntervalType, Amount, PaymentType);
     }
 
 #pragma warning disable CS8618
@@ -91,14 +92,15 @@ public class CustomerSIP : AuditableEntity
             }
             else
             {
-                var lastInstallment = _installments.MaxBy(i => i.InstallmentDate)
+                var lastInstallment =
+                    _installments.MaxBy(i => i.InstallmentDate)
                     ?? throw new InvalidInstallmentException();
 
-                var amendment = _amendments.SingleOrDefault(a =>
-                    DateOnly.FromDateTime(a.FromDate) <= lastInstallment.InstallmentDate
-                    && (a.ToDate == null || a.ToDate >= lastInstallment.InstallmentDate)
-                )
-                    ?? throw new InvalidInstallmentException();
+                var amendment =
+                    _amendments.SingleOrDefault(a =>
+                        DateOnly.FromDateTime(a.FromDate) <= lastInstallment.InstallmentDate
+                        && (a.ToDate == null || a.ToDate >= lastInstallment.InstallmentDate)
+                    ) ?? throw new InvalidInstallmentException();
 
                 var defaultNextInstallmentDate = amendment.IntervalType switch
                 {
@@ -117,11 +119,11 @@ public class CustomerSIP : AuditableEntity
                     _ => throw new Exception("Invalid Interval type"),
                 };
 
-                var newAmendment = _amendments.SingleOrDefault(a =>
-                    DateOnly.FromDateTime(a.FromDate) <= defaultNextInstallmentDate
-                    && (a.ToDate == null || a.ToDate >= defaultNextInstallmentDate)
-                )
-                    ?? throw new InvalidInstallmentException();
+                var newAmendment =
+                    _amendments.SingleOrDefault(a =>
+                        DateOnly.FromDateTime(a.FromDate) <= defaultNextInstallmentDate
+                        && (a.ToDate == null || a.ToDate >= defaultNextInstallmentDate)
+                    ) ?? throw new InvalidInstallmentException();
 
                 if (amendment == newAmendment)
                 {
@@ -148,11 +150,11 @@ public class CustomerSIP : AuditableEntity
     /// <exception cref="Exception"></exception>
     public void AddFirstInstallment(UnitTransactionDetail tranDetail)
     {
-        var amendment = _amendments.SingleOrDefault(a =>
-            DateOnly.FromDateTime(a.FromDate) <= DateOnly.FromDateTime(DateTime.UtcNow)
-            && (a.ToDate == null || a.ToDate >= DateOnly.FromDateTime(DateTime.UtcNow))
-        )
-            ?? throw new InvalidInstallmentException();
+        var amendment =
+            _amendments.SingleOrDefault(a =>
+                DateOnly.FromDateTime(a.FromDate) <= DateOnly.FromDateTime(DateTime.UtcNow)
+                && (a.ToDate == null || a.ToDate >= DateOnly.FromDateTime(DateTime.UtcNow))
+            ) ?? throw new InvalidInstallmentException();
 
         DateOnly intervalDate = amendment.StartDate;
         AddInstallment(intervalDate, tranDetail);
@@ -162,9 +164,29 @@ public class CustomerSIP : AuditableEntity
     /// Create a new amendment
     /// </summary>
     /// <param name="amendment"></param>
-    public void Amend(CustomerSIPAmendment amendment)
+    public CustomerSIPAmendment Amend(
+        DateOnly startDate,
+        DateOnly? endDate,
+        SIPIntervalType intervalType,
+        decimal amount,
+        SIPPaymentType? paymentType
+    )
     {
-        _amendments.SingleOrDefault(a => !a.IsTerminated)?.Terminate();
+        var amendment = new CustomerSIPAmendment(
+            startDate,
+            endDate,
+            intervalType,
+            amount,
+            paymentType
+        );
         _amendments.Add(amendment);
+        return amendment;
+    }
+
+    public SIPCancellation AddCancellation()
+    {
+        var cancellation = new SIPCancellation(this);
+        _cancellations.Add(cancellation);
+        return cancellation;
     }
 }

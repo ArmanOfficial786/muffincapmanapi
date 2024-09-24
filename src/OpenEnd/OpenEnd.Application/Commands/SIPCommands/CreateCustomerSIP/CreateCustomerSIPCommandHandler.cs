@@ -1,11 +1,4 @@
-﻿using System.Text;
-using System.Text.Json;
-using Payment.Application.Configuration;
-using Payment.Domain.Entities;
-using Security.Application.Interfaces;
-using Shared.Domain.Events;
-
-namespace OpenEnd.Application.Commands.SIPCommands.CreateCustomerSIP;
+﻿namespace OpenEnd.Application.Commands.SIPCommands.CreateCustomerSIP;
 
 public class CreateCustomerSIPCommandHandler
     : IRequestHandler<CreateCustomerSIPCommand, Response<CustomerSIPViewModel>>
@@ -71,9 +64,8 @@ public class CreateCustomerSIPCommandHandler
 
             if (schemeCustomer == null)
             {
-                schemeCustomer = new(scheme);
+                schemeCustomer = customer.AddScheme(scheme);
                 schemeCustomer.Submit();
-                customer.AddScheme(schemeCustomer);
             }
 
             var sip = schemeCustomer.AddCustomerSIP(

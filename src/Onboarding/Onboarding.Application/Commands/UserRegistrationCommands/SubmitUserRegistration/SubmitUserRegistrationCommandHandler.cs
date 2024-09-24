@@ -18,7 +18,6 @@ public class SubmitUserRegistrationCommandHandler : IRequestHandler<SubmitUserRe
         {
             return Response<UserRegistrationQueryViewModel>.FailureResponse(Errors.NotFound);
         }
-
         userReg.Submit();
 
         var evt = new RequestCreateEvent(

@@ -1,4 +1,6 @@
-﻿namespace OpenEnd.Api.Controllers.CustomerSIP;
+﻿using OpenEnd.Application.Commands.CreateSIPCancellation.CreateSIPCancellationCommand;
+
+namespace OpenEnd.Api.Controllers.CustomerSIP;
 
 [ApiController]
 [Route("OpenEnd/[controller]")]
@@ -40,6 +42,23 @@ public class CustomerSIPController : ControllerBase
         CreateCustomerSIPCommand request
     )
     {
+        return await _sender.Send(request);
+    }
+
+    [HttpPost("{id}/cancel")]
+    public async Task<ActionResult<Response<SIPCancellationViewModel>>> CancelCustomerSIP(
+        CreateSIPCancellationCommand request
+    )
+    {
+        return await _sender.Send(request);
+    }
+    
+    [HttpGet("{id}/amendments")]
+    public async Task<ActionResult<Response<List<SIPAmendmentListViewModel>>>> GetAmendments(
+        Guid id
+    )
+    {
+        var request = new GetSIPAmendmentsQuery(id);
         return await _sender.Send(request);
     }
 }
