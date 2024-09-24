@@ -2347,7 +2347,7 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("amount");
 
-                    b.Property<Guid?>("CustomerSIPId")
+                    b.Property<Guid>("CustomerSIPId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("customer_sip_id");
 
@@ -8370,6 +8370,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("bit")
                         .HasColumnName("required");
 
+                    b.Property<string>("RequiredIf")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("required_if");
+
                     b.Property<string>("Sample")
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
@@ -9631,9 +9635,9 @@ namespace Shared.Infrastructure.Migrations
             modelBuilder.Entity("OpenEnd.Domain.Entities.CancellationEntities.SIPCancellation", b =>
                 {
                     b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", "CustomerSIP")
-                        .WithMany("SIPCancellations")
+                        .WithMany("Cancellations")
                         .HasForeignKey("CustomerSIPId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_sip_cancellations_sips_customer_sip_id");
 
@@ -9715,7 +9719,7 @@ namespace Shared.Infrastructure.Migrations
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.CustomerEntites.SchemeCustomer", b =>
                 {
-                    b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.Customer", null)
+                    b.HasOne("OpenEnd.Domain.Entities.CustomerEntites.Customer", "Customer")
                         .WithMany("Schemes")
                         .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -9738,6 +9742,8 @@ namespace Shared.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("UpdatedById")
                         .HasConstraintName("fk_scheme_customers_asp_net_users_updated_by_id");
+
+                    b.Navigation("Customer");
 
                     b.Navigation("EntryBy");
 
@@ -9803,7 +9809,9 @@ namespace Shared.Infrastructure.Migrations
                     b.HasOne("OpenEnd.Domain.Entities.SIPEntities.CustomerSIP", null)
                         .WithMany("Amendments")
                         .HasForeignKey("CustomerSIPId")
-                        .HasConstraintName("fk_sip_amendments_customer_sip_customer_sip_id");
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_sip_amendments_sips_customer_sip_id");
 
                     b.HasOne("Security.Domain.Entities.User", "EntryBy")
                         .WithMany()
@@ -10584,9 +10592,9 @@ namespace Shared.Infrastructure.Migrations
                 {
                     b.Navigation("Amendments");
 
-                    b.Navigation("Installments");
+                    b.Navigation("Cancellations");
 
-                    b.Navigation("SIPCancellations");
+                    b.Navigation("Installments");
                 });
 
             modelBuilder.Entity("OpenEnd.Domain.Entities.TransactionEntities.UnitTransaction", b =>

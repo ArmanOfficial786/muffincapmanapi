@@ -1,11 +1,4 @@
-﻿using System.Text;
-using System.Text.Json;
-using Payment.Application.Configuration;
-using Payment.Domain.Entities;
-using Security.Application.Interfaces;
-using Shared.Domain.Events;
-
-namespace OpenEnd.Application.Commands.SIPCommands.CreateCustomerSIP;
+﻿namespace OpenEnd.Application.Commands.SIPCommands.CreateCustomerSIP;
 
 public class CreateCustomerSIPCommandHandler
     : IRequestHandler<CreateCustomerSIPCommand, Response<CustomerSIPViewModel>>

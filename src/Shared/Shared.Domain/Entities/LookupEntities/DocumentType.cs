@@ -6,11 +6,17 @@ public class DocumentType : BaseLookup
     public bool HasIssuedBy { get; set; }
     public bool HasIssuedDate { get; set; }
     public DocumentTypeEnum TypeCode { get; set; }
+
     [MaxLength(1000)]
     public string? Note { get; set; }
+
     [MaxLength(50)]
     public string? Sample { get; set; }
-    public DocumentType(Company company, string nameEng,
+    public string? RequiredIf { get; set; }
+
+    public DocumentType(
+        Company company,
+        string nameEng,
         string nameAlt,
         DocumentTypeEnum typeCode,
         Status? status = null,
@@ -18,7 +24,9 @@ public class DocumentType : BaseLookup
         bool hasIssuedBy = false,
         bool hasIssuedDate = false,
         string? note = null,
-        string? sample = null)
+        string? sample = null,
+        string? requiredIf = null
+    )
         : base(company, nameEng, nameAlt, status)
     {
         TypeCode = typeCode;
@@ -27,15 +35,23 @@ public class DocumentType : BaseLookup
         HasIssuedDate = hasIssuedDate;
         Note = note;
         Sample = sample;
+        RequiredIf = requiredIf;
     }
-    private DocumentType() : base() { }
-    public void UpdateDocumentType(string nameEng,
+
+    private DocumentType()
+        : base() { }
+
+    public void UpdateDocumentType(
+        string nameEng,
         string nameAlt,
         bool required,
         bool hasIssuedBy,
         bool hasIssuedDate,
         DocumentTypeEnum typeCode,
-        string note)
+        string? note,
+        string? sample,
+        string? requiredIf
+    )
     {
         UpdateDetails(nameEng, nameAlt);
         Required = required;
@@ -43,5 +59,6 @@ public class DocumentType : BaseLookup
         HasIssuedDate = hasIssuedDate;
         TypeCode = typeCode;
         Note = note;
+        RequiredIf = requiredIf;
     }
 }

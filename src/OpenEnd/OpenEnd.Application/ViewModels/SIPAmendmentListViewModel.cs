@@ -85,21 +85,20 @@ public class AmendmentSIPInfoViewModel
         PaymentType = amendment.PaymentType;
         VerificationStatus = amendment.VerificationStatus;
     }
-
-    public class Mapping : Profile
-    {
-        public Mapping()
-        {
-            _ = CreateMap<CustomerSIPAmendment, AmendmentSIPInfoViewModel>();
-        }
-    }
 }
 
-public class AmendFields(string name, string oldVal, string newVal)
+public class AmendFields
 {
-    public string Name = name;
-    public string OldVal = oldVal;
-    public string NewVal = newVal;
+    public string Name { get; set; }
+    public string OldVal { get; set; }
+    public string NewVal { get; set; }
+
+    public AmendFields(string name, string oldVal, string newVal)
+    {
+        Name = name;
+        OldVal = oldVal;
+        NewVal = newVal;
+    }
 }
 
 public enum AmendmentType
