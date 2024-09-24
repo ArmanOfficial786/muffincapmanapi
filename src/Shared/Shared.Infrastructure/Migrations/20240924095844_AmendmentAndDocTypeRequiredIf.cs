@@ -23,7 +23,7 @@ public partial class AmendmentAndDocTypeRequiredIf : Migration
             table: "sip_cancellations"
         );
 
-        migrationBuilder.Sql("delete from open_end.sip_amendments where customer_sip_id = null");
+        migrationBuilder.Sql("delete from open_end.sip_amendments where customer_sip_id is null");
 
         migrationBuilder.AlterColumn<Guid>(
             name: "customer_sip_id",
