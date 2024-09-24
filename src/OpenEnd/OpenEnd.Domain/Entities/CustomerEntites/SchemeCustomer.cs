@@ -1,6 +1,4 @@
-﻿using OpenEnd.Domain.Entities.TransactionEntities;
-
-namespace OpenEnd.Domain.Entities.CustomerEntites;
+﻿namespace OpenEnd.Domain.Entities.CustomerEntites;
 
 public class SchemeCustomer : AuditableEntity
 {
@@ -23,7 +21,12 @@ public class SchemeCustomer : AuditableEntity
     private SchemeCustomer() { }
 #pragma warning restore CS8618
 
-    public CustomerSIP AddCustomerSIP(DateOnly startDate, DateOnly? endDate, SIPIntervalType intervalType, decimal amount)
+    public CustomerSIP AddCustomerSIP(
+        DateOnly startDate,
+        DateOnly? endDate,
+        SIPIntervalType intervalType,
+        decimal amount
+    )
     {
         var sip = new CustomerSIP(this, startDate, endDate, intervalType, amount);
         _customerSIPs.Add(sip);
@@ -37,5 +40,3 @@ public class SchemeCustomer : AuditableEntity
         return tran;
     }
 }
-
-
