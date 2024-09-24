@@ -1,6 +1,7 @@
 ﻿using OpenEnd.Domain.Entities.CancellationEntities;
 
 namespace OpenEnd.Application.ViewModels;
+
 public class SIPCancellationViewModel
 {
     public Guid Id { get; set; }
@@ -9,9 +10,7 @@ public class SIPCancellationViewModel
     {
         public Mapping()
         {
-            _ = CreateMap<SIPCancellation, SIPCancellationViewModel>()
-                 .ForMember(dest => dest.Id, opt => opt.Ignore()); 
-                 
+            _ = CreateMap<SIPCancellation, SIPCancellationViewModel>();
         }
     }
 }

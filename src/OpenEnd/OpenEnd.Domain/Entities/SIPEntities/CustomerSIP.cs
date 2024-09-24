@@ -18,7 +18,11 @@ public class CustomerSIP : AuditableEntity
     public IReadOnlyCollection<SIPInstallment> Installments => _installments.AsReadOnly();
     private readonly List<CustomerSIPAmendment> _amendments = [];
     public IReadOnlyCollection<CustomerSIPAmendment> Amendments => _amendments.AsReadOnly();
-    public List<SIPCancellation> SIPCancellations { get; private set; } = new List<SIPCancellation>();
+    public List<SIPCancellation> SIPCancellations { get; private set; } =
+        new List<SIPCancellation>();
+    private readonly List<SIPCancellation> _cancellations = [];
+    public IReadOnlyCollection<SIPCancellation> Cancellations => _cancellations.AsReadOnly();
+
     public CustomerSIP(
         SchemeCustomer schemeCustomer,
         DateOnly startDate,
@@ -92,14 +96,15 @@ public class CustomerSIP : AuditableEntity
             }
             else
             {
-                var lastInstallment = _installments.MaxBy(i => i.InstallmentDate)
+                var lastInstallment =
+                    _installments.MaxBy(i => i.InstallmentDate)
                     ?? throw new InvalidInstallmentException();
 
-                var amendment = _amendments.SingleOrDefault(a =>
-                    DateOnly.FromDateTime(a.FromDate) <= lastInstallment.InstallmentDate
-                    && (a.ToDate == null || a.ToDate >= lastInstallment.InstallmentDate)
-                )
-                    ?? throw new InvalidInstallmentException();
+                var amendment =
+                    _amendments.SingleOrDefault(a =>
+                        DateOnly.FromDateTime(a.FromDate) <= lastInstallment.InstallmentDate
+                        && (a.ToDate == null || a.ToDate >= lastInstallment.InstallmentDate)
+                    ) ?? throw new InvalidInstallmentException();
 
                 var defaultNextInstallmentDate = amendment.IntervalType switch
                 {
@@ -118,11 +123,11 @@ public class CustomerSIP : AuditableEntity
                     _ => throw new Exception("Invalid Interval type"),
                 };
 
-                var newAmendment = _amendments.SingleOrDefault(a =>
-                    DateOnly.FromDateTime(a.FromDate) <= defaultNextInstallmentDate
-                    && (a.ToDate == null || a.ToDate >= defaultNextInstallmentDate)
-                )
-                    ?? throw new InvalidInstallmentException();
+                var newAmendment =
+                    _amendments.SingleOrDefault(a =>
+                        DateOnly.FromDateTime(a.FromDate) <= defaultNextInstallmentDate
+                        && (a.ToDate == null || a.ToDate >= defaultNextInstallmentDate)
+                    ) ?? throw new InvalidInstallmentException();
 
                 if (amendment == newAmendment)
                 {
@@ -149,11 +154,11 @@ public class CustomerSIP : AuditableEntity
     /// <exception cref="Exception"></exception>
     public void AddFirstInstallment(UnitTransactionDetail tranDetail)
     {
-        var amendment = _amendments.SingleOrDefault(a =>
-            DateOnly.FromDateTime(a.FromDate) <= DateOnly.FromDateTime(DateTime.UtcNow)
-            && (a.ToDate == null || a.ToDate >= DateOnly.FromDateTime(DateTime.UtcNow))
-        )
-            ?? throw new InvalidInstallmentException();
+        var amendment =
+            _amendments.SingleOrDefault(a =>
+                DateOnly.FromDateTime(a.FromDate) <= DateOnly.FromDateTime(DateTime.UtcNow)
+                && (a.ToDate == null || a.ToDate >= DateOnly.FromDateTime(DateTime.UtcNow))
+            ) ?? throw new InvalidInstallmentException();
 
         DateOnly intervalDate = amendment.StartDate;
         AddInstallment(intervalDate, tranDetail);
@@ -169,9 +174,10 @@ public class CustomerSIP : AuditableEntity
         _amendments.Add(amendment);
     }
 
-    public void AddCancellation()
+    public SIPCancellation AddCancellation()
     {
         var cancellation = new SIPCancellation(this);
-        SIPCancellations.Add(cancellation);
+        _cancellations.Add(cancellation);
+        return cancellation;
     }
 }

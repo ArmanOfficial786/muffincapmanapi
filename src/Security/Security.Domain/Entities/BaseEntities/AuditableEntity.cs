@@ -24,15 +24,17 @@ public abstract class AuditableEntity : BaseDatedEntity
     {
         VerificationStatus = VerificationStatus.Submitted;
     }
+
     public void Approve()
     {
         VerificationStatus = VerificationStatus.Approved;
     }
 
-
     public bool IsTerminated => ToDate != null;
     public bool IsVerified => VerificationStatus == VerificationStatus.Approved;
     public bool IsRejected => VerificationStatus == VerificationStatus.Rejected;
+    public bool IsUnapproved => VerificationStatus == VerificationStatus.Submitted;
+
     public bool ValidOnDate(DateTime date)
     {
         return ValidOnDate(DateOnly.FromDateTime(date));
@@ -40,7 +42,8 @@ public abstract class AuditableEntity : BaseDatedEntity
 
     public bool ValidOnDate(DateOnly date)
     {
-        if (!IsVerified) return false;
+        if (!IsVerified)
+            return false;
         return date >= DateOnly.FromDateTime(EntryDate) && (ToDate == null || date <= ToDate);
     }
 }
