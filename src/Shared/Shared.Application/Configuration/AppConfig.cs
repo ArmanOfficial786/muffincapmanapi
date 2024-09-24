@@ -5,6 +5,7 @@ public class AppConfig
     public string ApiURL { get; set; } = "";
     public string WebURL { get; set; } = "";
     public string FilePath { get; set; } = "";
+    public string FileUploadTarget { get; set; } = "";
     public LifeTime OTPLifeTime { get; set; } = new();
     public LifeTime JWTTokenLifeTime { get; set; } = new();
     public LifeTime PasswordSetTokenLifeTime { get; set; } = new();

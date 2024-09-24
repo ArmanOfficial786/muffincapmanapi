@@ -45,13 +45,37 @@ public class CustomerSIPService : ICustomerSIPService
         var sip = await GetSIPWithUnpaidInstallments(sipId, cancellationToken);
         if (sip == null)
             return [];
-        var installments = sip.Installments;
 
         sip.AddRemainingInstallments();
 
         await _context.SaveChangesAsync();
 
         return _mapper.Map<List<SIPInstallmentViewModel>>(sip.Installments);
+    }
+
+    public async Task<List<SIPAmendmentListViewModel>> GetAmendments(
+        Guid sipId,
+        CancellationToken cancellationToken
+    )
+    {
+        var sip = await _context
+            .Set<CustomerSIP>()
+            .Where(sip => sip.Id == sipId)
+            .Include(sip => sip.Amendments)
+            .OrderBy(a => a.FromDate)
+            .SingleOrDefaultAsync(cancellationToken);
+        if (sip == null)
+            return [];
+
+        List<SIPAmendmentListViewModel> list = [];
+        CustomerSIPAmendment? prev = null;
+        foreach (var amendment in sip.Amendments)
+        {
+            list.Add(new(amendment, prev));
+            prev = amendment;
+        }
+
+        return list;
     }
 
     public async Task<CustomerSIP?> GetSIPWithUnpaidInstallments(
@@ -63,11 +87,13 @@ public class CustomerSIPService : ICustomerSIPService
             .Set<SIPInstallment>()
             .Where(i =>
                 i.SIP.Id == sipId
-                && (i.installmentStatus == InstallmentStatus.Unpaid
-                    || i.installmentStatus == InstallmentStatus.Pending)
+                && (
+                    i.installmentStatus == InstallmentStatus.Unpaid
+                    || i.installmentStatus == InstallmentStatus.Pending
+                )
             )
             .OrderBy(i => i.InstallmentDate)
-            .FirstOrDefaultAsync();
+            .FirstOrDefaultAsync(cancellationToken);
 
         if (firstUnpaidInstallment == null)
         {
@@ -79,7 +105,7 @@ public class CustomerSIPService : ICustomerSIPService
                 .Set<CustomerSIP>()
                 .Where(sip => sip.Id == sipId)
                 .Include(sip => sip.Installments.Where(i => i.InstallmentDate == lastInstallment))
-                    .ThenInclude(i => i.SIPAmendment)
+                .ThenInclude(i => i.SIPAmendment)
                 .Include(sip => sip.Installments.Where(i => i.InstallmentDate == lastInstallment))
                 .ThenInclude(i => i.TransactionDetail)
                 .ThenInclude(td => td!.Transaction)

@@ -52,4 +52,13 @@ public class CustomerSIPController : ControllerBase
     {
         return await _sender.Send(request);
     }
+    
+    [HttpGet("{id}/amendments")]
+    public async Task<ActionResult<Response<List<SIPAmendmentListViewModel>>>> GetAmendments(
+        Guid id
+    )
+    {
+        var request = new GetSIPAmendmentsQuery(id);
+        return await _sender.Send(request);
+    }
 }

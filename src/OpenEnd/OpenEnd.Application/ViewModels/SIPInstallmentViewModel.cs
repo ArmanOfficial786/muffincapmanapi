@@ -32,6 +32,7 @@ public class SIPInstallmentViewModel
                 .ForMember(x => x.Status, options => options.MapFrom(MapStatus))
                 .ForMember(x => x.InstallmentName, options => options.MapFrom(MapInstallmentName));
         }
+
         private string MapInstallmentName(SIPInstallment installment, SIPInstallmentViewModel vm)
         {
             return installment.SIPAmendment.IntervalType switch
@@ -48,7 +49,7 @@ public class SIPInstallmentViewModel
         {
             if (installment.TransactionDetail == null)
             {
-                return TransactionStatus.Pending;
+                return null;
             }
             return installment.TransactionDetail.Transaction.TransactionStatus;
         }

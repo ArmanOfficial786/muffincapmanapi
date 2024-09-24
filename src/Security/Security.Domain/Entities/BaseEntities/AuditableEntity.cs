@@ -29,6 +29,10 @@ public abstract class AuditableEntity : BaseDatedEntity
     {
         VerificationStatus = VerificationStatus.Approved;
     }
+    public void Reject()
+    {
+        VerificationStatus = VerificationStatus.Rejected;
+    }
 
     public bool IsTerminated => ToDate != null;
     public bool IsVerified => VerificationStatus == VerificationStatus.Approved;
