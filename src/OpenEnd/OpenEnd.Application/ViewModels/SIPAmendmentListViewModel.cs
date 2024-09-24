@@ -2,7 +2,7 @@
 
 public class SIPAmendmentListViewModel
 {
-    public DateOnly? Date { get; set; }
+    public DateOnly Date { get; set; }
     public List<AmendFields> Fields { get; set; } = [];
     public AmendmentSIPInfoViewModel SipInfo { get; set; }
     public AmendmentType AmendmentType { get; set; }
@@ -13,6 +13,7 @@ public class SIPAmendmentListViewModel
         CustomerSIPAmendment? oldAmendment
     )
     {
+        Date = DateOnly.FromDateTime(newAmendment.EntryDate);
         AmendmentType = oldAmendment == null ? AmendmentType.Start : AmendmentType.Amend;
         SipInfo = new AmendmentSIPInfoViewModel(newAmendment);
         VerificationStatus = newAmendment.VerificationStatus;
