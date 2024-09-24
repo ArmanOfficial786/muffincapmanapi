@@ -5,6 +5,7 @@ namespace OpenEnd.Domain.Entities.CustomerEntites;
 public class SchemeCustomer : AuditableEntity
 {
     public Scheme Scheme { get; private set; }
+    public Customer Customer { get; private set; }
     public decimal TotalUnits { get; private set; } = decimal.Zero;
     public bool IsDREP { get; private set; } = false;
     private readonly List<CustomerSIP> _customerSIPs = [];
@@ -12,9 +13,10 @@ public class SchemeCustomer : AuditableEntity
     private readonly List<UnitTransaction> _transactions = [];
     public IReadOnlyCollection<UnitTransaction> Transactions => _transactions.AsReadOnly();
 
-    public SchemeCustomer(Scheme scheme)
+    public SchemeCustomer(Scheme scheme, Customer customer)
     {
         Scheme = scheme;
+        Customer = customer;
     }
 
 #pragma warning disable CS8618
