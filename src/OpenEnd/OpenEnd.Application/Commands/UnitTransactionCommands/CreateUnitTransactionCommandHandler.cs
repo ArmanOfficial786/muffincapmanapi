@@ -50,7 +50,7 @@ public class CreateUnitTransactionCommandHandler : IRequestHandler<CreateUnitTra
 
             if (schemeCustomer == null)
             {
-                schemeCustomer = customer.AddScheme(scheme);         
+                schemeCustomer = customer.AddScheme(scheme);
                 schemeCustomer.Submit();
             }
             var source = _currentUserService.CustomerId == null ? TransactionSource.Office : TransactionSource.Client;
@@ -96,7 +96,3 @@ public class CreateUnitTransactionCommandHandler : IRequestHandler<CreateUnitTra
         }
     }
 }
-
-
-
-

@@ -33,7 +33,8 @@ public class VerificationService : IVerificationService
             let nextStep = request.Verifications.OrderByDescending(v => v.ActionDate)
                 .Where(v => v.Action.NextStep.Users.Any(u => u.User.Id == userId && u.ToDate != null))
                 .Select(v => v.Action.NextStep)
-                .FirstOrDefault() ?? wfSetup.Steps.FirstOrDefault(s => s.Initial && s.Users.Any(u => u.User.Id == userId && u.ToDate != null))
+                // .FirstOrDefault() ?? wfSetup.Steps.FirstOrDefault(s => s.Initial && s.Users.Any(u => u.User.Id == userId && u.ToDate != null))
+                .FirstOrDefault() ?? wfSetup.Steps.FirstOrDefault(s => s.Initial)
             group request by wfSetup.Module into g
             select new VerificationModuleCountViewModel(
                 g.Key.Id,
@@ -81,7 +82,9 @@ public class VerificationService : IVerificationService
             where setup.ToDate == null
                 && setup.Module.Id == moduleId
             from initialStep in setup.Steps
-            where initialStep.Initial && initialStep.Users.Any(user => user.ToDate == null && user.User.Id == userId)
+            where initialStep.Initial
+            // TODO: Add User and role check
+            // where initialStep.Initial && initialStep.Users.Any(user => user.ToDate == null && user.User.Id == userId)
             let initActions = initialStep.Actions
             let latestProcess = req.Verifications
                 .OrderByDescending(v => v.ActionDate)
@@ -132,7 +135,8 @@ public class VerificationService : IVerificationService
             where req.Id == requestId
             join setup in _context.Set<WorkFlowSetup>() on req.Module equals setup.Module
             from initialStep in setup.Steps
-            where initialStep.Users.Any(u => u.ToDate == null && u.User.Id == userId)
+                // TODO: Add User and role check
+                // where initialStep.Users.Any(u => u.ToDate == null && u.User.Id == userId)
             where initialStep.Initial
             let initActions = initialStep.Actions
             let latestProcess = req.Verifications
