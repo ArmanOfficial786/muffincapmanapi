@@ -11,7 +11,10 @@ public class GetUserByIdQueryHandler : IRequestHandler<GetUserByIdQuery, Respons
         try
         {
             var userRepo = _unitOfWork.Repository<User>();
-            var branchRoleRepo = _unitOfWork.Repository<BranchRole>();
+            var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
+
+            var user_new = userRepo.GetAll(x => x.Id ==  request.Id, null, x => x.UserRoles).SingleOrDefault();
+
             var user = await userRepo
                 .GetSingleOrDefaultAsync<UserViewModel>(x => x.Id == request.Id, true, cancellationToken);
             if (user == null)
@@ -19,10 +22,10 @@ public class GetUserByIdQueryHandler : IRequestHandler<GetUserByIdQuery, Respons
                 return Response<UserViewModel>.FailureResponse(Errors.NotFound);
             }
 
-            var branchRoles = branchRoleRepo.GetAll(x => user.RoleList.Select(r => r.Id).Contains(x.Role.Id), null, x => x.Role).ToList();
+            var agentRoles = agentRoleRepo.GetAll(x => user.RoleList.Select(r => r.Id).Contains(x.Role.Id), null, x => x.Role).ToList();
             foreach (var role in user.RoleList)
             {
-                role.Id = branchRoles.Single(x => x.Role.Id == role.Id).Id;
+                role.Id = agentRoles.Single(x => x.Role.Id == role.Id).Id;
             }
 
             user.RoleList = user.RoleList.Where(x => x.ToDate == null).ToList();

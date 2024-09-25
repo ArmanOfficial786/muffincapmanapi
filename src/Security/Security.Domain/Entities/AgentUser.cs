@@ -1,10 +1,10 @@
 ﻿namespace Security.Domain.Entities;
 
-public class BranchUser
+public class AgentUser
 {
     public int Id { get; private set; }
     public User User { get; private set; }
-    public Branch Branch { get; private set; }
+    public Agent Agent { get; private set; }
     public DateTime FromDate { get; private set; } = DateTime.UtcNow;
     public DateTime? ToDate { get; private set; }
     public void Terminate()
@@ -12,12 +12,12 @@ public class BranchUser
         this.ToDate = DateTime.UtcNow;
     }
 
-    public BranchUser(User user, Branch branch)
+    public AgentUser(User user, Agent agent)
     {
         User = user;
-        Branch = branch;
+        Agent = agent;
     }
 
 #pragma warning disable CS8618
-    private BranchUser() { }
+    private AgentUser() { }
 }

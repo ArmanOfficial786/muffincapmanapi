@@ -62,15 +62,15 @@ public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand,
                 company
             );
 
-            Branch branch = new("Main Branch", "मु्ख्य शाखा", request.EngAddress, request.NepAddress, agent, true, null);
+            //Branch branch = new("Main Branch", "मु्ख्य शाखा", request.EngAddress, request.NepAddress, agent, true, null);
 
-            agent.AddBranch(branch);
+            //agent.AddBranch(branch);
             company.AddAgent(agent);
 
             companyRepo.Insert(company);
 
             User user = new(company, request.MainUserUsername, "Main", null, "User", request.MainUserEmail, request.MainUserContact, null);
-            user.AddToBranch(branch);
+            user.AddToAgent(agent);
             await _userManager.CreateAsync(user);
             string token = await _userManager.GeneratePasswordResetTokenAsync(user);
             string encodedToken = HttpUtility.UrlEncode(token);

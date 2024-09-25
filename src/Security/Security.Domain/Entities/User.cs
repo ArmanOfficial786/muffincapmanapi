@@ -30,8 +30,8 @@ public class User : IdentityUser<Guid>
     public IReadOnlyCollection<UserModulePermission> UserModulePermissions => _userModulePermissions.AsReadOnly();
     public Company Company { get; private set; }
     public bool IsAdmin { get; private set; }
-    private List<BranchUser> _branchUsers = [];
-    public IReadOnlyCollection<BranchUser> BranchUsers => _branchUsers.AsReadOnly();
+    private List<AgentUser> _agentUsers = [];
+    public IReadOnlyCollection<AgentUser> AgentUsers => _agentUsers.AsReadOnly();
 
     private List<UserRole> _userRoles = [];
     public IReadOnlyCollection<UserRole> UserRoles => _userRoles.AsReadOnly();
@@ -71,13 +71,13 @@ public class User : IdentityUser<Guid>
         _userStatuses.Add(status);
     }
 
-    public void AddToBranch(Branch branch)
+    public void AddToAgent(Agent agent)
     {
-        _branchUsers.ForEach(bu =>
+        _agentUsers.ForEach(bu =>
         {
             bu.Terminate();
         });
-        _branchUsers.Add(new BranchUser(this, branch));
+        _agentUsers.Add(new AgentUser(this, agent));
     }
 
     public void AddRole(Role role)
