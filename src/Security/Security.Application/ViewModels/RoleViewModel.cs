@@ -24,10 +24,6 @@ public class RoleViewModel
                 .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
                 .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc))
                 .ForMember(x => x.ModulePermissions, options => options.MapFrom(props => props.Role.RoleModulePermissions));
-            _ = CreateMap<BranchRole, RoleViewModel>()
-                .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
-                .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc))
-                .ForMember(x => x.ModulePermissions, options => options.MapFrom(props => props.Role.RoleModulePermissions));
         }
     }
 }
@@ -49,9 +45,6 @@ public class RoleListViewModel
                 .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
                 .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc));
             _ = CreateMap<AgentRole, RoleListViewModel>()
-                .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
-                .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc));
-            _ = CreateMap<BranchRole, RoleListViewModel>()
                 .ForMember(x => x.Name, options => options.MapFrom(prop => prop.Role.Name))
                 .ForMember(x => x.Desc, options => options.MapFrom(prop => prop.Role.Desc));
             _ = CreateMap<UserRole, RoleListViewModel>()

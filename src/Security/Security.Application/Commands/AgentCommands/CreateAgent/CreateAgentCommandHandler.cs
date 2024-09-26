@@ -33,7 +33,7 @@ public class CreateAgentCommandHandler : IRequestHandler<CreateAgentCommand, Res
             companyRepo.Update(company);
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
             var createdAgent = _mapper.Map<AgentViewModel>(agent);
-            return Response<AgentViewModel>.SuccessResponse(createdAgent);
+            return Response<AgentViewModel>.SuccessResponse(createdAgent, Messages.SavedSuccessfully);
         }
         catch (Exception ex)
         {

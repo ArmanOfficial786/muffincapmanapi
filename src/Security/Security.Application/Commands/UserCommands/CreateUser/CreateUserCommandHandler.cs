@@ -36,14 +36,14 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
         {
             var loggedInUserId = _currentUserService.UserInfo?.Id ?? throw new UnauthorizedAccessException();
             var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
-            var branchId = _currentUserService.BranchId ?? throw new UnauthorizedAccessException();
+            var agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
             if (request.Roles == null || request.Roles.Count < 1)
             {
                 return Response<UserViewModel>.FailureResponse(Errors.RoleIsRequired);
             }
             var userRepo = _unitOfWork.Repository<User>();
             var companyRepo = _unitOfWork.Repository<Company>();
-            var branchRepo = _unitOfWork.Repository<Branch>();
+            var agentRepo = _unitOfWork.Repository<Agent>();
             var agentRoleRepo = _unitOfWork.Repository<AgentRole>();
             var userStatusRepo = _unitOfWork.Repository<UserStatus>();
             var modulePermissionRepo = _unitOfWork.Repository<ModulePermission>();
@@ -52,14 +52,14 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Respo
                                 ?? throw new UnauthorizedAccessException();
 
             var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
-            var branch = await branchRepo.GetSingleOrDefaultAsync(x => x.Id == branchId, false, cancellationToken);
-            if (branch == null)
+            var agent = await agentRepo.GetSingleOrDefaultAsync(x => x.Id == agentId, false, cancellationToken);
+            if (agent == null)
             {
-                return Response<UserViewModel>.FailureResponse(Errors.BranchIsRequired);
+                return Response<UserViewModel>.FailureResponse(Errors.AgentNotFoundForBranch);
             }
 
             User user = new(company, request.UserName, request.FirstName, request.MiddleName, request.LastName, request.Email, request.Contact, entryBy);
-            user.AddToBranch(branch);
+            user.AddToAgent(agent);
 
             var agentRoles = agentRoleRepo.GetAll(x => request.Roles.Contains(x.Id), null, x => x.Role).ToList();
             if (agentRoles == null || agentRoles.Count < 1)
