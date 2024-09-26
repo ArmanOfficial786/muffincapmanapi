@@ -19,7 +19,7 @@ public class CreateAgentRoleCommandHandler : IRequestHandler<CreateAgentRoleComm
         {
             var agentId = _currentUserService.AgentId ?? throw new UnauthorizedAccessException();
             var agentRepo = _unitOfWork.Repository<Agent>();
-            var agent = agentRepo.GetAll(x => x.Id == agentId, null, x => x.RolesForBranch).FirstOrDefault()
+            var agent = agentRepo.GetAll(x => x.Id == agentId, null, x => x.RolesForUser).FirstOrDefault()
                           ?? throw new UnauthorizedAccessException();
 
             Role role = new(request.Name, request.Desc);

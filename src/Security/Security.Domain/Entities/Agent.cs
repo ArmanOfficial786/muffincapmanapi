@@ -18,10 +18,10 @@ public class Agent : AuditableEntity
     public bool IsParent { get; private set; }
     [MaxLength(50)]
     public string? ReferralCode { get; private set; }
-    private readonly List<Branch> _branches = [];
-    public IReadOnlyCollection<Branch> Branches => _branches.AsReadOnly();
-    private readonly List<AgentRole> _rolesForBranch = [];
-    public IReadOnlyCollection<AgentRole> RolesForBranch => _rolesForBranch.AsReadOnly();
+    private readonly List<AgentUser> _agentUsers = [];
+    public IReadOnlyCollection<AgentUser> AgentUsers => _agentUsers.AsReadOnly();
+    private readonly List<AgentRole> _rolesForUser = [];
+    public IReadOnlyCollection<AgentRole> RolesForUser => _rolesForUser.AsReadOnly();
 
     public CompanyRole? Role { get; private set; }
     public Company Company { get; private set; }
@@ -58,7 +58,7 @@ public class Agent : AuditableEntity
 
     public void AddAgentRole(AgentRole role)
     {
-        _rolesForBranch.Add(role);
+        _rolesForUser.Add(role);
     }
 
     public void Update(
@@ -82,9 +82,9 @@ public class Agent : AuditableEntity
         Role = role;
     }
 
-    public void AddBranch(Branch branch)
+    public void AddUser(User user)
     {
-        _branches.Add(branch);
+        _agentUsers.Add(new AgentUser(user, this));
     }
     public string CreateReferralCode(string agentName)
     {

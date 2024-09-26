@@ -9,7 +9,7 @@ public class AgentConfiguration : IEntityTypeConfiguration<Agent>
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
 
-        _ = builder.HasMany(x => x.RolesForBranch)
+        _ = builder.HasMany(x => x.RolesForUser)
             .WithOne()
             .OnDelete(DeleteBehavior.Cascade);
         _ = builder.HasIndex(x => x.ReferralCode)

@@ -76,23 +76,6 @@ public class CreateCompanyCommandHandler
                     null,
                     company
                 );
-
-            Branch branch =
-                new(
-                    "Main Branch",
-                    "मु्ख्य शाखा",
-                    request.EngAddress,
-                    request.NepAddress,
-                    agent,
-                    true,
-                    null
-                );
-
-            agent.AddBranch(branch);
-            company.AddAgent(agent);
-
-            companyRepo.Insert(company);
-
             User user =
                 new(
                     company,
@@ -104,7 +87,10 @@ public class CreateCompanyCommandHandler
                     request.MainUserContact,
                     null
                 );
-            user.AddToBranch(branch);
+            user.AddToAgent(agent);
+            company.AddAgent(agent);
+            companyRepo.Insert(company);
+
             await _userManager.CreateAsync(user);
             string token = await _userManager.GeneratePasswordResetTokenAsync(user);
             string encodedToken = HttpUtility.UrlEncode(token);

@@ -26,7 +26,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
             var userRegRepo = _unitOfWork.Repository<UserRegistration>();
             var schemeCustomerRepo = _unitOfWork.Repository<SchemeCustomer>();
             var customerRepo = _unitOfWork.Repository<Customer>();
-            var branchRepo = _unitOfWork.Repository<Branch>();
+            //var branchRepo = _unitOfWork.Repository<Branch>();
             var companyRepo = _unitOfWork.Repository<Company>();
             IRepository<CustomerUser> customerUserRepo = _unitOfWork.Repository<CustomerUser>();
 
@@ -36,7 +36,7 @@ public class TransferKYCEventHandler : INotificationHandler<TransferKYCEvent>
                 throw new RequestProcessingException();
             }
             var branchId = _currentUserService.BranchId!;
-            var branch = branchRepo.GetById(branchId)!;
+            //var branch = branchRepo.GetById(branchId)!;
             var companyId = _currentUserService.CompanyId ?? throw new UnauthorizedAccessException();
             var company = (await companyRepo.GetSingleOrDefaultAsync(x => x.Id == companyId, false, cancellationToken))!;
 
