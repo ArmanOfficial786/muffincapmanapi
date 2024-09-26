@@ -16,43 +16,19 @@ public class FileController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Response<string>>> UploadFile([FromForm] FileUploadViewModel fileUpload)
     {
-        try
-        {
-            var res = await _fileService.UploadFile(fileUpload.File);
-            return Response<string>.SuccessResponse(res, Messages.UploadedSuccessfully);
-        }
-        catch (Exception ex)
-        {
-            return Response<string>.FailureResponse(Errors.Exception(ex));
-        }
+        return await _fileService.UploadFile(fileUpload.File);
     }
 
     [HttpPut]
     public async Task<ActionResult<Response<string>>> ReplaceFile([FromForm] FileReplaceViewModel fileReplace)
     {
-        try
-        {
-            var res = await _fileService.ReplaceFile(fileReplace.File, fileReplace.OldName);
-            return Response<string>.SuccessResponse(res, Messages.UpdatedSuccessfully);
-        }
-        catch (Exception ex)
-        {
-            return Response<string>.FailureResponse(Errors.Exception(ex));
-        }
+        return await _fileService.ReplaceFile(fileReplace.File, fileReplace.OldName);
     }
 
     [HttpDelete]
     public async Task<ActionResult<Response<string>>> DeleteFile([FromBody] FileViewModel fileDelete)
     {
-        try
-        {
-            var res = await _fileService.DeleteFile(fileDelete.FileName);
-            return Response<string>.SuccessResponse(res.ToString(), Messages.DeletedSuccessfully);
-        }
-        catch (Exception ex)
-        {
-            return Response<string>.FailureResponse(Errors.Exception(ex));
-        }
+        return await _fileService.DeleteFile(fileDelete.FileName);
     }
 
     [HttpPost("GetFile")]
@@ -75,6 +51,32 @@ public class FileController : ControllerBase
         try
         {
             var res = await _fileService.GetFileForOffice(fileGet.FileName);
+            return File(res, MimeTypes.GetByExtension(Path.GetExtension(fileGet.FileName)));
+        }
+        catch (Exception ex)
+        {
+            return Response<FileContentResult>.FailureResponse(Errors.Exception(ex));
+        }
+    }
+
+    [HttpPost("UploadFilePublic")]
+    public async Task<ActionResult<Response<string>>> UploadFilePublic([FromForm] FileUploadViewModel fileUpload)
+    {
+        return await _fileService.UploadFilePublic(fileUpload.File);
+    }
+
+    [HttpPut("ReplaceFilePublic")]
+    public async Task<ActionResult<Response<string>>> ReplaceFilePublic([FromForm] FileReplaceViewModel fileReplace)
+    {
+        return await _fileService.ReplaceFilePublic(fileReplace.File, fileReplace.OldName);
+    }
+
+    [HttpPost("GetFilePublic")]
+    public async Task<ActionResult<Response<FileContentResult>>> GetFilePublic([FromBody] FileViewModel fileGet)
+    {
+        try
+        {
+            var res = await _fileService.GetFilePublic(fileGet.FileName);
             return File(res, MimeTypes.GetByExtension(Path.GetExtension(fileGet.FileName)));
         }
         catch (Exception ex)
