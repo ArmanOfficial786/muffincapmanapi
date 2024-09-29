@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Payment.Domain.Enums;
 
 namespace OpenEnd.Domain.Entities.TransactionEntities;
 

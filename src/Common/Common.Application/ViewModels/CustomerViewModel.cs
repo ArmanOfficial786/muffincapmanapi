@@ -1,7 +1,5 @@
-﻿using MutualFund.Application.ViewModels.SchemeViewModels;
-using OpenEnd.Domain.Entities.CustomerEntites;
+﻿namespace Common.Application.ViewModels;
 
-namespace Common.Application.ViewModel;
 public class CustomerViewModel
 {
     public InstitutionQueryViewModel? Institution { get; init; }
@@ -12,7 +10,14 @@ public class CustomerViewModel
     {
         public AutoMapperProfiles()
         {
-            _ = CreateMap<(InstitutionQueryViewModel? institution, PersonQueryViewModel? person, SchemeViewModel? scheme), CustomerViewModel>()
+            _ = CreateMap<
+                (
+                    InstitutionQueryViewModel? institution,
+                    PersonQueryViewModel? person,
+                    SchemeViewModel? scheme
+                ),
+                CustomerViewModel
+            >()
                 .ForMember(dest => dest.Institution, opt => opt.MapFrom(src => src.institution))
                 .ForMember(dest => dest.Person, opt => opt.MapFrom(src => src.person))
                 .ForMember(dest => dest.Schemes, opt => opt.MapFrom(src => src.scheme));
@@ -20,7 +25,4 @@ public class CustomerViewModel
             _ = CreateMap<Customer, CustomerViewModel>();
         }
     }
-
-
-
 }

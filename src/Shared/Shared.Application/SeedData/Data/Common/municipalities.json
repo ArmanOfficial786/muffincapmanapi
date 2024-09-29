@@ -1,977 +1,3767 @@
- [
+[
     {
-      "id": 401,
-      "name": "Bardaghat Municipality",
-      "provinceId": 5
+        "id": 1,
+        "name": "Aathrai Tribeni Rural Municipality",
+        "districtId": 1
     },
     {
-      "id": 402,
-      "name": "Bulingtar Rural Municipality",
-      "provinceId": 4
+        "id": 2,
+        "name": "Phaktanglung Rural Municipality",
+        "districtId": 1
     },
     {
-      "id": 403,
-      "name": "Madhyabindu Municipality",
-      "provinceId": 4
+        "id": 3,
+        "name": "Phungling Municipality",
+        "districtId": 1
     },
     {
-      "id": 404,
-      "name": "Ramgram Municipality",
-      "provinceId": 5
+        "id": 4,
+        "name": "Mikwakhola Rural Municipality",
+        "districtId": 1
     },
     {
-      "id": 405,
-      "name": "Binayee Triveni Rural Municipality",
-      "provinceId": 4
+        "id": 5,
+        "name": "Meringden Rural Municipality",
+        "districtId": 1
     },
     {
-      "id": 406,
-      "name": "Sunwal Municipality",
-      "provinceId": 5
+        "id": 6,
+        "name": "Maiwakhola Rural Municipality",
+        "districtId": 1
     },
     {
-      "id": 407,
-      "name": "Hupsekot Rural Municipality",
-      "provinceId": 4
+        "id": 7,
+        "name": "Yangwarak Rural Municipality",
+        "districtId": 1
     },
     {
-      "id": 408,
-      "name": "Omsatiya Rural Municipality",
-      "provinceId": 5
+        "id": 8,
+        "name": "Sidingba Rural Municipality",
+        "districtId": 1
     },
     {
-      "id": 409,
-      "name": "Kotahimai Rural Municipality",
-      "provinceId": 5
+        "id": 9,
+        "name": "Sirijangha Rural Municipality",
+        "districtId": 1
     },
     {
-      "id": 410,
-      "name": "Gaidahawa Rural Municipality",
-      "provinceId": 5
+        "id": 10,
+        "name": "Kummayak Rural Municipality",
+        "districtId": 2
     },
     {
-      "id": 411,
-      "name": "Tillotama Municipality",
-      "provinceId": 5
+        "id": 11,
+        "name": "Tumbewa Rural Municipality",
+        "districtId": 2
     },
     {
-      "id": 412,
-      "name": "Devdaha Municipality",
-      "provinceId": 5
+        "id": 12,
+        "name": "Falelung Rural Municipality",
+        "districtId": 2
     },
     {
-      "id": 413,
-      "name": "Marchawari Rural Municipality",
-      "provinceId": 5
+        "id": 13,
+        "name": "Falgunanda Rural Municipality",
+        "districtId": 2
     },
     {
-      "id": 414,
-      "name": "Mayadevi Rural Municipality",
-      "provinceId": 5
+        "id": 14,
+        "name": "Phidim Municipality",
+        "districtId": 2
     },
     {
-      "id": 415,
-      "name": "Rohini Rural Municipality",
-      "provinceId": 5
+        "id": 15,
+        "name": "Miklajung Rural Municipality",
+        "districtId": 2
     },
     {
-      "id": 416,
-      "name": "Sudhdhodhan Rural Municipality",
-      "provinceId": 5
+        "id": 16,
+        "name": "Yangwarak Rural Municipality",
+        "districtId": 2
     },
     {
-      "id": 417,
-      "name": "Sammarimai Rural Municipality",
-      "provinceId": 5
+        "id": 17,
+        "name": "Hilihang Rural Municipality",
+        "districtId": 2
     },
     {
-      "id": 418,
-      "name": "Siddharthanagar Municipality",
-      "provinceId": 5
+        "id": 18,
+        "name": "Illam Municipality",
+        "districtId": 3
     },
     {
-      "id": 419,
-      "name": "Siyari Rural Municipality",
-      "provinceId": 5
+        "id": 19,
+        "name": "Chulachuli Rural Municipality",
+        "districtId": 3
     },
     {
-      "id": 420,
-      "name": "Kapilvastu Municipality",
-      "provinceId": 5
+        "id": 20,
+        "name": "Deumai Municipality",
+        "districtId": 3
     },
     {
-      "id": 421,
-      "name": "Krishnanagar Municipality",
-      "provinceId": 5
+        "id": 21,
+        "name": "Fakphokthum Rural Municipality",
+        "districtId": 3
     },
     {
-      "id": 422,
-      "name": "Banganga Municipality",
-      "provinceId": 5
+        "id": 22,
+        "name": "Mai Municipality",
+        "districtId": 3
     },
     {
-      "id": 423,
-      "name": "Buddhabhumi Municipality",
-      "provinceId": 5
+        "id": 23,
+        "name": "Maijogmai Rural Municipality",
+        "districtId": 3
     },
     {
-      "id": 424,
-      "name": "Mayadevi Rural Municipality",
-      "provinceId": 5
+        "id": 24,
+        "name": "Mangsebung Rural Municipality",
+        "districtId": 3
     },
     {
-      "id": 425,
-      "name": "Yashodhara Rural Municipality",
-      "provinceId": 5
+        "id": 25,
+        "name": "Rong Rural Municipality",
+        "districtId": 3
     },
     {
-      "id": 426,
-      "name": "Bijayanagar Rural Municipality",
-      "provinceId": 5
+        "id": 26,
+        "name": "Sandakpur Rural Municipality",
+        "districtId": 3
     },
     {
-      "id": 427,
-      "name": "Sudhodhan Rural Municipality",
-      "provinceId": 5
+        "id": 27,
+        "name": "Suryodaya Municipality",
+        "districtId": 3
     },
     {
-      "id": 428,
-      "name": "Gharapjhong Rural Municipality",
-      "provinceId": 4
+        "id": 28,
+        "name": "Arjundhara Municipality",
+        "districtId": 4
     },
     {
-      "id": 429,
-      "name": "Thasang Rural Municipality",
-      "provinceId": 4
+        "id": 29,
+        "name": "Kachankawal Rural Municipality",
+        "districtId": 4
     },
     {
-      "id": 430,
-      "name": "Barha Gaun Muktikshetra Rural Municipality",
-      "provinceId": 4
+        "id": 30,
+        "name": "Kankai Municipality",
+        "districtId": 4
     },
     {
-      "id": 431,
-      "name": "Lomanthang Rural Municipality",
-      "provinceId": 4
+        "id": 31,
+        "name": "Kamal Rural Municipality",
+        "districtId": 4
     },
     {
-      "id": 432,
-      "name": "Annapurna Rural Municipality",
-      "provinceId": 4
+        "id": 32,
+        "name": "Gauradhaha Municipality",
+        "districtId": 4
     },
     {
-      "id": 433,
-      "name": "Beni Municipality",
-      "provinceId": 4
+        "id": 33,
+        "name": "Gauriganj Rural Municipality",
+        "districtId": 4
     },
     {
-      "id": 434,
-      "name": "Mangala Rural Municipality",
-      "provinceId": 4
+        "id": 34,
+        "name": "Jhapa Rural Municipality",
+        "districtId": 4
     },
     {
-      "id": 435,
-      "name": "Malika Rural Municipality",
-      "provinceId": 4
+        "id": 35,
+        "name": "Damak Municipality",
+        "districtId": 4
     },
     {
-      "id": 436,
-      "name": "Kanthekhola Rural Municipality",
-      "provinceId": 4
+        "id": 36,
+        "name": "Barhadashi Rural Municipality",
+        "districtId": 4
     },
     {
-      "id": 437,
-      "name": "Byas Municipality",
-      "provinceId": 4
+        "id": 37,
+        "name": "Buddhashanti Rural Municipality",
+        "districtId": 4
     },
     {
-      "id": 438,
-      "name": "Shuklagandaki Municipality",
-      "provinceId": 4
+        "id": 38,
+        "name": "Bhadrapur Municipality",
+        "districtId": 4
     },
     {
-      "id": 439,
-      "name": "Arjunchaupari Rural Municipality",
-      "provinceId": 4
+        "id": 39,
+        "name": "Mechinagar Municipality",
+        "districtId": 4
     },
     {
-      "id": 440,
-      "name": "Aandhikhola Rural Municipality",
-      "provinceId": 4
+        "id": 40,
+        "name": "Birtamod Municipality",
+        "districtId": 4
     },
     {
-      "id": 441,
-      "name": "Kaligandagi Rural Municipality",
-      "provinceId": 4
+        "id": 41,
+        "name": "Shivasataxi Municipality",
+        "districtId": 4
     },
     {
-      "id": 442,
-      "name": "Galyang Municipality",
-      "provinceId": 4
+        "id": 42,
+        "name": "Haldibari Rural Municipality",
+        "districtId": 4
     },
     {
-      "id": 443,
-      "name": "Chapakot Municipality",
-      "provinceId": 4
+        "id": 43,
+        "name": "Khandbari Municipality",
+        "districtId": 5
     },
     {
-      "id": 444,
-      "name": "Putalibazar Municipality",
-      "provinceId": 4
+        "id": 44,
+        "name": "Chichila Rural Municipality",
+        "districtId": 5
     },
     {
-      "id": 445,
-      "name": "Phedikhola Rural Municipality",
-      "provinceId": 4
+        "id": 45,
+        "name": "Chainpur Municipality",
+        "districtId": 5
     },
     {
-      "id": 446,
-      "name": "Bhirkot Municipality",
-      "provinceId": 4
+        "id": 46,
+        "name": "Dharmadevi Municipality",
+        "districtId": 5
     },
     {
-      "id": 447,
-      "name": "Waling Municipality",
-      "provinceId": 4
+        "id": 47,
+        "name": "Panchakhapan Municipality",
+        "districtId": 5
     },
     {
-      "id": 448,
-      "name": "Biruwa Rural Municipality",
-      "provinceId": 4
+        "id": 48,
+        "name": "Bhotkhola Rural Municipality",
+        "districtId": 5
     },
     {
-      "id": 449,
-      "name": "Harinas Rural Municipality",
-      "provinceId": 4
+        "id": 49,
+        "name": "Makalu Rural Municipality",
+        "districtId": 5
     },
     {
-      "id": 450,
-      "name": "Isma Rural Municipality",
-      "provinceId": 5
+        "id": 50,
+        "name": "Madi Municipality",
+        "districtId": 5
     },
     {
-      "id": 451,
-      "name": "Kaligandaki Rural Municipality",
-      "provinceId": 5
+        "id": 51,
+        "name": "Sabhapokhari Rural Municipality",
+        "districtId": 5
     },
     {
-      "id": 452,
-      "name": "Gulmidarbar Rural Municipality",
-      "provinceId": 5
+        "id": 52,
+        "name": "Silichong Rural Municipality",
+        "districtId": 5
     },
     {
-      "id": 453,
-      "name": "Chandrakot Rural Municipality",
-      "provinceId": 5
+        "id": 53,
+        "name": "Aathrai Rural Municipality",
+        "districtId": 6
     },
     {
-      "id": 454,
-      "name": "Chatrakot Rural Municipality",
-      "provinceId": 5
+        "id": 54,
+        "name": "Chhathar Rural Municipality",
+        "districtId": 6
     },
     {
-      "id": 455,
-      "name": "Dhurkot Rural Municipality",
-      "provinceId": 5
+        "id": 55,
+        "name": "Phedap Rural Municipality",
+        "districtId": 6
     },
     {
-      "id": 456,
-      "name": "Madane Rural Municipality",
-      "provinceId": 5
+        "id": 56,
+        "name": "Menchayayam Rural Municipality",
+        "districtId": 6
     },
     {
-      "id": 457,
-      "name": "Malika Rural Municipality",
-      "provinceId": 5
+        "id": 57,
+        "name": "Myanglung Municipality",
+        "districtId": 6
     },
     {
-      "id": 458,
-      "name": "Musikot Municipality",
-      "provinceId": 5
+        "id": 58,
+        "name": "Laligurans Municipality",
+        "districtId": 6
     },
     {
-      "id": 459,
-      "name": "Ruru Rural Municipality",
-      "provinceId": 5
+        "id": 59,
+        "name": "Arun Rural Municipality",
+        "districtId": 7
     },
     {
-      "id": 460,
-      "name": "Resunga Municipality",
-      "provinceId": 5
+        "id": 60,
+        "name": "Aamchowk Rural Municipality",
+        "districtId": 7
     },
     {
-      "id": 461,
-      "name": "Satyawati Rural Municipality",
-      "provinceId": 5
+        "id": 61,
+        "name": "Tyamkemaiyung Rural Municipality",
+        "districtId": 7
     },
     {
-      "id": 462,
-      "name": "Tinau Rural Municipality",
-      "provinceId": 5
+        "id": 62,
+        "name": "Pauwadungma Rural Municipality",
+        "districtId": 7
     },
     {
-      "id": 463,
-      "name": "Nisdi Rural Municipality",
-      "provinceId": 5
+        "id": 63,
+        "name": "Bhojpur Municipality",
+        "districtId": 7
     },
     {
-      "id": 464,
-      "name": "Purbakhola Rural Municipality",
-      "provinceId": 5
+        "id": 64,
+        "name": "Ramprasad Rai Rural Municipality",
+        "districtId": 7
     },
     {
-      "id": 465,
-      "name": "Bagnaskali Rural Municipality",
-      "provinceId": 5
+        "id": 65,
+        "name": "Shadananda Municipality",
+        "districtId": 7
     },
     {
-      "id": 466,
-      "name": "Mathagadhi Rural Municipality",
-      "provinceId": 5
+        "id": 66,
+        "name": "Salpasilichho Rural Municipality",
+        "districtId": 7
     },
     {
-      "id": 467,
-      "name": "Rambha Rural Municipality",
-      "provinceId": 5
+        "id": 67,
+        "name": "Hatuwagadhi Rural Municipality",
+        "districtId": 7
     },
     {
-      "id": 468,
-      "name": "Rampur Municipality",
-      "provinceId": 5
+        "id": 68,
+        "name": "Khalsa Chhintang Shahidbhumi Rural Municipality",
+        "districtId": 8
     },
     {
-      "id": 469,
-      "name": "Ribdikot Rural Municipality",
-      "provinceId": 5
+        "id": 69,
+        "name": "Chaubise Rural Municipality",
+        "districtId": 8
     },
     {
-      "id": 470,
-      "name": "Rainadevi Chhahara Rural Municipality",
-      "provinceId": 5
+        "id": 70,
+        "name": "Chhathar Jorpati Rural Municipality",
+        "districtId": 8
     },
     {
-      "id": 471,
-      "name": "Chhatradev Rural Municipality",
-      "provinceId": 5
+        "id": 71,
+        "name": "Dhankuta Municipality",
+        "districtId": 8
     },
     {
-      "id": 472,
-      "name": "Panini Rural Municipality",
-      "provinceId": 5
+        "id": 72,
+        "name": "Pakhribas Municipality",
+        "districtId": 8
     },
     {
-      "id": 473,
-      "name": "Bhumikasthan Municipality",
-      "provinceId": 5
+        "id": 73,
+        "name": "Mahalaxmi Municipality",
+        "districtId": 8
     },
     {
-      "id": 474,
-      "name": "Malarani Rural Municipality",
-      "provinceId": 5
+        "id": 74,
+        "name": "Sangurigadhi Rural Municipality",
+        "districtId": 8
     },
     {
-      "id": 475,
-      "name": "Sandhikharka Municipality",
-      "provinceId": 5
+        "id": 75,
+        "name": "Uralabari Municipality",
+        "districtId": 9
     },
     {
-      "id": 476,
-      "name": "Sitganga Municipality",
-      "provinceId": 5
+        "id": 76,
+        "name": "Katahari Rural Municipality",
+        "districtId": 9
     },
     {
-      "id": 477,
-      "name": "Kawasoti Municipality",
-      "provinceId": 4
+        "id": 77,
+        "name": "Kanepokhari Rural Municipality",
+        "districtId": 9
     },
     {
-      "id": 478,
-      "name": "Gaidakot Municipality",
-      "provinceId": 4
+        "id": 78,
+        "name": "Kerabari Rural Municipality",
+        "districtId": 9
     },
     {
-      "id": 479,
-      "name": "Tribenisusta Rural Municipality",
-      "provinceId": 5
+        "id": 79,
+        "name": "Gramthan Rural Municipality",
+        "districtId": 9
     },
     {
-      "id": 480,
-      "name": "Devchuli Municipality",
-      "provinceId": 4
+        "id": 80,
+        "name": "Jahada Rural Municipality",
+        "districtId": 9
     },
     {
-      "id": 481,
-      "name": "Palhi Nandan Rural Municipality",
-      "provinceId": 5
+        "id": 81,
+        "name": "Dhanpalthan Rural Municipality",
+        "districtId": 9
     },
     {
-      "id": 482,
-      "name": "Pratappur Rural Municipality",
-      "provinceId": 5
+        "id": 82,
+        "name": "Patahrishanishchare Municipality",
+        "districtId": 9
     },
     {
-      "id": 483,
-      "name": "Galkot Municipality",
-      "provinceId": 4
+        "id": 83,
+        "name": "Budhiganga Rural Municipality",
+        "districtId": 9
     },
     {
-      "id": 484,
-      "name": "Jaimuni Municipality",
-      "provinceId": 4
+        "id": 84,
+        "name": "Belbari Municipality",
+        "districtId": 9
     },
     {
-      "id": 485,
-      "name": "Dhorpatan Municipality",
-      "provinceId": 4
+        "id": 85,
+        "name": "Milkajunga Rural Municipality",
+        "districtId": 9
     },
     {
-      "id": 486,
-      "name": "Taman Khola Rural Municipality",
-      "provinceId": 4
+        "id": 86,
+        "name": "Rangeli Municipality",
+        "districtId": 9
     },
     {
-      "id": 487,
-      "name": "Tara Khola Rural Municipality",
-      "provinceId": 4
+        "id": 87,
+        "name": "Ratuwamai Municipality",
+        "districtId": 9
     },
     {
-      "id": 488,
-      "name": "Nisikhola Rural Municipality",
-      "provinceId": 4
+        "id": 88,
+        "name": "Letang Municipality",
+        "districtId": 9
     },
     {
-      "id": 489,
-      "name": "Baglung Municipality",
-      "provinceId": 4
+        "id": 89,
+        "name": "Biratnagar Metropolitan",
+        "districtId": 9
     },
     {
-      "id": 490,
-      "name": "Badigad Rural Municipality",
-      "provinceId": 4
+        "id": 90,
+        "name": "Sunwarshi Municipality",
+        "districtId": 9
     },
     {
-      "id": 491,
-      "name": "Kushma Municipality",
-      "provinceId": 4
+        "id": 91,
+        "name": "Sundarharaicha Municipality",
+        "districtId": 9
     },
     {
-      "id": 492,
-      "name": "Jaljala Rural Municipality",
-      "provinceId": 4
+        "id": 92,
+        "name": "Itahari Sub Metropolitan",
+        "districtId": 10
     },
     {
-      "id": 493,
-      "name": "Painyu Rural Municipality",
-      "provinceId": 4
+        "id": 93,
+        "name": "Inaruwa Municipality",
+        "districtId": 10
     },
     {
-      "id": 494,
-      "name": "Phalebas Municipality",
-      "provinceId": 4
+        "id": 94,
+        "name": "Koshi Rural Municipality",
+        "districtId": 10
     },
     {
-      "id": 495,
-      "name": "Modi Rural Municipality",
-      "provinceId": 4
+        "id": 95,
+        "name": "Gadhi Rural Municipality",
+        "districtId": 10
     },
     {
-      "id": 496,
-      "name": "Bihadi Rural Municipality",
-      "provinceId": 4
+        "id": 96,
+        "name": "Duhabi Municipality",
+        "districtId": 10
     },
     {
-      "id": 497,
-      "name": "Putha Uttarganga Rural Municipality",
-      "provinceId": 5
+        "id": 97,
+        "name": "Dewanganj Rural Municipality",
+        "districtId": 10
     },
     {
-      "id": 498,
-      "name": "Sisne Rural Municipality",
-      "provinceId": 5
+        "id": 98,
+        "name": "Dharan Sub Metropolitan",
+        "districtId": 10
     },
     {
-      "id": 499,
-      "name": "Thawang Rural Municipality",
-      "provinceId": 5
+        "id": 99,
+        "name": "Barah Municipality",
+        "districtId": 10
     },
     {
-      "id": 500,
-      "name": "Duikholi Rural Municipality",
-      "provinceId": 5
+        "id": 100,
+        "name": "Barju Rural Municipality",
+        "districtId": 10
     },
     {
-      "id": 501,
-      "name": "Madi Rural Municipality",
-      "provinceId": 5
+        "id": 101,
+        "name": "Bhokraha Rural Municipality",
+        "districtId": 10
     },
     {
-      "id": 502,
-      "name": "Runtigadi Rural Municipality",
-      "provinceId": 5
+        "id": 102,
+        "name": "Ramdhuni Municipality",
+        "districtId": 10
     },
     {
-      "id": 503,
-      "name": "Lungri Rural Municipality",
-      "provinceId": 5
+        "id": 103,
+        "name": "Harinagara Rural Municipality",
+        "districtId": 10
     },
     {
-      "id": 504,
-      "name": "Sukidaha Rural Municipality",
-      "provinceId": 5
+        "id": 104,
+        "name": "Khumbupasanglahmu Rural Municipality",
+        "districtId": 11
     },
     {
-      "id": 505,
-      "name": "Sunchhahari Rural Municipality",
-      "provinceId": 5
+        "id": 105,
+        "name": "Dudhkoshi Rural Municipality",
+        "districtId": 11
     },
     {
-      "id": 506,
-      "name": "Ayirabati Rural Municipality",
-      "provinceId": 5
+        "id": 106,
+        "name": "Dudhkaushika Rural Municipality",
+        "districtId": 11
     },
     {
-      "id": 507,
-      "name": "Gaumukhi Rural Municipality",
-      "provinceId": 5
+        "id": 107,
+        "name": "Nechasalyan Rural Municipality",
+        "districtId": 11
     },
     {
-      "id": 508,
-      "name": "Jhimruk Rural Municipality",
-      "provinceId": 5
+        "id": 108,
+        "name": "Mahakulung Rural Municipality",
+        "districtId": 11
     },
     {
-      "id": 509,
-      "name": "Pyuthan Municipality",
-      "provinceId": 5
+        "id": 109,
+        "name": "Likhupike Rural Municipality",
+        "districtId": 11
     },
     {
-      "id": 510,
-      "name": "Mallarani Rural Municipality",
-      "provinceId": 5
+        "id": 110,
+        "name": "Sotang Rural Municipality",
+        "districtId": 11
     },
     {
-      "id": 511,
-      "name": "Mandavi Rural Municipality",
-      "provinceId": 5
+        "id": 111,
+        "name": "Solududhakunda Municipality",
+        "districtId": 11
     },
     {
-      "id": 512,
-      "name": "Sarumarani Rural Municipality",
-      "provinceId": 5
+        "id": 112,
+        "name": "Ainselukhark Rural Municipality",
+        "districtId": 12
     },
     {
-      "id": 513,
-      "name": "Kapurkot Rural Municipality",
-      "provinceId": 6
+        "id": 113,
+        "name": "Kepilasagadhi Rural Municipality",
+        "districtId": 12
     },
     {
-      "id": 514,
-      "name": "Kalimati Rural Municipality",
-      "provinceId": 6
+        "id": 114,
+        "name": "Khotehang Rural Municipality",
+        "districtId": 12
     },
     {
-      "id": 515,
-      "name": "Kumakh Malika Rural Municipality",
-      "provinceId": 6
+        "id": 115,
+        "name": "Jantedhunga Rural Municipality",
+        "districtId": 12
     },
     {
-      "id": 516,
-      "name": "Dhorchaur Rural Municipality",
-      "provinceId": 6
+        "id": 116,
+        "name": "Diprung Rural Municipality",
+        "districtId": 12
     },
     {
-      "id": 517,
-      "name": "Tribeni Rural Municipality",
-      "provinceId": 6
+        "id": 117,
+        "name": "Barahapokhari Rural Municipality",
+        "districtId": 12
     },
     {
-      "id": 518,
-      "name": "Darma Rural Municipality",
-      "provinceId": 6
+        "id": 118,
+        "name": "Rupakot Majhuwagadhi Municipality",
+        "districtId": 12
     },
     {
-      "id": 519,
-      "name": "Bangad Kupinde Municipality",
-      "provinceId": 6
+        "id": 119,
+        "name": "Lamidanda Rural Municipality",
+        "districtId": 12
     },
     {
-      "id": 520,
-      "name": "Sharada Mun Municipality",
-      "provinceId": 6
+        "id": 120,
+        "name": "Sakela Rural Municipality",
+        "districtId": 12
     },
     {
-      "id": 521,
-      "name": "Gadhawa Rural Municipality",
-      "provinceId": 5
+        "id": 121,
+        "name": "Halesi Tuwachung Municipality",
+        "districtId": 12
     },
     {
-      "id": 522,
-      "name": "Ghorahi Sub Metropolitan",
-      "provinceId": 5
+        "id": 122,
+        "name": "Khijidemba Rural Municipality",
+        "districtId": 13
     },
     {
-      "id": 523,
-      "name": "Duduwa Rural Municipality",
-      "provinceId": 5
+        "id": 123,
+        "name": "Champadevi Rural Municipality",
+        "districtId": 13
     },
     {
-      "id": 524,
-      "name": "Narainapur Rural Municipality",
-      "provinceId": 5
+        "id": 124,
+        "name": "Chisankhugadhi Rural Municipality",
+        "districtId": 13
     },
     {
-      "id": 525,
-      "name": "Nepalganj Sub Metropolitan",
-      "provinceId": 5
+        "id": 125,
+        "name": "Manebhanjyang Rural Municipality",
+        "districtId": 13
     },
     {
-      "id": 526,
-      "name": "Raptisonari Rural Municipality",
-      "provinceId": 5
+        "id": 126,
+        "name": "Molung Rural Municipality",
+        "districtId": 13
     },
     {
-      "id": 527,
-      "name": "Gulariya Municipality",
-      "provinceId": 5
+        "id": 127,
+        "name": "Likhu Rural Municipality",
+        "districtId": 13
     },
     {
-      "id": 528,
-      "name": "Geruwa Rural Municipality",
-      "provinceId": 5
+        "id": 128,
+        "name": "Siddhicharan Municipality",
+        "districtId": 13
     },
     {
-      "id": 529,
-      "name": "Thakurbaba Municipality",
-      "provinceId": 5
+        "id": 129,
+        "name": "Sunkoshi Rural Municipality",
+        "districtId": 13
     },
     {
-      "id": 530,
-      "name": "Barbardiya Municipality",
-      "provinceId": 5
+        "id": 130,
+        "name": "Udayapurgadhi Gaunpalika Rural Municipality",
+        "districtId": 14
     },
     {
-      "id": 531,
-      "name": "Bansagadhi Municipality",
-      "provinceId": 5
+        "id": 131,
+        "name": "Katari Nagarpalika Municipality",
+        "districtId": 14
     },
     {
-      "id": 532,
-      "name": "Aathrai Tribeni Rural Municipality",
-      "provinceId": 1
+        "id": 132,
+        "name": "Chaudandigadhi Nagarpalika Municipality",
+        "districtId": 14
     },
     {
-      "id": 533,
-      "name": "Phaktanglung Rural Municipality",
-      "provinceId": 1
+        "id": 133,
+        "name": "Tapli Gaunpalika Rural Municipality",
+        "districtId": 14
     },
     {
-      "id": 534,
-      "name": "Phungling Municipality",
-      "provinceId": 1
+        "id": 134,
+        "name": "Triyuga Nagarpalika Municipality",
+        "districtId": 14
     },
     {
-      "id": 535,
-      "name": "Mikwakhola Rural Municipality",
-      "provinceId": 1
+        "id": 135,
+        "name": "Rautamai Gaunpalika Rural Municipality",
+        "districtId": 14
     },
     {
-      "id": 536,
-      "name": "Meringden Rural Municipality",
-      "provinceId": 1
+        "id": 136,
+        "name": "Belaka Nagarpalika Municipality",
+        "districtId": 14
     },
     {
-      "id": 537,
-      "name": "Maiwakhola Rural Municipality",
-      "provinceId": 1
+        "id": 137,
+        "name": "Sunkoshi Gaunpalika Rural Municipality",
+        "districtId": 14
     },
     {
-      "id": 538,
-      "name": "Yangwarak Rural Municipality",
-      "provinceId": 1
+        "id": 138,
+        "name": "Agnisair Krishnasavaran Rural Municipality",
+        "districtId": 15
     },
     {
-      "id": 539,
-      "name": "Sidingba Rural Municipality",
-      "provinceId": 1
+        "id": 139,
+        "name": "Kanchanrup Municipality",
+        "districtId": 15
     },
     {
-      "id": 540,
-      "name": "Sirijangha Rural Municipality",
-      "provinceId": 1
+        "id": 140,
+        "name": "Khadak Municipality",
+        "districtId": 15
     },
     {
-      "id": 541,
-      "name": "Kummayak Rural Municipality",
-      "provinceId": 1
+        "id": 141,
+        "name": "Chinnamasta Rural Municipality",
+        "districtId": 15
     },
     {
-      "id": 542,
-      "name": "Tumbewa Rural Municipality",
-      "provinceId": 1
+        "id": 142,
+        "name": "Dakneshwari Municipality",
+        "districtId": 15
     },
     {
-      "id": 543,
-      "name": "Falelung Rural Municipality",
-      "provinceId": 1
+        "id": 143,
+        "name": "Tirhut Rural Municipality",
+        "districtId": 15
     },
     {
-      "id": 544,
-      "name": "Falgunanda Rural Municipality",
-      "provinceId": 1
+        "id": 144,
+        "name": "Tilathi Koiladi Rural Municipality",
+        "districtId": 15
     },
     {
-      "id": 545,
-      "name": "Phidim Municipality",
-      "provinceId": 1
+        "id": 145,
+        "name": "Rajgadh Rural Municipality",
+        "districtId": 15
     },
     {
-      "id": 546,
-      "name": "Miklajung Rural Municipality",
-      "provinceId": 1
+        "id": 146,
+        "name": "Bode Barsain Municipality",
+        "districtId": 15
     },
     {
-      "id": 547,
-      "name": "Yangwarak Rural Municipality",
-      "provinceId": 1
+        "id": 147,
+        "name": "Mahadeva Rural Municipality",
+        "districtId": 15
     },
     {
-      "id": 548,
-      "name": "Hilihang Rural Municipality",
-      "provinceId": 1
+        "id": 148,
+        "name": "Rajbiraj Municipality",
+        "districtId": 15
     },
     {
-      "id": 549,
-      "name": "Illam Municipality",
-      "provinceId": 1
+        "id": 149,
+        "name": "Rupni Rural Municipality",
+        "districtId": 15
     },
     {
-      "id": 550,
-      "name": "Chulachuli Rural Municipality",
-      "provinceId": 1
+        "id": 150,
+        "name": "Valan-Vihul Rural Municipality",
+        "districtId": 15
     },
     {
-      "id": 551,
-      "name": "Deumai Municipality",
-      "provinceId": 1
+        "id": 151,
+        "name": "Vishnupur Rural Municipality",
+        "districtId": 15
     },
     {
-      "id": 552,
-      "name": "Fakphokthum Rural Municipality",
-      "provinceId": 1
+        "id": 152,
+        "name": "Shambhunath Municipality",
+        "districtId": 15
     },
     {
-      "id": 553,
-      "name": "Mai Municipality",
-      "provinceId": 1
+        "id": 153,
+        "name": "Sapta Koshi Municipality",
+        "districtId": 15
     },
     {
-      "id": 554,
-      "name": "Maijogmai Rural Municipality",
-      "provinceId": 1
+        "id": 154,
+        "name": "Surunga Municipality",
+        "districtId": 15
     },
     {
-      "id": 555,
-      "name": "Mangsebung Rural Municipality",
-      "provinceId": 1
+        "id": 155,
+        "name": "Hanumannagar Kankalini Municipality",
+        "districtId": 15
     },
     {
-      "id": 556,
-      "name": "Rong Rural Municipality",
-      "provinceId": 1
+        "id": 156,
+        "name": "Arnama Rural Municipality",
+        "districtId": 16
     },
     {
-      "id": 557,
-      "name": "Sandakpur Rural Municipality",
-      "provinceId": 1
+        "id": 157,
+        "name": "Aurahi Rural Municipality",
+        "districtId": 16
     },
     {
-      "id": 558,
-      "name": "Suryodaya Municipality",
-      "provinceId": 1
+        "id": 158,
+        "name": "Kalyanpur Municipality",
+        "districtId": 16
     },
     {
-      "id": 559,
-      "name": "Arjundhara Municipality",
-      "provinceId": 1
+        "id": 159,
+        "name": "Golbazar Municipality",
+        "districtId": 16
     },
     {
-      "id": 560,
-      "name": "Kachankawal Rural Municipality",
-      "provinceId": 1
+        "id": 160,
+        "name": "Dhangadhimai Municipality",
+        "districtId": 16
     },
     {
-      "id": 561,
-      "name": "Kamal Rural Municipality",
-      "provinceId": 1
+        "id": 161,
+        "name": "Naraha Rural Municipality",
+        "districtId": 16
     },
     {
-      "id": 562,
-      "name": "Gauradhaha Municipality",
-      "provinceId": 1
+        "id": 162,
+        "name": "Nawarajpur Rural Municipality",
+        "districtId": 16
     },
     {
-      "id": 563,
-      "name": "Gauriganj Rural Municipality",
-      "provinceId": 1
+        "id": 163,
+        "name": "Bariyarpatti Rural Municipality",
+        "districtId": 16
     },
     {
-      "id": 564,
-      "name": "Damak Municipality",
-      "provinceId": 1
+        "id": 164,
+        "name": "Bhagawanpur Rural Municipality",
+        "districtId": 16
     },
     {
-      "id": 565,
-      "name": "Barhadashi Rural Municipality",
-      "provinceId": 1
+        "id": 165,
+        "name": "Mirchaiya Municipality",
+        "districtId": 16
     },
     {
-      "id": 566,
-      "name": "Buddhashanti Rural Municipality",
-      "provinceId": 1
+        "id": 166,
+        "name": "Laxmipur Patari Rural Municipality",
+        "districtId": 16
     },
     {
-      "id": 567,
-      "name": "Mechinagar Municipality",
-      "provinceId": 1
+        "id": 167,
+        "name": "Lahan Municipality",
+        "districtId": 16
     },
     {
-      "id": 568,
-      "name": "Birtamod Municipality",
-      "provinceId": 1
+        "id": 168,
+        "name": "Bishnupur Rural Municipality",
+        "districtId": 16
     },
     {
-      "id": 569,
-      "name": "Shivasataxi Municipality",
-      "provinceId": 1
+        "id": 169,
+        "name": "Sakhuwanankarkatti Rural Municipality",
+        "districtId": 16
     },
     {
-      "id": 570,
-      "name": "Haldibari Rural Municipality",
-      "provinceId": 1
+        "id": 170,
+        "name": "Siraha Municipality",
+        "districtId": 16
     },
     {
-      "id": 571,
-      "name": "Chichila Rural Municipality",
-      "provinceId": 1
+        "id": 171,
+        "name": "Sukhipur Municipality",
+        "districtId": 16
     },
     {
-      "id": 572,
-      "name": "Chainpur Municipality",
-      "provinceId": 1
+        "id": 172,
+        "name": "Karjnaha Municipality",
+        "districtId": 16
     },
     {
-      "id": 573,
-      "name": "Dharmadevi Municipality",
-      "provinceId": 1
+        "id": 173,
+        "name": "Kalinchok Rural Municipality",
+        "districtId": 17
     },
     {
-      "id": 574,
-      "name": "Madhuwan Municipality",
-      "provinceId": 5
+        "id": 174,
+        "name": "Gaurishankar Rural Municipality",
+        "districtId": 17
     },
     {
-      "id": 575,
-      "name": "Rajapur Municipality",
-      "provinceId": 5
+        "id": 175,
+        "name": "Jiri Municipality",
+        "districtId": 17
     },
     {
-      "id": 576,
-      "name": "Chhededaha Rural Municipality",
-      "provinceId": 7
+        "id": 176,
+        "name": "Tamakoshi Rural Municipality",
+        "districtId": 17
     },
     {
-      "id": 577,
-      "name": "Tribeni Municipality",
-      "provinceId": 7
+        "id": 177,
+        "name": "Bhimeshwor Municipality",
+        "districtId": 17
     },
     {
-      "id": 578,
-      "name": "Pandav Gupha Rural Municipality",
-      "provinceId": 7
+        "id": 178,
+        "name": "Melung Rural Municipality",
+        "districtId": 17
     },
     {
-      "id": 579,
-      "name": "Budhiganga Municipality",
-      "provinceId": 7
+        "id": 179,
+        "name": "Bigu Rural Municipality",
+        "districtId": 17
     },
     {
-      "id": 580,
-      "name": "Budhinanda Municipality",
-      "provinceId": 7
+        "id": 180,
+        "name": "Baiteshwor Rural Municipality",
+        "districtId": 17
     },
     {
-      "id": 581,
-      "name": "Swami Kartik Rural Municipality",
-      "provinceId": 7
+        "id": 181,
+        "name": "Sailung Rural Municipality",
+        "districtId": 17
     },
     {
-      "id": 582,
-      "name": "Kamalbazar Municipality",
-      "provinceId": 7
+        "id": 182,
+        "name": "Umakunda Rural Municipality",
+        "districtId": 18
     },
     {
-      "id": 583,
-      "name": "Chaurpati Rural Municipality",
-      "provinceId": 7
+        "id": 183,
+        "name": "Khadadevi Rural Municipality",
+        "districtId": 18
     },
     {
-      "id": 584,
-      "name": "Dhakari Rural Municipality",
-      "provinceId": 7
+        "id": 184,
+        "name": "Gokulganga Rural Municipality",
+        "districtId": 18
     },
     {
-      "id": 585,
-      "name": "Turmakhad Rural Municipality",
-      "provinceId": 7
+        "id": 185,
+        "name": "Doramba Rural Municipality",
+        "districtId": 18
     },
     {
-      "id": 586,
-      "name": "Mangalsen Municipality",
-      "provinceId": 7
+        "id": 186,
+        "name": "Manthali Municipality",
+        "districtId": 18
     },
     {
-      "id": 587,
-      "name": "Mellekh Rural Municipality",
-      "provinceId": 7
+        "id": 187,
+        "name": "Ramechhap Municipality",
+        "districtId": 18
     },
     {
-      "id": 588,
-      "name": "Ramaroshan Rural Municipality",
-      "provinceId": 7
+        "id": 188,
+        "name": "Likhu Rural Municipality",
+        "districtId": 18
     },
     {
-      "id": 589,
-      "name": "Sanphebagar Municipality",
-      "provinceId": 7
+        "id": 189,
+        "name": "Sunapati Rural Municipality",
+        "districtId": 18
     },
     {
-      "id": 590,
-      "name": "Kedarseu Rural Municipality",
-      "provinceId": 7
+        "id": 190,
+        "name": "Kamalamai Municipality",
+        "districtId": 19
     },
     {
-      "id": 591,
-      "name": "Khaptadchhanna Rural Municipality",
-      "provinceId": 7
+        "id": 191,
+        "name": "Golanjor Rural Municipality",
+        "districtId": 19
     },
     {
-      "id": 592,
-      "name": "Chabispathivera Rural Municipality",
-      "provinceId": 7
+        "id": 192,
+        "name": "Ghanglekh Rural Municipality",
+        "districtId": 19
     },
     {
-      "id": 593,
-      "name": "Talkot Rural Municipality",
-      "provinceId": 7
+        "id": 193,
+        "name": "Tinpatan Rural Municipality",
+        "districtId": 19
     },
     {
-      "id": 594,
-      "name": "Thalara Rural Municipality",
-      "provinceId": 7
+        "id": 194,
+        "name": "Dudhouli Municipality",
+        "districtId": 19
     },
     {
-      "id": 595,
-      "name": "Durgathali Rural Municipality",
-      "provinceId": 7
+        "id": 195,
+        "name": "Phikkal Rural Municipality",
+        "districtId": 19
+    },
+    {
+        "id": 196,
+        "name": "Marinthakur Rural Municipality",
+        "districtId": 19
+    },
+    {
+        "id": 197,
+        "name": "Sunkoshi Rural Municipality",
+        "districtId": 19
+    },
+    {
+        "id": 198,
+        "name": "Hariharpurgadhi Rural Municipality",
+        "districtId": 19
+    },
+    {
+        "id": 199,
+        "name": "Aurahi Rural Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 200,
+        "name": "Kamala Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 201,
+        "name": "Kshireswornath Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 202,
+        "name": "Ganeshman Charnath Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 203,
+        "name": "Janakanandini Rural Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 204,
+        "name": "Janakpur Sub-Metropolitan City",
+        "districtId": 20
+    },
+    {
+        "id": 205,
+        "name": "Dhanushadham Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 206,
+        "name": "Dhanauji Rural Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 207,
+        "name": "Nagarain Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 208,
+        "name": "Bateshwar Rural Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 209,
+        "name": "Mithila Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 210,
+        "name": "Mithila Barahi Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 211,
+        "name": "Mukhiyapatti Musaharmiya Rural Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 212,
+        "name": "Laxminiya Rural Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 213,
+        "name": "Videha Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 214,
+        "name": "Shahidnagar Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 215,
+        "name": "Sabaila Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 216,
+        "name": "Hansapur Municipality",
+        "districtId": 20
+    },
+    {
+        "id": 217,
+        "name": "Gaushala Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 218,
+        "name": "Jaleswor Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 219,
+        "name": "Pipra Rural Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 220,
+        "name": "Mahottari Rural Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 221,
+        "name": "Samsi Rural Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 222,
+        "name": "Sonama Rural Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 223,
+        "name": "Ekadara Rural Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 224,
+        "name": "Aurahi Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 225,
+        "name": "Bardibas Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 226,
+        "name": "Balawa Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 227,
+        "name": "Bhagaha Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 228,
+        "name": "Matihani Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 229,
+        "name": "Manra Shisawa Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 230,
+        "name": "Ramgopalpur Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 231,
+        "name": "Loharpatti Municipality",
+        "districtId": 21
+    },
+    {
+        "id": 232,
+        "name": "Ishworpur Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 233,
+        "name": "Chandranagar Rural Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 234,
+        "name": "Barahathawa Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 235,
+        "name": "Bagmati Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 236,
+        "name": "Malangawa Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 237,
+        "name": "Lalbandi Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 238,
+        "name": "Hariwan Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 239,
+        "name": "Kavilasi Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 240,
+        "name": "Kaodena Rural Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 241,
+        "name": "Godaita Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 242,
+        "name": "Chakraghatta Rural Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 243,
+        "name": "Dhankaul Rural Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 244,
+        "name": "Parsa Rural Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 245,
+        "name": "Balara Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 246,
+        "name": "Basbariya Rural Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 247,
+        "name": "Brahmapuri Rural Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 248,
+        "name": "Ramnagar Rural Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 249,
+        "name": "Vishnu Rural Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 250,
+        "name": "Haripur Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 251,
+        "name": "Haripurwa Municipality",
+        "districtId": 22
+    },
+    {
+        "id": 252,
+        "name": "Uttargaya Rural Municipality",
+        "districtId": 23
+    },
+    {
+        "id": 253,
+        "name": "Kalika Rural Municipality",
+        "districtId": 23
+    },
+    {
+        "id": 254,
+        "name": "Gosaikunda Rural Municipality",
+        "districtId": 23
+    },
+    {
+        "id": 255,
+        "name": "Naukunda Rural Municipality",
+        "districtId": 23
+    },
+    {
+        "id": 256,
+        "name": "Parbati Kunda Rural Municipality",
+        "districtId": 23
+    },
+    {
+        "id": 257,
+        "name": "Khaniyabash Rural Municipality",
+        "districtId": 24
+    },
+    {
+        "id": 258,
+        "name": "Gangajamuna Rural Municipality",
+        "districtId": 24
+    },
+    {
+        "id": 259,
+        "name": "Gajuri Rural Municipality",
+        "districtId": 24
+    },
+    {
+        "id": 260,
+        "name": "Galchi Rural Municipality",
+        "districtId": 24
+    },
+    {
+        "id": 261,
+        "name": "Jwalamukhi Rural Municipality",
+        "districtId": 24
+    },
+    {
+        "id": 262,
+        "name": "Tripura Sundari Rural Municipality",
+        "districtId": 24
+    },
+    {
+        "id": 263,
+        "name": "Thakre Rural Municipality",
+        "districtId": 24
+    },
+    {
+        "id": 264,
+        "name": "Dhunibesi Municipality",
+        "districtId": 24
+    },
+    {
+        "id": 265,
+        "name": "Nilakantha Municipality",
+        "districtId": 24
+    },
+    {
+        "id": 266,
+        "name": "Netrawati Rural Municipality",
+        "districtId": 24
+    },
+    {
+        "id": 267,
+        "name": "Benighat Rorang Rural Municipality",
+        "districtId": 24
+    },
+    {
+        "id": 268,
+        "name": "Rubi Valley Rural Municipality",
+        "districtId": 24
+    },
+    {
+        "id": 269,
+        "name": "Siddhalek Rural Municipality",
+        "districtId": 24
+    },
+    {
+        "id": 270,
+        "name": "Kakani Rural Municipality",
+        "districtId": 25
+    },
+    {
+        "id": 271,
+        "name": "Kispang Rural Municipality",
+        "districtId": 25
+    },
+    {
+        "id": 272,
+        "name": "Tadi Rural Municipality",
+        "districtId": 25
+    },
+    {
+        "id": 273,
+        "name": "Tarkeshwar Rural Municipality",
+        "districtId": 25
+    },
+    {
+        "id": 274,
+        "name": "Dupcheshwar Rural Municipality",
+        "districtId": 25
+    },
+    {
+        "id": 275,
+        "name": "Panchakanya Rural Municipality",
+        "districtId": 25
+    },
+    {
+        "id": 276,
+        "name": "Belkotgadhi Municipality",
+        "districtId": 25
+    },
+    {
+        "id": 277,
+        "name": "Meghang Rural Municipality",
+        "districtId": 25
+    },
+    {
+        "id": 278,
+        "name": "Likhu Rural Municipality",
+        "districtId": 25
+    },
+    {
+        "id": 279,
+        "name": "Bidur Municipality",
+        "districtId": 25
+    },
+    {
+        "id": 280,
+        "name": "Shivapuri Rural Municipality",
+        "districtId": 25
+    },
+    {
+        "id": 281,
+        "name": "Suryagadhi Rural Municipality",
+        "districtId": 25
+    },
+    {
+        "id": 282,
+        "name": "Kageshwori Manahara Municipality",
+        "districtId": 26
+    },
+    {
+        "id": 283,
+        "name": "Kathmandu Metropolitan",
+        "districtId": 26
+    },
+    {
+        "id": 284,
+        "name": "Kirtipur Municipality",
+        "districtId": 26
+    },
+    {
+        "id": 285,
+        "name": "Gokarneshwor Municipality",
+        "districtId": 26
+    },
+    {
+        "id": 286,
+        "name": "Chandragiri Municipality",
+        "districtId": 26
+    },
+    {
+        "id": 287,
+        "name": "Tokha Municipality",
+        "districtId": 26
+    },
+    {
+        "id": 288,
+        "name": "Tarakeshwor Municipality",
+        "districtId": 26
+    },
+    {
+        "id": 289,
+        "name": "Dakshinkali Municipality",
+        "districtId": 26
+    },
+    {
+        "id": 290,
+        "name": "Nagarjun Municipality",
+        "districtId": 26
+    },
+    {
+        "id": 291,
+        "name": "Budhanilakantha Municipality",
+        "districtId": 26
+    },
+    {
+        "id": 292,
+        "name": "Shankharapur Municipality",
+        "districtId": 26
+    },
+    {
+        "id": 293,
+        "name": "Changunarayan Municipality",
+        "districtId": 27
+    },
+    {
+        "id": 294,
+        "name": "Bhaktapur Municipality",
+        "districtId": 27
+    },
+    {
+        "id": 295,
+        "name": "Madhyapur Thimi Municipality",
+        "districtId": 27
+    },
+    {
+        "id": 296,
+        "name": "Suryabinayak Municipality",
+        "districtId": 27
+    },
+    {
+        "id": 297,
+        "name": "Konjyosom Rural Municipality",
+        "districtId": 28
+    },
+    {
+        "id": 298,
+        "name": "Godawari Municipality",
+        "districtId": 28
+    },
+    {
+        "id": 299,
+        "name": "Bagmati Rural Municipality",
+        "districtId": 28
+    },
+    {
+        "id": 300,
+        "name": "Mahankal Rural Municipality",
+        "districtId": 28
+    },
+    {
+        "id": 301,
+        "name": "Mahalaxmi Municipality",
+        "districtId": 28
+    },
+    {
+        "id": 302,
+        "name": "Lalitpur Metropolitan",
+        "districtId": 28
+    },
+    {
+        "id": 303,
+        "name": "Khanikhola Rural Municipality",
+        "districtId": 29
+    },
+    {
+        "id": 304,
+        "name": "Chaurideurali Rural Municipality",
+        "districtId": 29
+    },
+    {
+        "id": 305,
+        "name": "Temal Rural Municipality",
+        "districtId": 29
+    },
+    {
+        "id": 306,
+        "name": "Dhulikhel Municipality",
+        "districtId": 29
+    },
+    {
+        "id": 307,
+        "name": "Namobuddha Municipality",
+        "districtId": 29
+    },
+    {
+        "id": 308,
+        "name": "Panautibihabar Municipality",
+        "districtId": 29
+    },
+    {
+        "id": 309,
+        "name": "Panchkhal Municipality",
+        "districtId": 29
+    },
+    {
+        "id": 310,
+        "name": "Banepa Municipality",
+        "districtId": 29
+    },
+    {
+        "id": 311,
+        "name": "Bethanchowk Rural Municipality",
+        "districtId": 29
+    },
+    {
+        "id": 312,
+        "name": "Bhumlu Rural Municipality",
+        "districtId": 29
+    },
+    {
+        "id": 313,
+        "name": "Mandandeupur Municipality",
+        "districtId": 29
+    },
+    {
+        "id": 314,
+        "name": "Mahabharat Rural Municipality",
+        "districtId": 29
+    },
+    {
+        "id": 315,
+        "name": "Roshi Rural Municipality",
+        "districtId": 29
+    },
+    {
+        "id": 316,
+        "name": "Chautara Sangachokgadhi Municipality",
+        "districtId": 30
+    },
+    {
+        "id": 317,
+        "name": "Jugal Rural Municipality",
+        "districtId": 30
+    },
+    {
+        "id": 318,
+        "name": "Tripurasundari Rural Municipality",
+        "districtId": 30
+    },
+    {
+        "id": 319,
+        "name": "Panchpokhari Thangpal Rural Municipality",
+        "districtId": 30
+    },
+    {
+        "id": 320,
+        "name": "Balefi Rural Municipality",
+        "districtId": 30
+    },
+    {
+        "id": 321,
+        "name": "Bhotekoshi Rural Municipality",
+        "districtId": 30
+    },
+    {
+        "id": 322,
+        "name": "Melamchi Municipality",
+        "districtId": 30
+    },
+    {
+        "id": 323,
+        "name": "Indrawati Rural Municipality",
+        "districtId": 30
+    },
+    {
+        "id": 324,
+        "name": "Lisangkhu Pakhar Rural Municipality",
+        "districtId": 30
+    },
+    {
+        "id": 325,
+        "name": "Barhabise Municipality",
+        "districtId": 30
+    },
+    {
+        "id": 326,
+        "name": "Sunkoshi Rural Municipality",
+        "districtId": 30
+    },
+    {
+        "id": 327,
+        "name": "Helambu Rural Municipality",
+        "districtId": 30
+    },
+    {
+        "id": 328,
+        "name": "Indrasarowar Rural Municipality",
+        "districtId": 31
+    },
+    {
+        "id": 329,
+        "name": "Kailash Rural Municipality",
+        "districtId": 31
+    },
+    {
+        "id": 330,
+        "name": "Thaha Municipality",
+        "districtId": 31
+    },
+    {
+        "id": 331,
+        "name": "Bakaiya Rural Municipality",
+        "districtId": 31
+    },
+    {
+        "id": 332,
+        "name": "Bagmati Rural Municipality",
+        "districtId": 31
+    },
+    {
+        "id": 333,
+        "name": "Bhimphedi Rural Municipality",
+        "districtId": 31
+    },
+    {
+        "id": 334,
+        "name": "Makawanpurgadhi Rural Municipality",
+        "districtId": 31
+    },
+    {
+        "id": 335,
+        "name": "Manahari Rural Municipality",
+        "districtId": 31
+    },
+    {
+        "id": 336,
+        "name": "Raksirang Rural Municipality",
+        "districtId": 31
+    },
+    {
+        "id": 337,
+        "name": "Hetauda Sub Metropolitan",
+        "districtId": 31
+    },
+    {
+        "id": 338,
+        "name": "Garuda Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 339,
+        "name": "Chandrapur Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 340,
+        "name": "Ishanath Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 341,
+        "name": "Katahariya Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 342,
+        "name": "Gadhimai Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 343,
+        "name": "Gujara Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 344,
+        "name": "Gaur Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 345,
+        "name": "Durga Bhagwati Rural Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 346,
+        "name": "Devahi Gonahi Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 347,
+        "name": "Paroha Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 348,
+        "name": "Phatuwa Bijayapur Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 349,
+        "name": "Baudhimai Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 350,
+        "name": "Madhavnarayan Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 351,
+        "name": "Maulapur Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 352,
+        "name": "Yamunamai Rural Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 353,
+        "name": "Rajdevi Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 354,
+        "name": "Rajpur Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 355,
+        "name": "Vrindavan Municipality",
+        "districtId": 32
+    },
+    {
+        "id": 356,
+        "name": "Adarshkotwal Rural Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 357,
+        "name": "Karaiyamai Rural Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 358,
+        "name": "Kalaiya Sub Metropolitan",
+        "districtId": 33
+    },
+    {
+        "id": 359,
+        "name": "Kolhabi Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 360,
+        "name": "Jitpur Simara Sub Metropolitan",
+        "districtId": 33
+    },
+    {
+        "id": 361,
+        "name": "Devtal Rural Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 362,
+        "name": "Nijgadh Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 363,
+        "name": "Baragadhi Rural Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 364,
+        "name": "Mahagadhimai Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 365,
+        "name": "Simraungadh Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 366,
+        "name": "Suwarna Rural Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 367,
+        "name": " Pacharauta Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 368,
+        "name": "Parwani Rural Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 369,
+        "name": "Prasuni Rural Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 370,
+        "name": "Pheta Rural Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 371,
+        "name": "Vishrampur Rural Municipality",
+        "districtId": 33
+    },
+    {
+        "id": 372,
+        "name": "Chhipaharmai Rural Municipality",
+        "districtId": 34
+    },
+    {
+        "id": 373,
+        "name": "Jagarnathpur Rural Municipality",
+        "districtId": 34
+    },
+    {
+        "id": 374,
+        "name": "Dhobini Rural Municipality",
+        "districtId": 34
+    },
+    {
+        "id": 375,
+        "name": "Pakahamainpur Rural Municipality",
+        "districtId": 34
+    },
+    {
+        "id": 376,
+        "name": "Bindabasini Rural Municipality",
+        "districtId": 34
+    },
+    {
+        "id": 377,
+        "name": "Sakhuwaprasauni Rural Municipality",
+        "districtId": 34
+    },
+    {
+        "id": 378,
+        "name": "Kalikamai Rural Municipality",
+        "districtId": 34
+    },
+    {
+        "id": 379,
+        "name": "Jirabhawani Rural Municipality",
+        "districtId": 34
+    },
+    {
+        "id": 380,
+        "name": "Thori Rural Municipality",
+        "districtId": 34
+    },
+    {
+        "id": 381,
+        "name": "Paterwa Sugauli Rural Municipality",
+        "districtId": 34
+    },
+    {
+        "id": 382,
+        "name": "Parsagadhi Municipality",
+        "districtId": 34
+    },
+    {
+        "id": 383,
+        "name": "Pokhariya Municipality",
+        "districtId": 34
+    },
+    {
+        "id": 384,
+        "name": "Bahudaramai Municipality",
+        "districtId": 34
+    },
+    {
+        "id": 385,
+        "name": "Birgunj Metropolitan City",
+        "districtId": 34
+    },
+    {
+        "id": 386,
+        "name": "Ichchhyakamana Rural Municipality",
+        "districtId": 35
+    },
+    {
+        "id": 387,
+        "name": "Kalika Municipality",
+        "districtId": 35
+    },
+    {
+        "id": 388,
+        "name": "Khairahani Municipality",
+        "districtId": 35
+    },
+    {
+        "id": 389,
+        "name": "Bharatpur Metropolitan",
+        "districtId": 35
+    },
+    {
+        "id": 390,
+        "name": "Madi Municipality",
+        "districtId": 35
+    },
+    {
+        "id": 391,
+        "name": "Ratnanagar Municipality",
+        "districtId": 35
+    },
+    {
+        "id": 392,
+        "name": "Rapti Municipality",
+        "districtId": 35
+    },
+    {
+        "id": 393,
+        "name": "Ajirkot Rural Municipality",
+        "districtId": 36
+    },
+    {
+        "id": 394,
+        "name": "Aarughat Rural Municipality",
+        "districtId": 36
+    },
+    {
+        "id": 395,
+        "name": "Gandaki Rural Municipality",
+        "districtId": 36
+    },
+    {
+        "id": 396,
+        "name": "Gorkha Municipality",
+        "districtId": 36
+    },
+    {
+        "id": 397,
+        "name": "Chum Nubri Rural Municipality",
+        "districtId": 36
+    },
+    {
+        "id": 398,
+        "name": "Dharche Rural Municipality",
+        "districtId": 36
+    },
+    {
+        "id": 399,
+        "name": "Palungtar Municipality",
+        "districtId": 36
+    },
+    {
+        "id": 400,
+        "name": "Bhimsen Rural Municipality",
+        "districtId": 36
+    },
+    {
+        "id": 401,
+        "name": "Sahid Lakhan Rural Municipality",
+        "districtId": 36
+    },
+    {
+        "id": 402,
+        "name": "Siranchok Rural Municipality",
+        "districtId": 36
+    },
+    {
+        "id": 403,
+        "name": "Sulikot Rural Municipality",
+        "districtId": 36
+    },
+    {
+        "id": 404,
+        "name": "Chame Gaunpalika Rural Municipality",
+        "districtId": 37
+    },
+    {
+        "id": 405,
+        "name": "Narphu Gaunpalika Rural Municipality",
+        "districtId": 37
+    },
+    {
+        "id": 406,
+        "name": "Nashong Gaunpalika Rural Municipality",
+        "districtId": 37
+    },
+    {
+        "id": 407,
+        "name": "Neshyang Gaunpalika Rural Municipality",
+        "districtId": 37
+    },
+    {
+        "id": 408,
+        "name": "Kwholasothar Rural Municipality",
+        "districtId": 38
+    },
+    {
+        "id": 409,
+        "name": "Dudhpokhari Rural Municipality",
+        "districtId": 38
+    },
+    {
+        "id": 410,
+        "name": "Dordi Rural Municipality",
+        "districtId": 38
+    },
+    {
+        "id": 411,
+        "name": "Besishahar Municipality",
+        "districtId": 38
+    },
+    {
+        "id": 412,
+        "name": "Madhyanepal Municipality",
+        "districtId": 38
+    },
+    {
+        "id": 413,
+        "name": "Marsyangdi Rural Municipality",
+        "districtId": 38
+    },
+    {
+        "id": 414,
+        "name": "Rainas Municipality",
+        "districtId": 38
+    },
+    {
+        "id": 415,
+        "name": "Sundarbazar Municipality",
+        "districtId": 38
+    },
+    {
+        "id": 416,
+        "name": "Annapurna Rural Municipality",
+        "districtId": 39
+    },
+    {
+        "id": 417,
+        "name": "Pokhara Lekhnath Metropolitan",
+        "districtId": 39
+    },
+    {
+        "id": 418,
+        "name": "Machhapuchchhre Rural Municipality",
+        "districtId": 39
+    },
+    {
+        "id": 419,
+        "name": "Madi Rural Municipality",
+        "districtId": 39
+    },
+    {
+        "id": 420,
+        "name": "Rupa Rural Municipality",
+        "districtId": 39
+    },
+    {
+        "id": 421,
+        "name": "Anbukhaireni Rural Municipality",
+        "districtId": 40
+    },
+    {
+        "id": 422,
+        "name": "Rhishing Rural Municipality",
+        "districtId": 40
+    },
+    {
+        "id": 423,
+        "name": "Ghiring Rural Municipality",
+        "districtId": 40
+    },
+    {
+        "id": 424,
+        "name": "Devghat Rural Municipality",
+        "districtId": 40
+    },
+    {
+        "id": 425,
+        "name": "Bandipur Rural Municipality",
+        "districtId": 40
+    },
+    {
+        "id": 426,
+        "name": "Bhanu Municipality",
+        "districtId": 40
+    },
+    {
+        "id": 427,
+        "name": "Bhimad Municipality",
+        "districtId": 40
+    },
+    {
+        "id": 428,
+        "name": "Myagde Rural Municipality",
+        "districtId": 40
+    },
+    {
+        "id": 429,
+        "name": "Byas Municipality",
+        "districtId": 40
+    },
+    {
+        "id": 430,
+        "name": "Shuklagandaki Municipality",
+        "districtId": 40
+    },
+    {
+        "id": 431,
+        "name": "Arjunchaupari Rural Municipality",
+        "districtId": 41
+    },
+    {
+        "id": 432,
+        "name": "Aandhikhola Rural Municipality",
+        "districtId": 41
+    },
+    {
+        "id": 433,
+        "name": "Kaligandagi Rural Municipality",
+        "districtId": 41
+    },
+    {
+        "id": 434,
+        "name": "Galyang Municipality",
+        "districtId": 41
+    },
+    {
+        "id": 435,
+        "name": "Chapakot Municipality",
+        "districtId": 41
+    },
+    {
+        "id": 436,
+        "name": "Putalibazar Municipality",
+        "districtId": 41
+    },
+    {
+        "id": 437,
+        "name": "Phedikhola Rural Municipality",
+        "districtId": 41
+    },
+    {
+        "id": 438,
+        "name": "Bhirkot Municipality",
+        "districtId": 41
+    },
+    {
+        "id": 439,
+        "name": "Waling Municipality",
+        "districtId": 41
+    },
+    {
+        "id": 440,
+        "name": "Biruwa Rural Municipality",
+        "districtId": 41
+    },
+    {
+        "id": 441,
+        "name": "Harinas Rural Municipality",
+        "districtId": 41
+    },
+    {
+        "id": 442,
+        "name": "Isma Rural Municipality",
+        "districtId": 42
+    },
+    {
+        "id": 443,
+        "name": "Kaligandaki Rural Municipality",
+        "districtId": 42
+    },
+    {
+        "id": 444,
+        "name": "Gulmidarbar Rural Municipality",
+        "districtId": 42
+    },
+    {
+        "id": 445,
+        "name": "Chandrakot Rural Municipality",
+        "districtId": 42
+    },
+    {
+        "id": 446,
+        "name": "Chatrakot Rural Municipality",
+        "districtId": 42
+    },
+    {
+        "id": 447,
+        "name": "Dhurkot Rural Municipality",
+        "districtId": 42
+    },
+    {
+        "id": 448,
+        "name": "Madane Rural Municipality",
+        "districtId": 42
+    },
+    {
+        "id": 449,
+        "name": "Malika Rural Municipality",
+        "districtId": 42
+    },
+    {
+        "id": 450,
+        "name": "Musikot Municipality",
+        "districtId": 42
+    },
+    {
+        "id": 451,
+        "name": "Ruru Rural Municipality",
+        "districtId": 42
+    },
+    {
+        "id": 452,
+        "name": "Resunga Municipality",
+        "districtId": 42
+    },
+    {
+        "id": 453,
+        "name": "Satyawati Rural Municipality",
+        "districtId": 42
+    },
+    {
+        "id": 454,
+        "name": "Tansen Municipality",
+        "districtId": 43
+    },
+    {
+        "id": 455,
+        "name": "Tinau Rural Municipality",
+        "districtId": 43
+    },
+    {
+        "id": 456,
+        "name": "Nisdi Rural Municipality",
+        "districtId": 43
+    },
+    {
+        "id": 457,
+        "name": "Purbakhola Rural Municipality",
+        "districtId": 43
+    },
+    {
+        "id": 458,
+        "name": "Bagnaskali Rural Municipality",
+        "districtId": 43
+    },
+    {
+        "id": 459,
+        "name": "Mathagadhi Rural Municipality",
+        "districtId": 43
+    },
+    {
+        "id": 460,
+        "name": "Rambha Rural Municipality",
+        "districtId": 43
+    },
+    {
+        "id": 461,
+        "name": "Rampur Municipality",
+        "districtId": 43
+    },
+    {
+        "id": 462,
+        "name": "Ribdikot Rural Municipality",
+        "districtId": 43
+    },
+    {
+        "id": 463,
+        "name": "Rainadevi Chhahara Rural Municipality",
+        "districtId": 43
+    },
+    {
+        "id": 464,
+        "name": "Chhatradev Rural Municipality",
+        "districtId": 44
+    },
+    {
+        "id": 465,
+        "name": "Panini Rural Municipality",
+        "districtId": 44
+    },
+    {
+        "id": 466,
+        "name": "Bhumikasthan Municipality",
+        "districtId": 44
+    },
+    {
+        "id": 467,
+        "name": "Malarani Rural Municipality",
+        "districtId": 44
+    },
+    {
+        "id": 468,
+        "name": "Sandhikharka Municipality",
+        "districtId": 44
+    },
+    {
+        "id": 469,
+        "name": "Sitganga Municipality",
+        "districtId": 44
+    },
+    {
+        "id": 470,
+        "name": "Kawasoti Municipality",
+        "districtId": 45
+    },
+    {
+        "id": 471,
+        "name": "Gaidakot Municipality",
+        "districtId": 45
+    },
+    {
+        "id": 472,
+        "name": "Devchuli Municipality",
+        "districtId": 45
+    },
+    {
+        "id": 473,
+        "name": "Bungdikali Rural Municipality",
+        "districtId": 45
+    },
+    {
+        "id": 474,
+        "name": "Bulingtar Rural Municipality",
+        "districtId": 45
+    },
+    {
+        "id": 475,
+        "name": "Madhyabindu Municipality",
+        "districtId": 45
+    },
+    {
+        "id": 476,
+        "name": "Binayee Triveni Rural Municipality",
+        "districtId": 45
+    },
+    {
+        "id": 477,
+        "name": "Hupsekot Rural Municipality",
+        "districtId": 45
+    },
+    {
+        "id": 478,
+        "name": "Omsatiya Rural Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 479,
+        "name": "Kanchan Rural Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 480,
+        "name": "Kotahimai Rural Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 481,
+        "name": "Gaidahawa Rural Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 482,
+        "name": "Tillotama Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 483,
+        "name": "Devdaha Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 484,
+        "name": "Butwal Sub Metropolitan",
+        "districtId": 46
+    },
+    {
+        "id": 485,
+        "name": "Marchawari Rural Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 486,
+        "name": "Mayadevi Rural Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 487,
+        "name": "Rohini Rural Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 488,
+        "name": "Lumbini Sanskritik Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 489,
+        "name": "Sudhdhodhan Rural Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 490,
+        "name": "Sammarimai Rural Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 491,
+        "name": "Siddharthanagar Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 492,
+        "name": "Siyari Rural Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 493,
+        "name": "Sainamaina Municipality",
+        "districtId": 46
+    },
+    {
+        "id": 494,
+        "name": "Kapilvastu Municipality",
+        "districtId": 47
+    },
+    {
+        "id": 495,
+        "name": "Krishnanagar Municipality",
+        "districtId": 47
+    },
+    {
+        "id": 496,
+        "name": "Banganga Municipality",
+        "districtId": 47
+    },
+    {
+        "id": 497,
+        "name": "Buddhabhumi Municipality",
+        "districtId": 47
+    },
+    {
+        "id": 498,
+        "name": "Maharajgunj Municipality",
+        "districtId": 47
+    },
+    {
+        "id": 499,
+        "name": "Mayadevi Rural Municipality",
+        "districtId": 47
+    },
+    {
+        "id": 500,
+        "name": "Yashodhara Rural Municipality",
+        "districtId": 47
+    },
+    {
+        "id": 501,
+        "name": "Bijayanagar Rural Municipality",
+        "districtId": 47
+    },
+    {
+        "id": 502,
+        "name": "Shivaraj Municipality",
+        "districtId": 47
+    },
+    {
+        "id": 503,
+        "name": "Sudhodhan Rural Municipality",
+        "districtId": 47
+    },
+    {
+        "id": 504,
+        "name": "Gharapjhong Rural Municipality",
+        "districtId": 48
+    },
+    {
+        "id": 505,
+        "name": "Thasang Rural Municipality",
+        "districtId": 48
+    },
+    {
+        "id": 506,
+        "name": "Dalome Rural Municipality",
+        "districtId": 48
+    },
+    {
+        "id": 507,
+        "name": "Barha Gaun Muktikshetra Rural Municipality",
+        "districtId": 48
+    },
+    {
+        "id": 508,
+        "name": "Lomanthang Rural Municipality",
+        "districtId": 48
+    },
+    {
+        "id": 509,
+        "name": "Annapurna Rural Municipality",
+        "districtId": 49
+    },
+    {
+        "id": 510,
+        "name": "Dhaulagiri Rural Municipality",
+        "districtId": 49
+    },
+    {
+        "id": 511,
+        "name": "Beni Municipality",
+        "districtId": 49
+    },
+    {
+        "id": 512,
+        "name": "Mangala Rural Municipality",
+        "districtId": 49
+    },
+    {
+        "id": 513,
+        "name": "Malika Rural Municipality",
+        "districtId": 49
+    },
+    {
+        "id": 514,
+        "name": "Raghuganga Rural Municipality",
+        "districtId": 49
+    },
+    {
+        "id": 515,
+        "name": "Kanthekhola Rural Municipality",
+        "districtId": 50
+    },
+    {
+        "id": 516,
+        "name": "Galkot Municipality",
+        "districtId": 50
+    },
+    {
+        "id": 517,
+        "name": "Jaimuni Municipality",
+        "districtId": 50
+    },
+    {
+        "id": 518,
+        "name": "Dhorpatan Municipality",
+        "districtId": 50
+    },
+    {
+        "id": 519,
+        "name": "Taman Khola Rural Municipality",
+        "districtId": 50
+    },
+    {
+        "id": 520,
+        "name": "Tara Khola Rural Municipality",
+        "districtId": 50
+    },
+    {
+        "id": 521,
+        "name": "Nisikhola Rural Municipality",
+        "districtId": 50
+    },
+    {
+        "id": 522,
+        "name": "Baglung Municipality",
+        "districtId": 50
+    },
+    {
+        "id": 523,
+        "name": "Badigad Rural Municipality",
+        "districtId": 50
+    },
+    {
+        "id": 524,
+        "name": "Bareng Rural Municipality",
+        "districtId": 50
+    },
+    {
+        "id": 525,
+        "name": "Kushma Municipality",
+        "districtId": 51
+    },
+    {
+        "id": 526,
+        "name": "Jaljala Rural Municipality",
+        "districtId": 51
+    },
+    {
+        "id": 527,
+        "name": "Painyu Rural Municipality",
+        "districtId": 51
+    },
+    {
+        "id": 528,
+        "name": "Phalebas Municipality",
+        "districtId": 51
+    },
+    {
+        "id": 529,
+        "name": "Mahashila Rural Municipality",
+        "districtId": 51
+    },
+    {
+        "id": 530,
+        "name": "Modi Rural Municipality",
+        "districtId": 51
+    },
+    {
+        "id": 531,
+        "name": "Bihadi Rural Municipality",
+        "districtId": 51
+    },
+    {
+        "id": 532,
+        "name": "Putha Uttarganga Rural Municipality",
+        "districtId": 52
+    },
+    {
+        "id": 533,
+        "name": "Bhume Rural Municipality",
+        "districtId": 52
+    },
+    {
+        "id": 534,
+        "name": "Sisne Rural Municipality",
+        "districtId": 52
+    },
+    {
+        "id": 535,
+        "name": "Tribeni Rural Municipality",
+        "districtId": 53
+    },
+    {
+        "id": 536,
+        "name": "Thawang Rural Municipality",
+        "districtId": 53
+    },
+    {
+        "id": 537,
+        "name": "Duikholi Rural Municipality",
+        "districtId": 53
+    },
+    {
+        "id": 538,
+        "name": "Madi Rural Municipality",
+        "districtId": 53
+    },
+    {
+        "id": 539,
+        "name": "Runtigadi Rural Municipality",
+        "districtId": 53
+    },
+    {
+        "id": 540,
+        "name": "Rolpa Municipality",
+        "districtId": 53
+    },
+    {
+        "id": 541,
+        "name": "Lungri Rural Municipality",
+        "districtId": 53
+    },
+    {
+        "id": 542,
+        "name": "Sukidaha Rural Municipality",
+        "districtId": 53
+    },
+    {
+        "id": 543,
+        "name": "Sunchhahari Rural Municipality",
+        "districtId": 53
+    },
+    {
+        "id": 544,
+        "name": "Suwarnabati Rural Municipality",
+        "districtId": 53
+    },
+    {
+        "id": 545,
+        "name": "Ayirabati Rural Municipality",
+        "districtId": 54
+    },
+    {
+        "id": 546,
+        "name": "Gaumukhi Rural Municipality",
+        "districtId": 54
+    },
+    {
+        "id": 547,
+        "name": "Jhimruk Rural Municipality",
+        "districtId": 54
+    },
+    {
+        "id": 548,
+        "name": "Naubahini Rural Municipality",
+        "districtId": 54
+    },
+    {
+        "id": 549,
+        "name": "Pyuthan Municipality",
+        "districtId": 54
+    },
+    {
+        "id": 550,
+        "name": "Mallarani Rural Municipality",
+        "districtId": 54
+    },
+    {
+        "id": 551,
+        "name": "Mandavi Rural Municipality",
+        "districtId": 54
+    },
+    {
+        "id": 552,
+        "name": "Sarumarani Rural Municipality",
+        "districtId": 54
+    },
+    {
+        "id": 553,
+        "name": "Sworgadwary Municipality",
+        "districtId": 54
+    },
+    {
+        "id": 554,
+        "name": "Kapurkot Rural Municipality",
+        "districtId": 55
+    },
+    {
+        "id": 555,
+        "name": "Kalimati Rural Municipality",
+        "districtId": 55
+    },
+    {
+        "id": 556,
+        "name": "Kumakh Malika Rural Municipality",
+        "districtId": 55
+    },
+    {
+        "id": 557,
+        "name": "Chhatreshwori Rural Municipality",
+        "districtId": 55
+    },
+    {
+        "id": 558,
+        "name": "Dhorchaur Rural Municipality",
+        "districtId": 55
+    },
+    {
+        "id": 559,
+        "name": "Tribeni Rural Municipality",
+        "districtId": 55
+    },
+    {
+        "id": 560,
+        "name": "Darma Rural Municipality",
+        "districtId": 55
+    },
+    {
+        "id": 561,
+        "name": "Bangad Kupinde Municipality",
+        "districtId": 55
+    },
+    {
+        "id": 562,
+        "name": "Bagchaur Mun Municipality",
+        "districtId": 55
+    },
+    {
+        "id": 563,
+        "name": "Sharada Mun Municipality",
+        "districtId": 55
+    },
+    {
+        "id": 564,
+        "name": "Gadhawa Rural Municipality",
+        "districtId": 56
+    },
+    {
+        "id": 565,
+        "name": "Ghorahi Sub Metropolitan",
+        "districtId": 56
+    },
+    {
+        "id": 566,
+        "name": "Tulsipur Sub Metropolitan",
+        "districtId": 56
+    },
+    {
+        "id": 567,
+        "name": "Dangisharan Rural Municipality",
+        "districtId": 56
+    },
+    {
+        "id": 568,
+        "name": "Banglachuli Rural Municipality",
+        "districtId": 56
+    },
+    {
+        "id": 569,
+        "name": "Babai Rural Municipality",
+        "districtId": 56
+    },
+    {
+        "id": 570,
+        "name": "Rajpur Rural Municipality",
+        "districtId": 56
+    },
+    {
+        "id": 571,
+        "name": "Rapti Rural Municipality",
+        "districtId": 56
+    },
+    {
+        "id": 572,
+        "name": "Lamahi Municipality",
+        "districtId": 56
+    },
+    {
+        "id": 573,
+        "name": "Shantinagar Rural Municipality",
+        "districtId": 56
+    },
+    {
+        "id": 574,
+        "name": "Kaike Rural Municipality",
+        "districtId": 57
+    },
+    {
+        "id": 575,
+        "name": "Chharka Tangsong Rural Municipality",
+        "districtId": 57
+    },
+    {
+        "id": 576,
+        "name": "Jagadulla Rural Municipality",
+        "districtId": 57
+    },
+    {
+        "id": 577,
+        "name": "Thuli Bheri Municipality",
+        "districtId": 57
+    },
+    {
+        "id": 578,
+        "name": "Dolpo Buddha Rural Municipality",
+        "districtId": 57
+    },
+    {
+        "id": 579,
+        "name": "Tripurasundari Municipality",
+        "districtId": 57
+    },
+    {
+        "id": 580,
+        "name": "Mudkechula Rural Municipality",
+        "districtId": 57
+    },
+    {
+        "id": 581,
+        "name": "Shey Phoksundo Rural Municipality",
+        "districtId": 57
+    },
+    {
+        "id": 582,
+        "name": "Khatyad Rural Municipality",
+        "districtId": 58
+    },
+    {
+        "id": 583,
+        "name": "Chhayanath Rara Municipality",
+        "districtId": 58
+    },
+    {
+        "id": 584,
+        "name": "Mugum Karmarong Rural Municipality",
+        "districtId": 58
+    },
+    {
+        "id": 585,
+        "name": "Soru Rural Municipality",
+        "districtId": 58
+    },
+    {
+        "id": 586,
+        "name": "Kanakasundari Rural Municipality",
+        "districtId": 59
+    },
+    {
+        "id": 587,
+        "name": "Guthichaur Rural Municipality",
+        "districtId": 59
+    },
+    {
+        "id": 588,
+        "name": "Chandannath Municipality",
+        "districtId": 59
+    },
+    {
+        "id": 589,
+        "name": "Tatopani Rural Municipality",
+        "districtId": 59
+    },
+    {
+        "id": 590,
+        "name": "Tila Rural Municipality",
+        "districtId": 59
+    },
+    {
+        "id": 591,
+        "name": "Patarasi Rural Municipality",
+        "districtId": 59
+    },
+    {
+        "id": 592,
+        "name": "Sinja Rural Municipality",
+        "districtId": 59
+    },
+    {
+        "id": 593,
+        "name": "Hima Rural Municipality",
+        "districtId": 59
+    },
+    {
+        "id": 594,
+        "name": "Kalika Rural Municipality",
+        "districtId": 60
+    },
+    {
+        "id": 595,
+        "name": "Khandachakra Municipality",
+        "districtId": 60
+    },
+    {
+        "id": 596,
+        "name": "Tilagufa Municipality",
+        "districtId": 60
+    },
+    {
+        "id": 597,
+        "name": "Naraharinath Rural Municipality",
+        "districtId": 60
+    },
+    {
+        "id": 598,
+        "name": "Pachaljharana Rural Municipality",
+        "districtId": 60
+    },
+    {
+        "id": 599,
+        "name": "Palata Rural Municipality",
+        "districtId": 60
+    },
+    {
+        "id": 600,
+        "name": "Mahawai Rural Municipality",
+        "districtId": 60
+    },
+    {
+        "id": 601,
+        "name": "Raskot Municipality",
+        "districtId": 60
+    },
+    {
+        "id": 602,
+        "name": "Sanni Tribeni Rural Municipality",
+        "districtId": 60
+    },
+    {
+        "id": 603,
+        "name": "Adanchuli Rural Municipality",
+        "districtId": 61
+    },
+    {
+        "id": 604,
+        "name": "Kharpunath Rural Municipality",
+        "districtId": 61
+    },
+    {
+        "id": 605,
+        "name": "Chankheli Rural Municipality",
+        "districtId": 61
+    },
+    {
+        "id": 606,
+        "name": "Tanjakot Rural Municipality",
+        "districtId": 61
+    },
+    {
+        "id": 607,
+        "name": "Namkha Rural Municipality",
+        "districtId": 61
+    },
+    {
+        "id": 608,
+        "name": "Sarkegad Rural Municipality",
+        "districtId": 61
+    },
+    {
+        "id": 609,
+        "name": "Simkot Rural Municipality",
+        "districtId": 61
+    },
+    {
+        "id": 610,
+        "name": "Kuse Rural Municipality",
+        "districtId": 62
+    },
+    {
+        "id": 611,
+        "name": "Chhedagad Municipality",
+        "districtId": 62
+    },
+    {
+        "id": 612,
+        "name": "Junichande Rural Municipality",
+        "districtId": 62
+    },
+    {
+        "id": 613,
+        "name": "Tribeni Nalagad Municipality",
+        "districtId": 62
+    },
+    {
+        "id": 614,
+        "name": "Barekot Rural Municipality",
+        "districtId": 62
+    },
+    {
+        "id": 615,
+        "name": "Bheri Municipality",
+        "districtId": 62
+    },
+    {
+        "id": 616,
+        "name": "Shiwalaya Rural Municipality",
+        "districtId": 62
+    },
+    {
+        "id": 617,
+        "name": "Aathabis Municipality",
+        "districtId": 63
+    },
+    {
+        "id": 618,
+        "name": "Gurans Rural Municipality",
+        "districtId": 63
+    },
+    {
+        "id": 619,
+        "name": "Chamunda Bindrasaini Municipality",
+        "districtId": 63
+    },
+    {
+        "id": 620,
+        "name": "Thantikandh Rural Municipality",
+        "districtId": 63
+    },
+    {
+        "id": 621,
+        "name": "Dungeshwor Rural Municipality",
+        "districtId": 63
+    },
+    {
+        "id": 622,
+        "name": "Dullu Municipality",
+        "districtId": 63
+    },
+    {
+        "id": 623,
+        "name": "Narayan Municipality",
+        "districtId": 63
+    },
+    {
+        "id": 624,
+        "name": "Naumule Rural Municipality",
+        "districtId": 63
+    },
+    {
+        "id": 625,
+        "name": "Bhagawatimai Rural Municipality",
+        "districtId": 63
+    },
+    {
+        "id": 626,
+        "name": "Bhairabi Rural Municipality",
+        "districtId": 63
+    },
+    {
+        "id": 627,
+        "name": "Mahabu Rural Municipality",
+        "districtId": 63
+    },
+    {
+        "id": 628,
+        "name": "Gurbhakot Municipality",
+        "districtId": 64
+    },
+    {
+        "id": 629,
+        "name": "Chingad Rural Municipality",
+        "districtId": 64
+    },
+    {
+        "id": 630,
+        "name": "Chaukune Rural Municipality",
+        "districtId": 64
+    },
+    {
+        "id": 631,
+        "name": "Panchpuri Municipality",
+        "districtId": 64
+    },
+    {
+        "id": 632,
+        "name": "Barahtal Rural Municipality",
+        "districtId": 64
+    },
+    {
+        "id": 633,
+        "name": "Birendranagar Municipality",
+        "districtId": 64
+    },
+    {
+        "id": 634,
+        "name": "Bheriganga Municipality",
+        "districtId": 64
+    },
+    {
+        "id": 635,
+        "name": "Lekbeshi Municipality",
+        "districtId": 64
+    },
+    {
+        "id": 636,
+        "name": "Simta Rural Municipality",
+        "districtId": 64
+    },
+    {
+        "id": 637,
+        "name": "Kohalpur Municipality",
+        "districtId": 65
+    },
+    {
+        "id": 638,
+        "name": "Khajura Rural Municipality",
+        "districtId": 65
+    },
+    {
+        "id": 639,
+        "name": "Janaki Rural Municipality",
+        "districtId": 65
+    },
+    {
+        "id": 640,
+        "name": "Duduwa Rural Municipality",
+        "districtId": 65
+    },
+    {
+        "id": 641,
+        "name": "Narainapur Rural Municipality",
+        "districtId": 65
+    },
+    {
+        "id": 642,
+        "name": "Nepalganj Sub Metropolitan",
+        "districtId": 65
+    },
+    {
+        "id": 643,
+        "name": "Baijanath Rural Municipality",
+        "districtId": 65
+    },
+    {
+        "id": 644,
+        "name": "Raptisonari Rural Municipality",
+        "districtId": 65
+    },
+    {
+        "id": 645,
+        "name": "Gulariya Municipality",
+        "districtId": 66
+    },
+    {
+        "id": 646,
+        "name": "Geruwa Rural Municipality",
+        "districtId": 66
+    },
+    {
+        "id": 647,
+        "name": "Thakurbaba Municipality",
+        "districtId": 66
+    },
+    {
+        "id": 648,
+        "name": "Badhaiyatal Rural Municipality",
+        "districtId": 66
+    },
+    {
+        "id": 649,
+        "name": "Barbardiya Municipality",
+        "districtId": 66
+    },
+    {
+        "id": 650,
+        "name": "Bansagadhi Municipality",
+        "districtId": 66
+    },
+    {
+        "id": 651,
+        "name": "Madhuwan Municipality",
+        "districtId": 66
+    },
+    {
+        "id": 652,
+        "name": "Rajapur Municipality",
+        "districtId": 66
+    },
+    {
+        "id": 653,
+        "name": "Gaumul Rural Municipality",
+        "districtId": 67
+    },
+    {
+        "id": 654,
+        "name": "Chhededaha Rural Municipality",
+        "districtId": 67
+    },
+    {
+        "id": 655,
+        "name": "Tribeni Municipality",
+        "districtId": 67
+    },
+    {
+        "id": 656,
+        "name": "Pandav Gupha Rural Municipality",
+        "districtId": 67
+    },
+    {
+        "id": 657,
+        "name": "Badimalika Municipality",
+        "districtId": 67
+    },
+    {
+        "id": 658,
+        "name": "Budhiganga Municipality",
+        "districtId": 67
+    },
+    {
+        "id": 659,
+        "name": "Budhinanda Municipality",
+        "districtId": 67
+    },
+    {
+        "id": 660,
+        "name": "Swami Kartik Rural Municipality",
+        "districtId": 67
+    },
+    {
+        "id": 661,
+        "name": "Himali Rural Municipality",
+        "districtId": 67
+    },
+    {
+        "id": 662,
+        "name": "Kamalbazar Municipality",
+        "districtId": 68
+    },
+    {
+        "id": 663,
+        "name": "Chaurpati Rural Municipality",
+        "districtId": 68
+    },
+    {
+        "id": 664,
+        "name": "Dhakari Rural Municipality",
+        "districtId": 68
+    },
+    {
+        "id": 665,
+        "name": "Turmakhad Rural Municipality",
+        "districtId": 68
+    },
+    {
+        "id": 666,
+        "name": "Panchadewal Binayak Municipality",
+        "districtId": 68
+    },
+    {
+        "id": 667,
+        "name": "Bannigadhi Jayagadh Rural Municipality",
+        "districtId": 68
+    },
+    {
+        "id": 668,
+        "name": "Mangalsen Municipality",
+        "districtId": 68
+    },
+    {
+        "id": 669,
+        "name": "Mellekh Rural Municipality",
+        "districtId": 68
+    },
+    {
+        "id": 670,
+        "name": "Ramaroshan Rural Municipality",
+        "districtId": 68
+    },
+    {
+        "id": 671,
+        "name": "Sanphebagar Municipality",
+        "districtId": 68
+    },
+    {
+        "id": 672,
+        "name": "Kanda Rural Municipality",
+        "districtId": 69
+    },
+    {
+        "id": 673,
+        "name": "Kedarseu Rural Municipality",
+        "districtId": 69
+    },
+    {
+        "id": 674,
+        "name": "Khaptadchhanna Rural Municipality",
+        "districtId": 69
+    },
+    {
+        "id": 675,
+        "name": "Chabispathivera Rural Municipality",
+        "districtId": 69
+    },
+    {
+        "id": 676,
+        "name": "Jayaprithivi Municipality",
+        "districtId": 69
+    },
+    {
+        "id": 677,
+        "name": "Talkot Rural Municipality",
+        "districtId": 69
+    },
+    {
+        "id": 678,
+        "name": "Thalara Rural Municipality",
+        "districtId": 69
+    },
+    {
+        "id": 679,
+        "name": "Durgathali Rural Municipality",
+        "districtId": 69
+    },
+    {
+        "id": 680,
+        "name": "Bungal Municipality",
+        "districtId": 69
+    },
+    {
+        "id": 681,
+        "name": "Masta Rural Municipality",
+        "districtId": 69
+    },
+    {
+        "id": 682,
+        "name": "Bithadchir Rural Municipality",
+        "districtId": 69
+    },
+    {
+        "id": 683,
+        "name": "Surma Rural Municipality",
+        "districtId": 69
+    },
+    {
+        "id": 684,
+        "name": "Adharsha Rural Municipality",
+        "districtId": 70
+    },
+    {
+        "id": 685,
+        "name": "K I Singh Rural Municipality",
+        "districtId": 70
+    },
+    {
+        "id": 686,
+        "name": "Jorayal Rural Municipality",
+        "districtId": 70
+    },
+    {
+        "id": 687,
+        "name": "Dipayal Silgadi Municipality",
+        "districtId": 70
+    },
+    {
+        "id": 688,
+        "name": "Purbichauki Rural Municipality",
+        "districtId": 70
+    },
+    {
+        "id": 689,
+        "name": "Badikedar Rural Municipality",
+        "districtId": 70
+    },
+    {
+        "id": 690,
+        "name": "Bogtan Rural Municipality",
+        "districtId": 70
+    },
+    {
+        "id": 691,
+        "name": "Shikhar Municipality",
+        "districtId": 70
+    },
+    {
+        "id": 692,
+        "name": "Sayal Rural Municipality",
+        "districtId": 70
+    },
+    {
+        "id": 693,
+        "name": "Kailari Rural Municipality",
+        "districtId": 71
+    },
+    {
+        "id": 694,
+        "name": "Godawari Municipality",
+        "districtId": 71
+    },
+    {
+        "id": 695,
+        "name": "Gauriganga Municipality",
+        "districtId": 71
+    },
+    {
+        "id": 696,
+        "name": "Ghodaghodi Municipality",
+        "districtId": 71
+    },
+    {
+        "id": 697,
+        "name": "Chure Rural Municipality",
+        "districtId": 71
+    },
+    {
+        "id": 698,
+        "name": "Janaki Rural Municipality",
+        "districtId": 71
+    },
+    {
+        "id": 699,
+        "name": "Joshipur Rural Municipality",
+        "districtId": 71
+    },
+    {
+        "id": 700,
+        "name": "Tikapur Municipality",
+        "districtId": 71
+    },
+    {
+        "id": 701,
+        "name": "Dhangadhi Sub Metropolitan",
+        "districtId": 71
+    },
+    {
+        "id": 702,
+        "name": "Bardagoriya Rural Municipality",
+        "districtId": 71
+    },
+    {
+        "id": 703,
+        "name": "Bhajani Municipality",
+        "districtId": 71
+    },
+    {
+        "id": 704,
+        "name": "Mohanyal Rural Municipality",
+        "districtId": 71
+    },
+    {
+        "id": 705,
+        "name": "Lamki Chuha Municipality",
+        "districtId": 71
+    },
+    {
+        "id": 706,
+        "name": "Apihimal Rural Municipality",
+        "districtId": 72
+    },
+    {
+        "id": 707,
+        "name": "Dunhu Rural Municipality",
+        "districtId": 72
+    },
+    {
+        "id": 708,
+        "name": "Naugad Rural Municipality",
+        "districtId": 72
+    },
+    {
+        "id": 709,
+        "name": "Byas Rural Municipality",
+        "districtId": 72
+    },
+    {
+        "id": 710,
+        "name": "Mahakali Municipality",
+        "districtId": 72
+    },
+    {
+        "id": 711,
+        "name": "Marma Rural Municipality",
+        "districtId": 72
+    },
+    {
+        "id": 712,
+        "name": "Malikarjun Rural Municipality",
+        "districtId": 72
+    },
+    {
+        "id": 713,
+        "name": "Lakam Rural Municipality",
+        "districtId": 72
+    },
+    {
+        "id": 714,
+        "name": "Shailyashikhar Municipality",
+        "districtId": 72
+    },
+    {
+        "id": 715,
+        "name": "Dilasaini Rural Municipality",
+        "districtId": 73
+    },
+    {
+        "id": 716,
+        "name": "Dasharathchanda Municipality",
+        "districtId": 73
+    },
+    {
+        "id": 717,
+        "name": "Dogadakedar Rural Municipality",
+        "districtId": 73
+    },
+    {
+        "id": 718,
+        "name": "Pancheshwar Rural Municipality",
+        "districtId": 73
+    },
+    {
+        "id": 719,
+        "name": "Patan Municipality",
+        "districtId": 73
+    },
+    {
+        "id": 720,
+        "name": "Purchaudi Municipality",
+        "districtId": 73
+    },
+    {
+        "id": 721,
+        "name": "Melauli Municipality",
+        "districtId": 73
+    },
+    {
+        "id": 722,
+        "name": "Shivanath Rural Municipality",
+        "districtId": 73
+    },
+    {
+        "id": 723,
+        "name": "Sigas Rural Municipality",
+        "districtId": 73
+    },
+    {
+        "id": 724,
+        "name": "Surnaya Rural Municipality",
+        "districtId": 73
+    },
+    {
+        "id": 725,
+        "name": "Ajaymeru Rural Municipality",
+        "districtId": 74
+    },
+    {
+        "id": 726,
+        "name": "Amargadhi Municipality",
+        "districtId": 74
+    },
+    {
+        "id": 727,
+        "name": "Alital Rural Municipality",
+        "districtId": 74
+    },
+    {
+        "id": 728,
+        "name": "Ganayapdhura Rural Municipality",
+        "districtId": 74
+    },
+    {
+        "id": 729,
+        "name": "Nawadurga Rural Municipality",
+        "districtId": 74
+    },
+    {
+        "id": 730,
+        "name": "Parashuram Municipality",
+        "districtId": 74
+    },
+    {
+        "id": 731,
+        "name": "Bhageshwar Rural Municipality",
+        "districtId": 74
+    },
+    {
+        "id": 732,
+        "name": "Krishnapur Municipality",
+        "districtId": 75
+    },
+    {
+        "id": 733,
+        "name": "Punarbas Municipality",
+        "districtId": 75
+    },
+    {
+        "id": 734,
+        "name": "Beldandi Rural Municipality",
+        "districtId": 75
+    },
+    {
+        "id": 735,
+        "name": "Belauri Municipality",
+        "districtId": 75
+    },
+    {
+        "id": 736,
+        "name": "Bhimdatta Municipality",
+        "districtId": 75
+    },
+    {
+        "id": 737,
+        "name": "Mahakali Municipality",
+        "districtId": 75
+    },
+    {
+        "id": 738,
+        "name": "Laljhadi Rural Municipality",
+        "districtId": 75
+    },
+    {
+        "id": 739,
+        "name": "Bedkot Municipality",
+        "districtId": 75
+    },
+    {
+        "id": 740,
+        "name": "Shuklaphanta Municipality",
+        "districtId": 75
+    },
+    {
+        "id": 741,
+        "name": "Aathbiskot Municipality",
+        "districtId": 76
+    },
+    {
+        "id": 742,
+        "name": "Chaurjahari Municipality",
+        "districtId": 76
+    },
+    {
+        "id": 743,
+        "name": "Tribeni Rural Municipality",
+        "districtId": 76
+    },
+    {
+        "id": 744,
+        "name": "Banfikot Rural Municipality",
+        "districtId": 76
+    },
+    {
+        "id": 745,
+        "name": "Musikot Municipality",
+        "districtId": 76
+    },
+    {
+        "id": 746,
+        "name": "Sani Bheri Rural Municipality",
+        "districtId": 76
+    },
+    {
+        "id": 747,
+        "name": "Tribenisusta Rural Municipality",
+        "districtId": 77
+    },
+    {
+        "id": 748,
+        "name": "Palhi Nandan Rural Municipality",
+        "districtId": 77
+    },
+    {
+        "id": 749,
+        "name": "Pratappur Rural Municipality",
+        "districtId": 77
+    },
+    {
+        "id": 750,
+        "name": "Bardaghat Municipality",
+        "districtId": 77
+    },
+    {
+        "id": 751,
+        "name": "Ramgram Municipality",
+        "districtId": 77
+    },
+    {
+        "id": 752,
+        "name": "Sarawal Rural Municipality",
+        "districtId": 77
+    },
+    {
+        "id": 753,
+        "name": "Sunwal Municipality",
+        "districtId": 77
     }
-  ]
+]

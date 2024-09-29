@@ -1,5 +1,4 @@
 ﻿global using System.ComponentModel;
-global using System.Diagnostics.SymbolStore;
 global using Common.Domain.Entities.InstitutionEntities;
 global using Common.Domain.Entities.PersonEntities;
 global using MutualFund.Domain.Entities.SchemeEntities;

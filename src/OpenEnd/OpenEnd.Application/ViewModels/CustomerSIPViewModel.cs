@@ -1,5 +1,4 @@
-﻿using Security.Domain.Enums;
-using Shared.Domain.Enums;
+﻿using Shared.Domain.Enums;
 
 namespace OpenEnd.Application.ViewModels;
 
@@ -15,12 +14,16 @@ public class CustomerSIPViewModel
     public string? Payload { get; set; }
     public Status Status { get; set; }
     public VerificationStatus VerificationStatus { get; set; }
+
     private class Mapping : Profile
     {
         public Mapping()
         {
             _ = CreateMap<CustomerSIP, CustomerSIPViewModel>()
-                .ForMember(dest => dest.Scheme, opt => opt.MapFrom(src => src.SchemeCustomer.Scheme));
+                .ForMember(
+                    dest => dest.Scheme,
+                    opt => opt.MapFrom(src => src.SchemeCustomer.Scheme)
+                );
         }
     }
 }

@@ -1,6 +1,5 @@
-﻿using Shared.Domain.Enums;
+﻿namespace Common.Application.Commands.PersonCommands.UpdatePerson;
 
-namespace Common.Application.Commands.PersonCommands.UpdatePerson;
 public record UpdateKYCPersonCommand : IRequest<Response<PersonQueryViewModel>>
 {
     public string FirstName { get; init; }

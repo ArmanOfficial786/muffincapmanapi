@@ -1,6 +1,5 @@
-﻿using Shared.Domain.Enums;
+﻿namespace Common.Application.ViewModels;
 
-namespace Common.Application.ViewModel;
 public record KYCPersonViewModel
 {
     public Guid Id { get; set; }
