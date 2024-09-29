@@ -45,7 +45,7 @@ public class CreateCompanyRoleCommandHandler : IRequestHandler<CreateCompanyRole
             company.AddCompanyRole(companyRole);
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(companyRole));
+            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(companyRole), Messages.SavedSuccessfully);
         }
         catch (Exception ex)
         {

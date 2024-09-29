@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.Options;
-using Shared.Application;
-using Shared.Application.Configuration;
+﻿using Shared.Application;
 
 namespace Onboarding.Application.Commands.UserRegistrationCommands.CreateUserRegistration;
 public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRegistrationCommand, Response<UserRegistrationQueryViewModel>>
@@ -87,7 +85,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 _ = _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(existingUser);
                 // token creation
-                TokenInfo tokenInfo = new(null, existingUser.Boid, null, existingUser.OtpType == OtpType.Email ? existingUser.OtpContact : null, company.Id, null, null, null);
+                TokenInfo tokenInfo = new(null, existingUser.Boid, null, existingUser.OtpType == OtpType.Email ? existingUser.OtpContact : null, company.Id, null, null, null, null);
                 usersVM.AccessToken = _tokenClaimsService.GetToken(tokenInfo);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, "OTP has been sent!");
             }
@@ -110,7 +108,7 @@ public class CreateUserRegistrationCommandHandler : IRequestHandler<CreateUserRe
                 _ = _unitOfWork.SaveChanges();
                 var usersVM = _mapper.Map<UserRegistrationQueryViewModel>(entity);
                 // token creation
-                TokenInfo tokenInfo = new(null, entity.Boid, null, entity.OtpType == OtpType.Email ? entity.OtpContact : null, company.Id, null, null, null);
+                TokenInfo tokenInfo = new(null, entity.Boid, null, entity.OtpType == OtpType.Email ? entity.OtpContact : null, company.Id, null, null, null, null);
                 usersVM.AccessToken = _tokenClaimsService.GetToken(tokenInfo);
                 return Response<UserRegistrationQueryViewModel>.SuccessResponse(usersVM, Messages.SavedSuccessfully);
             }

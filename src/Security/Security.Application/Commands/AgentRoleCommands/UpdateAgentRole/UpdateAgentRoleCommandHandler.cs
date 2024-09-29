@@ -44,7 +44,7 @@ public class UpdateAgentRoleCommandHandler : IRequestHandler<UpdateAgentRoleComm
 
             agentRole.Role.Update(request.Name, request.Desc);
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
-            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(agentRole));
+            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(agentRole), Messages.UpdatedSuccessfully);
         }
         catch (Exception ex)
         {

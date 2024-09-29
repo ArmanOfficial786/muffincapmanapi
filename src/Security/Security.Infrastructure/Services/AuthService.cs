@@ -91,7 +91,7 @@ public class AuthService : IAuthService
             var roles = await _userManager.GetRolesAsync(user);
             TokenInfo tokenInfo = new(user.Id, user.UserName, user.FullName, user.Email, user.Company.Id,
                     user.AgentUsers.Single(bu => bu.ToDate == null).Agent.Id.ToString(),
-                    null, null, roles);
+                    null, null, null, roles);
 
             var token = _tokenClaimService.GetToken(tokenInfo);
             var userVM = new UserVM(user!.FullName, user.Email, user.UserName);
