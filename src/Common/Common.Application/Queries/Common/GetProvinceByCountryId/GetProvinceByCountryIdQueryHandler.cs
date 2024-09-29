@@ -1,11 +1,11 @@
 ﻿namespace Common.Application.Queries.Common.GetProvinceById;
 
-public class GetProvinceByIdHandler
+public class GetProvinceByIdQueryHandler
     : IRequestHandler<GetProvinceByCountryIdQuery, Response<List<ProvinceViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
 
-    public GetProvinceByIdHandler(IUnitOfWork unitOfWork)
+    public GetProvinceByIdQueryHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
     }
