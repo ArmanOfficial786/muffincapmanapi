@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -24,7 +23,7 @@ public partial class Sipcancellation : Migration
                 updated_by_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 entry_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                 updated_date = table.Column<DateTime>(type: "datetime2", nullable: true),
-                verification_status = table.Column<int>(type: "int", nullable: false)
+                verification_status = table.Column<int>(type: "int", nullable: false),
             },
             constraints: table =>
             {
@@ -34,46 +33,51 @@ public partial class Sipcancellation : Migration
                     column: x => x.entry_by_id,
                     principalSchema: "security",
                     principalTable: "users",
-                    principalColumn: "id");
+                    principalColumn: "id"
+                );
                 table.ForeignKey(
                     name: "fk_sip_cancellations_asp_net_users_updated_by_id",
                     column: x => x.updated_by_id,
                     principalSchema: "security",
                     principalTable: "users",
-                    principalColumn: "id");
+                    principalColumn: "id"
+                );
                 table.ForeignKey(
                     name: "fk_sip_cancellations_sips_customer_sip_id",
                     column: x => x.customer_sip_id,
                     principalSchema: "open_end",
                     principalTable: "sips",
                     principalColumn: "id",
-                    onDelete: ReferentialAction.Restrict);
-            });
+                    onDelete: ReferentialAction.Restrict
+                );
+            }
+        );
 
         migrationBuilder.CreateIndex(
             name: "ix_sip_cancellations_customer_sip_id",
             schema: "open_end",
             table: "sip_cancellations",
-            column: "customer_sip_id");
+            column: "customer_sip_id"
+        );
 
         migrationBuilder.CreateIndex(
             name: "ix_sip_cancellations_entry_by_id",
             schema: "open_end",
             table: "sip_cancellations",
-            column: "entry_by_id");
+            column: "entry_by_id"
+        );
 
         migrationBuilder.CreateIndex(
             name: "ix_sip_cancellations_updated_by_id",
             schema: "open_end",
             table: "sip_cancellations",
-            column: "updated_by_id");
+            column: "updated_by_id"
+        );
     }
 
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropTable(
-            name: "sip_cancellations",
-            schema: "open_end");
+        migrationBuilder.DropTable(name: "sip_cancellations", schema: "open_end");
     }
 }

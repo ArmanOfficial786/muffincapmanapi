@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 using Shared.Domain.DTOs;
 
 namespace Shared.Application.Interfaces;
+
 public interface IFileService
 {
     Task<Response<string>> DeleteFile(string fileId);

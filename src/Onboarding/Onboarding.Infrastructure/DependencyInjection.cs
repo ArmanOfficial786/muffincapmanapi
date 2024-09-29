@@ -1,6 +1,4 @@
-﻿using Shared.Infrastructure.Services;
-
-namespace Onboarding.Infrastructure;
+﻿namespace Onboarding.Infrastructure;
 
 public static class DependencyInjection
 {

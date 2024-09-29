@@ -1,6 +1,5 @@
-﻿using Shared.Domain.Enums;
+﻿namespace Common.Application.ViewModels;
 
-namespace Common.Application.ViewModel;
 public record KYCContactViewModel
 {
     public Guid? Id { get; set; }
@@ -9,7 +8,13 @@ public record KYCContactViewModel
     public string? ContactValue { get; init; }
     public string? CountryCode { get; init; }
 
-    public KYCContactViewModel(Guid? id, int seqNo, ContactType contactType, string? contactValue, string? countryCode)
+    public KYCContactViewModel(
+        Guid? id,
+        int seqNo,
+        ContactType contactType,
+        string? contactValue,
+        string? countryCode
+    )
     {
         Id = id;
         SeqNo = seqNo;

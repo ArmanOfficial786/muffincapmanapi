@@ -1,19 +1,29 @@
 ﻿namespace Common.Application.Queries.Common.GetProvinceById;
-public class GetProvinceByIdHandler : IRequestHandler<GetProvinceByIdQuery, Response<List<ProvinceViewModel>>>
+
+public class GetProvinceByIdHandler
+    : IRequestHandler<GetProvinceByCountryIdQuery, Response<List<ProvinceViewModel>>>
 {
     private readonly IUnitOfWork _unitOfWork;
+
     public GetProvinceByIdHandler(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Response<List<ProvinceViewModel>>> Handle(GetProvinceByIdQuery request, CancellationToken cancellationToken)
+    public async Task<Response<List<ProvinceViewModel>>> Handle(
+        GetProvinceByCountryIdQuery request,
+        CancellationToken cancellationToken
+    )
     {
         try
         {
             var repo = _unitOfWork.Repository<Province>();
-            var provinces = await repo.GetListAsync<ProvinceViewModel>(x => x.CountryId == request.countryId);
-            return Response<List<ProvinceViewModel>>.SuccessResponse(provinces.OrderBy(x => x.Name).ToList());
+            var provinces = await repo.GetListAsync<ProvinceViewModel>(x =>
+                x.CountryId == request.countryId
+            );
+            return Response<List<ProvinceViewModel>>.SuccessResponse(
+                provinces.OrderBy(x => x.Name).ToList()
+            );
         }
         catch (Exception ex)
         {

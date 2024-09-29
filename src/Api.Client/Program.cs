@@ -11,11 +11,9 @@ using Onboarding.Infrastructure;
 using OpenEnd.Application;
 using OpenEnd.Infrastructure;
 using Payment.Application;
-using Security.Application;
 using Security.Infrastructure;
 using Serilog;
 using Shared.Application;
-using Shared.Application.Configuration;
 using Shared.Infrastructure.Data;
 using Workflow.Application;
 using Workflow.Infrastructure;
@@ -34,35 +32,45 @@ public static class Program
         var WebURL = builder.Configuration["AppConfig:WebURL"] ?? "";
         var CORSAllow = builder.Configuration["AppConfig:CORSAllow"] ?? "";
 
-        builder.Services.AddSerilog((services, lc) => lc.ReadFrom.Configuration(builder.Configuration));
+        builder.Services.AddSerilog(
+            (services, lc) => lc.ReadFrom.Configuration(builder.Configuration)
+        );
 
         _ = builder.Services.AddCors(options =>
         {
-            options.AddPolicy(name: "AllowMuffinsCapmanWeb",
-                  policy =>
-                  {
-                      _ = policy
-                      .WithOrigins(CORSAllow)
-                      .WithHeaders("Authorization", "Content-Type")
-                      .AllowAnyMethod();
-                  });
+            options.AddPolicy(
+                name: "AllowMuffinsCapmanWeb",
+                policy =>
+                {
+                    _ = policy
+                        .WithOrigins(CORSAllow)
+                        .WithHeaders("Authorization", "Content-Type")
+                        .AllowAnyMethod();
+                }
+            );
         });
 
-        _ = builder.Services.AddControllers().AddJsonOptions(options =>
-                options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+        _ = builder
+            .Services.AddControllers()
+            .AddJsonOptions(options =>
+                options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter())
+            );
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         _ = builder.Services.AddEndpointsApiExplorer();
 
         _ = builder.Services.AddSwaggerGen(options =>
-            options.MapType<DateOnly>(() => new OpenApiSchema
-            {
-                Type = "string",
-                Format = "date",
-                Example = new OpenApiString("2024-01-01")
-            })
+            options.MapType<DateOnly>(
+                () =>
+                    new OpenApiSchema
+                    {
+                        Type = "string",
+                        Format = "date",
+                        Example = new OpenApiString("2024-01-01"),
+                    }
+            )
         );
 
-        /* Onboarding infrastructure (AddOnboardingInfrastructure) must be injected below 
+        /* Onboarding infrastructure (AddOnboardingInfrastructure) must be injected below
          * Shared infrastructure (AddInfrastructure) as JWT service implementation for CLIENT
          * is injected in Onboarding infrastructure
          */
@@ -81,7 +89,9 @@ public static class Program
         builder.Services.AddPaymentApplication(builder.Configuration);
 
         builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
-            options.TokenLifespan = TimeSpan.FromMinutes(double.Parse(builder.Configuration["AppConfig:PasswordResetTokenLifeTime:Minute"]!))
+            options.TokenLifespan = TimeSpan.FromMinutes(
+                double.Parse(builder.Configuration["AppConfig:PasswordResetTokenLifeTime:Minute"]!)
+            )
         );
 
         var app = builder.Build();

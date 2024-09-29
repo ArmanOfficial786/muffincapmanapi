@@ -1,10 +1,12 @@
-﻿namespace Common.Application.Queries.Common.ViewModels;
-public class MunicipalityViewModel
+﻿namespace Common.Application.ViewModels;
+
+public class DistrictViewModel
 {
     public int Id { get; set; }
     public string Name { get; set; }
     public int ProvinceId { get; set; }
-    public MunicipalityViewModel(int id, string name, int provinceId)
+
+    public DistrictViewModel(int id, string name, int provinceId)
     {
         Id = id;
         Name = name;
@@ -15,8 +17,7 @@ public class MunicipalityViewModel
     {
         public Mapping()
         {
-            _ = CreateMap<Municipality, MunicipalityViewModel>();
+            _ = CreateMap<District, DistrictViewModel>();
         }
     }
-
 }

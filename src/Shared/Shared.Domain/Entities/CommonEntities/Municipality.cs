@@ -3,14 +3,17 @@
 public class Municipality
 {
     public int Id { get; set; }
+
     [MaxLength(250)]
     public string Name { get; set; }
-    public int ProvinceId { get; set; }
-    public Municipality(int id, string name, int provinceId)
+    public int DistrictId { get; set; }
+    public ICollection<Ward> Wards { get; set; } = [];
+
+    public Municipality(int id, string name, int districtId)
     {
         Id = id;
         Name = name;
-        ProvinceId = provinceId;
+        DistrictId = districtId;
     }
 #pragma warning disable CS8618
     private Municipality() { }
