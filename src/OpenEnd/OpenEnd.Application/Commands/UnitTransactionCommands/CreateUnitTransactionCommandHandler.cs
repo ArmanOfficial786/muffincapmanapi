@@ -1,5 +1,7 @@
 ﻿namespace OpenEnd.Application.Commands.UnitTransactionCommands;
-public class CreateUnitTransactionCommandHandler : IRequestHandler<CreateUnitTransactionCommand, Response<UnitTransactionViewModel>>
+
+public class CreateUnitTransactionCommandHandler
+    : IRequestHandler<CreateUnitTransactionCommand, Response<UnitTransactionViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -28,13 +30,17 @@ public class CreateUnitTransactionCommandHandler : IRequestHandler<CreateUnitTra
         _mediator = mediator;
     }
 
-    public async Task<Response<UnitTransactionViewModel>> Handle(CreateUnitTransactionCommand request, CancellationToken cancellationToken)
+    public async Task<Response<UnitTransactionViewModel>> Handle(
+        CreateUnitTransactionCommand request,
+        CancellationToken cancellationToken
+    )
     {
         try
         {
             var schemeRepo = _unitOfWork.Repository<Scheme>();
             var scheme = await schemeRepo.GetByIdAsync(request.SchemeId);
-            var customerId = _currentUserService.CustomerId ?? throw new UnauthorizedAccessException();
+            var customerId =
+                _currentUserService.CustomerId ?? throw new UnauthorizedAccessException();
             if (scheme == null)
             {
                 return Response<UnitTransactionViewModel>.FailureResponse(Errors.InvalidScheme);
@@ -42,18 +48,31 @@ public class CreateUnitTransactionCommandHandler : IRequestHandler<CreateUnitTra
 
             var schemeCustomerRepo = _unitOfWork.Repository<SchemeCustomer>();
 
-            var customer = _unitOfWork.Repository<Customer>()
-                .GetAll(x => x.Id == customerId, null, x => x.Schemes, x => x.Person, x => x.Institution).FirstOrDefault()
-                ?? throw new UnauthorizedAccessException();
+            var customer =
+                _unitOfWork
+                    .Repository<Customer>()
+                    .GetAll(
+                        x => x.Id == customerId,
+                        null,
+                        x => x.Schemes,
+                        x => x.Person,
+                        x => x.Institution
+                    )
+                    .FirstOrDefault() ?? throw new UnauthorizedAccessException();
 
-            SchemeCustomer? schemeCustomer = customer.Schemes.FirstOrDefault(x => x.Scheme == scheme);
+            SchemeCustomer? schemeCustomer = customer.Schemes.FirstOrDefault(x =>
+                x.Scheme == scheme
+            );
 
             if (schemeCustomer == null)
             {
-                schemeCustomer = customer.AddScheme(scheme);         
+                schemeCustomer = customer.AddScheme(scheme);
                 schemeCustomer.Submit();
             }
-            var source = _currentUserService.CustomerId == null ? TransactionSource.Office : TransactionSource.Client;
+            var source =
+                _currentUserService.CustomerId == null
+                    ? TransactionSource.Office
+                    : TransactionSource.Client;
             var unitTransaction = schemeCustomer.AddTransaction(source);
             var tranDetail = unitTransaction.AddDetail(TransactionType.UP, null, request.Amount);
 
@@ -64,7 +83,8 @@ public class CreateUnitTransactionCommandHandler : IRequestHandler<CreateUnitTra
                 "BOID: {0}, Scheme: {1}",
                 customer.Person != null ? customer.Person.Boid : customer.Institution!.Boid,
                 scheme.SchemeNameEng,
-                request.Unit);
+                request.Unit
+            );
 
             if (request.Unit.HasValue)
             {
@@ -73,22 +93,28 @@ public class CreateUnitTransactionCommandHandler : IRequestHandler<CreateUnitTra
 
             remarks.AppendFormat(", Amount: {0}", request.Amount);
 
-            RequestCreateEvent requestCreateEvent = new(ModuleEnum.UnitPurchase, unitTransaction.Id, remarks.ToString());
+            RequestCreateEvent requestCreateEvent =
+                new(ModuleEnum.UnitPurchase, unitTransaction.Id, remarks.ToString());
             await _mediator.Publish(requestCreateEvent, cancellationToken);
 
             var response = _mapper.Map<UnitTransactionViewModel>(unitTransaction);
-            var json = JsonSerializer.Serialize(new PaymentDetail()
-            {
-                module_id = _paymentConfig.ModuleId,
-                submodule_id = _paymentConfig.SubModuleId,
-                TXNID = unitTransaction.Id.ToString(),
-                TranDescription = "SIP Purchase",
-                Amount = request.Amount,
-                ReturnUrl = _appConfig.WebURL + request.ReturnURL,
-            });
+            var json = JsonSerializer.Serialize(
+                new PaymentDetail()
+                {
+                    module_id = _paymentConfig.ModuleId,
+                    submodule_id = _paymentConfig.SubModuleId,
+                    TXNID = unitTransaction.Id.ToString(),
+                    TranDescription = "SIP Purchase",
+                    Amount = request.Amount,
+                    ReturnUrl = _appConfig.WebURL + request.ReturnURL,
+                }
+            );
 
             response.Payload = _cryptoService.Encrypt(json, _paymentConfig.Key);
-            return Response<UnitTransactionViewModel>.SuccessResponse(response, Messages.SavedSuccessfully);
+            return Response<UnitTransactionViewModel>.SuccessResponse(
+                response,
+                Messages.SavedSuccessfully
+            );
         }
         catch (Exception ex)
         {
@@ -96,7 +122,3 @@ public class CreateUnitTransactionCommandHandler : IRequestHandler<CreateUnitTra
         }
     }
 }
-
-
-
-

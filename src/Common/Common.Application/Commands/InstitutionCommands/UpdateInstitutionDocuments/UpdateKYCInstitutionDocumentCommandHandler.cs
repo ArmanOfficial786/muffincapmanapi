@@ -1,11 +1,12 @@
-﻿using Common.Application.ViewModel;
+﻿namespace Common.Application.Commands.InstitutionCommands.UpdateInstitutionDocuments;
 
-namespace Common.Application.Commands.InstitutionCommands.UpdateInstitutionDocuments;
-public class UpdateKYCInstitutionDocumentCommandHandler : IRequestHandler<UpdateKYCInstitutionDocumentCommand, Response<InstitutionQueryViewModel>>
+public class UpdateKYCInstitutionDocumentCommandHandler
+    : IRequestHandler<UpdateKYCInstitutionDocumentCommand, Response<InstitutionQueryViewModel>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly ICurrentUserService _currentUserService;
     private readonly IMapper _mapper;
+
     public UpdateKYCInstitutionDocumentCommandHandler(
         IUnitOfWork unitOfWork,
         ICurrentUserService currentUserService,
@@ -16,36 +17,57 @@ public class UpdateKYCInstitutionDocumentCommandHandler : IRequestHandler<Update
         _currentUserService = currentUserService;
         _mapper = mapper;
     }
-    public async Task<Response<InstitutionQueryViewModel>> Handle(UpdateKYCInstitutionDocumentCommand request, CancellationToken cancellationToken)
+
+    public async Task<Response<InstitutionQueryViewModel>> Handle(
+        UpdateKYCInstitutionDocumentCommand request,
+        CancellationToken cancellationToken
+    )
     {
         try
         {
             var customerRepo = _unitOfWork.Repository<CustomerUser>();
             var docTypeRepo = _unitOfWork.Repository<DocumentType>();
 
-            var customerId = _currentUserService.CustomerId ?? throw new UnauthorizedAccessException();
+            var customerId =
+                _currentUserService.CustomerId ?? throw new UnauthorizedAccessException();
 
             var customerUser = customerRepo
-                .GetAll(x => x.Customer.Id == customerId, null, x => x.Customer.Institution!.InstitutionDocuments)
+                .GetAll(
+                    x => x.Customer.Id == customerId,
+                    null,
+                    x => x.Customer.Institution!.InstitutionDocuments
+                )
                 .SingleOrDefault();
-            if (customerUser == null || customerUser.Customer.Institution == null || customerUser.Customer.Institution.InstitutionDocuments == null)
+            if (
+                customerUser == null
+                || customerUser.Customer.Institution == null
+                || customerUser.Customer.Institution.InstitutionDocuments == null
+            )
             {
                 return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
             }
             int seqNo = 0;
             for (int i = 0; i < customerUser.Customer.Institution.InstitutionDocuments.Count; i++)
             {
-                KYCDocumentViewModel? requestDocument = request.Documents.SingleOrDefault(d => d.Id == customerUser.Customer.Institution.InstitutionDocuments.ElementAt(i).Id);
+                KYCDocumentViewModel? requestDocument = request.Documents.SingleOrDefault(d =>
+                    d.Id == customerUser.Customer.Institution.InstitutionDocuments.ElementAt(i).Id
+                );
                 if (requestDocument == null)
                 {
                     customerUser.Customer.Institution.InstitutionDocuments.ElementAt(i).Terminate();
                 }
                 else
                 {
-                    DocumentType documentType = (await docTypeRepo.GetSingleOrDefaultAsync(d => d.Id == requestDocument.DocumentTypeId, false, cancellationToken))
-                                                    ?? throw new Exception("Invalid Document Type");
-                    customerUser.Customer.Institution.InstitutionDocuments
-                        .ElementAt(i)
+                    DocumentType documentType =
+                        (
+                            await docTypeRepo.GetSingleOrDefaultAsync(
+                                d => d.Id == requestDocument.DocumentTypeId,
+                                false,
+                                cancellationToken
+                            )
+                        ) ?? throw new Exception("Invalid Document Type");
+                    customerUser
+                        .Customer.Institution.InstitutionDocuments.ElementAt(i)
                         .updateInstitutionDocument(
                             requestDocument.SeqNo ?? i,
                             documentType,
@@ -57,13 +79,21 @@ public class UpdateKYCInstitutionDocumentCommandHandler : IRequestHandler<Update
                 }
                 seqNo = i;
             }
-            IEnumerable<KYCDocumentViewModel> documentsToAdd = request.Documents.Where(d => d.Id == null);
+            IEnumerable<KYCDocumentViewModel> documentsToAdd = request.Documents.Where(d =>
+                d.Id == null
+            );
             foreach (KYCDocumentViewModel document in documentsToAdd)
             {
                 customerUser.Customer.Institution.AddDocument(
                     new InstitutionDocument(
                         document.SeqNo ?? seqNo++,
-                        (await docTypeRepo.GetSingleOrDefaultAsync(d => d.Id == document.DocumentTypeId, false, cancellationToken))!,
+                        (
+                            await docTypeRepo.GetSingleOrDefaultAsync(
+                                d => d.Id == document.DocumentTypeId,
+                                false,
+                                cancellationToken
+                            )
+                        )!,
                         document.DocumentNo,
                         document.IssuedBy,
                         document.IssueDate,

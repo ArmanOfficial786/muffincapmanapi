@@ -36,7 +36,7 @@ public class UpdateAgentCommandHandler : IRequestHandler<UpdateAgentCommand, Res
 
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return Response<AgentViewModel>.SuccessResponse(_mapper.Map<AgentViewModel>(agent));
+            return Response<AgentViewModel>.SuccessResponse(_mapper.Map<AgentViewModel>(agent), Messages.UpdatedSuccessfully);
         }
         catch (Exception ex)
         {

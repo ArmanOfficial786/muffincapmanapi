@@ -2,6 +2,7 @@
 using Shared.Application.Common.Exceptions;
 
 namespace OpenEnd.Application.EventHandlers;
+
 public class SIPCancellationEventHandler : INotificationHandler<SIPCancellationEvent>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -23,24 +24,29 @@ public class SIPCancellationEventHandler : INotificationHandler<SIPCancellationE
     {
         try
         {
-            var userRegRepo = _unitOfWork.Repository<CustomerSIP>();
-            var customerUserRepo = _unitOfWork.Repository<SIPCancellation>();
-            var cancellation = customerUserRepo.GetAll(
-                c => c.Id == notification.CustomerSIPId, null, c => c.CustomerSIP).SingleOrDefault() ?? throw new Exception("Invalid");
-            if (cancellation.CustomerSIP.IsTerminated) throw new Exception("SIP Already Cancelled");
+            var sipRepo = _unitOfWork.Repository<CustomerSIP>();
+            var cancellationRepo = _unitOfWork.Repository<SIPCancellation>();
+            var cancellation =
+                cancellationRepo
+                    .GetAll(c => c.Id == notification.CustomerSIPId, null, c => c.CustomerSIP)
+                    .SingleOrDefault() ?? throw new Exception("Invalid");
+            if (cancellation.CustomerSIP.IsTerminated)
+                throw new Exception("SIP Already Cancelled");
             cancellation.Approve();
             cancellation.CustomerSIP.Terminate();
             await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
         catch (Exception ex)
         {
-            if (ex.InnerException != null && ex.InnerException.Message.Contains("duplicate") && ex.InnerException.Message.Contains("boid"))
+            if (
+                ex.InnerException != null
+                && ex.InnerException.Message.Contains("duplicate")
+                && ex.InnerException.Message.Contains("boid")
+            )
             {
                 throw new RequestProcessingException("This SIP is already Cancelled.");
             }
             throw new RequestProcessingException(ex.Message);
         }
     }
-
 }
-

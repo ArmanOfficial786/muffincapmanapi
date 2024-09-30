@@ -78,9 +78,9 @@ public class AuthService : IAuthService
             var user = await _userManager.Users
                 .Where(user => user.UserStatuses.Any(s => !s.ToDate.HasValue || s.ToDate.Value > DateTime.UtcNow))
                 .Include(user => user.Company)
-                .Include(user => user.BranchUsers)
-                    .ThenInclude(bu => bu.Branch)
-                        .ThenInclude(b => b.Agent)
+                .Include(user => user.AgentUsers)
+                    .ThenInclude(bu => bu.Agent)
+                        //.ThenInclude(b => b.Agent)
                 .SingleOrDefaultAsync(user => user.UserName == username);
 
             if (user == null)
@@ -90,8 +90,8 @@ public class AuthService : IAuthService
 
             var roles = await _userManager.GetRolesAsync(user);
             TokenInfo tokenInfo = new(user.Id, user.UserName, user.FullName, user.Email, user.Company.Id,
-                    user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Agent.Id.ToString(),
-                    user.BranchUsers.Single(bu => bu.ToDate == null).Branch.Id.ToString(), null, roles);
+                    user.AgentUsers.Single(bu => bu.ToDate == null).Agent.Id.ToString(),
+                    null, null, roles);
 
             var token = _tokenClaimService.GetToken(tokenInfo);
             var userVM = new UserVM(user!.FullName, user.Email, user.UserName);

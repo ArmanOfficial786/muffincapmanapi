@@ -1,6 +1,4 @@
-﻿using System.Diagnostics.SymbolStore;
-using OpenEnd.Domain.Entities.CancellationEntities;
-using Shared.Domain.Enums;
+﻿using Shared.Domain.Enums;
 
 namespace OpenEnd.Domain.Entities.SIPEntities;
 
@@ -18,8 +16,6 @@ public class CustomerSIP : AuditableEntity
     public IReadOnlyCollection<SIPInstallment> Installments => _installments.AsReadOnly();
     private readonly List<CustomerSIPAmendment> _amendments = [];
     public IReadOnlyCollection<CustomerSIPAmendment> Amendments => _amendments.AsReadOnly();
-    public List<SIPCancellation> SIPCancellations { get; private set; } =
-        new List<SIPCancellation>();
     private readonly List<SIPCancellation> _cancellations = [];
     public IReadOnlyCollection<SIPCancellation> Cancellations => _cancellations.AsReadOnly();
 
@@ -37,7 +33,7 @@ public class CustomerSIP : AuditableEntity
         IntervalType = intervalType;
         Amount = amount;
 
-        _amendments.Add(new(StartDate, EndDate, IntervalType, Amount, PaymentType));
+        _ = Amend(StartDate, EndDate, IntervalType, Amount, PaymentType);
     }
 
 #pragma warning disable CS8618
@@ -168,10 +164,23 @@ public class CustomerSIP : AuditableEntity
     /// Create a new amendment
     /// </summary>
     /// <param name="amendment"></param>
-    public void Amend(CustomerSIPAmendment amendment)
+    public CustomerSIPAmendment Amend(
+        DateOnly startDate,
+        DateOnly? endDate,
+        SIPIntervalType intervalType,
+        decimal amount,
+        SIPPaymentType? paymentType
+    )
     {
-        _amendments.SingleOrDefault(a => !a.IsTerminated)?.Terminate();
+        var amendment = new CustomerSIPAmendment(
+            startDate,
+            endDate,
+            intervalType,
+            amount,
+            paymentType
+        );
         _amendments.Add(amendment);
+        return amendment;
     }
 
     public SIPCancellation AddCancellation()

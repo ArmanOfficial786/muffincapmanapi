@@ -55,9 +55,9 @@ public class CreateSIPCancellationCommandHandler
             var evt = new RequestCreateEvent(
                 ModuleEnum.SIPCancellation,
                 cancellation.Id,
-                cancellation.CustomerSIP.SchemeCustomer.Customer.Person?.Boid
-                    ?? cancellation.CustomerSIP.SchemeCustomer.Customer.Institution?.Boid
-                    ?? cancellation.CustomerSIP.SchemeCustomer.Customer.Person!.FirstName
+                sip.SchemeCustomer.Customer.Person?.Boid
+                    ?? sip.SchemeCustomer.Customer.Institution?.Boid
+                    ?? sip.SchemeCustomer.Customer.Person!.FirstName
             );
             await _mediator.Publish(evt, cancellationToken);
 

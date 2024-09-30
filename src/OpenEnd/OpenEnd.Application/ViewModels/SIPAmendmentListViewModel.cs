@@ -2,7 +2,7 @@
 
 public class SIPAmendmentListViewModel
 {
-    public DateOnly? Date { get; set; }
+    public DateOnly Date { get; set; }
     public List<AmendFields> Fields { get; set; } = [];
     public AmendmentSIPInfoViewModel SipInfo { get; set; }
     public AmendmentType AmendmentType { get; set; }
@@ -13,6 +13,7 @@ public class SIPAmendmentListViewModel
         CustomerSIPAmendment? oldAmendment
     )
     {
+        Date = DateOnly.FromDateTime(newAmendment.EntryDate);
         AmendmentType = oldAmendment == null ? AmendmentType.Start : AmendmentType.Amend;
         SipInfo = new AmendmentSIPInfoViewModel(newAmendment);
         VerificationStatus = newAmendment.VerificationStatus;
@@ -85,21 +86,20 @@ public class AmendmentSIPInfoViewModel
         PaymentType = amendment.PaymentType;
         VerificationStatus = amendment.VerificationStatus;
     }
-
-    public class Mapping : Profile
-    {
-        public Mapping()
-        {
-            _ = CreateMap<CustomerSIPAmendment, AmendmentSIPInfoViewModel>();
-        }
-    }
 }
 
-public class AmendFields(string name, string oldVal, string newVal)
+public class AmendFields
 {
-    public string Name = name;
-    public string OldVal = oldVal;
-    public string NewVal = newVal;
+    public string Name { get; set; }
+    public string OldVal { get; set; }
+    public string NewVal { get; set; }
+
+    public AmendFields(string name, string oldVal, string newVal)
+    {
+        Name = name;
+        OldVal = oldVal;
+        NewVal = newVal;
+    }
 }
 
 public enum AmendmentType

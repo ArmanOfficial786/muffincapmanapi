@@ -1,6 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Onboarding.Domain.Entities;
-using Security.Domain.Enums;
 using Shared.Application.Interfaces;
 using Shared.Infrastructure.Data;
 using Workflow.Application.Interfaces;
@@ -9,11 +7,16 @@ using Workflow.Domain.Entities.Request;
 using Workflow.Domain.Entities.Setup;
 
 namespace Workflow.Infrastructure.Services;
+
 public class VerificationService : IVerificationService
 {
     private readonly DbContext _context;
     private readonly ICurrentUserService _currentUserService;
-    public VerificationService(MuffinsCapmanDbContext context, ICurrentUserService currentUserService)
+
+    public VerificationService(
+        MuffinsCapmanDbContext context,
+        ICurrentUserService currentUserService
+    )
     {
         _context = context;
         _currentUserService = currentUserService;
@@ -27,19 +30,20 @@ public class VerificationService : IVerificationService
         var modules =
             from wfSetup in _context.Set<WorkFlowSetup>()
             join request in _context.Set<ModuleRequest>() on wfSetup.Module equals request.Module
-            let lastStep = request.Verifications.OrderByDescending(v => v.ActionDate)
+            let lastStep = request
+                .Verifications.OrderByDescending(v => v.ActionDate)
                 .FirstOrDefault()
             where lastStep == null || !lastStep.Action.NextStep.Terminal
-            let nextStep = request.Verifications.OrderByDescending(v => v.ActionDate)
-                .Where(v => v.Action.NextStep.Users.Any(u => u.User.Id == userId && u.ToDate != null))
+            let nextStep = request
+                .Verifications.OrderByDescending(v => v.ActionDate)
+                .Where(v =>
+                    v.Action.NextStep.Users.Any(u => u.User.Id == userId && u.ToDate != null)
+                )
                 .Select(v => v.Action.NextStep)
-                .FirstOrDefault() ?? wfSetup.Steps.FirstOrDefault(s => s.Initial && s.Users.Any(u => u.User.Id == userId && u.ToDate != null))
+                // .FirstOrDefault() ?? wfSetup.Steps.FirstOrDefault(s => s.Initial && s.Users.Any(u => u.User.Id == userId && u.ToDate != null))
+                .FirstOrDefault() ?? wfSetup.Steps.FirstOrDefault(s => s.Initial)
             group request by wfSetup.Module into g
-            select new VerificationModuleCountViewModel(
-                g.Key.Id,
-                g.Key.Name,
-                g.Count()
-            );
+            select new VerificationModuleCountViewModel(g.Key.Id, g.Key.Name, g.Count());
 
         return await modules.ToListAsync();
     }
@@ -76,15 +80,20 @@ public class VerificationService : IVerificationService
 
         var query =
             from req in _context.Set<ModuleRequest>()
-            join setup in _context.Set<WorkFlowSetup>().Include(x => x.Steps).ThenInclude(x => x.Users).ThenInclude(x => x.User)
+            join setup in _context
+                .Set<WorkFlowSetup>()
+                .Include(x => x.Steps)
+                .ThenInclude(x => x.Users)
+                .ThenInclude(x => x.User)
                 on req.Module equals setup.Module
-            where setup.ToDate == null
-                && setup.Module.Id == moduleId
+            where setup.ToDate == null && setup.Module.Id == moduleId
             from initialStep in setup.Steps
-            where initialStep.Initial && initialStep.Users.Any(user => user.ToDate == null && user.User.Id == userId)
+            where initialStep.Initial
+            // TODO: Add User and role check
+            // where initialStep.Initial && initialStep.Users.Any(user => user.ToDate == null && user.User.Id == userId)
             let initActions = initialStep.Actions
-            let latestProcess = req.Verifications
-                .OrderByDescending(v => v.ActionDate)
+            let latestProcess = req
+                .Verifications.OrderByDescending(v => v.ActionDate)
                 .Select(v => new { v.Action.NextStep, v.Action })
                 .FirstOrDefault()
             let nextActions = latestProcess.NextStep.Actions
@@ -108,19 +117,20 @@ public class VerificationService : IVerificationService
 
         var list = await query.ToListAsync();
         return list.Select(req => new VerificationListViewModel(
-            req.Id,
-            req.RefId,
-            req.SubNo,
-            req.Remarks,
-            req.Actions
-                .Select(action => new ActionViewModel(
-                    action.Id,
-                    action.Name,
-                    action.ActionType,
-                    action.HasRemarks,
-                    action.HasDocument
-                )).ToList()
-        )).ToList();
+                req.Id,
+                req.RefId,
+                req.SubNo,
+                req.Remarks,
+                req.Actions.Select(action => new ActionViewModel(
+                        action.Id,
+                        action.Name,
+                        action.ActionType,
+                        action.HasRemarks,
+                        action.HasDocument
+                    ))
+                    .ToList()
+            ))
+            .ToList();
     }
 
     public async Task<VerificationListViewModel?> VerificationRequest(Guid requestId)
@@ -132,11 +142,12 @@ public class VerificationService : IVerificationService
             where req.Id == requestId
             join setup in _context.Set<WorkFlowSetup>() on req.Module equals setup.Module
             from initialStep in setup.Steps
-            where initialStep.Users.Any(u => u.ToDate == null && u.User.Id == userId)
+            // TODO: Add User and role check
+            // where initialStep.Users.Any(u => u.ToDate == null && u.User.Id == userId)
             where initialStep.Initial
             let initActions = initialStep.Actions
-            let latestProcess = req.Verifications
-                .OrderByDescending(v => v.ActionDate)
+            let latestProcess = req
+                .Verifications.OrderByDescending(v => v.ActionDate)
                 .Select(v => new { v.Action.NextStep, v.Action })
                 .FirstOrDefault()
             let nextActions = latestProcess.NextStep.Actions
@@ -149,7 +160,7 @@ public class VerificationService : IVerificationService
                 SubNo = req.SubmissionNo,
                 NextStep = nextStep,
                 Actions = actions,
-                req.Remarks
+                req.Remarks,
             };
 
         var request = await query.SingleOrDefaultAsync()!;
@@ -162,14 +173,15 @@ public class VerificationService : IVerificationService
             request.RefId,
             request.SubNo,
             request.Remarks,
-            request.Actions
-                .Select(action => new ActionViewModel(
+            request
+                .Actions.Select(action => new ActionViewModel(
                     action.Id,
                     action.Name,
                     action.ActionType,
                     action.HasRemarks,
                     action.HasDocument
-                )).ToList()
-       );
+                ))
+                .ToList()
+        );
     }
 }
