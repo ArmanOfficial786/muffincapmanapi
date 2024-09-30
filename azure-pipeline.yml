@@ -11,6 +11,7 @@ trigger :
       - demo
 
 pool:
+  name: 'pcs.datahub'
   vmImage: 'windows-latest'
 
 variables:
