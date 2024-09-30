@@ -44,6 +44,9 @@ public class SIPInstallment : BaseDatedEntity
 #pragma warning disable CS8618
     public SIPInstallment() { }
 
-   
+    public void SetTransactionDetail(UnitTransactionDetail transactionDetail)
+    {
+        TransactionDetail = transactionDetail;
+    }
 
 }

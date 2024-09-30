@@ -31,6 +31,8 @@ public class SIPInstallmentViewModel
                 .ForMember(x => x.ActionDate, options => options.MapFrom(MapActionDate))
                 .ForMember(x => x.Status, options => options.MapFrom(MapStatus))
                 .ForMember(x => x.InstallmentName, options => options.MapFrom(MapInstallmentName));
+
+            _ = CreateMap<UnitTransaction, SIPInstallmentViewModel>();
         }
 
         private string MapInstallmentName(SIPInstallment installment, SIPInstallmentViewModel vm)
@@ -63,4 +65,8 @@ public class SIPInstallmentViewModel
             return installment.TransactionDetail.Transaction.TransactionDate;
         }
     }
+
 }
+
+
+

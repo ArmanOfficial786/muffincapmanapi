@@ -7,8 +7,8 @@ public class UnitTransactionDetail : BaseEntity
     public decimal? Unit { get; private set; }
     public decimal? Amount { get; private set; }
     public SchemeCustomerUnit? CustomerUnit { get; private set; }
-    private readonly List<SIPInstallment> _details = [];
-    public IReadOnlyCollection<SIPInstallment> Details => _details.AsReadOnly();
+    private readonly List<SIPInstallment> _installments = [];
+    public IReadOnlyCollection<SIPInstallment> Installments => _installments.AsReadOnly();
     public UnitTransactionDetail(
         UnitTransaction transaction,
         TransactionType transactionType,
@@ -40,7 +40,7 @@ public class UnitTransactionDetail : BaseEntity
 
     public SIPInstallment AddDetails(SIPInstallment installment)
     {
-        _details.Add(installment);
+        _installments.Add(installment);
         return installment;
     }
 

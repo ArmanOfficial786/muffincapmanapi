@@ -64,8 +64,8 @@ public class CustomerSIPController : ControllerBase
     }
 
 
-    [HttpPost("{id}/installment")]
-    public async Task<ActionResult<Response<SIPInstallmentViewModel>>> SIPInstallment(
+    [HttpPost("installment")]
+    public async Task<ActionResult<Response<SIPInstallmentViewModel>>> SaveSIPInstallment(
         CreateSIPInstallmentCommand request
     )
     {
