@@ -13,7 +13,7 @@ public class SIPInstallmentViewModel
     public VerificationStatus VerificationStatus { get; set; }
     public Guid? TxnId { get; set; }
     public string? VendorTxnId { get; set; }
-
+    public string? Payload { get; set; }
     public SIPInstallmentViewModel(string installmentName)
     {
         InstallmentName = installmentName;

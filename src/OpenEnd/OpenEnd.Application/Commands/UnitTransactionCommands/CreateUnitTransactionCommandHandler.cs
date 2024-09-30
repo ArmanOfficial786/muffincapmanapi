@@ -81,7 +81,7 @@ public class CreateUnitTransactionCommandHandler : IRequestHandler<CreateUnitTra
             {
                 module_id = _paymentConfig.ModuleId,
                 submodule_id = _paymentConfig.SubModuleId,
-                TXNID = Guid.NewGuid().ToString(),
+                TXNID = unitTransaction.Id.ToString(),
                 TranDescription = "SIP Purchase",
                 Amount = request.Amount,
                 ReturnUrl = _appConfig.WebURL + request.ReturnURL,
