@@ -11,6 +11,7 @@ trigger :
       - demo
 
 pool:
+  name: 'pcs.local'
   vmImage: 'windows-latest'
 
 variables:

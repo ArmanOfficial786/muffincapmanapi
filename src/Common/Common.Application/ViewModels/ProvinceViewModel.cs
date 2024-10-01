@@ -1,4 +1,5 @@
-﻿namespace Common.Application.Queries.Common.ViewModels;
+﻿namespace Common.Application.ViewModels;
+
 public class ProvinceViewModel
 {
     public int Id { get; set; }
@@ -13,7 +14,6 @@ public class ProvinceViewModel
     }
 
     private class Mapping : Profile
-
     {
         public Mapping()
         {

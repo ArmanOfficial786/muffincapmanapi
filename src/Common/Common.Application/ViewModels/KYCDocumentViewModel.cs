@@ -1,4 +1,5 @@
-﻿namespace Common.Application.ViewModel;
+﻿namespace Common.Application.ViewModels;
+
 public record KYCDocumentViewModel
 {
     public Guid? Id { get; init; }
@@ -8,7 +9,16 @@ public record KYCDocumentViewModel
     public DateOnly? IssueDate { get; init; }
     public string File { get; init; }
     public Guid? DocumentTypeId { get; init; }
-    public KYCDocumentViewModel(Guid? id, int? seqNo, string documentNo, string? issuedBy, DateOnly? issueDate, string file, Guid? documentTypeId)
+
+    public KYCDocumentViewModel(
+        Guid? id,
+        int? seqNo,
+        string documentNo,
+        string? issuedBy,
+        DateOnly? issueDate,
+        string file,
+        Guid? documentTypeId
+    )
     {
         Id = id;
         SeqNo = seqNo;

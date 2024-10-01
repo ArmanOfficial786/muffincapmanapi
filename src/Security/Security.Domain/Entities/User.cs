@@ -4,30 +4,36 @@ public class User : IdentityUser<Guid>
 {
     [MaxLength(100)]
     public string? UserId { get; private set; }
+
     [MaxLength(30)]
     public string? FirstName { get; private set; }
+
     [MaxLength(30)]
     public string? MiddleName { get; private set; }
+
     [MaxLength(30)]
     public string? LastName { get; private set; }
-    public string? FullName => FirstName + " "
-        + (!String.IsNullOrEmpty(MiddleName) ? MiddleName + " " : "")
-        + LastName;
+    public string? FullName =>
+        FirstName + " " + (!String.IsNullOrEmpty(MiddleName) ? MiddleName + " " : "") + LastName;
+
     [MaxLength(256)]
     public string? Contact { get; private set; }
 
     [NotMapped]
     [MaxLength(256)]
     public string? Password { get; private set; }
+
     [MaxLength(256)]
     public string? PasswordResetToken { get; private set; }
     public DateTime? PasswordResetTokenExpiry { get; private set; }
     public User? EntryBy { get; private set; }
     public DateTime EntryDate { get; private set; } = DateTime.UtcNow;
+
     [MaxLength(256)]
     public string? sessionId { get; private set; }
     private List<UserModulePermission> _userModulePermissions = [];
-    public IReadOnlyCollection<UserModulePermission> UserModulePermissions => _userModulePermissions.AsReadOnly();
+    public IReadOnlyCollection<UserModulePermission> UserModulePermissions =>
+        _userModulePermissions.AsReadOnly();
     public Company Company { get; private set; }
     public bool IsAdmin { get; private set; }
     private List<AgentUser> _agentUsers = [];
@@ -97,7 +103,9 @@ public class User : IdentityUser<Guid>
 
     public void RemoveModulePermission(Guid modulePermissionId)
     {
-        _ = _userModulePermissions.Remove(_userModulePermissions.Single(x => x.ModulePermissionId == modulePermissionId));
+        _ = _userModulePermissions.Remove(
+            _userModulePermissions.Single(x => x.ModulePermissionId == modulePermissionId)
+        );
     }
 
     public void Terminate(string? remarks)

@@ -1,6 +1,4 @@
-﻿using System.Text.Json.Serialization;
-using OpenEnd.Domain.Enums.SIP;
-namespace OpenEnd.Application.Commands.SIPCommands.CreateCustomerSIP;
+﻿namespace OpenEnd.Application.Commands.SIPCommands.CreateCustomerSIP;
 
 public class CreateCustomerSIPCommand : IRequest<Response<CustomerSIPViewModel>>
 {
