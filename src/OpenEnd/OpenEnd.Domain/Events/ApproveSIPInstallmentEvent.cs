@@ -1,8 +1,8 @@
 ﻿namespace OpenEnd.Domain.Events;
-public class ApproveSIInstallmentEvent : BaseEvent
+public class ApproveSIPInstallmentEvent : BaseEvent
 {
     public Guid SIPInstallmentId { get; set; }
-    public ApproveSIInstallmentEvent(Guid sIPInstallmentId)
+    public ApproveSIPInstallmentEvent(Guid sIPInstallmentId)
     {
         SIPInstallmentId = sIPInstallmentId;
     }

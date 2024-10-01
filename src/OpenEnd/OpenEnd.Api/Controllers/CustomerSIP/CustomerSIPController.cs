@@ -63,12 +63,11 @@ public class CustomerSIPController : ControllerBase
         return await _sender.Send(request);
     }
 
-
     [HttpPost("installment")]
-    public async Task<ActionResult<Response<SIPInstallmentViewModel>>> SaveSIPInstallment(
-        CreateSIPInstallmentCommand request
-    )
+    public async Task<ActionResult<Response<List<SIPInstallmentViewModel>>>> SaveSIPInstallment(CreateSIPInstallmentCommand request)
     {
-        return await _sender.Send(request);
+        var response= await _sender.Send(request);
+        return Ok(response);
     }
+
 }

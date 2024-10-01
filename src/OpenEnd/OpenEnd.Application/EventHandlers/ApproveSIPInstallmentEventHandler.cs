@@ -2,7 +2,7 @@
 using Shared.Application.Common.Exceptions;
 
 namespace OpenEnd.Application.EventHandlers;
-public class ApproveSIPInstallmentEventHandler : INotificationHandler<ApproveSIInstallmentEvent>
+public class ApproveSIPInstallmentEventHandler : INotificationHandler<ApproveSIPInstallmentEvent>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly ICurrentUserService _currentUserService;
@@ -11,7 +11,7 @@ public class ApproveSIPInstallmentEventHandler : INotificationHandler<ApproveSII
         _unitOfWork = unitOfWork;
         _currentUserService = currentUserService;
     }
-    public async Task Handle(ApproveSIInstallmentEvent notification, CancellationToken cancellationToken)
+    public async Task Handle(ApproveSIPInstallmentEvent notification, CancellationToken cancellationToken)
     {
         try
         {
@@ -22,7 +22,7 @@ public class ApproveSIPInstallmentEventHandler : INotificationHandler<ApproveSII
                 .GetSingleOrDefaultAsync(s => s.Id == notification.SIPInstallmentId, false, cancellationToken)
                 ?? throw new RequestProcessingException();
             
-            sip.Terminate();           
+            sip.SetVerified();           
             await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
         catch (Exception)

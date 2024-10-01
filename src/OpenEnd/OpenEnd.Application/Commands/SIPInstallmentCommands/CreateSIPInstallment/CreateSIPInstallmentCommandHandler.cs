@@ -1,4 +1,6 @@
-﻿namespace OpenEnd.Application.Commands.SIPInstallmentCommands.CreateSIPInstallment;
+﻿using System.Linq;
+
+namespace OpenEnd.Application.Commands.SIPInstallmentCommands.CreateSIPInstallment;
 
 public class CreateSIPInstallmentCommandHandler : IRequestHandler<CreateSIPInstallmentCommand, Response<SIPInstallmentViewModel>>
 {
@@ -34,32 +36,28 @@ public class CreateSIPInstallmentCommandHandler : IRequestHandler<CreateSIPInsta
             var sipRepo = _unitOfWork.Repository<CustomerSIP>();
             var installmentRepo = _unitOfWork.Repository<SIPInstallment>();
 
-            var sipInstallments = installmentRepo.GetAll(x => x.Id == request.SIPInstallmentId).ToList();
-            if (sipInstallments == null)
+            var sipinstallments = installmentRepo.GetAll(x => request.SIPInstallmentIds.Contains(x.Id)).ToList();
+            if (sipinstallments == null || !sipinstallments.Any() && sipinstallments.Count == request.SIPInstallmentIds.Count)
             {
                 return Response<SIPInstallmentViewModel>.FailureResponse(Errors.NotFound);
             }
-
             var customerId = _currentUserService.CustomerId ?? throw new UnauthorizedAccessException();
             var customer = _unitOfWork.Repository<Customer>()
                 .GetAll(x => x.Id == customerId, null, x => x.Schemes)
                 .FirstOrDefault() ?? throw new UnauthorizedAccessException();
-
             var schemeCustomer = customer.Schemes.FirstOrDefault();
             if (schemeCustomer == null)
             {
                 return Response<SIPInstallmentViewModel>.FailureResponse(Errors.NotFound);
             }
-
             var source = _currentUserService.CustomerId == null ? TransactionSource.Office : TransactionSource.Client;
             var unitTransaction = schemeCustomer.AddTransaction(source);
-            decimal totalAmount = sipInstallments.Sum(x => x.Amount);
+            decimal totalAmount = sipinstallments.Sum(x => x.Amount);
             var tranDetail = unitTransaction.AddDetail(TransactionType.SIP, null, totalAmount);
-            foreach (var installment in sipInstallments)
+            foreach (var installment in sipinstallments)
             {
                 installment.SetTransactionDetail(tranDetail);
-                installmentRepo.Update(installment);            }
-
+            }
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             var response = _mapper.Map<SIPInstallmentViewModel>(unitTransaction);
             var paymentDetail = new PaymentDetail()

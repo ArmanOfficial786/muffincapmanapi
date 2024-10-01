@@ -2,14 +2,14 @@
 
 public class SIPInstallment : BaseDatedEntity
 {
-    public CustomerSIP SIP { get; set; }
-    public int Year { get; set; }
-    public int SeqNo { get; set; }
-    public decimal Amount { get; set; }
-    public DateOnly InstallmentDate { get; set; }
-    public InstallmentStatus installmentStatus { get; set; } = InstallmentStatus.Unpaid;
-    public UnitTransactionDetail? TransactionDetail { get; set; }
-    public CustomerSIPAmendment SIPAmendment { get; set; }
+    public CustomerSIP SIP { get; private set; }
+    public int Year { get; private set; }
+    public int SeqNo { get; private set; }
+    public decimal Amount { get; private set; }
+    public DateOnly InstallmentDate { get; private set; }
+    public InstallmentStatus installmentStatus { get; private set; } = InstallmentStatus.Unpaid;
+    public UnitTransactionDetail? TransactionDetail { get; private set; }
+    public CustomerSIPAmendment SIPAmendment { get; private set; }
 
     public SIPInstallment(
         CustomerSIP sip,
@@ -48,5 +48,8 @@ public class SIPInstallment : BaseDatedEntity
     {
         TransactionDetail = transactionDetail;
     }
-
+    public void SetVerified()
+    {
+        this.installmentStatus = InstallmentStatus.Paid;
+    }
 }
