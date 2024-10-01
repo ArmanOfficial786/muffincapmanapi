@@ -3,37 +3,36 @@
         "relativeTypeCode": "Father",
         "gender": "Male",
         "nameEng": "Father",
-        "nameAlt": "बव"
+        "nameAlt": "बुवा"
     },
     {
         "relativeTypeCode": "GrandFather",
         "gender": "Male",
         "nameEng": "GrandFather",
-        "nameAlt": "हजरबव"
+        "nameAlt": "हजुरबुवा"
     },
     {
         "relativeTypeCode": "Mother",
         "gender": "Female",
         "nameEng": "Mother",
-        "nameAlt": "आम"
+        "nameAlt": "आमा"
     },
     {
         "relativeTypeCode": "GrandMother",
         "gender": "Female",
         "nameEng": "GrandMother",
-        "nameAlt": "हजरआम"
+        "nameAlt": "हजुरआमा"
     },
     {
         "relativeTypeCode": "Brother",
         "gender": "Male",
         "nameEng": "Brother",
-        "nameAlt": "दज/भई"
+        "nameAlt": "दाजु/भाई"
     },
     {
         "relativeTypeCode": "Sister",
         "gender": "Female",
         "nameEng": "Sister",
-        "nameAlt": "दद/बहन"
+        "nameAlt": "दिदी/बहिनी"
     }
 ]
-
