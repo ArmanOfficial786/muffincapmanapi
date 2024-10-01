@@ -63,19 +63,12 @@ public class UpdateKYCInstitutionAddressCommandHandler
                                 cancellationToken
                             )
                         )!,
-                        await provinceRepo.GetSingleOrDefaultAsync(
-                            p => p.Id == requestAddress.ProvinceId,
-                            false,
-                            cancellationToken
-                        ),
+                        requestAddress.ProvinceId,
                         requestAddress.StateName,
                         requestAddress.City,
-                        await municipalityRepo.GetSingleOrDefaultAsync(
-                            m => m.Id == requestAddress.MunicipalityId,
-                            false,
-                            cancellationToken
-                        ),
-                        requestAddress.WardNo,
+                        requestAddress.DistrictId,
+                        requestAddress.MunicipalityId,
+                        requestAddress.WardId,
                         requestAddress.AddressLine1,
                         requestAddress.AddressLine2
                     );

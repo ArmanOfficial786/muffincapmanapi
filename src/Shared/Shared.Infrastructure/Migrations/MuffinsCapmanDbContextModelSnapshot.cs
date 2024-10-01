@@ -100,6 +100,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("country_id");
 
+                    b.Property<int?>("DistrictId")
+                        .HasColumnType("int")
+                        .HasColumnName("district_id");
+
                     b.Property<DateTime>("FromDate")
                         .HasColumnType("datetime2")
                         .HasColumnName("from_date");
@@ -125,15 +129,18 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("date")
                         .HasColumnName("to_date");
 
-                    b.Property<int?>("WardNo")
+                    b.Property<int?>("WardId")
                         .HasColumnType("int")
-                        .HasColumnName("ward_no");
+                        .HasColumnName("ward_id");
 
                     b.HasKey("Id")
                         .HasName("pk_institution_addresses");
 
                     b.HasIndex("CountryId")
                         .HasDatabaseName("ix_institution_addresses_country_id");
+
+                    b.HasIndex("DistrictId")
+                        .HasDatabaseName("ix_institution_addresses_district_id");
 
                     b.HasIndex("InstitutionId")
                         .HasDatabaseName("ix_institution_addresses_institution_id");
@@ -143,6 +150,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("ProvinceId")
                         .HasDatabaseName("ix_institution_addresses_province_id");
+
+                    b.HasIndex("WardId")
+                        .HasDatabaseName("ix_institution_addresses_ward_id");
 
                     b.ToTable("institution_addresses", "common");
                 });
@@ -383,6 +393,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("country_id");
 
+                    b.Property<int?>("DistrictId")
+                        .HasColumnType("int")
+                        .HasColumnName("district_id");
+
                     b.Property<DateTime>("FromDate")
                         .HasColumnType("datetime2")
                         .HasColumnName("from_date");
@@ -408,15 +422,18 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("date")
                         .HasColumnName("to_date");
 
-                    b.Property<int?>("WardNo")
+                    b.Property<int?>("WardId")
                         .HasColumnType("int")
-                        .HasColumnName("ward_no");
+                        .HasColumnName("ward_id");
 
                     b.HasKey("Id")
                         .HasName("pk_person_addresses");
 
                     b.HasIndex("CountryId")
                         .HasDatabaseName("ix_person_addresses_country_id");
+
+                    b.HasIndex("DistrictId")
+                        .HasDatabaseName("ix_person_addresses_district_id");
 
                     b.HasIndex("MunicipalityId")
                         .HasDatabaseName("ix_person_addresses_municipality_id");
@@ -426,6 +443,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("ProvinceId")
                         .HasDatabaseName("ix_person_addresses_province_id");
+
+                    b.HasIndex("WardId")
+                        .HasDatabaseName("ix_person_addresses_ward_id");
 
                     b.ToTable("person_addresses", "common");
                 });
@@ -1253,6 +1273,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("country_id");
 
+                    b.Property<int?>("DistrictId")
+                        .HasColumnType("int")
+                        .HasColumnName("district_id");
+
                     b.Property<DateTime>("FromDate")
                         .HasColumnType("datetime2")
                         .HasColumnName("from_date");
@@ -1278,15 +1302,18 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("date")
                         .HasColumnName("to_date");
 
-                    b.Property<int?>("WardNo")
+                    b.Property<int?>("WardId")
                         .HasColumnType("int")
-                        .HasColumnName("ward_no");
+                        .HasColumnName("ward_id");
 
                     b.HasKey("Id")
                         .HasName("pk_institution_addresses");
 
                     b.HasIndex("CountryId")
                         .HasDatabaseName("ix_institution_addresses_country_id");
+
+                    b.HasIndex("DistrictId")
+                        .HasDatabaseName("ix_institution_addresses_district_id");
 
                     b.HasIndex("InstitutionId")
                         .HasDatabaseName("ix_institution_addresses_institution_id");
@@ -1296,6 +1323,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("ProvinceId")
                         .HasDatabaseName("ix_institution_addresses_province_id");
+
+                    b.HasIndex("WardId")
+                        .HasDatabaseName("ix_institution_addresses_ward_id");
 
                     b.ToTable("institution_addresses", "onboarding");
                 });
@@ -1573,6 +1603,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("country_id");
 
+                    b.Property<int?>("DistrictId")
+                        .HasColumnType("int")
+                        .HasColumnName("district_id");
+
                     b.Property<DateTime>("FromDate")
                         .HasColumnType("datetime2")
                         .HasColumnName("from_date");
@@ -1598,15 +1632,18 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("date")
                         .HasColumnName("to_date");
 
-                    b.Property<int?>("WardNo")
+                    b.Property<int?>("WardId")
                         .HasColumnType("int")
-                        .HasColumnName("ward_no");
+                        .HasColumnName("ward_id");
 
                     b.HasKey("Id")
                         .HasName("pk_person_addresses");
 
                     b.HasIndex("CountryId")
                         .HasDatabaseName("ix_person_addresses_country_id");
+
+                    b.HasIndex("DistrictId")
+                        .HasDatabaseName("ix_person_addresses_district_id");
 
                     b.HasIndex("MunicipalityId")
                         .HasDatabaseName("ix_person_addresses_municipality_id");
@@ -1616,6 +1653,9 @@ namespace Shared.Infrastructure.Migrations
 
                     b.HasIndex("ProvinceId")
                         .HasDatabaseName("ix_person_addresses_province_id");
+
+                    b.HasIndex("WardId")
+                        .HasDatabaseName("ix_person_addresses_ward_id");
 
                     b.ToTable("person_addresses", "onboarding");
                 });
@@ -52654,6 +52694,10 @@ namespace Shared.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("company_id");
 
+                    b.Property<int>("Gender")
+                        .HasColumnType("int")
+                        .HasColumnName("gender");
+
                     b.Property<string>("NameAlt")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)")
@@ -53125,6 +53169,11 @@ namespace Shared.Infrastructure.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_institution_addresses_countries_country_id");
 
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.District", "District")
+                        .WithMany()
+                        .HasForeignKey("DistrictId")
+                        .HasConstraintName("fk_institution_addresses_districts_district_id");
+
                     b.HasOne("Common.Domain.Entities.InstitutionEntities.Institution", null)
                         .WithMany("InstitutionAddresses")
                         .HasForeignKey("InstitutionId")
@@ -53142,11 +53191,20 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("ProvinceId")
                         .HasConstraintName("fk_institution_addresses_provinces_province_id");
 
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Ward", "Ward")
+                        .WithMany()
+                        .HasForeignKey("WardId")
+                        .HasConstraintName("fk_institution_addresses_ward_ward_id");
+
                     b.Navigation("Country");
+
+                    b.Navigation("District");
 
                     b.Navigation("Municipality");
 
                     b.Navigation("Province");
+
+                    b.Navigation("Ward");
                 });
 
             modelBuilder.Entity("Common.Domain.Entities.InstitutionEntities.InstitutionContact", b =>
@@ -53222,6 +53280,11 @@ namespace Shared.Infrastructure.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_person_addresses_countries_country_id");
 
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.District", "District")
+                        .WithMany()
+                        .HasForeignKey("DistrictId")
+                        .HasConstraintName("fk_person_addresses_districts_district_id");
+
                     b.HasOne("Shared.Domain.Entities.CommonEntities.Municipality", "Municipality")
                         .WithMany()
                         .HasForeignKey("MunicipalityId")
@@ -53239,11 +53302,20 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("ProvinceId")
                         .HasConstraintName("fk_person_addresses_provinces_province_id");
 
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Ward", "Ward")
+                        .WithMany()
+                        .HasForeignKey("WardId")
+                        .HasConstraintName("fk_person_addresses_ward_ward_id");
+
                     b.Navigation("Country");
+
+                    b.Navigation("District");
 
                     b.Navigation("Municipality");
 
                     b.Navigation("Province");
+
+                    b.Navigation("Ward");
                 });
 
             modelBuilder.Entity("Common.Domain.Entities.PersonEntities.PersonBankAccount", b =>
@@ -53545,6 +53617,11 @@ namespace Shared.Infrastructure.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_institution_addresses_countries_country_id");
 
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.District", "District")
+                        .WithMany()
+                        .HasForeignKey("DistrictId")
+                        .HasConstraintName("fk_institution_addresses_districts_district_id");
+
                     b.HasOne("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitution", null)
                         .WithMany("InstitutionAddresses")
                         .HasForeignKey("InstitutionId")
@@ -53562,11 +53639,20 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("ProvinceId")
                         .HasConstraintName("fk_institution_addresses_provinces_province_id");
 
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Ward", "Ward")
+                        .WithMany()
+                        .HasForeignKey("WardId")
+                        .HasConstraintName("fk_institution_addresses_wards_ward_id");
+
                     b.Navigation("Country");
+
+                    b.Navigation("District");
 
                     b.Navigation("Municipality");
 
                     b.Navigation("Province");
+
+                    b.Navigation("Ward");
                 });
 
             modelBuilder.Entity("Onboarding.Domain.Entities.InstitutionEntities.DirtyInstitutionContact", b =>
@@ -53654,6 +53740,11 @@ namespace Shared.Infrastructure.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_person_addresses_countries_country_id");
 
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.District", "District")
+                        .WithMany()
+                        .HasForeignKey("DistrictId")
+                        .HasConstraintName("fk_person_addresses_districts_district_id");
+
                     b.HasOne("Shared.Domain.Entities.CommonEntities.Municipality", "Municipality")
                         .WithMany()
                         .HasForeignKey("MunicipalityId")
@@ -53671,11 +53762,20 @@ namespace Shared.Infrastructure.Migrations
                         .HasForeignKey("ProvinceId")
                         .HasConstraintName("fk_person_addresses_provinces_province_id");
 
+                    b.HasOne("Shared.Domain.Entities.CommonEntities.Ward", "Ward")
+                        .WithMany()
+                        .HasForeignKey("WardId")
+                        .HasConstraintName("fk_person_addresses_wards_ward_id");
+
                     b.Navigation("Country");
+
+                    b.Navigation("District");
 
                     b.Navigation("Municipality");
 
                     b.Navigation("Province");
+
+                    b.Navigation("Ward");
                 });
 
             modelBuilder.Entity("Onboarding.Domain.Entities.PersonEntities.DirtyPersonContact", b =>

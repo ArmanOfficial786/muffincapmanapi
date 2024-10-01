@@ -1,39 +1,46 @@
 ﻿namespace Onboarding.Application.Extensions;
+
 public static class DirtyPersonExtension
 {
     public static Person ToCleanPerson(this DirtyPerson dirtyPerson)
     {
-        Person person = new(dirtyPerson.FirstName,
-            dirtyPerson.MiddleName,
-            dirtyPerson.LastName,
-            dirtyPerson.Gender,
-            dirtyPerson.Dob,
-            dirtyPerson.Photo,
-            dirtyPerson.Boid
-        );
+        Person person =
+            new(
+                dirtyPerson.FirstName,
+                dirtyPerson.MiddleName,
+                dirtyPerson.LastName,
+                dirtyPerson.Gender,
+                dirtyPerson.Dob,
+                dirtyPerson.Photo,
+                dirtyPerson.Boid
+            );
 
         foreach (var address in dirtyPerson.Addresses)
         {
-            var Addresses = new PersonAddress(address.AddressType,
+            var Addresses = new PersonAddress(
+                address.AddressType,
                 address.Country,
                 address.Province,
                 address.StateName,
                 address.City,
+                address.District,
                 address.Municipality,
-                address.WardNo,
+                address.Ward,
                 address.AddressLine1,
                 address.AddressLine2
-                );
+            );
             person.AddAddresses(Addresses);
         }
         foreach (var contact in dirtyPerson.Contacts)
         {
             if (contact.ToDate == null)
             {
-                var Contacts = new PersonContact(contact.SeqNo,
+                var Contacts = new PersonContact(
+                    contact.SeqNo,
                     contact.ContactType,
                     contact.ContactValue,
-                    contact.Country);
+                    contact.Country
+                );
                 person.AddContact(Contacts);
             }
         }
@@ -41,11 +48,13 @@ public static class DirtyPersonExtension
         {
             if (document.ToDate == null)
             {
-                var Documents = new PersonDocument(document.DocumentNo,
+                var Documents = new PersonDocument(
+                    document.DocumentNo,
                     document.IssuedBy,
                     document.IssueDate,
                     document.File,
-                    document.DocumentType);
+                    document.DocumentType
+                );
                 person.AddDocument(Documents);
             }
         }
@@ -53,17 +62,21 @@ public static class DirtyPersonExtension
         {
             if (occupation.ToDate == null)
             {
-                var Occupations = new PersonOccupation(occupation.SeqNo,
+                var Occupations = new PersonOccupation(
+                    occupation.SeqNo,
                     occupation.AnnualIncome,
-                    occupation.Occupation);
+                    occupation.Occupation
+                );
                 person.AddOccupation(Occupations);
             }
         }
         foreach (var relative in dirtyPerson.Relatives)
         {
-            var Relative = new PersonRelative(relative.Nominee,
+            var Relative = new PersonRelative(
+                relative.Nominee,
                 relative.Relative.ToCleanPerson(),
-                relative.RelationType);
+                relative.RelationType
+            );
             person.AddRelative(Relative);
         }
         return person;

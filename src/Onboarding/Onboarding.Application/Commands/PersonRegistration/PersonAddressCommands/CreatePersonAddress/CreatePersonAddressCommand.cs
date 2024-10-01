@@ -1,4 +1,5 @@
 ﻿namespace Onboarding.Application.Commands.PersonRegistration.PersonAddressCommands.CreatePersonAddress;
+
 public record CreatePersonAddressCommand : IRequest<Response<PersonQueryViewModel>>
 {
     public Guid Id { get; set; }
@@ -19,23 +20,33 @@ public class PersonAddressModel
     public int? ProvinceId { get; set; }
     public string? StateName { get; set; }
     public string? City { get; set; }
+    public int? DistrictId { get; set; }
     public int? MunicipalityId { get; set; }
-    public int? WardNo { get; set; }
+    public int? WardId { get; set; }
     public string AddressLine1 { get; set; }
     public string? AddressLine2 { get; set; }
 
-    public PersonAddressModel(AddressType addressType, string countryCode,
-                              int? provinceId, string? stateName,
-                              string? city, int? municipalityId,
-                              int? wardNo, string addressLine1, string? addressLine2)
+    public PersonAddressModel(
+        AddressType addressType,
+        string countryCode,
+        int? provinceId,
+        string? stateName,
+        string? city,
+        int? districtId,
+        int? municipalityId,
+        int? wardId,
+        string addressLine1,
+        string? addressLine2
+    )
     {
         AddressType = addressType;
         CountryCode = countryCode;
         ProvinceId = provinceId;
         StateName = stateName;
         City = city;
+        DistrictId = districtId;
         MunicipalityId = municipalityId;
-        WardNo = wardNo;
+        WardId = wardId;
         AddressLine1 = addressLine1;
         AddressLine2 = addressLine2;
     }

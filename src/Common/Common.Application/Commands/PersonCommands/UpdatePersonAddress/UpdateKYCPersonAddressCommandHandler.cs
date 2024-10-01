@@ -26,9 +26,13 @@ public class UpdateKYCPersonAddressCommandHandler
         try
         {
             var customerRepo = _unitOfWork.Repository<CustomerUser>();
+
+            // PERF: Remove these and directly assign the Id instead
             var countryRepo = _unitOfWork.Repository<Country>();
             var provinceRepo = _unitOfWork.Repository<Province>();
+            var districtRepo = _unitOfWork.Repository<District>();
             var municipalityRepo = _unitOfWork.Repository<Municipality>();
+            var wardRepo = _unitOfWork.Repository<Ward>();
             var customerId =
                 _currentUserService.CustomerId ?? throw new UnauthorizedAccessException();
 
@@ -48,6 +52,9 @@ public class UpdateKYCPersonAddressCommandHandler
                 KYCAddressViewModel requestAddress = request.Address.Single(a =>
                     a.Id == customerUser.Customer.Person.Addresses.ElementAt(i).Id
                 );
+                var ward = await wardRepo.GetSingleOrDefaultAsync(w =>
+                    w.Id == requestAddress.WardId
+                );
                 customerUser
                     .Customer.Person.Addresses.ElementAt(i)
                     .UpdateAddress(
@@ -66,12 +73,17 @@ public class UpdateKYCPersonAddressCommandHandler
                         ),
                         requestAddress.StateName,
                         requestAddress.City,
+                        await districtRepo.GetSingleOrDefaultAsync(
+                            m => m.Id == requestAddress.DistrictId,
+                            false,
+                            cancellationToken
+                        ),
                         await municipalityRepo.GetSingleOrDefaultAsync(
                             m => m.Id == requestAddress.MunicipalityId,
                             false,
                             cancellationToken
                         ),
-                        requestAddress.WardNo,
+                        ward,
                         requestAddress.AddressLine1,
                         requestAddress.AddressLine2
                     );

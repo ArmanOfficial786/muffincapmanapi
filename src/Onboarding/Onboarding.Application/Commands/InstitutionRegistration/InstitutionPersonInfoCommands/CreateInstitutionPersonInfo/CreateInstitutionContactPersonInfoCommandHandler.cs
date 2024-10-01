@@ -1,17 +1,24 @@
 ﻿namespace Onboarding.Application.Commands.InstitutionRegistration.InstitutionPersonInfoCommands.CreateInstitutionPersonInfo;
-public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<CreateInstitutionContactPersonInfoCommand, Response<InstitutionQueryViewModel>>
+
+public class CreateInstitutionContactPersonInfoCommandHandler
+    : IRequestHandler<
+        CreateInstitutionContactPersonInfoCommand,
+        Response<InstitutionQueryViewModel>
+    >
 {
-
-
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
+
     public CreateInstitutionContactPersonInfoCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
     }
 
-    public async Task<Response<InstitutionQueryViewModel>> Handle(CreateInstitutionContactPersonInfoCommand request, CancellationToken cancellationToken)
+    public async Task<Response<InstitutionQueryViewModel>> Handle(
+        CreateInstitutionContactPersonInfoCommand request,
+        CancellationToken cancellationToken
+    )
     {
         try
         {
@@ -23,10 +30,17 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
             var occupationTypeRepo = _unitOfWork.Repository<OccupationType>();
             var countryRepo = _unitOfWork.Repository<Country>();
             var provinceRepo = _unitOfWork.Repository<Province>();
+            var districtRepo = _unitOfWork.Repository<District>();
             var municipalityRepo = _unitOfWork.Repository<Municipality>();
+            var wardRepo = _unitOfWork.Repository<Ward>();
 #pragma warning disable CS8602
             var userReg = userRepo
-                .GetAll(x => x.Id == request.Id, null, x => x.Institution, x => x.Institution.InstitutionContactPersons)
+                .GetAll(
+                    x => x.Id == request.Id,
+                    null,
+                    x => x.Institution,
+                    x => x.Institution.InstitutionContactPersons
+                )
                 .FirstOrDefault();
             if (userReg == null)
                 return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -35,9 +49,16 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
             foreach (var p in request.Persons)
             {
                 var personToadd = p.Person;
-                DirtyPerson? AddPerson = new(personToadd.FirstName, personToadd.MiddleName, personToadd.LastName,
-                    personToadd.Gender, personToadd.Dob, personToadd.Photo,
-                    personToadd.Boid);
+                DirtyPerson? AddPerson =
+                    new(
+                        personToadd.FirstName,
+                        personToadd.MiddleName,
+                        personToadd.LastName,
+                        personToadd.Gender,
+                        personToadd.Dob,
+                        personToadd.Photo,
+                        personToadd.Boid
+                    );
                 var InstitutinDesignation = institutionDesRepo.GetById(p.InstitutionDesignation);
                 if (InstitutinDesignation == null || institution == null)
                     return Response<InstitutionQueryViewModel>.FailureResponse(Errors.NotFound);
@@ -45,42 +66,73 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                 //Address
                 foreach (var address in personToadd.Addresses)
                 {
-                    var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == address.CountryCode, false, cancellationToken);
+                    var country = await countryRepo.GetSingleOrDefaultAsync(
+                        x => x.Cd2 == address.CountryCode,
+                        false,
+                        cancellationToken
+                    );
                     if (country == null)
                     {
-                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidInstitution);
+                        return Response<InstitutionQueryViewModel>.FailureResponse(
+                            Errors.InvalidInstitution
+                        );
                     }
                     var province = provinceRepo.GetById(address.ProvinceId ?? 0);
+                    var district = districtRepo.GetById(address.DistrictId ?? 0);
                     var municipality = municipalityRepo.GetById(address.MunicipalityId ?? 0);
+                    var ward = wardRepo.GetById(address.WardId ?? 0);
 
-                    DirtyPersonAddress? addressDetail = new(address.AddressType, country,
-                                        province, address.StateName,
-                                        address.City, municipality,
-                                        address.WardNo, address.AddressLine1, address.AddressLine2);
+                    DirtyPersonAddress? addressDetail =
+                        new(
+                            address.AddressType,
+                            country,
+                            province,
+                            address.StateName,
+                            address.City,
+                            district,
+                            municipality,
+                            ward,
+                            address.AddressLine1,
+                            address.AddressLine2
+                        );
                     AddPerson.AddAddresses(addressDetail);
                 }
                 //contacts
                 foreach (var contact in personToadd.ContactInfos)
                 {
-                    var country = await countryRepo.GetSingleOrDefaultAsync(x => x.Cd2 == contact.CountryCode, false, cancellationToken);
+                    var country = await countryRepo.GetSingleOrDefaultAsync(
+                        x => x.Cd2 == contact.CountryCode,
+                        false,
+                        cancellationToken
+                    );
                     if (contact.CountryCode != null && country == null)
                     {
-                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidCountry);
+                        return Response<InstitutionQueryViewModel>.FailureResponse(
+                            Errors.InvalidCountry
+                        );
                     }
-                    DirtyPersonContact? contactDetail = new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
+                    DirtyPersonContact? contactDetail =
+                        new(contact.SeqNo, contact.ContactType, contact.ContactValue, country);
                     AddPerson.AddContact(contactDetail);
                 }
                 //documents
                 foreach (var document in personToadd.Documents)
                 {
-
                     var documentType = documentRepo.GetById(document.DocumentTypeId);
                     if (documentType == null)
                     {
-                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidDocument);
+                        return Response<InstitutionQueryViewModel>.FailureResponse(
+                            Errors.InvalidDocument
+                        );
                     }
-                    DirtyPersonDocument? documentDetail = new(document.DocumentNo,
-                                        document.IssuedBy, null, document.File, documentType);
+                    DirtyPersonDocument? documentDetail =
+                        new(
+                            document.DocumentNo,
+                            document.IssuedBy,
+                            null,
+                            document.File,
+                            documentType
+                        );
                     AddPerson.AddDocument(documentDetail);
                 }
                 //occupation
@@ -89,16 +141,21 @@ public class CreateInstitutionContactPersonInfoCommandHandler : IRequestHandler<
                     var occupationType = occupationTypeRepo.GetById(occupation.OccupationTypeId);
                     if (occupationType == null)
                     {
-                        return Response<InstitutionQueryViewModel>.FailureResponse(Errors.InvalidOccupation);
+                        return Response<InstitutionQueryViewModel>.FailureResponse(
+                            Errors.InvalidOccupation
+                        );
                     }
-                    DirtyPersonOccupation occupationDetail = new(0, occupation.AnnualIncome, occupationType);
+                    DirtyPersonOccupation occupationDetail =
+                        new(0, occupation.AnnualIncome, occupationType);
                     AddPerson.AddOccupation(occupationDetail);
                 }
-
             }
             _ = await _unitOfWork.SaveChangesAsync();
             var viewModel = _mapper.Map<InstitutionQueryViewModel>(institution);
-            return Response<InstitutionQueryViewModel>.SuccessResponse(viewModel, Messages.SavedSuccessfully);
+            return Response<InstitutionQueryViewModel>.SuccessResponse(
+                viewModel,
+                Messages.SavedSuccessfully
+            );
         }
         catch (Exception ex)
         {

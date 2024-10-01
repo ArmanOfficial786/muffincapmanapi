@@ -1,32 +1,38 @@
 ﻿[
-  {
-    "relativeTypeCode": "Father",
-    "nameEng": "Father",
-    "nameAlt": "बुवा"
-  },
-  {
-    "relativeTypeCode": "GrandFather",
-    "nameEng": "GrandFather",
-    "nameAlt": "हजुरबुवा"
-  },
-  {
-    "relativeTypeCode": "Mother",
-    "nameEng": "Mother",
-    "nameAlt": "आमा"
-  },
-  {
-    "relativeTypeCode": "GrandMother",
-    "nameEng": "GrandMother",
-    "nameAlt": "हजुरआमा"
-  },
-  {
-    "relativeTypeCode": "Brother",
-    "nameEng": "Brother",
-    "nameAlt": "दाजु/भाई"
-  },
-  {
-    "relativeTypeCode": "Sister",
-    "nameEng": "Sister",
-    "nameAlt": "दिदी/बहिनी"
-  }
+    {
+        "relativeTypeCode": "Father",
+        "gender": "Male",
+        "nameEng": "Father",
+        "nameAlt": "बुवा"
+    },
+    {
+        "relativeTypeCode": "GrandFather",
+        "gender": "Male",
+        "nameEng": "GrandFather",
+        "nameAlt": "हजुरबुवा"
+    },
+    {
+        "relativeTypeCode": "Mother",
+        "gender": "Female",
+        "nameEng": "Mother",
+        "nameAlt": "आमा"
+    },
+    {
+        "relativeTypeCode": "GrandMother",
+        "gender": "Female",
+        "nameEng": "GrandMother",
+        "nameAlt": "हजुरआमा"
+    },
+    {
+        "relativeTypeCode": "Brother",
+        "gender": "Male",
+        "nameEng": "Brother",
+        "nameAlt": "दाजु/भाई"
+    },
+    {
+        "relativeTypeCode": "Sister",
+        "gender": "Female",
+        "nameEng": "Sister",
+        "nameAlt": "दिदी/बहिनी"
+    }
 ]
