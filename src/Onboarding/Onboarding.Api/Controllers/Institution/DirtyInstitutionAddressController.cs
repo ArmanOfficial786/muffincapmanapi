@@ -3,7 +3,6 @@
 [ApiController]
 [Route("onboarding/Registration/[controller]")]
 [Authorize]
-
 public class DirtyInstitutionAddressController : ControllerBase
 {
     private ISender _sender;
@@ -14,15 +13,21 @@ public class DirtyInstitutionAddressController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitutionAddress([FromBody] CreateInstitutionAddressCommand request)
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> SaveInstitutionAddress(
+        [FromBody] CreateInstitutionAddressCommand request
+    )
     {
         return await _sender.Send(request);
     }
+
     [HttpPut]
-    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> UpdateInstitutionAddress(long submissionNo, [FromBody] UpdateInstitutionAddressCommand request)
+    public async Task<ActionResult<Response<InstitutionQueryViewModel>>> UpdateInstitutionAddress(
+        [FromBody] UpdateInstitutionAddressCommand request
+    )
     {
         return await _sender.Send(request);
     }
+
     [HttpDelete("{id}")]
     public async Task<ActionResult<Response<String>>> Delete(Guid id)
     {
