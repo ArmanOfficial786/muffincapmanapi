@@ -8,36 +8,49 @@ public class DirtyInstitutionAddress : BaseAddress
         Province? province,
         string? stateName,
         string? city,
+        District? district,
         Municipality? municipality,
-        int? wardNo,
+        Ward? ward,
         string addressLine1,
         string? addressLine2
     )
-    : base(addressType, country, province, stateName, city, municipality, wardNo, addressLine1, addressLine2)
-    {
-    }
+        : base(
+            addressType,
+            country,
+            province,
+            stateName,
+            city,
+            district,
+            municipality,
+            ward,
+            addressLine1,
+            addressLine2
+        ) { }
 
 #pragma warning disable CS8618
     private DirtyInstitutionAddress() { }
+
     public void updateInstitutionAddress(
-      AddressType addressType,
-      Country country,
-      Province? province,
-      string? stateName,
-      string? city,
-      Municipality? municipality,
-      int? wardNo,
-      string addressLine1,
-      string? addressLine2
-  )
+        AddressType addressType,
+        Country country,
+        Province? province,
+        string? stateName,
+        string? city,
+        District? district,
+        Municipality? municipality,
+        Ward? ward,
+        string addressLine1,
+        string? addressLine2
+    )
     {
         AddressType = addressType;
         Country = country;
         Province = province;
         StateName = stateName;
         City = city;
+        District = district;
         Municipality = municipality;
-        WardNo = wardNo;
+        Ward = ward;
         AddressLine1 = addressLine1;
         AddressLine2 = addressLine2;
     }

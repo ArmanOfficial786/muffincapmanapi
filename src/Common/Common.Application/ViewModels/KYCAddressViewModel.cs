@@ -8,8 +8,9 @@ public record KYCAddressViewModel
     public int? ProvinceId { get; init; }
     public string? StateName { get; init; }
     public string? City { get; init; }
+    public int? DistrictId { get; init; }
     public int? MunicipalityId { get; init; }
-    public int? WardNo { get; init; }
+    public int? WardId { get; init; }
     public string AddressLine1 { get; init; }
     public string? AddressLine2 { get; init; }
 
@@ -20,8 +21,9 @@ public record KYCAddressViewModel
         int? provinceId,
         string? stateName,
         string? city,
+        int? districtId,
         int? municipalityId,
-        int? wardNo,
+        int? wardId,
         string addressLine1,
         string? addressLine2
     )
@@ -32,8 +34,9 @@ public record KYCAddressViewModel
         ProvinceId = provinceId;
         StateName = stateName;
         City = city;
+        DistrictId = districtId;
         MunicipalityId = municipalityId;
-        WardNo = wardNo;
+        WardId = wardId;
         AddressLine1 = addressLine1;
         AddressLine2 = addressLine2;
     }
