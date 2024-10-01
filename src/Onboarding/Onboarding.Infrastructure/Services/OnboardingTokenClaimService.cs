@@ -33,6 +33,7 @@ public class OnboardingTokenClaimService : ITokenClaimsService
             new Claim("UserName", info.UserName ?? string.Empty),
             new Claim("CompanyId", info.CompanyId.ToString()?? string.Empty),
             new Claim("CustomerId", info.CustomerId.ToString() ?? string.Empty),
+            new Claim("ProfilePhoto", info.ProfilePhoto?.ToString() ?? string.Empty),
         };
 
         var tokenDescriptor = new SecurityTokenDescriptor

@@ -77,7 +77,7 @@ public class AuthService : IAuthService
             var companyRepo = _unitOfWork.Repository<Company>();
 
             var user = customerUserRepo
-                .GetAll(x => x.UserName == username, null, x => x.Customer)
+                .GetAll(x => x.UserName == username, null, x => x.Customer, x => x.Customer.Person)
                 .FirstOrDefault();
             if (user != null && _hashService.VerifyBcryptHash(password, user.PasswordHash!))
             {
@@ -86,8 +86,9 @@ public class AuthService : IAuthService
                 {
                     return AuthResponse.Failure();
                 }
+                string? profilePhoto = user.Customer.Person != null ? user.Customer.Person.Photo : "";
                 TokenInfo tokenInfo = new(user.Id, username, null, user.Email,
-                    company.Id, null, null, user.Customer.Id);
+                    company.Id, null, null, user.Customer.Id, profilePhoto);
                 return AuthResponse.SuccessResponse(new(null, user.Email, user.UserName), _tokenClaimsService.GetToken(tokenInfo));
             }
             return AuthResponse.Failure();

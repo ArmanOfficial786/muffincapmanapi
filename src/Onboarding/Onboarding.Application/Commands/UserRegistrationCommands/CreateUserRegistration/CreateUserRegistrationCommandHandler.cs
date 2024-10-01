@@ -123,6 +123,7 @@ public class CreateUserRegistrationCommandHandler
                         company.Id,
                         null,
                         null,
+                        null,
                         null
                     );
                 usersVM.AccessToken = _tokenClaimsService.GetToken(tokenInfo);
@@ -166,6 +167,7 @@ public class CreateUserRegistrationCommandHandler
                         null,
                         entity.OtpType == OtpType.Email ? entity.OtpContact : null,
                         company.Id,
+                        null,
                         null,
                         null,
                         null

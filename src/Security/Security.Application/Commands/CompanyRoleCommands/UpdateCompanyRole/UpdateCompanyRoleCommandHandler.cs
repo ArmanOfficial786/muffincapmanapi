@@ -44,7 +44,7 @@ public class UpdateCompanyRoleCommandHandler : IRequestHandler<UpdateCompanyRole
 
             companyRole.Role.Update(request.Name, request.Desc);
             _ = await _unitOfWork.SaveChangesAsync(cancellationToken);
-            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(companyRole));
+            return Response<RoleViewModel>.SuccessResponse(_mapper.Map<RoleViewModel>(companyRole), Messages.UpdatedSuccessfully);
         }
         catch (Exception ex)
         {
