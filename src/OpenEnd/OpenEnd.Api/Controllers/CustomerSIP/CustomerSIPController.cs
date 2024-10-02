@@ -1,4 +1,5 @@
 ﻿using OpenEnd.Application.Commands.CreateSIPCancellation.CreateSIPCancellationCommand;
+using OpenEnd.Application.Commands.SIPInstallmentCommands.CreateSIPInstallment;
 
 namespace OpenEnd.Api.Controllers.CustomerSIP;
 
@@ -61,4 +62,12 @@ public class CustomerSIPController : ControllerBase
         var request = new GetSIPAmendmentsQuery(id);
         return await _sender.Send(request);
     }
+
+    [HttpPost("installment")]
+    public async Task<ActionResult<Response<List<SIPInstallmentViewModel>>>> SaveSIPInstallment(CreateSIPInstallmentCommand request)
+    {
+        var response= await _sender.Send(request);
+        return Ok(response);
+    }
+
 }

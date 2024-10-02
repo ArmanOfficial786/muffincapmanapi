@@ -6,7 +6,7 @@ internal class CustomerSIPInstallmentConfiguration : IEntityTypeConfiguration<SI
     {
         _ = builder.ToTable("sip_installments", Schemas.OpenEnd);
 
-        _ = builder.HasOne(x => x.TransactionDetail).WithMany().OnDelete(DeleteBehavior.Restrict);
+        _ = builder.HasOne(x => x.TransactionDetail).WithMany(td => td.Installments).OnDelete(DeleteBehavior.Restrict);
 
         _ = builder.HasOne(x => x.SIPAmendment).WithMany().OnDelete(DeleteBehavior.Restrict);
 

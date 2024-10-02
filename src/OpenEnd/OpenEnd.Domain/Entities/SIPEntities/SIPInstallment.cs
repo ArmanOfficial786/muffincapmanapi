@@ -42,5 +42,14 @@ public class SIPInstallment : BaseDatedEntity
         };
     }
 #pragma warning disable CS8618
-    private SIPInstallment() { }
+    public SIPInstallment() { }
+
+    public void SetTransactionDetail(UnitTransactionDetail transactionDetail)
+    {
+        TransactionDetail = transactionDetail;
+    }
+    public void SetVerified()
+    {
+        this.installmentStatus = InstallmentStatus.Paid;
+    }
 }
